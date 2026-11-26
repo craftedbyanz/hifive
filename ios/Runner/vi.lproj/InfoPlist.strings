@@ -1,0 +1,2 @@
+/* Asked before the dictionary's scan opens the camera. */
+"NSCameraUsageDescription" = "hifive dùng camera để đọc chữ tiếng Anh bạn chụp, rồi tra nghĩa từng từ.";

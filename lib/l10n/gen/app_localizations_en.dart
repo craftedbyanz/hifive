@@ -3975,6 +3975,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dictLabelFormal => 'formal';
 
   @override
+  String get dictScan => 'Scan text';
+
+  @override
+  String get scanTakePhoto => 'Take a photo';
+
+  @override
+  String get scanChoosePhoto => 'Choose a photo';
+
+  @override
+  String get scanAllowCamera => 'Allow the camera';
+
+  @override
+  String get scanLiveHint =>
+      'Tap text to look it up, or take a photo to pick single words';
+
+  @override
+  String get scanCapture => 'Take photo';
+
+  @override
+  String get scanReading => 'Finding text in the photo…';
+
+  @override
+  String get scanNoText => 'No English text found';
+
+  @override
+  String get scanNoTextBody =>
+      'Try again closer, in good light, with the phone held straight.';
+
+  @override
+  String get scanFailed => 'Couldn\'t read this photo';
+
+  @override
+  String get scanCameraFailed => 'Couldn\'t open the camera';
+
+  @override
+  String get scanPhotoHint =>
+      'Tap a word to look it up. Hold and drag to pick a phrase.';
+
+  @override
+  String get scanPickWord => 'Tap the word to look up';
+
+  @override
+  String get scanRetake => 'Retake';
+
+  @override
   String get dictSourcesTitle => 'Dictionary sources';
 
   @override

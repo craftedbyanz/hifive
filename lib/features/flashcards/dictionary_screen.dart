@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
+import '../../core/services/text_scan.dart';
 import '../../domain/dictionary/dictionary.dart';
 import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
@@ -11,6 +12,9 @@ import '../../state/state.dart';
 import '../../widgets/common.dart';
 import 'deck_edit_sheet.dart';
 import 'dictionary_entry_screen.dart';
+import 'dictionary_result_row.dart';
+import 'scan_camera_screen.dart';
+import 'scan_lookup_panel.dart';
 
 part 'dictionary_rows.dart';
 
@@ -42,7 +46,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   late Deck? _target = widget.deck;
 
   /// Cards added here, by entry id, so a second tap takes them back out.
-  final _added = <String, (Deck, FlashWord)>{};
+  final AddedWords _added = {};
 
   /// Words to learn at the learner's level, asked for once the page is in.
   Future<List<DictEntry>>? _toLearn;
@@ -225,6 +229,14 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     }
   }
 
+  /// Looks words up in a photo or the live camera; what is added there
+  /// counts here too.
+  Future<void> _scan(BuildContext anchor) async {
+    _focus.unfocus();
+    await startScan(anchor, deck: _target, added: _added);
+    if (mounted) setState(() {});
+  }
+
   Future<void> _manual() async {
     final state = AppScope.read(context);
     final deck = _target ?? state.savedDeck();
@@ -239,12 +251,12 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   }
 
   /// How a row's add button looks for [entry].
-  _AddState _addState(AppState state, DictEntry entry) {
-    if (_added.containsKey(entry.id)) return _AddState.added;
+  DictAddState _addState(AppState state, DictEntry entry) {
+    if (_added.containsKey(entry.id)) return DictAddState.added;
     final target = _currentTarget(state);
     final holder = state.deckWith(entry.word, deck: target);
-    if (holder != null && identical(holder, target)) return _AddState.inDeck;
-    return _AddState.add;
+    if (holder != null && identical(holder, target)) return DictAddState.inDeck;
+    return DictAddState.add;
   }
 
   @override
@@ -321,6 +333,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                 final first = _result?.hits.firstOrNull;
                 if (first != null) _open(first.entry);
               },
+              onScan: TextScan.enabled ? _scan : null,
             ),
           ),
           if (state.dictionaryDownloading || !state.dictionaryReady)
@@ -396,7 +409,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
           children: [
             ...rows,
             const SizedBox(height: 8),
-            _ManualRow(
+            DictManualRow(
               label: _query.isEmpty ? t.dictManualPlain : t.dictManual(_query),
               onTap: _manual,
             ),
@@ -417,7 +430,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   Widget _row(AppState state, DictHit hit, {bool featured = false}) {
     final target = _currentTarget(state);
     final holder = state.deckWith(hit.entry.word, deck: target);
-    return _ResultRow(
+    return DictResultRow(
       key: ValueKey('dict-result-${hit.entry.id}'),
       hit: hit,
       featured: featured,

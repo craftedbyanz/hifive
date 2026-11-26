@@ -3913,6 +3913,50 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dictLabelFormal => 'trang trọng';
 
   @override
+  String get dictScan => 'Quét chữ';
+
+  @override
+  String get scanTakePhoto => 'Chụp ảnh';
+
+  @override
+  String get scanChoosePhoto => 'Chọn ảnh';
+
+  @override
+  String get scanAllowCamera => 'Cho phép dùng camera';
+
+  @override
+  String get scanLiveHint =>
+      'Chạm vào chữ để tra, hoặc chụp lại để chọn từng từ';
+
+  @override
+  String get scanCapture => 'Chụp';
+
+  @override
+  String get scanReading => 'Đang tìm chữ trong ảnh…';
+
+  @override
+  String get scanNoText => 'Không thấy chữ tiếng Anh nào';
+
+  @override
+  String get scanNoTextBody => 'Thử chụp gần hơn, đủ sáng và giữ máy thẳng.';
+
+  @override
+  String get scanFailed => 'Không đọc được ảnh này';
+
+  @override
+  String get scanCameraFailed => 'Không mở được camera';
+
+  @override
+  String get scanPhotoHint =>
+      'Chạm vào một từ để tra. Giữ rồi kéo để chọn cả cụm.';
+
+  @override
+  String get scanPickWord => 'Chạm vào từ cần tra';
+
+  @override
+  String get scanRetake => 'Chụp lại';
+
+  @override
   String get dictSourcesTitle => 'Nguồn dữ liệu từ điển';
 
   @override

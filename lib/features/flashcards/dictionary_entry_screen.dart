@@ -7,6 +7,7 @@ import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import 'dictionary_result_row.dart';
 import 'dictionary_screen.dart';
 
 /// One dictionary entry: every meaning to choose from (up to three go on

@@ -1,0 +1,2 @@
+/* Asked before the dictionary's scan opens the camera. */
+"NSCameraUsageDescription" = "hifive uses the camera to read the English text you point it at, so you can look up each word.";

@@ -7116,6 +7116,90 @@ abstract class AppLocalizations {
   /// **'trang trọng'**
   String get dictLabelFormal;
 
+  /// No description provided for @dictScan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét chữ'**
+  String get dictScan;
+
+  /// No description provided for @scanTakePhoto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp ảnh'**
+  String get scanTakePhoto;
+
+  /// No description provided for @scanChoosePhoto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ảnh'**
+  String get scanChoosePhoto;
+
+  /// No description provided for @scanAllowCamera.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép dùng camera'**
+  String get scanAllowCamera;
+
+  /// No description provided for @scanLiveHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào chữ để tra, hoặc chụp lại để chọn từng từ'**
+  String get scanLiveHint;
+
+  /// No description provided for @scanCapture.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp'**
+  String get scanCapture;
+
+  /// No description provided for @scanReading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tìm chữ trong ảnh…'**
+  String get scanReading;
+
+  /// No description provided for @scanNoText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy chữ tiếng Anh nào'**
+  String get scanNoText;
+
+  /// No description provided for @scanNoTextBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử chụp gần hơn, đủ sáng và giữ máy thẳng.'**
+  String get scanNoTextBody;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được ảnh này'**
+  String get scanFailed;
+
+  /// No description provided for @scanCameraFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được camera'**
+  String get scanCameraFailed;
+
+  /// No description provided for @scanPhotoHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào một từ để tra. Giữ rồi kéo để chọn cả cụm.'**
+  String get scanPhotoHint;
+
+  /// No description provided for @scanPickWord.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào từ cần tra'**
+  String get scanPickWord;
+
+  /// No description provided for @scanRetake.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chụp lại'**
+  String get scanRetake;
+
   /// No description provided for @dictSourcesTitle.
   ///
   /// In vi, this message translates to:

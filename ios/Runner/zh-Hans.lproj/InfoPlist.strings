@@ -1,0 +1,2 @@
+/* Asked before the dictionary's scan opens the camera. */
+"NSCameraUsageDescription" = "hifive 使用相机读取你拍摄的英文文字，方便你查询每个单词。";

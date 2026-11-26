@@ -10,6 +10,7 @@ What exists:
 - The Worker serves it from its static assets at `/v1/catalog/dictionary/en-vi/<version>.sqlite.gz`, cached for good.
 - The app checks the manifest about once a day (`AppState.refreshDictionary`), verifies size and SHA-256, inflates it to `dictionary-en-vi.db` and opens it read-only. A failed download or check keeps the installed pack.
 - `DictionaryScreen` (from "Thêm từ" in a deck and from the deck list's search button) and `DictionaryEntryScreen`; credits under Profile → "Nguồn dữ liệu từ điển".
+- Scanning words from the camera or a photo (iOS), below under "Scan".
 
 To publish a new pack: `python3 -I tool/dictionary/build.py build <next version>`, run `scripts/check.sh`, commit, then deploy the Worker. Earlier versions stay in `worker/catalog` until no installed app needs them; apps only fetch the newest.
 
@@ -164,6 +165,18 @@ Typing quickly must not show stale results: each query cancels the previous one,
 - **States:** "Đã có trong bộ này" when the deck already has the word; "Đang học ở <bộ>" when another deck has it. One word in several decks is one memory (`wordKey`), so adding it doesn't restart learning.
 - **Where it goes:** opened from a deck, it adds to that deck. Opened from the global search, it adds to a deck picker that defaults to "Từ đã lưu". Check whether catalog and built-in decks may take learner words before building.
 - **Lessons and listening** later open the same entry card, and saving keeps the source sentence as the example.
+
+## Scan
+
+Built on 26 November 2026, iOS only. The camera button in the dictionary's search field (`dict-scan`, shown while the field is empty) reads English text from the camera or a photo and looks a word up without typing it.
+
+- **Reading text:** Apple Vision on the phone (`VNRecognizeTextRequest`, accurate, `en-US`), over the `hifive/scan` channel (`ios/Runner/TextScan.swift`, `lib/core/services/text_scan.dart`). Nothing leaves the phone and nothing is stored: photos are upright JPEGs of at most 2400 px in the temporary folder, removed after an hour. Android has no native side yet, so the button is hidden there.
+- **Live camera** (`ScanCameraScreen`, iOS 16 on an A12 or later): VisionKit's data scanner as the platform view `hifive/scan-camera` highlights text as the camera moves. Tapping highlighted text lists its words as chips; tapping one looks it up, and the text is the card's example. The shutter opens the current frame as a photo, and the photo button picks one from the library. The camera stops while a page covers it.
+- **Photo** (`ScanPhotoScreen`): every word is marked like a highlighter. Tap a word, or hold and drag across up to six words for a phrase (*give up*); pinch to zoom. Lines join into paragraphs when one starts close below the other and overlaps it, and a word hyphenated across lines is joined back, so the sentence around the word becomes the card's example (cut around the word past 160 characters). When Vision gives every word its whole line's box, each word gets its share of the line by letters.
+- **Meaning** (`ScanLookupPanel`): a panel under the photo with the best three results, the same rows as the search (🔊, [+], undo, "Đã có trong bộ này"), or "Tự nhập" when nothing is found. Cards go to the dictionary's chosen deck and count in its "Đã thêm".
+- **Without the live camera** (before iOS 16, older phones): the button opens a menu to take a photo or choose one. When the camera was refused it offers "Chọn ảnh" and "Cho phép dùng camera" (Settings). The camera's purpose string is in `ios/Runner/<lang>.lproj/InfoPlist.strings`.
+
+Not built: Android (ML Kit or its own Vision-like service), scanning other study languages (Vision's language follows `AppState.language` once a second course exists), and translating a whole sentence.
 
 ## Edge cases
 

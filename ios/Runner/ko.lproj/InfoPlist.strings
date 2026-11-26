@@ -1,0 +1,2 @@
+/* Asked before the dictionary's scan opens the camera. */
+"NSCameraUsageDescription" = "hifive는 카메라로 찍은 영어 문장을 읽어 단어의 뜻을 찾아볼 수 있게 합니다.";

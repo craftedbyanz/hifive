@@ -15,6 +15,11 @@ abstract final class Palette {
   static const learningPillInk = Color(0xffc2410c);
   static const newPill = Color(0xffdbeafe);
   static const newPillInk = Color(0xff1d4ed8);
+
+  /// Words found in a scanned photo, as a highlighter's marks, and the one
+  /// picked to look up.
+  static const scanWord = Color(0x47ffd84d);
+  static const scanPicked = Color(0x663b82f6);
   static const progressLearning = Color(0xfff59e0b);
   static const progressReview = Color(0xff10b981);
   static const reviewFill = Color(0xff86efac);

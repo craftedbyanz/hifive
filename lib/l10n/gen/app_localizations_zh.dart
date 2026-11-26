@@ -3803,6 +3803,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dictLabelFormal => '正式';
 
   @override
+  String get dictScan => '扫描文字';
+
+  @override
+  String get scanTakePhoto => '拍照';
+
+  @override
+  String get scanChoosePhoto => '选择照片';
+
+  @override
+  String get scanAllowCamera => '允许使用相机';
+
+  @override
+  String get scanLiveHint => '点按文字即可查询，或拍照后逐词选择';
+
+  @override
+  String get scanCapture => '拍摄';
+
+  @override
+  String get scanReading => '正在识别照片中的文字…';
+
+  @override
+  String get scanNoText => '没有找到英文文字';
+
+  @override
+  String get scanNoTextBody => '请靠近一些，在光线充足处保持手机平稳后再试。';
+
+  @override
+  String get scanFailed => '无法读取这张照片';
+
+  @override
+  String get scanCameraFailed => '无法打开相机';
+
+  @override
+  String get scanPhotoHint => '点按单词即可查询。长按并拖动可选择词组。';
+
+  @override
+  String get scanPickWord => '点按要查询的单词';
+
+  @override
+  String get scanRetake => '重拍';
+
+  @override
   String get dictSourcesTitle => '词典数据来源';
 
   @override

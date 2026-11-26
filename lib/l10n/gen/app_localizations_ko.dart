@@ -3824,6 +3824,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dictLabelFormal => '격식';
 
   @override
+  String get dictScan => '텍스트 스캔';
+
+  @override
+  String get scanTakePhoto => '사진 찍기';
+
+  @override
+  String get scanChoosePhoto => '사진 선택';
+
+  @override
+  String get scanAllowCamera => '카메라 허용';
+
+  @override
+  String get scanLiveHint => '글자를 탭해 찾아보거나, 사진을 찍어 단어를 골라 보세요';
+
+  @override
+  String get scanCapture => '촬영';
+
+  @override
+  String get scanReading => '사진에서 글자를 찾는 중…';
+
+  @override
+  String get scanNoText => '영어 글자를 찾지 못했어요';
+
+  @override
+  String get scanNoTextBody => '더 가까이, 밝은 곳에서 휴대폰을 반듯하게 들고 다시 찍어 보세요.';
+
+  @override
+  String get scanFailed => '이 사진을 읽을 수 없어요';
+
+  @override
+  String get scanCameraFailed => '카메라를 열 수 없어요';
+
+  @override
+  String get scanPhotoHint => '단어를 탭해 찾아보세요. 길게 눌러 끌면 구를 고를 수 있어요.';
+
+  @override
+  String get scanPickWord => '찾아볼 단어를 탭하세요';
+
+  @override
+  String get scanRetake => '다시 찍기';
+
+  @override
   String get dictSourcesTitle => '사전 데이터 출처';
 
   @override

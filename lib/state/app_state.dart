@@ -518,13 +518,15 @@ class AppState extends ChangeNotifier {
   }
 
   /// Adds [entry] to [deck], or to saved words, as a card with the meanings
-  /// at [picked] or the learner's own [meaning]. Returns the card, or the
-  /// deck's existing card for the same word.
+  /// at [picked] or the learner's own [meaning], and the sentence the
+  /// learner met it in as its [example] when there is one. Returns the card,
+  /// or the deck's existing card for the same word.
   FlashWord addFromDictionary(
     DictEntry entry, {
     Deck? deck,
     List<int> picked = const [0],
     String? meaning,
+    String? example,
   }) {
     final target = deck ?? _savedDeck();
     final key = wordKey(entry.word);
@@ -534,6 +536,7 @@ class AppState extends ChangeNotifier {
       id: newId(),
       picked: picked,
       meaning: meaning,
+      example: example,
       american: americanVoice,
     );
     addWords(target, [card]);

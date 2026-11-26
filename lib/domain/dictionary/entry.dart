@@ -85,18 +85,20 @@ class DictEntry {
   ].join('; ');
 
   /// The card this entry makes, with the meanings at [picked] (or [meaning]
-  /// when the learner typed their own) and [id] from `AppState.newId`.
+  /// when the learner typed their own), [id] from `AppState.newId`, and the
+  /// entry's example unless the learner met the word in [example].
   FlashWord toCard({
     required String id,
     List<int> picked = const [0],
     String? meaning,
+    String? example,
     bool american = false,
   }) => FlashWord(
     id: id,
     word: word,
     meaning: meaning ?? meaningOf(picked),
     phonetic: ipa(american: american),
-    example: example,
+    example: example ?? this.example,
     partOfSpeech: partOfSpeech,
     definition: definition,
   );

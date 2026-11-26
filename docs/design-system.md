@@ -209,6 +209,8 @@ Use these instead of building a new one.
 | Section label in spaced capitals | `CapsLabel` | `widgets/labels.dart` |
 | Loading, error, empty | `AsyncView`, `LoadingView`, `ErrorView` ("Thử lại"), `EmptyView` | `widgets/async_view.dart` |
 | Search and add words (white 48 pt search capsule on top, result cards with 🔊 and a 34 pt round add button that turns into a green ✓) | `DictionaryScreen` | `features/flashcards/dictionary_screen.dart` |
+| A dictionary result row, or "Tự nhập" | `DictResultRow`, `DictManualRow` | `features/flashcards/dictionary_result_row.dart` |
+| Look up a word picked in a photo (black page, highlighter marks `Palette.scanWord`, picked words `Palette.scanPicked`, results in a 28 pt-cornered panel below) | `ScanPhotoScreen`, `ScanLookupPanel` | `features/flashcards/scan_photo_screen.dart` |
 | Toast | `toast()` | `widgets/navigation.dart` |
 | Completion medal and confetti | `MedalPainter`, `StillConfettiPainter`, `ConfettiPainter` | `widgets/medal.dart`, `widgets/confetti_painter.dart` |
 | Size that holds text | `context.grow(value)` | `widgets/text_grow.dart` |

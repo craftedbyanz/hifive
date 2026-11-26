@@ -62,6 +62,9 @@ import UserNotifications
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "FocusLive") {
       FocusLive.shared.attach(FlutterMethodChannel(name: "hifive/live", binaryMessenger: registrar.messenger()))
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TextScan") {
+      TextScan.shared.attach(registrar)
+    }
   }
 
   /// Tells Flutter when the phone locks and unlocks, so a focus session keeps
