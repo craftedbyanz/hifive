@@ -1,16 +1,54 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/data/data.dart';
 import 'package:hifive/domain/models/models.dart';
+import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/features/flashcards/flashcards.dart';
 import 'package:hifive/features/information/information.dart';
 import 'package:hifive/state/state.dart';
 import 'package:hifive/widgets/common.dart';
 
-import '../../domain/dictionary/lookup_test.dart' show packBytes, packInfo;
+import '../../domain/dictionary/lookup_test.dart'
+    show addUntranslated, packBytes, packInfo;
 import '../../helpers.dart';
+
+/// The Worker's full entry for *way*, the noun.
+class _Details implements DictionaryDetails {
+  @override
+  Future<Map<String, DictionaryDetailBody>> fetch({
+    required String pair,
+    required List<String> keys,
+    required String idToken,
+  }) async => {
+    'way': DictionaryDetailBody(
+      packInfo().version,
+      jsonEncode([
+        {
+          'word': 'way',
+          'pos': 'NOUN',
+          'senses': [
+            {
+              'vi': ['cách'],
+              'def': 'A method of doing something.',
+              'def_vi': 'Phương pháp để làm một việc.',
+              'labels': ['vulgar'],
+              'examples': [
+                {
+                  'text': 'This is the best way.',
+                  'vi': 'Đây là cách tốt nhất.',
+                },
+              ],
+              'synonyms': ['method', 'manner'],
+            },
+          ],
+        },
+      ]),
+    ),
+  };
+}
 
 void main() {
   late Directory dir;
@@ -18,6 +56,7 @@ void main() {
     await loadAppFonts();
     dir = Directory.systemTemp.createTempSync('hifive-dict-ui');
     await SqliteDictionaryStore(dir.path).install(packInfo(), packBytes());
+    addUntranslated(dir.path);
   });
   tearDownAll(() => dir.deleteSync(recursive: true));
 
@@ -175,12 +214,12 @@ void main() {
     expect(find.byType(DictionaryScreen), findsOneWidget);
   });
 
-  testWidgets('a phrase without a Vietnamese meaning asks for one', (
+  testWidgets('a word without a Vietnamese meaning asks for one', (
     tester,
   ) async {
     final state = await withPack(tester);
     await mount(tester, state, const DictionaryScreen());
-    await type(tester, 'find out');
+    await type(tester, 'wug');
     expect(find.text('Chưa có nghĩa tiếng Việt'), findsWidgets);
     await tester.tap(find.byTooltip('Thêm nghĩa').first);
     await tester.pumpAndSettle();
@@ -193,7 +232,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('add-word-save')));
     await tester.pumpAndSettle();
     final card = state.decks.firstWhere((d) => d.id == 'saved').words.single;
-    expect((card.word, card.meaning), ('find out', 'tìm ra'));
+    expect((card.word, card.meaning), ('wug', 'tìm ra'));
     expect(card.definition, isNotEmpty);
     expect(find.text('Đã thêm 1'), findsOneWidget);
   });
@@ -203,11 +242,11 @@ void main() {
   ) async {
     final state = await withPack(tester);
     await mount(tester, state, const DictionaryScreen());
-    await type(tester, 'bank');
-    await tester.tap(find.textContaining('ngân hàng, nhà băng'));
+    await type(tester, 'way');
+    await tester.tap(find.textContaining('cách, cách thức').first);
     await tester.pumpAndSettle();
     expect(find.byType(DictionaryEntryScreen), findsOneWidget);
-    expect(find.text('Taro drew 10,000 yen from the bank.'), findsOneWidget);
+    expect(find.text('I liked the way you did that.'), findsOneWidget);
     expect(find.textContaining('Tatoeba'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('dict-sense-1')));
@@ -215,10 +254,56 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('dict-entry-add')));
     await tester.pumpAndSettle();
     final card = state.decks.firstWhere((d) => d.id == 'saved').words.single;
-    expect(card.meaning, 'ngân hàng, nhà băng; Đê, gờ, ụ (đất, đá)');
+    expect(card.meaning, 'cách, cách thức; đường, đường đi');
     expect(find.byType(DictionaryScreen), findsOneWidget);
     expect(find.text('Đã thêm 1'), findsOneWidget);
   });
+
+  testWidgets(
+    'the entry page shows the full entry signed in, and asks to sign in otherwise',
+    (tester) async {
+      Future<void> open(AppState state) async {
+        await tester.runAsync(state.load);
+        await mount(tester, state, const DictionaryScreen());
+        await type(tester, 'way');
+        await tester.tap(find.textContaining('cách, cách thức').first);
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      final cache = Directory.systemTemp.createTempSync('hifive-dict-cache');
+      addTearDown(() => cache.deleteSync(recursive: true));
+      await open(
+        fresh(
+          dictionaryStore: SqliteDictionaryStore(dir.path),
+          dictionaryDetails: _Details(),
+          dictionaryDetailCache: SqliteDictionaryDetailCache(cache.path),
+          auth: MemoryAuthService(
+            signedIn: const AuthUser(uid: 'u1', method: AuthMethod.google),
+          ),
+        ),
+      );
+      expect(find.byKey(const ValueKey('dict-details')), findsOneWidget);
+      expect(find.text('Phương pháp để làm một việc.'), findsOneWidget);
+      expect(find.text('Đây là cách tốt nhất.'), findsOneWidget);
+      expect(find.text('Đồng nghĩa: method, manner'), findsOneWidget);
+      expect(find.text('thô tục'), findsOneWidget);
+
+      await open(
+        fresh(
+          dictionaryStore: SqliteDictionaryStore(dir.path),
+          dictionaryDetails: _Details(),
+        ),
+      );
+      expect(find.byKey(const ValueKey('dict-details')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('dict-sign-in-for-more')),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('without the pack, a notice shows and hifive words are found', (
     tester,
@@ -239,7 +324,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('dict-recent-cat')));
     await tester.pump(const Duration(milliseconds: 250));
     await tester.pumpAndSettle();
-    expect(find.text('Con mèo'), findsWidgets);
+    expect(find.text('mèo'), findsWidgets);
     await tester.tap(find.byKey(const ValueKey('dict-clear')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('dict-clear-recent')));

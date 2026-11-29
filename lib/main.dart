@@ -33,6 +33,10 @@ Future<void> main() async {
     catalog: _api.isEmpty ? null : HttpCatalogRepository(Uri.parse(_api)),
     dictionaryStore: SqliteDictionaryStore(dir.path),
     dictionaryPacks: _api.isEmpty ? null : HttpDictionaryPacks(Uri.parse(_api)),
+    dictionaryDetails: _api.isEmpty
+        ? null
+        : HttpDictionaryDetails(Uri.parse(_api)),
+    dictionaryDetailCache: SqliteDictionaryDetailCache(dir.path),
     shares: _api.isEmpty ? null : HttpShareRepository(Uri.parse(_api)),
     circles: _api.isEmpty ? null : HttpCircleRepository(Uri.parse(_api)),
     deckGenerator: _api.isEmpty ? null : HttpDeckGenerator(Uri.parse(_api)),

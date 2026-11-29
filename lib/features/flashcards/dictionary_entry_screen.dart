@@ -31,6 +31,13 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
   /// Whether the learner changed the wording, which then wins over ticks.
   var _edited = false;
 
+  /// The server's full entries for the word (docs/dictionary-plan.md).
+  late final Future<List<DictDetail>> _details = AppScope.read(context)
+      .dictionaryDetail(widget.entry.word);
+
+  /// This entry's part of speech among [details], once loaded.
+  DictDetail? _detail;
+
   String get _joined => widget.entry.meaningOf(_picked..sort());
 
   @override
@@ -54,11 +61,19 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
     final state = AppScope.read(context);
     final meaning = _meaning.text.trim();
     if (meaning.isEmpty) return;
+    // A pack entry without an example takes the first full one.
+    final example = widget.entry.example.isEmpty
+        ? _detail?.senses
+              .expand((s) => s.examples)
+              .map((x) => x.text)
+              .firstOrNull
+        : null;
     final card = state.addFromDictionary(
       widget.entry,
       deck: widget.deck,
       picked: _picked,
       meaning: _edited || widget.entry.needsMeaning ? meaning : null,
+      example: example,
     );
     state.feedback.tap();
     Navigator.of(context).pop(card);
@@ -209,6 +224,46 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
                 ),
               ),
             ),
+          FutureBuilder<List<DictDetail>>(
+            future: _details,
+            builder: (context, snap) {
+              final all = snap.data ?? const <DictDetail>[];
+              _detail =
+                  all
+                      .where(
+                        (d) =>
+                            d.word == e.word &&
+                            d.partOfSpeech == e.partOfSpeech,
+                      )
+                      .firstOrNull ??
+                  all
+                      .where((d) => d.partOfSpeech == e.partOfSpeech)
+                      .firstOrNull;
+              if (snap.connectionState != ConnectionState.done) {
+                return Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Text(
+                    t.dictDetailsLoading,
+                    style: D.text(13, color: D.muted),
+                  ),
+                );
+              }
+              if (_detail case final d? when d.senses.isNotEmpty) {
+                return _Details(detail: d, onSpeak: state.speak);
+              }
+              if (state.user == null && state.dictionaryDetails != null) {
+                return Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Text(
+                    t.dictSignInForMore,
+                    key: const ValueKey('dict-sign-in-for-more'),
+                    style: D.text(13, color: D.secondary),
+                  ),
+                );
+              }
+              return const SizedBox.shrink();
+            },
+          ),
           if (e.example.isNotEmpty) ...[
             const SizedBox(height: 16),
             CapsLabel(t.dictExample.toUpperCase()),
@@ -336,6 +391,132 @@ class _SenseRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The server's full senses of one entry: meaning, Vietnamese explanation,
+/// English definition, examples with their translation, and related words.
+class _Details extends StatelessWidget {
+  final DictDetail detail;
+  final void Function(String) onSpeak;
+  const _Details({required this.detail, required this.onSpeak});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return Column(
+      key: const ValueKey('dict-details'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 16),
+        CapsLabel(t.dictDetails.toUpperCase()),
+        const SizedBox(height: 8),
+        Surface(
+          radius: 22,
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, s) in detail.senses.indexed) ...[
+                if (i > 0) const SizedBox(height: 14),
+                _DetailSense(index: i, sense: s, onSpeak: onSpeak),
+              ],
+            ],
+          ),
+        ),
+        if (detail.phrases.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          CapsLabel(t.dictPhrases.toUpperCase()),
+          const SizedBox(height: 6),
+          Text(
+            detail.phrases.join(' · '),
+            style: D.text(14, color: D.secondary),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _DetailSense extends StatelessWidget {
+  final int index;
+  final DictDetailSense sense;
+  final void Function(String) onSpeak;
+  const _DetailSense({
+    required this.index,
+    required this.sense,
+    required this.onSpeak,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final s = sense;
+    return Column(
+      key: ValueKey('dict-detail-$index'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${index + 1}. ${s.meanings.join(', ')}',
+          style: D.text(15.5, weight: FontWeight.w700),
+        ),
+        if (s.labels.isNotEmpty)
+          Text(
+            s.labels.map((l) => dictLabel(t, l)).join(' · '),
+            style: D.text(12, color: s.rude ? Palette.dangerInk : D.secondary),
+          ),
+        if (s.explanation.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(s.explanation, style: D.text(14.5)),
+          ),
+        if (s.definition.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(s.definition, style: D.system(14, color: D.secondary)),
+          ),
+        for (final x in s.examples.take(2))
+          PressFade(
+            onTap: () => onSpeak(x.text),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(x.text, style: D.system(14.5, weight: FontWeight.w600)),
+                  if (x.meaning.isNotEmpty)
+                    Text(x.meaning, style: D.system(14, color: D.secondary)),
+                  if (x.source.startsWith('tatoeba:'))
+                    Text(
+                      t.dictTatoebaBy(
+                        x.source
+                            .split(':')
+                            .skip(3)
+                            .where((a) => a.isNotEmpty)
+                            .toSet()
+                            .join(', '),
+                      ),
+                      style: D.text(11, color: D.muted),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        if (s.synonyms.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              t.dictSynonyms(s.synonyms.join(', ')),
+              style: D.text(13, color: D.secondary),
+            ),
+          ),
+        if (s.antonyms.isNotEmpty)
+          Text(
+            t.dictAntonyms(s.antonyms.join(', ')),
+            style: D.text(13, color: D.secondary),
+          ),
+      ],
     );
   }
 }

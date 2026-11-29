@@ -1,4 +1,5 @@
 export 'deck_index.dart';
+export 'detail.dart';
 export 'entry.dart';
 export 'lookup.dart';
 export 'scanned_text.dart';

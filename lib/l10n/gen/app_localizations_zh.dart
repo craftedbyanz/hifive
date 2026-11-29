@@ -3803,6 +3803,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dictLabelFormal => '正式';
 
   @override
+  String get dictLabelVulgar => '粗俗';
+
+  @override
+  String get dictLabelOffensive => '冒犯';
+
+  @override
+  String get dictLabelDerogatory => '贬义';
+
+  @override
+  String get dictDetails => '释义';
+
+  @override
+  String dictSynonyms(String words) {
+    return '近义词：$words';
+  }
+
+  @override
+  String dictAntonyms(String words) {
+    return '反义词：$words';
+  }
+
+  @override
+  String get dictPhrases => '短语';
+
+  @override
+  String get dictSignInForMore => '登录后可查看释义、例句和近义词。';
+
+  @override
+  String get dictDetailsLoading => '正在加载释义…';
+
+  @override
   String get dictScan => '扫描文字';
 
   @override

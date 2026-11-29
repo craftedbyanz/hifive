@@ -1,0 +1,125 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hifive/data/data.dart';
+import 'package:hifive/domain/repositories/repositories.dart';
+import 'package:hifive/state/state.dart';
+
+import '../domain/dictionary/lookup_test.dart' show packBytes, packInfo;
+import '../helpers.dart';
+
+/// The Worker's full entries, counting the calls.
+class _Server implements DictionaryDetails {
+  var calls = 0;
+  var fail = false;
+  int version;
+  _Server(this.version);
+
+  @override
+  Future<Map<String, DictionaryDetailBody>> fetch({
+    required String pair,
+    required List<String> keys,
+    required String idToken,
+  }) async {
+    calls++;
+    if (fail) {
+      throw const DictionaryDetailException(DictionaryDetailError.unavailable);
+    }
+    return {
+      for (final k in keys)
+        if (k == 'bank')
+          k: DictionaryDetailBody(
+            version,
+            jsonEncode([
+              {
+                'word': 'bank',
+                'pos': 'NOUN',
+                'senses': [
+                  {
+                    'vi': ['ngân hàng'],
+                    'def': 'A place that keeps money.',
+                    'def_vi': 'Nơi giữ và cho vay tiền.',
+                    'examples': [
+                      {
+                        'text': 'I went to the bank.',
+                        'vi': 'Tôi đến ngân hàng.',
+                      },
+                    ],
+                    'synonyms': ['lender'],
+                  },
+                  'malformed',
+                ],
+              },
+              {'pos': 'VERB'},
+            ]),
+          ),
+    };
+  }
+}
+
+void main() {
+  late Directory dir;
+  late _Server server;
+  setUp(() async {
+    dir = Directory.systemTemp.createTempSync('hifive-dict-detail');
+    await SqliteDictionaryStore(dir.path).install(packInfo(), packBytes());
+    server = _Server(packInfo().version);
+  });
+  tearDown(() => dir.deleteSync(recursive: true));
+
+  Future<AppState> make({bool signedIn = true}) async {
+    final state = fresh(
+      dictionaryStore: SqliteDictionaryStore(dir.path),
+      dictionaryDetails: server,
+      dictionaryDetailCache: SqliteDictionaryDetailCache(dir.path),
+      auth: MemoryAuthService(
+        signedIn: signedIn
+            ? const AuthUser(
+                uid: 'u1',
+                email: 'a@b.c',
+                method: AuthMethod.google,
+              )
+            : null,
+      ),
+    );
+    await state.load();
+    return state;
+  }
+
+  test('a word comes from the server once, then from the device', () async {
+    final state = await make();
+    final bank = await state.dictionaryDetail('Bank');
+    expect(bank, hasLength(1));
+    final sense = bank.single.senses.single;
+    expect(sense.meanings, ['ngân hàng']);
+    expect(sense.explanation, 'Nơi giữ và cho vay tiền.');
+    expect(sense.examples.single.meaning, 'Tôi đến ngân hàng.');
+    expect(sense.synonyms, ['lender']);
+
+    server.fail = true;
+    final again = await make();
+    expect((await again.dictionaryDetail('bank')).single.word, 'bank');
+    expect(server.calls, 1);
+    expect(await again.dictionaryDetail('nothing'), isEmpty);
+  });
+
+  test(
+    'a word kept from another pack is asked again, and kept when offline',
+    () async {
+      server.version = packInfo().version - 1;
+      final state = await make();
+      await state.dictionaryDetail('bank');
+      expect(server.calls, 1);
+      server.fail = true;
+      expect((await state.dictionaryDetail('bank')).single.word, 'bank');
+      expect(server.calls, 2);
+    },
+  );
+
+  test('signed out, nothing is asked', () async {
+    final state = await make(signedIn: false);
+    expect(await state.dictionaryDetail('bank'), isEmpty);
+    expect(server.calls, 0);
+  });
+}

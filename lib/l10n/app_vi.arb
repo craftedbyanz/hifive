@@ -2182,6 +2182,29 @@
   "dictLabelLiterary": "văn chương",
   "dictLabelHumorous": "đùa",
   "dictLabelFormal": "trang trọng",
+  "dictLabelVulgar": "thô tục",
+  "dictLabelOffensive": "xúc phạm",
+  "dictLabelDerogatory": "miệt thị",
+  "dictDetails": "Giải nghĩa",
+  "dictSynonyms": "Đồng nghĩa: {words}",
+  "@dictSynonyms": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "dictAntonyms": "Trái nghĩa: {words}",
+  "@dictAntonyms": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "dictPhrases": "Cụm từ",
+  "dictSignInForMore": "Đăng nhập để xem giải nghĩa, ví dụ và từ đồng nghĩa.",
+  "dictDetailsLoading": "Đang tải giải nghĩa…",
   "dictScan": "Quét chữ",
   "scanTakePhoto": "Chụp ảnh",
   "scanChoosePhoto": "Chọn ảnh",

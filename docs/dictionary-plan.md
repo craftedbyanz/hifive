@@ -6,13 +6,26 @@ Status: **P0 and P1 built on 15 November 2026** with the proposed answers to the
 
 What exists:
 
-- `tool/dictionary/build.py`: `fetch` downloads the sources to `build/dictionary/sources`; `build <version>` writes `worker/catalog/dictionary/en-vi/<version>.sqlite.gz`, adds it to `worker/catalog/manifest.json` under `dictionaries` with its size and SHA-256, and writes `build/dictionary/report.md`. Pack 2 (pack 1 was withdrawn before release): 50,219 entries, 5.6 MB gzip.
-- The Worker serves it from its static assets at `/v1/catalog/dictionary/en-vi/<version>.sqlite.gz`, cached for good.
-- The app checks the manifest about once a day (`AppState.refreshDictionary`), verifies size and SHA-256, inflates it to `dictionary-en-vi.db` and opens it read-only. A failed download or check keeps the installed pack.
+- **Since pack 3 (29 November 2026) the dictionary comes from vilex** (`../vilex`, its `docs/plan.md` step 9), which replaces `tool/dictionary/build.py` and its data. `python3 -m vilex export en --version <n>` writes three files into `../vilex/build/export/en-vi/`:
+  - `<n>.sqlite.gz`, the **lite pack** the app downloads: pack 2's tables and columns (so the app reads it unchanged) plus `entry.vid`, the vilex id. It holds what search needs: headword, part of speech, level, rank, IPA, the Vietnamese meaning of each sense with its labels, and one open-source example (Tatoeba, else Wiktionary). Pack 3: 41,284 entries for 36,343 headwords, 4.7 MB gzip. Every entry has a Vietnamese meaning; rude senses stay, labelled `vulgar` or `offensive`.
+  - `<n>.sql`, the **full entries** for D1's `dictionary_entry` (migration `0006`): per headword, every sense with its learner definition, Vietnamese explanation, examples with translation, synonyms, antonyms and topics, and the word's phrases. This is the work that cost AI money, so it never ships in a file anyone can unzip.
+  - `<n>.json`, the pack's entry for `worker/catalog/manifest.json`.
+- The Worker serves the lite pack from its static assets at `/v1/catalog/dictionary/en-vi/<version>.sqlite.gz`, cached for good, and the full entries at `GET /v1/dictionary/en-vi?key=…` (`worker/src/dictionary.ts`): signed in only, up to 50 keys a call and 2,000 a day per account (`dictionary_usage`), so the data can't be copied through the API.
+- The app checks the manifest about once a day (`AppState.refreshDictionary`), verifies size and SHA-256, inflates it to `dictionary-en-vi.db` and opens it read-only. A failed download or check keeps the installed pack. Search, suggestions and reverse lookup stay on the device.
+- Opening a word (`DictionaryEntryScreen`) asks `AppState.dictionaryDetail`: the device's `dictionary-details.db` (`SqliteDictionaryDetailCache`) when it holds the word for the installed pack's version, else the Worker (`HttpDictionaryDetails`), whose answer is then kept. Offline, signed out or over the limit, it shows what the device kept from an earlier pack, or nothing; signed out, the page says that signing in shows explanations, examples and synonyms. A card from a pack entry without an example takes the first full example.
 - `DictionaryScreen` (from "Thêm từ" in a deck and from the deck list's search button) and `DictionaryEntryScreen`; credits under Profile → "Nguồn dữ liệu từ điển".
 - Scanning words from the camera or a photo (iOS), below under "Scan".
 
-To publish a new pack: `python3 -I tool/dictionary/build.py build <next version>`, run `scripts/check.sh`, commit, then deploy the Worker. Earlier versions stay in `worker/catalog` until no installed app needs them; apps only fetch the newest.
+To publish a new pack:
+
+1. In vilex: `python3 -m vilex export en --version <next>`.
+2. Copy `<next>.sqlite.gz` to `worker/catalog/dictionary/en-vi/` and put `<next>.json` under `dictionaries.en-vi` in `worker/catalog/manifest.json`.
+3. Load the full entries: `(cd worker && npx wrangler d1 execute hifive --remote --file ../../vilex/build/export/en-vi/<next>.sql)` (first `npm run migrate:remote` once for migration 0006).
+4. Run `scripts/check.sh`, commit, deploy the Worker.
+
+Earlier packs stay in `worker/catalog` until no installed app needs them; apps only fetch the newest. Pack 2 and `tool/dictionary/build.py` are kept for installed apps and for history only.
+
+Not built yet: fetching the full entries of a deck's words ahead of time (today only words the learner opens are kept for offline use), encrypting the lite pack and the cache on the device.
 
 ## How other apps do it
 

@@ -36,6 +36,9 @@ String dictLabel(AppLocalizations t, String code) => switch (code) {
   'literary' => t.dictLabelLiterary,
   'humorous' => t.dictLabelHumorous,
   'formal' => t.dictLabelFormal,
+  'vulgar' => t.dictLabelVulgar,
+  'offensive' => t.dictLabelOffensive,
+  'derogatory' => t.dictLabelDerogatory,
   _ => code,
 };
 

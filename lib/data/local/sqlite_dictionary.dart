@@ -70,8 +70,9 @@ class SqliteDictionaryStore implements DictionaryStore {
   }
 }
 
-/// A pack written by `tool/dictionary/build.py`: tables `entry`, `form`,
-/// `alt`, `meta` and the full-text table `vi_index` over the meanings.
+/// A pack written by vilex's `export` (pack 2: `tool/dictionary/build.py`):
+/// tables `entry`, `form`, `alt`, `meta` and the full-text table `vi_index`
+/// over the meanings.
 class SqliteDictionaryIndex implements DictionaryIndex {
   final Database _db;
   SqliteDictionaryIndex(this._db);
@@ -195,4 +196,61 @@ class SqliteDictionaryIndex implements DictionaryIndex {
 
   @override
   void close() => _db.close();
+}
+
+/// [DictionaryDetailCache] in `dictionary-details.db` beside the packs: one
+/// row per pair and key, the body as the Worker sent it. Losing it only
+/// means asking the server again.
+class SqliteDictionaryDetailCache implements DictionaryDetailCache {
+  final String directory;
+  SqliteDictionaryDetailCache(this.directory);
+
+  Database? _db;
+
+  Database _open() => _db ??= () {
+    Directory(directory).createSync(recursive: true);
+    final db = sqlite3.open('$directory/dictionary-details.db');
+    db.execute(
+      'CREATE TABLE IF NOT EXISTS detail(pair TEXT NOT NULL, key TEXT NOT NULL, '
+      'version INTEGER NOT NULL, body TEXT NOT NULL, PRIMARY KEY (pair, key)) '
+      'WITHOUT ROWID',
+    );
+    return db;
+  }();
+
+  @override
+  Future<DictionaryDetailBody?> read(String pair, String key) async {
+    final rows = _open().select(
+      'SELECT version, body FROM detail WHERE pair = ? AND key = ?',
+      [pair, key],
+    );
+    if (rows.isEmpty) return null;
+    return DictionaryDetailBody(
+      rows.first['version'] as int,
+      rows.first['body'] as String,
+    );
+  }
+
+  @override
+  Future<void> write(
+    String pair,
+    Map<String, DictionaryDetailBody> bodies,
+  ) async {
+    final db = _open();
+    final put = db.prepare(
+      'INSERT OR REPLACE INTO detail(pair, key, version, body) VALUES(?,?,?,?)',
+    );
+    try {
+      db.execute('BEGIN');
+      for (final MapEntry(:key, :value) in bodies.entries) {
+        put.execute([pair, key, value.version, value.json]);
+      }
+      db.execute('COMMIT');
+    } catch (_) {
+      db.execute('ROLLBACK');
+      rethrow;
+    } finally {
+      put.close();
+    }
+  }
 }

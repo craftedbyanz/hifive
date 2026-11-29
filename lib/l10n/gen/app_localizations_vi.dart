@@ -3913,6 +3913,38 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dictLabelFormal => 'trang trọng';
 
   @override
+  String get dictLabelVulgar => 'thô tục';
+
+  @override
+  String get dictLabelOffensive => 'xúc phạm';
+
+  @override
+  String get dictLabelDerogatory => 'miệt thị';
+
+  @override
+  String get dictDetails => 'Giải nghĩa';
+
+  @override
+  String dictSynonyms(String words) {
+    return 'Đồng nghĩa: $words';
+  }
+
+  @override
+  String dictAntonyms(String words) {
+    return 'Trái nghĩa: $words';
+  }
+
+  @override
+  String get dictPhrases => 'Cụm từ';
+
+  @override
+  String get dictSignInForMore =>
+      'Đăng nhập để xem giải nghĩa, ví dụ và từ đồng nghĩa.';
+
+  @override
+  String get dictDetailsLoading => 'Đang tải giải nghĩa…';
+
+  @override
   String get dictScan => 'Quét chữ';
 
   @override

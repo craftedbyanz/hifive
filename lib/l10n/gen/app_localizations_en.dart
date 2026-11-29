@@ -3975,6 +3975,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dictLabelFormal => 'formal';
 
   @override
+  String get dictLabelVulgar => 'vulgar';
+
+  @override
+  String get dictLabelOffensive => 'offensive';
+
+  @override
+  String get dictLabelDerogatory => 'derogatory';
+
+  @override
+  String get dictDetails => 'Explanations';
+
+  @override
+  String dictSynonyms(String words) {
+    return 'Synonyms: $words';
+  }
+
+  @override
+  String dictAntonyms(String words) {
+    return 'Antonyms: $words';
+  }
+
+  @override
+  String get dictPhrases => 'Phrases';
+
+  @override
+  String get dictSignInForMore =>
+      'Sign in to see explanations, examples and synonyms.';
+
+  @override
+  String get dictDetailsLoading => 'Loading explanations…';
+
+  @override
   String get dictScan => 'Scan text';
 
   @override

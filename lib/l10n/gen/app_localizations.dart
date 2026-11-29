@@ -7116,6 +7116,60 @@ abstract class AppLocalizations {
   /// **'trang trọng'**
   String get dictLabelFormal;
 
+  /// No description provided for @dictLabelVulgar.
+  ///
+  /// In vi, this message translates to:
+  /// **'thô tục'**
+  String get dictLabelVulgar;
+
+  /// No description provided for @dictLabelOffensive.
+  ///
+  /// In vi, this message translates to:
+  /// **'xúc phạm'**
+  String get dictLabelOffensive;
+
+  /// No description provided for @dictLabelDerogatory.
+  ///
+  /// In vi, this message translates to:
+  /// **'miệt thị'**
+  String get dictLabelDerogatory;
+
+  /// No description provided for @dictDetails.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải nghĩa'**
+  String get dictDetails;
+
+  /// No description provided for @dictSynonyms.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng nghĩa: {words}'**
+  String dictSynonyms(String words);
+
+  /// No description provided for @dictAntonyms.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trái nghĩa: {words}'**
+  String dictAntonyms(String words);
+
+  /// No description provided for @dictPhrases.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cụm từ'**
+  String get dictPhrases;
+
+  /// No description provided for @dictSignInForMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập để xem giải nghĩa, ví dụ và từ đồng nghĩa.'**
+  String get dictSignInForMore;
+
+  /// No description provided for @dictDetailsLoading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải giải nghĩa…'**
+  String get dictDetailsLoading;
+
   /// No description provided for @dictScan.
   ///
   /// In vi, this message translates to:

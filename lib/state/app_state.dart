@@ -40,6 +40,13 @@ class AppState extends ChangeNotifier {
   /// only hifive's own words are found.
   final DictionaryPacks? dictionaryPacks;
 
+  /// The server's full entries (definitions, explanations, examples), read
+  /// signed in when a word is opened; null when the build has no server.
+  final DictionaryDetails? dictionaryDetails;
+
+  /// Full entries kept on the device once fetched; null keeps none.
+  final DictionaryDetailCache? dictionaryDetailCache;
+
   /// Decks shared by link or code; null when the build has no server, which
   /// hides sharing.
   final ShareRepository? shares;
@@ -92,6 +99,8 @@ class AppState extends ChangeNotifier {
     this.catalog,
     this.dictionaryStore,
     this.dictionaryPacks,
+    this.dictionaryDetails,
+    this.dictionaryDetailCache,
     this.shares,
     this.circles,
     required this.lessons,
@@ -375,6 +384,10 @@ class AppState extends ChangeNotifier {
   /// Vietnamese.
   String get dictionaryPair => '${language.code}-vi';
 
+  /// The installed pack's version: full entries kept from another version
+  /// are asked again.
+  int? _packVersion;
+
   /// Whether the full dictionary is on the device; without it only hifive's
   /// own words are found.
   bool get dictionaryReady => _pack != null;
@@ -387,6 +400,9 @@ class AppState extends ChangeNotifier {
       }
       _pack?.close();
       _pack = await dictionaryStore?.open(dictionaryPair);
+      _packVersion = _pack == null
+          ? null
+          : await dictionaryStore?.version(dictionaryPair);
     } on Object {
       // The pack is reference data: unreadable, it is downloaded again.
       _pack = null;
@@ -431,6 +447,45 @@ class AppState extends ChangeNotifier {
         notifyListeners();
       }
     }
+  }
+
+  /// Everything the dictionary has on [word] (definitions, Vietnamese
+  /// explanations, examples, synonyms), from the device when it was fetched
+  /// for the installed pack, else from the server when signed in. Offline,
+  /// signed out or over the day's limit, it gives what the device kept from
+  /// an earlier pack, or an empty list.
+  Future<List<DictDetail>> dictionaryDetail(String word) async {
+    final key = dictKey(word), pair = dictionaryPair;
+    final cache = dictionaryDetailCache, server = dictionaryDetails;
+    DictionaryDetailBody? kept;
+    try {
+      kept = await cache?.read(pair, key);
+    } on Object {
+      kept = null;
+    }
+    if (kept != null && kept.version == _packVersion) {
+      return DictDetail.listFromJson(jsonDecode(kept.json));
+    }
+    final token = server == null ? null : await auth.idToken();
+    if (server != null && token != null) {
+      try {
+        final got = await server.fetch(pair: pair, keys: [key], idToken: token);
+        try {
+          await cache?.write(pair, got);
+        } on Object {
+          // Not kept: it is fetched again next time.
+        }
+        if (got[key] case final body?) {
+          return DictDetail.listFromJson(jsonDecode(body.json));
+        }
+        return const [];
+      } on DictionaryDetailException {
+        // Offline or over the limit: what the device kept, if anything.
+      }
+    }
+    return kept == null
+        ? const []
+        : DictDetail.listFromJson(jsonDecode(kept.json));
   }
 
   /// hifive's own words, found before the pack and ranked above it.

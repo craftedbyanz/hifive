@@ -84,3 +84,43 @@ abstract interface class DictionaryStore {
   /// current pack. Throws, and keeps the current pack, when they don't match.
   Future<void> install(DictionaryPackInfo pack, List<int> bytes);
 }
+
+/// One key's full entries as the server sent them: the JSON list of
+/// entries ([DictDetail.listFromJson]) and the export version it is from.
+class DictionaryDetailBody {
+  final int version;
+  final String json;
+  const DictionaryDetailBody(this.version, this.json);
+}
+
+/// Why full entries couldn't be fetched.
+enum DictionaryDetailError { unauthorized, dailyLimit, unavailable }
+
+class DictionaryDetailException implements Exception {
+  final DictionaryDetailError error;
+  const DictionaryDetailException(this.error);
+  @override
+  String toString() => 'DictionaryDetailException($error)';
+}
+
+/// The server's full dictionary entries (`/v1/dictionary/<pair>`), which
+/// only signed-in learners may read, a limited number a day.
+abstract interface class DictionaryDetails {
+  /// The entries for [keys] in [pair], by key; a key the server doesn't
+  /// have is missing. Throws [DictionaryDetailException].
+  Future<Map<String, DictionaryDetailBody>> fetch({
+    required String pair,
+    required List<String> keys,
+    required String idToken,
+  });
+}
+
+/// Full entries kept on the device once fetched, so a word opened before
+/// opens again offline. Reference data like the pack: never synced.
+abstract interface class DictionaryDetailCache {
+  /// What is kept for [key] in [pair], or null.
+  Future<DictionaryDetailBody?> read(String pair, String key);
+
+  /// Keeps [bodies] (by key) in place of what was kept for them.
+  Future<void> write(String pair, Map<String, DictionaryDetailBody> bodies);
+}

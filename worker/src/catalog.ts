@@ -9,7 +9,9 @@
  *   changes once published, so it is cached for a year.
  * - `GET /v1/catalog/dictionary/<pair>/<version>.sqlite.gz` gives a
  *   dictionary pack (docs/dictionary-plan.md), a gzipped SQLite file built
- *   by `tool/dictionary/build.py`. The manifest's `dictionaries` names the
+ *   by vilex's `export` (pack 3 on; pack 2 by `tool/dictionary/build.py`),
+ *   holding what search needs; full entries come from `/v1/dictionary/…`
+ *   (src/dictionary.ts). The manifest's `dictionaries` names the
  *   newest one with its size and SHA-256. Also immutable.
  */
 const packPath = /^\/v1\/catalog\/([a-z]{2,3})\/(\d{1,6})\.json$/;

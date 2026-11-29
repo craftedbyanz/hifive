@@ -7,7 +7,8 @@ import 'package:hifive/domain/dictionary/dictionary.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/state/state.dart';
 
-import '../domain/dictionary/lookup_test.dart' show packBytes, packInfo;
+import '../domain/dictionary/lookup_test.dart'
+    show addUntranslated, packBytes, packInfo;
 
 /// A pack that fails on every read, like a damaged file.
 class _BrokenIndex implements DictionaryIndex {
@@ -148,10 +149,11 @@ void main() {
     final state = make();
     await state.load();
     await state.refreshDictionary();
-    final findOut = (await state.lookupWord('find out')).hits.first.entry;
-    expect(findOut.needsMeaning, isTrue);
-    final card = state.addFromDictionary(findOut, meaning: 'tìm ra');
-    expect(card.meaning, 'tìm ra');
+    addUntranslated(dir.path);
+    final wug = (await state.lookupWord('wug')).hits.first.entry;
+    expect(wug.needsMeaning, isTrue);
+    final card = state.addFromDictionary(wug, meaning: 'con wug');
+    expect(card.meaning, 'con wug');
     expect(card.definition, isNotEmpty);
   });
 

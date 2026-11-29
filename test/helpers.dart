@@ -34,6 +34,8 @@ AppState fresh({
   ShareRepository? shares,
   CircleRepository? circles,
   DictionaryStore? dictionaryStore,
+  DictionaryDetails? dictionaryDetails,
+  DictionaryDetailCache? dictionaryDetailCache,
   bool onboarded = true,
   // Tests read the Vietnamese copy (see flutter_test_config.dart).
   String appLanguage = 'vi',
@@ -55,6 +57,8 @@ AppState fresh({
         shares: shares,
         circles: circles,
         dictionaryStore: dictionaryStore,
+        dictionaryDetails: dictionaryDetails,
+        dictionaryDetailCache: dictionaryDetailCache,
         now: () => DateTime(2026, 11, 1, 1, 43),
       )
       ..onboarded = onboarded

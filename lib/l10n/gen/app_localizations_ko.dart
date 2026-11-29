@@ -3824,6 +3824,37 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dictLabelFormal => '격식';
 
   @override
+  String get dictLabelVulgar => '비속어';
+
+  @override
+  String get dictLabelOffensive => '모욕적';
+
+  @override
+  String get dictLabelDerogatory => '경멸적';
+
+  @override
+  String get dictDetails => '뜻풀이';
+
+  @override
+  String dictSynonyms(String words) {
+    return '유의어: $words';
+  }
+
+  @override
+  String dictAntonyms(String words) {
+    return '반의어: $words';
+  }
+
+  @override
+  String get dictPhrases => '구문';
+
+  @override
+  String get dictSignInForMore => '로그인하면 뜻풀이, 예문, 유의어를 볼 수 있어요.';
+
+  @override
+  String get dictDetailsLoading => '뜻풀이를 불러오는 중…';
+
+  @override
   String get dictScan => '텍스트 스캔';
 
   @override
