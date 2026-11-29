@@ -16,6 +16,7 @@ import {
   unassign,
   updateCircle,
 } from "./circles";
+import { lookUp, pairPattern, parseKeys, takeLookups } from "./dictionary";
 import type { Env } from "./env";
 import {
   countUse,
@@ -266,9 +267,25 @@ export function createHandler(
     return json({ words, left: left - 1 });
   }
 
+  /** Full entries for the keys asked, signed in and within the day's allowance. */
+  async function dictionary(request: Request, env: Env, url: URL): Promise<Response> {
+    if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+    const pair = url.pathname.slice("/v1/dictionary/".length);
+    if (!pairPattern.test(pair)) return json({ error: "not_found" }, 404);
+    const caller = await signedIn(request, env);
+    if (caller instanceof Response) return caller;
+    const keys = parseKeys(url.searchParams);
+    if (typeof keys === "string") return json({ error: "invalid_request", detail: keys }, 400);
+    if (!(await takeLookups(env.DB, caller.uid, keys.length, now()))) {
+      return json({ error: "daily_limit" }, 429);
+    }
+    return json({ words: await lookUp(env.DB, pair, keys) });
+  }
+
   return {
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
+      if (url.pathname.startsWith("/v1/dictionary/")) return dictionary(request, env, url);
       if (url.pathname === "/v1/decks/generate") return generate(request, env);
       if (url.pathname === "/v1/account") {
         // Deletes the caller's account data; the app then deletes the

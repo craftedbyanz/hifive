@@ -17,5 +17,7 @@ beforeEach(async () => {
     env.DB.prepare("DELETE FROM circle_members"),
     env.DB.prepare("DELETE FROM assignments"),
     env.DB.prepare("DELETE FROM ai_usage"),
+    env.DB.prepare("DELETE FROM dictionary_entry"),
+    env.DB.prepare("DELETE FROM dictionary_usage"),
   ]);
 });

@@ -6,3 +6,4 @@ The sync API on Cloudflare Workers (TypeScript, D1 `hifive` in APAC, personal Cl
 - Tests use `@cloudflare/vitest-plugin`, which isolates storage per file only, so `test/setup.ts` empties the tables before each test.
 - `POST /v1/decks/generate` asks Workers AI (binding `AI`, `src/generate.ts`) for a deck's words, 5 decks per account per UTC day (`ai_usage`). Tests pass their own model to `createHandler` and run with `remoteBindings: false`, so they never reach Cloudflare or spend Neurons.
 - `/v1/sync` answers 401 for a bad Firebase ID token and 503 when Google's keys can't be fetched.
+- `GET /v1/dictionary/<pair>?key=…` (`src/dictionary.ts`) serves vilex's full dictionary entries from `dictionary_entry`, signed in, 50 keys a call and 2,000 a day per account (`dictionary_usage`). Load a new export with `npx wrangler d1 execute hifive --remote --file …/<version>.sql`.
