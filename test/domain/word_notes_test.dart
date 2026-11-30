@@ -6,7 +6,7 @@ import 'package:hifive/domain/vocab/vocab.dart';
 FlashWord studied(
   String word,
   DateTime now, {
-  double daysAgo = 2,
+  double daysAgo = 6,
   double stability = 3,
 }) => FlashWord(id: word, word: word, meaning: 'nghĩa $word', status: 'review')
   ..stability = stability
@@ -36,12 +36,14 @@ void main() {
     expect(times, isNot(contains(DateTime(2026, 11, 16, 20))));
   });
 
-  test('the weakest words come first, settled ones are left out', () {
+  test('the weakest words come first; words still remembered are left out', () {
     final weak = studied('weak', morning, daysAgo: 10, stability: 2);
-    final middling = studied('middling', morning, daysAgo: 3, stability: 4);
+    final middling = studied('middling', morning, daysAgo: 8, stability: 4);
     final settled = studied('settled', morning, daysAgo: 1, stability: 60);
+    // Reviewed this morning: remembered, whatever its stability.
+    final justDone = studied('just done', morning, daysAgo: .1, stability: 1);
     final notes = planWordNotes(
-      words: [settled, middling, weak],
+      words: [settled, justDone, middling, weak],
       now: morning,
       days: 1,
     );
@@ -49,18 +51,24 @@ void main() {
     expect(notes.first.at, DateTime(2026, 11, 16, 8));
   });
 
-  test("new words come only from the learner's own decks, three a day", () {
+  test("new words come from the learner's own decks, then the next ones "
+      'in the review, three a day while studied words fill the rest', () {
     final own = [for (var i = 0; i < 5; i++) fresh('own$i')];
+    final next = [for (var i = 0; i < 8; i++) fresh('next$i')];
     final catalog = fresh('catalog');
     final notes = planWordNotes(
-      words: [...own, catalog],
+      words: [...own, ...next, catalog],
       now: morning,
       chosen: {for (final w in own) w.word},
+      upcoming: next,
       days: 1,
     );
-    // With no studied words, the room left goes to more of their own words.
+    // With no studied words, the room goes to new ones: their own first.
     expect(notes.map((n) => n.word.word), isNot(contains('catalog')));
-    expect(notes, hasLength(5));
+    expect(notes, hasLength(10));
+    expect(notes.take(5).map((n) => n.word.word), [
+      for (final w in own) w.word,
+    ]);
 
     final many = [for (var i = 0; i < 12; i++) studied('s$i', morning)];
     final mixed = planWordNotes(
@@ -103,4 +111,27 @@ void main() {
     expect(text.body, 'sự bắt, sự nắm lấy');
     expect(posShort('ADJECTIVE'), 'adj');
   });
+
+  test(
+    'the learner chooses how many a day, and the days fit what iOS keeps',
+    () {
+      final words = [for (var i = 0; i < 40; i++) studied('w$i', morning)];
+      final notes = planWordNotes(
+        words: words,
+        now: morning,
+        perDay: 15,
+        days: 1,
+      );
+      expect(notes, hasLength(15));
+      expect(WordNotes.daysFor(10, others: 37), 2);
+      expect(WordNotes.daysFor(20, others: 37), 1);
+      expect(WordNotes.daysFor(5), 3);
+      for (final n in WordNotes.counts) {
+        expect(
+          n * WordNotes.daysFor(n, others: 37) + 37,
+          lessThanOrEqualTo(WordNotes.pendingLimit),
+        );
+      }
+    },
+  );
 }

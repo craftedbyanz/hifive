@@ -6,21 +6,31 @@ import 'fsrs.dart';
 /// a note is exposure, not recall, so it never counts as a review.
 /// docs/memory-plan.md, "Word notes".
 abstract final class WordNotes {
-  /// Notes a day.
+  /// Notes a day by default, and the counts the learner can choose.
   static const perDay = 10;
+  static const counts = [5, 10, 15, 20];
 
-  /// Days scheduled ahead. With the daily reminder's 30 days this stays well
-  /// under the 64 notifications iOS keeps pending for an app; the notes are
-  /// scheduled again whenever the app goes to the background.
+  /// Days scheduled ahead by default. The notes are scheduled again whenever
+  /// the app goes to the background; [daysFor] fits them in what iOS keeps.
   static const days = 2;
+
+  /// iOS keeps at most this many pending notifications for an app.
+  static const pendingLimit = 64;
+
+  /// Days of [perDay] notes that fit beside [others] other pending
+  /// notifications (the review and journal reminders), one to three.
+  static int daysFor(int perDay, {int others = 0}) {
+    final room = pendingLimit - others - 2;
+    return (room ~/ (perDay < 1 ? 1 : perDay)).clamp(1, 3);
+  }
 
   /// The window notes are spread over, in minutes after midnight: 08:00 to
   /// 21:30, after waking and before winding down.
   static const firstMinute = 8 * 60, lastMinute = 21 * 60 + 30;
 
-  /// Words learned this well are left out: remembered for three weeks and
-  /// still likely to be recalled.
-  static const settledDays = 21.0, settledRecall = .9;
+  /// A studied word this likely to be recalled on the day is left out: the
+  /// learner remembers it already, as after reviewing it that morning.
+  static const rememberedRecall = .9;
 
   /// New words the learner added themselves, at most, each day: a first look
   /// at words they chose, before studying them.
@@ -69,21 +79,25 @@ double recallAt(FlashWord w, DateTime at) {
   return Fsrs.recall(days < 0 ? 0 : days, w.stability);
 }
 
-/// The notes for the [WordNotes.days] days from [now]: each day the studied
-/// words least likely to be recalled that day, and up to
-/// [WordNotes.newPerDay] new words from [chosen] (word keys of the learner's
-/// own decks), with no word twice in a day and, while there are enough
-/// words, none on both days. The weakest word comes first in the day.
+/// The notes for the [days] days from [now]: each day the studied words
+/// least likely to be recalled that day (none the learner still remembers,
+/// [WordNotes.rememberedRecall]), and up to [WordNotes.newPerDay] new words:
+/// those of the learner's own decks ([chosen], word keys) first, then those
+/// they meet next in today's review ([upcoming]). With too few of one kind
+/// the room goes to the other. No word twice in a day and, while there are
+/// enough words, none on two days. The weakest word comes first in the day.
 /// Times already past today are skipped. Words without a meaning are left
 /// out.
 List<WordNote> planWordNotes({
   required Iterable<FlashWord> words,
   required DateTime now,
   Set<String> chosen = const {},
+  Iterable<FlashWord> upcoming = const [],
   ({int hour, int minute})? reminder,
   int perDay = WordNotes.perDay,
   int days = WordNotes.days,
 }) {
+  final next = {for (final w in upcoming) _key(w)};
   final pool = [
     for (final w in words)
       if (w.meaning.trim().isNotEmpty) w,
@@ -102,19 +116,27 @@ List<WordNote> planWordNotes({
     final studied =
         [
           for (final w in pool)
-            if (w.status != 'new' &&
-                !(w.stability >= WordNotes.settledDays &&
-                    weak(w) >= WordNotes.settledRecall))
-              w,
+            if (w.status != 'new' && weak(w) < WordNotes.rememberedRecall) w,
         ]..sort((a, b) {
           // Fresh words first on a later day, then the weakest.
           final seen = _seen(used, a).compareTo(_seen(used, b));
           return seen != 0 ? seen : weak(a).compareTo(weak(b));
         });
+    // Their own words before the next ones in the review, each in its order.
+    int rank(FlashWord w) => chosen.contains(_key(w)) ? 0 : 1;
     final fresh = [
       for (final w in pool)
-        if (w.status == 'new' && chosen.contains(_key(w))) w,
-    ]..sort((a, b) => _seen(used, a).compareTo(_seen(used, b)));
+        if (w.status == 'new' &&
+            (chosen.contains(_key(w)) || next.contains(_key(w))))
+          w,
+    ];
+    final order = {for (final (i, w) in fresh.indexed) w: i};
+    fresh.sort((a, b) {
+      final seen = _seen(used, a).compareTo(_seen(used, b));
+      if (seen != 0) return seen;
+      final own = rank(a).compareTo(rank(b));
+      return own != 0 ? own : order[a]!.compareTo(order[b]!);
+    });
     final picked = <FlashWord>[];
     final today = <String>{};
     void take(FlashWord w) {

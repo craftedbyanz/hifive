@@ -529,12 +529,50 @@ class _WordNotesCard extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 context.t.wordNotesBody(
-                  WordNotes.perDay,
+                  state.wordNotesPerDay,
                   _clock(WordNotes.firstMinute),
                   _clock(WordNotes.lastMinute),
                 ),
                 style: D.text(12.5, color: Palette.settingsMuted),
               ),
+              if (state.wordNotesOn && !_blocked) ...[
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final n in WordNotes.counts)
+                      PressFade(
+                        key: ValueKey('word-notes-count-$n'),
+                        onTap: () {
+                          state.feedback.tap();
+                          state.setWordNotesPerDay(n);
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 160),
+                          width: 48,
+                          height: 32,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: n == state.wordNotesPerDay
+                                ? D.ink
+                                : Palette.settingsPage,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text(
+                            '$n',
+                            style: D.text(
+                              14,
+                              weight: FontWeight.w700,
+                              color: n == state.wordNotesPerDay
+                                  ? Colors.white
+                                  : D.secondary,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
               if (_blocked) ...[
                 const SizedBox(height: 4),
                 Text(

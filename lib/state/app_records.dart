@@ -30,6 +30,7 @@ const stringSettings = {
   'newPerDay',
   'reminderTime',
   'journalTime',
+  'wordNotesPerDay',
 };
 const boolSettings = {
   'chatFree',

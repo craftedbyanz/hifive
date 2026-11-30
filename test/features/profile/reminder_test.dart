@@ -43,9 +43,18 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('word-notes-toggle')));
     await tester.pumpAndSettle();
     expect(state.wordNotesOn, isTrue);
+    // How many a day: chosen under the switch, and said in its text.
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('word-notes-count-15')),
+    );
+    await tester.tap(find.byKey(const ValueKey('word-notes-count-15')));
+    await tester.pumpAndSettle();
+    expect(state.wordNotesPerDay, 15);
+    expect(find.textContaining('15 từ mỗi ngày'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('word-notes-toggle')));
     await tester.pumpAndSettle();
     expect(state.wordNotesOn, isFalse);
+    expect(find.byKey(const ValueKey('word-notes-count-15')), findsNothing);
   });
 
   testWidgets('word notes stay off when notifications are refused', (

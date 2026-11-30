@@ -768,6 +768,8 @@ class AppState extends ChangeNotifier {
     wordNotesOn = s['wordNotesOn'] as bool? ?? wordNotesOn;
     reminderTime = s['reminderTime'] as String? ?? reminderTime;
     journalReminderOn = s['journalReminderOn'] as bool? ?? journalReminderOn;
+    wordNotesPerDay =
+        int.tryParse(s['wordNotesPerDay'] as String? ?? '') ?? wordNotesPerDay;
     journalTime = s['journalTime'] as String? ?? journalTime;
     customTags = s['focusTags'] as List<FocusTag>? ?? customTags;
     focusSessions = [...r.focusSessions];
@@ -1077,6 +1079,7 @@ class AppState extends ChangeNotifier {
     wordNotesOn = false;
     journalReminderOn = false;
     journalTime = '21:00';
+    wordNotesPerDay = WordNotes.perDay;
     journal = {};
     customTags = const [];
     showHints = false;
@@ -1346,8 +1349,19 @@ class AppState extends ChangeNotifier {
   /// The word notes for the coming days: the learner's weakest studied
   /// words and a few new ones from their own decks, kept clear of the
   /// daily reminder.
+  /// Word notes a day (`WordNotes.counts`).
+  int wordNotesPerDay = WordNotes.perDay;
+
+  void setWordNotesPerDay(int count) {
+    wordNotesPerDay = count.clamp(1, WordNotes.counts.last);
+    _setting('wordNotesPerDay', '$wordNotesPerDay');
+    commit();
+  }
+
   List<WordNote> get wordNotes {
     final parts = reminderTime.split(':');
+    final others =
+        (reminderOn ? 30 : 0) + (journalReminderOn ? journalReminderDays : 0);
     return planWordNotes(
       words: uniqueWords.values,
       now: now(),
@@ -1355,6 +1369,9 @@ class AppState extends ChangeNotifier {
         for (final d in ownDecks)
           for (final w in d.words) wordKey(w.word),
       },
+      upcoming: today.fresh,
+      perDay: wordNotesPerDay,
+      days: WordNotes.daysFor(wordNotesPerDay, others: others),
       reminder: reminderOn
           ? (
               hour: int.tryParse(parts.first) ?? 20,
