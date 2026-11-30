@@ -4011,7 +4011,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String wordNotesBody(int n, String from, String to) {
-    return '하루 $n개 단어를 $from부터 $to까지 나눠 보여줘요: 곧 잊을 단어와 직접 추가한 새 단어.';
+    return '하루 $n개 단어를 $from부터 $to까지 나눠 보여줘요: 곧 잊을 단어와 곧 배울 새 단어. 잘 기억하는 단어는 빼요.';
   }
 
   @override
@@ -4286,4 +4286,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dictAntonymsTitle => '반의어';
+
+  @override
+  String get journalStepSpelling => '철자 확인 중…';
+
+  @override
+  String get journalStepGrammar => '문법 확인 중…';
+
+  @override
+  String get journalStepNatural => '자연스러운지 보는 중…';
+
+  @override
+  String get journalStepRewrite => '더 자연스럽게 고쳐 쓰는 중…';
 }

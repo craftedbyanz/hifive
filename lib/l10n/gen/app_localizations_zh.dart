@@ -3989,7 +3989,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String wordNotesBody(int n, String from, String to) {
-    return '每天 $n 个单词，$from 到 $to 之间分散推送：快要忘记的单词和你自己添加的新词。';
+    return '每天 $n 个单词，$from 到 $to 之间分散推送：快要忘记的单词和即将学习的新词；记得很牢的单词不会推送。';
   }
 
   @override
@@ -4262,4 +4262,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dictAntonymsTitle => '反义词';
+
+  @override
+  String get journalStepSpelling => '正在检查拼写…';
+
+  @override
+  String get journalStepGrammar => '正在检查语法…';
+
+  @override
+  String get journalStepNatural => '正在看是否自然…';
+
+  @override
+  String get journalStepRewrite => '正在改写得更自然…';
 }

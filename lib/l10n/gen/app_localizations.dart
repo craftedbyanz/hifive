@@ -7467,7 +7467,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordNotesBody.
   ///
   /// In vi, this message translates to:
-  /// **'{n} từ mỗi ngày, rải từ {from} đến {to}: những từ bạn sắp quên và từ mới bạn tự thêm.'**
+  /// **'{n} từ mỗi ngày, rải từ {from} đến {to}: những từ bạn sắp quên và từ mới sắp học; từ bạn đang nhớ tốt sẽ không bị nhắc.'**
   String wordNotesBody(int n, String from, String to);
 
   /// No description provided for @deleteAccountTitle.
@@ -7979,6 +7979,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Trái nghĩa'**
   String get dictAntonymsTitle;
+
+  /// No description provided for @journalStepSpelling.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang soát chính tả…'**
+  String get journalStepSpelling;
+
+  /// No description provided for @journalStepGrammar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang kiểm tra ngữ pháp…'**
+  String get journalStepGrammar;
+
+  /// No description provided for @journalStepNatural.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xem câu đã tự nhiên chưa…'**
+  String get journalStepNatural;
+
+  /// No description provided for @journalStepRewrite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang viết lại cho tự nhiên hơn…'**
+  String get journalStepRewrite;
 }
 
 class _AppLocalizationsDelegate

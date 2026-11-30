@@ -4103,7 +4103,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String wordNotesBody(int n, String from, String to) {
-    return '$n từ mỗi ngày, rải từ $from đến $to: những từ bạn sắp quên và từ mới bạn tự thêm.';
+    return '$n từ mỗi ngày, rải từ $from đến $to: những từ bạn sắp quên và từ mới sắp học; từ bạn đang nhớ tốt sẽ không bị nhắc.';
   }
 
   @override
@@ -4386,4 +4386,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dictAntonymsTitle => 'Trái nghĩa';
+
+  @override
+  String get journalStepSpelling => 'Đang soát chính tả…';
+
+  @override
+  String get journalStepGrammar => 'Đang kiểm tra ngữ pháp…';
+
+  @override
+  String get journalStepNatural => 'Đang xem câu đã tự nhiên chưa…';
+
+  @override
+  String get journalStepRewrite => 'Đang viết lại cho tự nhiên hơn…';
 }

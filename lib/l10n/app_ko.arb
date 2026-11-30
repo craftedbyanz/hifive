@@ -1231,7 +1231,7 @@
   "dictSourceTatoeba": "Tatoeba: 영어-베트남어 예문, 문장마다 기여자 표기. CC BY 2.0 FR.",
   "dictTatoebaBy": "Tatoeba · {authors}",
   "wordNotesTitle": "잠금 화면 단어",
-  "wordNotesBody": "하루 {n}개 단어를 {from}부터 {to}까지 나눠 보여줘요: 곧 잊을 단어와 직접 추가한 새 단어.",
+  "wordNotesBody": "하루 {n}개 단어를 {from}부터 {to}까지 나눠 보여줘요: 곧 잊을 단어와 곧 배울 새 단어. 잘 기억하는 단어는 빼요.",
   "deleteAccountTitle": "계정을 삭제할까요?",
   "deleteAccountConfirm": "계정, 단어, 학습 기록, 정원, 공유한 묶음이 모든 기기에서 영구 삭제돼요. 되돌릴 수 없어요.",
   "deleteAccountAction": "영구 삭제",
@@ -1316,5 +1316,9 @@
   "dictExplainVi": "베트남어 설명",
   "dictExplainEn": "영어 정의",
   "dictSynonymsTitle": "유의어",
-  "dictAntonymsTitle": "반의어"
+  "dictAntonymsTitle": "반의어",
+  "journalStepSpelling": "철자 확인 중…",
+  "journalStepGrammar": "문법 확인 중…",
+  "journalStepNatural": "자연스러운지 보는 중…",
+  "journalStepRewrite": "더 자연스럽게 고쳐 쓰는 중…"
 }

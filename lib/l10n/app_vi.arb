@@ -2265,7 +2265,7 @@
     }
   },
   "wordNotesTitle": "Từ vựng trên màn hình khóa",
-  "wordNotesBody": "{n} từ mỗi ngày, rải từ {from} đến {to}: những từ bạn sắp quên và từ mới bạn tự thêm.",
+  "wordNotesBody": "{n} từ mỗi ngày, rải từ {from} đến {to}: những từ bạn sắp quên và từ mới sắp học; từ bạn đang nhớ tốt sẽ không bị nhắc.",
   "@wordNotesBody": {
     "placeholders": {
       "n": {
@@ -2422,5 +2422,9 @@
   "dictExplainVi": "Giải nghĩa tiếng Việt",
   "dictExplainEn": "Định nghĩa tiếng Anh",
   "dictSynonymsTitle": "Đồng nghĩa",
-  "dictAntonymsTitle": "Trái nghĩa"
+  "dictAntonymsTitle": "Trái nghĩa",
+  "journalStepSpelling": "Đang soát chính tả…",
+  "journalStepGrammar": "Đang kiểm tra ngữ pháp…",
+  "journalStepNatural": "Đang xem câu đã tự nhiên chưa…",
+  "journalStepRewrite": "Đang viết lại cho tự nhiên hơn…"
 }

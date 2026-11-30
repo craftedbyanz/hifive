@@ -4166,7 +4166,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wordNotesBody(int n, String from, String to) {
-    return '$n words a day, spread from $from to $to: the words you are about to forget and new ones you added.';
+    return '$n words a day, spread from $from to $to: the words you are about to forget and new ones coming up; words you still remember well are left out.';
   }
 
   @override
@@ -4452,4 +4452,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dictAntonymsTitle => 'Antonyms';
+
+  @override
+  String get journalStepSpelling => 'Checking spelling…';
+
+  @override
+  String get journalStepGrammar => 'Checking grammar…';
+
+  @override
+  String get journalStepNatural => 'Seeing how natural it sounds…';
+
+  @override
+  String get journalStepRewrite => 'Writing a more natural version…';
 }

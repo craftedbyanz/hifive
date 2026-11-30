@@ -4,46 +4,66 @@ part of 'journal_entry_screen.dart';
 /// natural version to read, hear and copy.
 class _ReviewView extends StatelessWidget {
   final JournalReview review;
-  const _ReviewView({required this.review});
+
+  /// Whether it just came: the score counts up and the parts come in turn.
+  final bool animate;
+  const _ReviewView({super.key, required this.review, this.animate = false});
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
     final state = AppScope.read(context);
+    var n = 0;
+    Widget reveal(Widget child) =>
+        _Reveal(index: n++, animate: animate, child: child);
     return Column(
       key: const ValueKey('journal-result'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Surface(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-          radius: 24,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CapsLabel(t.journalScoreCaps),
-              const SizedBox(height: 2),
-              Text(
-                '${review.overall}',
-                key: const ValueKey('journal-score'),
-                style: D.text(
-                  44,
-                  weight: FontWeight.w800,
-                  spacing: -1,
-                  color: journalScoreColor(review.overall),
+        reveal(
+          Surface(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+            radius: 24,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CapsLabel(t.journalScoreCaps),
+                const SizedBox(height: 2),
+                _CountUp(
+                  value: review.overall,
+                  animate: animate,
+                  builder: (shown, _) => Text(
+                    '$shown',
+                    key: const ValueKey('journal-score'),
+                    style: D.text(
+                      44,
+                      weight: FontWeight.w800,
+                      spacing: -1,
+                      color: journalScoreColor(shown),
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              _ScoreBar(label: t.journalGrammar, score: review.grammar),
-              _ScoreBar(label: t.journalSpelling, score: review.spelling),
-              _ScoreBar(label: t.journalNaturalness, score: review.naturalness),
-              if (review.summary.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                Text(
-                  review.summary,
-                  style: D.text(14, color: D.secondary, height: 1.4),
-                ),
+                const SizedBox(height: 8),
+                for (final (label, score) in [
+                  (t.journalGrammar, review.grammar),
+                  (t.journalSpelling, review.spelling),
+                  (t.journalNaturalness, review.naturalness),
+                ])
+                  _CountUp(
+                    value: score,
+                    animate: animate,
+                    builder: (shown, _) =>
+                        _ScoreBar(label: label, score: shown),
+                  ),
+                if (review.summary.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    review.summary,
+                    style: D.text(14, color: D.secondary, height: 1.4),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         const SizedBox(height: 22),
@@ -53,54 +73,56 @@ class _ReviewView extends StatelessWidget {
           Text(t.journalNoIssues, style: D.text(14, color: D.green))
         else
           for (final (i, issue) in review.issues.indexed) ...[
-            _IssueCard(key: ValueKey('journal-issue-$i'), issue: issue),
+            reveal(_IssueCard(key: ValueKey('journal-issue-$i'), issue: issue)),
             const SizedBox(height: 10),
           ],
         if (review.rewrite.isNotEmpty) ...[
           const SizedBox(height: 14),
           CapsLabel(t.journalRewriteCaps),
           const SizedBox(height: 10),
-          Surface(
-            key: const ValueKey('journal-rewrite'),
-            padding: const EdgeInsets.fromLTRB(16, 14, 8, 8),
-            radius: 20,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SelectableText(
-                  review.rewrite,
-                  style: D.system(15.5, height: 1.45),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    IconButton(
-                      tooltip: t.dictSpeak,
-                      onPressed: () => state.speak(review.rewrite),
-                      icon: const Icon(
-                        CupertinoIcons.speaker_2,
-                        size: 20,
-                        color: D.secondary,
+          reveal(
+            Surface(
+              key: const ValueKey('journal-rewrite'),
+              padding: const EdgeInsets.fromLTRB(16, 14, 8, 8),
+              radius: 20,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SelectableText(
+                    review.rewrite,
+                    style: D.system(15.5, height: 1.45),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      IconButton(
+                        tooltip: t.dictSpeak,
+                        onPressed: () => state.speak(review.rewrite),
+                        icon: const Icon(
+                          CupertinoIcons.speaker_2,
+                          size: 20,
+                          color: D.secondary,
+                        ),
                       ),
-                    ),
-                    IconButton(
-                      key: const ValueKey('journal-copy'),
-                      tooltip: t.journalCopied,
-                      onPressed: () async {
-                        await Clipboard.setData(
-                          ClipboardData(text: review.rewrite),
-                        );
-                        if (context.mounted) toast(context, t.journalCopied);
-                      },
-                      icon: const Icon(
-                        CupertinoIcons.doc_on_doc,
-                        size: 19,
-                        color: D.secondary,
+                      IconButton(
+                        key: const ValueKey('journal-copy'),
+                        tooltip: t.journalCopied,
+                        onPressed: () async {
+                          await Clipboard.setData(
+                            ClipboardData(text: review.rewrite),
+                          );
+                          if (context.mounted) toast(context, t.journalCopied);
+                        },
+                        icon: const Icon(
+                          CupertinoIcons.doc_on_doc,
+                          size: 19,
+                          color: D.secondary,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ],

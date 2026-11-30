@@ -1231,7 +1231,7 @@
   "dictSourceTatoeba": "Tatoeba：英越例句，每句注明贡献者。CC BY 2.0 FR。",
   "dictTatoebaBy": "Tatoeba · {authors}",
   "wordNotesTitle": "锁屏单词",
-  "wordNotesBody": "每天 {n} 个单词，{from} 到 {to} 之间分散推送：快要忘记的单词和你自己添加的新词。",
+  "wordNotesBody": "每天 {n} 个单词，{from} 到 {to} 之间分散推送：快要忘记的单词和即将学习的新词；记得很牢的单词不会推送。",
   "deleteAccountTitle": "删除账号？",
   "deleteAccountConfirm": "你的账号、单词、学习记录、花园和分享的卡组将在所有设备上被永久删除，且无法恢复。",
   "deleteAccountAction": "永久删除",
@@ -1316,5 +1316,9 @@
   "dictExplainVi": "越南语释义",
   "dictExplainEn": "英文释义",
   "dictSynonymsTitle": "近义词",
-  "dictAntonymsTitle": "反义词"
+  "dictAntonymsTitle": "反义词",
+  "journalStepSpelling": "正在检查拼写…",
+  "journalStepGrammar": "正在检查语法…",
+  "journalStepNatural": "正在看是否自然…",
+  "journalStepRewrite": "正在改写得更自然…"
 }

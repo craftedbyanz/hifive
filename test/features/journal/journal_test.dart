@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/app/app.dart';
+import 'package:hifive/data/data.dart';
 import 'package:hifive/features/journal/journal.dart';
 
 import '../../helpers.dart';
@@ -85,6 +86,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 ngày liên tiếp'), findsOneWidget);
     expect(find.text('${state.journalFor()!.review!.overall}'), findsOneWidget);
+  });
+
+  testWidgets('while AI reads, the entry is swept and the steps go by', (
+    tester,
+  ) async {
+    final state = fresh(
+      journalReviewer: MockJournalReviewer(latency: const Duration(seconds: 3)),
+    );
+    await mount(tester, state, const JournalEntryScreen(day: '2026-11-01'));
+    await tester.enterText(
+      find.byKey(const ValueKey('journal-text')),
+      'today i went to the park with my dog.',
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('journal-review')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('journal-reviewing')), findsOneWidget);
+    expect(find.text('Đang soát chính tả…'), findsWidgets);
+    await tester.pump(const Duration(milliseconds: 1200));
+    expect(find.text('Đang kiểm tra ngữ pháp…'), findsWidgets);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('journal-reviewing')), findsNothing);
+    expect(find.byKey(const ValueKey('journal-result')), findsOneWidget);
+    // The score has counted up to the review's.
+    final score = tester.widget<Text>(
+      find.byKey(const ValueKey('journal-score')),
+    );
+    expect(score.data, '${state.journalFor('2026-11-01')!.review!.overall}');
   });
 
   testWidgets('too short to check says so, and nothing is asked', (
