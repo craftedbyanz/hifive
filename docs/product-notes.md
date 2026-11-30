@@ -87,7 +87,7 @@ Kế hoạch kỹ thuật và chi tiết từng bước: `docs/garden-plan.md`. 
 | Android: nhận biết khoá máy, thông báo sắp héo | Máy này chưa build được Android (lỗi chứng chỉ Gradle) |
 | Khoá máy trên iPhone không đặt mật mã | iOS không báo, nên bị tính như rời app |
 | Khoá các app gây xao nhãng | Đã làm cho iOS; Apple duyệt quyền Family Controls ngày 15/11/2026 |
-| Dòng thời gian các phiên | Danh sách từng phiên theo ngày, kèm nhãn, tiêu đề, kết quả; dữ liệu đã có |
+| Dòng thời gian các phiên | Xong 30/11/2026: Vườn → Các phiên tập trung |
 | Thử trên iPhone | Khoá máy giữa phiên, chuyển app để thấy cảnh báo, độ mượt khi nhiều cây, rung của thước |
 
 ### Quyết định đã chốt

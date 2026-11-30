@@ -1321,5 +1321,14 @@
   "avatarTitle": "프로필 사진",
   "avatarBody": "정원의 식물을 골라 보세요. 잠긴 식물은 정원에서 잠금을 풀면 쓸 수 있어요.",
   "avatarNone": "기본",
-  "avatarLocked": "정원에서 이 식물의 잠금을 풀면 쓸 수 있어요."
+  "avatarLocked": "정원에서 이 식물의 잠금을 풀면 쓸 수 있어요.",
+  "gardenSessions": "집중 기록",
+  "gardenSessionsCount": "{n}회",
+  "gardenSessionsEmpty": "아직 집중 기록이 없어요",
+  "gardenSessionsEmptyHint": "집중을 시작해 이 기간에 나무를 심어 보세요.",
+  "focusOutcomeDone": "심음",
+  "focusOutcomeWithered": "시듦",
+  "focusOutcomeCancelled": "취소됨",
+  "focusMinutesOf": "{minutes}/{planned}분",
+  "focusBloomedTag": "꽃핌"
 }

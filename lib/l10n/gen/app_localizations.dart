@@ -8033,6 +8033,60 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mở khoá cây này trong Vườn để dùng làm ảnh đại diện.'**
   String get avatarLocked;
+
+  /// No description provided for @gardenSessions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Các phiên tập trung'**
+  String get gardenSessions;
+
+  /// No description provided for @gardenSessionsCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} phiên'**
+  String gardenSessionsCount(int n);
+
+  /// No description provided for @gardenSessionsEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có phiên nào'**
+  String get gardenSessionsEmpty;
+
+  /// No description provided for @gardenSessionsEmptyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu một phiên tập trung để trồng cây vào khoảng thời gian này.'**
+  String get gardenSessionsEmptyHint;
+
+  /// No description provided for @focusOutcomeDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã trồng'**
+  String get focusOutcomeDone;
+
+  /// No description provided for @focusOutcomeWithered.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã héo'**
+  String get focusOutcomeWithered;
+
+  /// No description provided for @focusOutcomeCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã huỷ'**
+  String get focusOutcomeCancelled;
+
+  /// No description provided for @focusMinutesOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'{minutes}/{planned} phút'**
+  String focusMinutesOf(int minutes, int planned);
+
+  /// No description provided for @focusBloomedTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nở hoa'**
+  String get focusBloomedTag;
 }
 
 class _AppLocalizationsDelegate

@@ -116,3 +116,7 @@ Done on 15 November 2026, for sessions and waterings from 16 November 2026 (`gar
 - Seeds: every word remembered three weeks or more is a seed; the "known words" unlocks read as seeds.
 
 Not done: unlocking species by deck topic (decks carry no topic yet), and the shared group tree, which needs live presence in circles through the Worker.
+
+### 12. Session timeline - done
+
+Done on 30 November 2026: the garden's "Các phiên tập trung" row, under "Theo nhãn", counts the sessions that started in the period shown and opens `FocusTimelineScreen` (`lib/features/garden/focus_timeline_screen.dart`) for that period. It lists them newest first under a caps label per local day, in one card a day: the plant (withered in dry colours, blooming with its flowers, a ✕ for a cancelled session), the title or, untitled, the tag with its dot, the start and end times with the minutes (minutes of the planned length when it did not finish), and chips for the tag (titled sessions only), how it ended (Đã trồng, Đã héo, Đã huỷ) and Nở hoa. Nothing new is stored; it reads the `focus` records. Without sessions it shows an empty state that says how to start one.

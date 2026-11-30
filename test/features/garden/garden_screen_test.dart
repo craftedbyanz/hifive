@@ -71,6 +71,8 @@ void main() {
   ) async {
     final state = fresh();
     await mount(tester, state, const GardenScreen());
+    await tester.ensureVisible(find.byKey(const ValueKey('garden-study-tree')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('garden-study-tree')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('focus-species-pine')));

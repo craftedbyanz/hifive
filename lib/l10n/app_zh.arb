@@ -1321,5 +1321,14 @@
   "avatarTitle": "头像",
   "avatarBody": "从你的花园里选一株植物。未解锁的植物在花园中解锁后即可使用。",
   "avatarNone": "默认",
-  "avatarLocked": "在花园中解锁这株植物后即可使用。"
+  "avatarLocked": "在花园中解锁这株植物后即可使用。",
+  "gardenSessions": "专注记录",
+  "gardenSessionsCount": "{n} 次",
+  "gardenSessionsEmpty": "还没有专注记录",
+  "gardenSessionsEmptyHint": "开始一次专注，在这段时间种下一棵树。",
+  "focusOutcomeDone": "已种下",
+  "focusOutcomeWithered": "已枯萎",
+  "focusOutcomeCancelled": "已取消",
+  "focusMinutesOf": "{minutes}/{planned} 分钟",
+  "focusBloomedTag": "开花"
 }

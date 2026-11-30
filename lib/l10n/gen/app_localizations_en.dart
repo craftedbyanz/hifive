@@ -4480,4 +4480,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get avatarLocked => 'Unlock this plant in the Garden to use it.';
+
+  @override
+  String get gardenSessions => 'Focus sessions';
+
+  @override
+  String gardenSessionsCount(int n) {
+    return '$n sessions';
+  }
+
+  @override
+  String get gardenSessionsEmpty => 'No sessions yet';
+
+  @override
+  String get gardenSessionsEmptyHint =>
+      'Start a focus session to plant a tree in this period.';
+
+  @override
+  String get focusOutcomeDone => 'Planted';
+
+  @override
+  String get focusOutcomeWithered => 'Withered';
+
+  @override
+  String get focusOutcomeCancelled => 'Cancelled';
+
+  @override
+  String focusMinutesOf(int minutes, int planned) {
+    return '$minutes/$planned min';
+  }
+
+  @override
+  String get focusBloomedTag => 'Bloomed';
 }

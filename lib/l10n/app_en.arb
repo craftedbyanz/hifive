@@ -1321,5 +1321,14 @@
   "avatarTitle": "Profile picture",
   "avatarBody": "Choose a plant from your garden. Locked plants become available once you unlock them in the Garden.",
   "avatarNone": "Default",
-  "avatarLocked": "Unlock this plant in the Garden to use it."
+  "avatarLocked": "Unlock this plant in the Garden to use it.",
+  "gardenSessions": "Focus sessions",
+  "gardenSessionsCount": "{n} sessions",
+  "gardenSessionsEmpty": "No sessions yet",
+  "gardenSessionsEmptyHint": "Start a focus session to plant a tree in this period.",
+  "focusOutcomeDone": "Planted",
+  "focusOutcomeWithered": "Withered",
+  "focusOutcomeCancelled": "Cancelled",
+  "focusMinutesOf": "{minutes}/{planned} min",
+  "focusBloomedTag": "Bloomed"
 }

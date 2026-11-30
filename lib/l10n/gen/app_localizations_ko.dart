@@ -4311,4 +4311,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get avatarLocked => '정원에서 이 식물의 잠금을 풀면 쓸 수 있어요.';
+
+  @override
+  String get gardenSessions => '집중 기록';
+
+  @override
+  String gardenSessionsCount(int n) {
+    return '$n회';
+  }
+
+  @override
+  String get gardenSessionsEmpty => '아직 집중 기록이 없어요';
+
+  @override
+  String get gardenSessionsEmptyHint => '집중을 시작해 이 기간에 나무를 심어 보세요.';
+
+  @override
+  String get focusOutcomeDone => '심음';
+
+  @override
+  String get focusOutcomeWithered => '시듦';
+
+  @override
+  String get focusOutcomeCancelled => '취소됨';
+
+  @override
+  String focusMinutesOf(int minutes, int planned) {
+    return '$minutes/$planned분';
+  }
+
+  @override
+  String get focusBloomedTag => '꽃핌';
 }

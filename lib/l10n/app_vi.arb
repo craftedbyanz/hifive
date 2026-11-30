@@ -2420,5 +2420,31 @@
   "avatarTitle": "Ảnh đại diện",
   "avatarBody": "Chọn một cây trong khu vườn của bạn. Cây chưa mở khoá sẽ dùng được khi bạn mở khoá nó trong Vườn.",
   "avatarNone": "Mặc định",
-  "avatarLocked": "Mở khoá cây này trong Vườn để dùng làm ảnh đại diện."
+  "avatarLocked": "Mở khoá cây này trong Vườn để dùng làm ảnh đại diện.",
+  "gardenSessions": "Các phiên tập trung",
+  "gardenSessionsCount": "{n} phiên",
+  "@gardenSessionsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gardenSessionsEmpty": "Chưa có phiên nào",
+  "gardenSessionsEmptyHint": "Bắt đầu một phiên tập trung để trồng cây vào khoảng thời gian này.",
+  "focusOutcomeDone": "Đã trồng",
+  "focusOutcomeWithered": "Đã héo",
+  "focusOutcomeCancelled": "Đã huỷ",
+  "focusMinutesOf": "{minutes}/{planned} phút",
+  "@focusMinutesOf": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "focusBloomedTag": "Nở hoa"
 }

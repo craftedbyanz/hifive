@@ -15,6 +15,7 @@ import 'package:hifive/app/app.dart';
 import 'package:hifive/core/design/design.dart';
 import 'package:hifive/data/data.dart';
 import 'package:hifive/domain/community/community.dart';
+import 'package:hifive/domain/garden/garden.dart';
 import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/domain/vocab/vocab.dart';
@@ -110,6 +111,40 @@ void main() {
     'onboarding': (s) => const OnboardingScreen(),
     'appearance': (s) => const AppearanceScreen(),
     'notification': (s) => const NotificationScreen(),
+    'focus_timeline': (s) {
+      FocusSession at(
+        int day,
+        int hour,
+        int minutes,
+        FocusOutcome o, {
+        String title = '',
+        String tag = 'english',
+        bool bloomed = false,
+      }) {
+        final start = DateTime(2026, 11, day, hour, 10);
+        return FocusSession(
+          id: s.newId(),
+          start: start,
+          end: start.add(Duration(minutes: minutes)),
+          plannedMinutes: o == FocusOutcome.done ? minutes : 45,
+          species: o == FocusOutcome.withered ? 'maple' : 'oak',
+          outcome: o,
+          title: title,
+          tag: tag,
+          bloomed: bloomed,
+        );
+      }
+
+      s
+        ..recordFocus(at(1, 8, 25, .done, title: 'Ôn từ vựng', bloomed: true))
+        ..recordFocus(at(0, 19, 12, .withered, tag: 'work'))
+        ..recordFocus(at(1, 6, 0, .cancelled, tag: 'writing'));
+      return FocusTimelineScreen(
+        from: DateTime(2026, 10, 26),
+        to: DateTime(2026, 11, 2),
+        period: '26 thg 10 – 1 thg 11',
+      );
+    },
     'listening': (s) {
       s.listening = parseListening(
         File('worker/catalog/en/3.json').readAsStringSync(),

@@ -4415,4 +4415,36 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get avatarLocked =>
       'Mở khoá cây này trong Vườn để dùng làm ảnh đại diện.';
+
+  @override
+  String get gardenSessions => 'Các phiên tập trung';
+
+  @override
+  String gardenSessionsCount(int n) {
+    return '$n phiên';
+  }
+
+  @override
+  String get gardenSessionsEmpty => 'Chưa có phiên nào';
+
+  @override
+  String get gardenSessionsEmptyHint =>
+      'Bắt đầu một phiên tập trung để trồng cây vào khoảng thời gian này.';
+
+  @override
+  String get focusOutcomeDone => 'Đã trồng';
+
+  @override
+  String get focusOutcomeWithered => 'Đã héo';
+
+  @override
+  String get focusOutcomeCancelled => 'Đã huỷ';
+
+  @override
+  String focusMinutesOf(int minutes, int planned) {
+    return '$minutes/$planned phút';
+  }
+
+  @override
+  String get focusBloomedTag => 'Nở hoa';
 }

@@ -12,6 +12,7 @@ import '../../state/state.dart';
 import '../../widgets/common.dart';
 import '../../widgets/garden/garden_art.dart';
 import 'focus_screen.dart';
+import 'focus_timeline_screen.dart';
 import 'tag_sheet.dart';
 
 enum GardenPeriod { day, week, month, year }
@@ -115,6 +116,7 @@ class _GardenScreenState extends State<GardenScreen> {
     final isNow = inRange(state.now());
 
     final byTag = state.focusByTag(from, to);
+    final sessionCount = sessionsIn(state.focusSessions, from, to).length;
     final tagTotal = byTag.fold(0, (sum, e) => sum + e.$2);
 
     return AppPage(
@@ -247,6 +249,55 @@ class _GardenScreenState extends State<GardenScreen> {
                       share: minutes / tagTotal,
                     ),
               ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          PressFade(
+            key: const ValueKey('garden-sessions'),
+            onTap: () => go<void>(
+              context,
+              FocusTimelineScreen(
+                from: from,
+                to: to,
+                period: _label(t, from, to),
+              ),
+            ),
+            child: Semantics(
+              button: true,
+              child: Surface(
+                radius: 20,
+                padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                child: Row(
+                  children: [
+                    const Icon(
+                      CupertinoIcons.list_bullet,
+                      size: 19,
+                      color: Palette.menuFocus,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        t.gardenSessions,
+                        style: D.text(14, weight: FontWeight.w700),
+                      ),
+                    ),
+                    Text(
+                      t.gardenSessionsCount(sessionCount),
+                      style: D.text(
+                        12.5,
+                        weight: FontWeight.w600,
+                        color: D.secondary,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      CupertinoIcons.chevron_right,
+                      size: 15,
+                      color: D.muted,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 10),

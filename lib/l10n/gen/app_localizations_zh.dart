@@ -4287,4 +4287,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get avatarLocked => '在花园中解锁这株植物后即可使用。';
+
+  @override
+  String get gardenSessions => '专注记录';
+
+  @override
+  String gardenSessionsCount(int n) {
+    return '$n 次';
+  }
+
+  @override
+  String get gardenSessionsEmpty => '还没有专注记录';
+
+  @override
+  String get gardenSessionsEmptyHint => '开始一次专注，在这段时间种下一棵树。';
+
+  @override
+  String get focusOutcomeDone => '已种下';
+
+  @override
+  String get focusOutcomeWithered => '已枯萎';
+
+  @override
+  String get focusOutcomeCancelled => '已取消';
+
+  @override
+  String focusMinutesOf(int minutes, int planned) {
+    return '$minutes/$planned 分钟';
+  }
+
+  @override
+  String get focusBloomedTag => '开花';
 }
