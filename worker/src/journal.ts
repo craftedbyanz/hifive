@@ -15,7 +15,7 @@ import { levels, usageDay } from "./generate";
 
 /**
  * A larger model than the deck words', since judging grammar and
- * naturalness needs one; about 150 Neurons a review on the Free plan.
+ * naturalness needs one; about 50 Neurons a review on the Free plan.
  */
 export const journalModel = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 

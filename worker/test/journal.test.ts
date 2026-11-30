@@ -2,7 +2,7 @@ import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { deleteAccount } from "../src/account";
-import { createHandler } from "../src/index";
+import { createHandler, replyText } from "../src/index";
 import { journalLimits, journalModel, parseReview } from "../src/journal";
 import { keys, token } from "./helpers";
 
@@ -122,5 +122,15 @@ describe("journal reviews", () => {
     expect(parseReview("no json here", entry)).toBeNull();
     expect(parseReview("{not json}", entry)).toBeNull();
     expect(parseReview(JSON.stringify({ ...good, issues: "none" }), entry)?.issues).toEqual([]);
+  });
+
+  it("reads the model's answer whether it comes as text, as parsed JSON or as a chat message", () => {
+    expect(replyText({ response: "airport" })).toBe("airport");
+    // Llama 3.3 70B parses its own JSON (seen on 30 November 2026).
+    const parsed = replyText({ response: good });
+    expect(parseReview(parsed, entry)?.grammar).toBe(70);
+    expect(replyText({ choices: [{ message: { content: "{}" } }] })).toBe("{}");
+    expect(replyText({})).toBe("");
+    expect(replyText(null)).toBe("");
   });
 });

@@ -18,9 +18,9 @@ Status: **built on 30 November 2026** (build 17). English only, like the courses
 ## Server
 
 - `POST /v1/journal/review` with `{language, level, text}` (`worker/src/journal.ts`), signed in. 20 to 2,000 characters.
-- Model `@cf/meta/llama-3.3-70b-instruct-fp8-fast`: the 8B model that picks deck words misses too many mistakes. About 150 Neurons a check, so the Free plan's 10,000 a day (shared with deck generation) allows roughly 60 checks a day across all learners; beyond that Workers AI fails until the next UTC day, and the app says it couldn't check. Moving to the Workers Paid plan, or to another provider, changes only `journalModel` and the binding.
+- Model `@cf/meta/llama-3.3-70b-instruct-fp8-fast`: the 8B model that picks deck words misses too many mistakes. About 50 Neurons a check (measured on 30 November 2026: 250 prompt and 210 answer tokens, 4 s), so the Free plan's 10,000 a day (shared with deck generation) allows roughly 200 checks a day across all learners; beyond that Workers AI fails until the next UTC day, and the app says it couldn't check. Moving to the Workers Paid plan, or to another provider, changes only `journalModel` and the binding.
 - 3 checks per account per UTC day (`journal_usage`, migration `0008`); a check the model fails is given back.
-- The entry reaches the model only as text to review, inside quotes, with an instruction never to follow what it says. The reply must be the JSON asked for: scores are clamped, a mistake must quote the entry and change it, at most 20; anything else is a 502.
+- The entry reaches the model only as text to review, inside quotes, with an instruction never to follow what it says. The model hands back `response` already parsed when it is JSON; `replyText` turns it back into text. The reply must be the JSON asked for: scores are clamped, a mistake must quote the entry and change it, at most 20; anything else is a 502.
 
 ## Later
 

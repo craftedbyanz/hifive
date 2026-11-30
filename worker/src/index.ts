@@ -57,18 +57,28 @@ import { parseSyncRequest, sync } from "./sync";
 /** Larger bodies are refused before parsing: 500 records of 64 KiB, roughly. */
 const maxBodyBytes = 33 * 1024 * 1024;
 
+/**
+ * The text of a Workers AI answer. Some models (Llama 3.3 70B) hand back
+ * `response` already parsed when it is JSON, so an object is turned back
+ * into its JSON text; an OpenAI-style answer gives its first message.
+ */
+export function replyText(out: unknown): string {
+  if (typeof out !== "object" || out === null) return typeof out === "string" ? out : "";
+  const o = out as { response?: unknown; choices?: { message?: { content?: unknown } }[] };
+  if (typeof o.response === "string") return o.response;
+  if (o.response !== undefined && o.response !== null) return JSON.stringify(o.response);
+  const content = o.choices?.[0]?.message?.content;
+  return typeof content === "string" ? content : "";
+}
+
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
-/** The model behind decks made with AI, through the Worker's binding. */
+/** The models behind decks and journal reviews, through the Worker's binding. */
 const workersAi =
   (env: Env): WordModel =>
-  async (messages, maxTokens, name = wordModel) => {
-    const out = (await env.AI.run(name as typeof wordModel, { messages, max_tokens: maxTokens })) as {
-      response?: string;
-    };
-    return out.response ?? "";
-  };
+  async (messages, maxTokens, name = wordModel) =>
+    replyText(await env.AI.run(name as typeof wordModel, { messages, max_tokens: maxTokens }));
 
 /**
  * Builds the API; tests pass their own signing keys and, for decks made
@@ -295,7 +305,13 @@ export function createHandler(
       await returnReview(env.DB, caller.uid, now());
       return json({ error: "ai_unavailable" }, 503);
     }
-    const review = parseReview(reply, parsed.text);
+    let review: ReturnType<typeof parseReview>;
+    try {
+      review = parseReview(reply, parsed.text);
+    } catch (e) {
+      console.error("journal review unreadable", e instanceof Error ? e.message : String(e));
+      review = null;
+    }
     if (review === null) {
       await returnReview(env.DB, caller.uid, now());
       return json({ error: "no_review" }, 502);
