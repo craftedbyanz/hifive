@@ -4332,4 +4332,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalTapWord => '点按单词即可查词并存入卡组。';
+
+  @override
+  String get gameDueWords => '今天要复习的词';
+
+  @override
+  String get gameDueHint => '拼对即算一次复习';
+
+  @override
+  String gameReviewed(int n) {
+    return '已复习 $n 个到期单词';
+  }
 }

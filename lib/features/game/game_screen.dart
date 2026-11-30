@@ -50,6 +50,11 @@ class _GameScreenState extends State<GameScreen>
   int solvedCount = 0, combo = 0, bestCombo = 0, hints = 0, attempted = 0;
   int get level => solvedCount + 1;
 
+  /// Due words spelled right, each a review in the core; and the time the
+  /// current word has been on screen, kept with its review.
+  int reviewed = 0;
+  final _clock = Stopwatch();
+
   /// The cue reads "Sắp xếp các chữ cái" until the first drag (survey 35/36).
   bool moved = false;
   late bool landscape = widget.landscape;
@@ -77,6 +82,9 @@ class _GameScreenState extends State<GameScreen>
     }
     solved = false;
     hint = false;
+    _clock
+      ..reset()
+      ..start();
   }
 
   @override
@@ -149,7 +157,11 @@ class _GameScreenState extends State<GameScreen>
         combo++;
         bestCombo = max(bestCombo, combo);
       });
-      AppScope.read(context).feedback.success();
+      final state = AppScope.read(context);
+      if (state.spelled(word, hinted: hint, ms: _clock.elapsedMilliseconds)) {
+        reviewed++;
+      }
+      state.feedback.success();
       celebration.forward(from: 0);
       // The word holds about 1.07 s, then the next word's colour fades in over
       // about 0.3 s (recording 04, frame by frame).
@@ -704,6 +716,38 @@ class _GameScreenState extends State<GameScreen>
                     stat(context.t.hintStat, '$hints'),
                   ],
                 ),
+                if (reviewed > 0) ...[
+                  const SizedBox(height: 10),
+                  glass(
+                    radius: 16,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      key: const ValueKey('game-reviewed'),
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          CupertinoIcons.checkmark_seal_fill,
+                          size: 17,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 7),
+                        Flexible(
+                          child: Text(
+                            context.t.gameReviewed(reviewed),
+                            style: D.text(
+                              14,
+                              weight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 20),
                 glass(
                   radius: 16,

@@ -4527,4 +4527,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journalTapWord =>
       'Tap a word to look it up and save it to a deck.';
+
+  @override
+  String get gameDueWords => 'Words due today';
+
+  @override
+  String get gameDueHint => 'Spelling one right counts as a review';
+
+  @override
+  String gameReviewed(int n) {
+    return '$n due words reviewed';
+  }
 }

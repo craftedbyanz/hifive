@@ -1334,5 +1334,8 @@
   "journalApplyFix": "제안대로 고치기",
   "journalFixed": "고침",
   "journalMarked": "고칠 곳 {n}개에 밑줄을 그었어요",
-  "journalTapWord": "단어를 눌러 뜻을 찾고 덱에 저장하세요."
+  "journalTapWord": "단어를 눌러 뜻을 찾고 덱에 저장하세요.",
+  "gameDueWords": "오늘 복습할 단어",
+  "gameDueHint": "철자를 맞히면 복습으로 기록돼요",
+  "gameReviewed": "복습할 단어 {n}개를 복습했어요"
 }

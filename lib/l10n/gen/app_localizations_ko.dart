@@ -4356,4 +4356,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get journalTapWord => '단어를 눌러 뜻을 찾고 덱에 저장하세요.';
+
+  @override
+  String get gameDueWords => '오늘 복습할 단어';
+
+  @override
+  String get gameDueHint => '철자를 맞히면 복습으로 기록돼요';
+
+  @override
+  String gameReviewed(int n) {
+    return '복습할 단어 $n개를 복습했어요';
+  }
 }

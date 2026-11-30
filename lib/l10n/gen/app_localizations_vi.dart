@@ -4462,4 +4462,15 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get journalTapWord =>
       'Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ.';
+
+  @override
+  String get gameDueWords => 'Từ cần ôn hôm nay';
+
+  @override
+  String get gameDueHint => 'Xếp đúng chữ sẽ tính là một lượt ôn';
+
+  @override
+  String gameReviewed(int n) {
+    return 'Đã ôn $n từ đến hạn';
+  }
 }

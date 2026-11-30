@@ -1410,9 +1410,35 @@ class AppState extends ChangeNotifier {
   }
 
   /// Words already learned that will be due by [at].
-  int dueBy(DateTime at) => uniqueWords.values
-      .where((w) => w.status != 'new' && w.due != null && !w.due!.isAfter(at))
-      .length;
+  int dueBy(DateTime at) => dueWords(at).length;
+
+  /// The learned words due by [at], most forgotten first: what FlowLetter
+  /// offers to spell.
+  List<FlashWord> dueWords(DateTime at) => [
+    for (final w in uniqueWords.values)
+      if (w.status != 'new' && w.due != null && !w.due!.isAfter(at)) w,
+  ]..sort((a, b) => a.due!.compareTo(b.due!));
+
+  /// FlowLetter solved [word]: a spelling review (Tốt, or Khó after a hint)
+  /// when the word is learned and due; spelling it earlier is practice and
+  /// leaves its schedule alone, and a new word waits for its first card.
+  /// Returns whether a review was written.
+  bool spelled(FlashWord word, {required bool hinted, int? ms}) {
+    final live = uniqueWords[wordKey(word.word)];
+    if (live == null || live.status == 'new' || !live.isDue(now())) {
+      return false;
+    }
+    rate(
+      live,
+      hinted ? 1 : 2,
+      mode: 'spelling',
+      skill: 'form',
+      source: 'flowLetter',
+      ms: ms,
+      hints: hinted ? 1 : 0,
+    );
+    return true;
+  }
 
   /// Today's reviews and new words. Saved words come first, then the
   /// learner's own decks, then hifive's.

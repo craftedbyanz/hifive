@@ -64,42 +64,68 @@ class _GameHomeScreenState extends State<GameHomeScreen> {
     );
   }
 
-  void _choose(AppState state) => sheet<void>(
-    context,
-    Column(
-      children: [
-        SheetTitle(context.t.chooseDeck),
-        if (!state.decks.any((d) => d.words.isNotEmpty))
-          Padding(
-            key: const ValueKey('game-no-decks'),
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Text(
-              context.t.noDecks,
-              textAlign: TextAlign.center,
-              style: D.text(15, color: D.secondary),
+  void _choose(AppState state) {
+    final due = state.dueWords(state.now()).take(20).toList();
+    sheet<void>(
+      context,
+      Column(
+        children: [
+          SheetTitle(context.t.chooseDeck),
+          // Due words first: spelling one right is its review.
+          if (due.isNotEmpty)
+            ListTile(
+              key: const ValueKey('game-due'),
+              leading: const Icon(
+                CupertinoIcons.arrow_2_circlepath,
+                color: D.green,
+              ),
+              title: Text(context.t.gameDueWords),
+              subtitle: Text(
+                '${context.t.wordsCount(due.length)} · ${context.t.gameDueHint}',
+              ),
+              onTap: () {
+                Navigator.pop(context);
+                _play(
+                  GameScreen(
+                    words: due,
+                    title: context.t.gameDueWords,
+                    landscape: landscape,
+                  ),
+                );
+              },
             ),
-          ),
-        // A deck without words would start a game that is already over.
-        for (final deck in state.decks.where((d) => d.words.isNotEmpty))
-          ListTile(
-            leading: const Icon(Icons.style_rounded),
-            title: Text(deck.title),
-            subtitle: Text(context.t.wordsCount(deck.words.length)),
-            onTap: () {
-              Navigator.pop(context);
-              _play(
-                GameScreen(
-                  words: List.of(deck.words),
-                  title: deck.title,
-                  resume: true,
-                  landscape: landscape,
-                ),
-              );
-            },
-          ),
-      ],
-    ),
-  );
+          if (!state.decks.any((d) => d.words.isNotEmpty))
+            Padding(
+              key: const ValueKey('game-no-decks'),
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Text(
+                context.t.noDecks,
+                textAlign: TextAlign.center,
+                style: D.text(15, color: D.secondary),
+              ),
+            ),
+          // A deck without words would start a game that is already over.
+          for (final deck in state.decks.where((d) => d.words.isNotEmpty))
+            ListTile(
+              leading: const Icon(Icons.style_rounded),
+              title: Text(deck.title),
+              subtitle: Text(context.t.wordsCount(deck.words.length)),
+              onTap: () {
+                Navigator.pop(context);
+                _play(
+                  GameScreen(
+                    words: List.of(deck.words),
+                    title: deck.title,
+                    resume: true,
+                    landscape: landscape,
+                  ),
+                );
+              },
+            ),
+        ],
+      ),
+    );
+  }
 
   /// Laid out from survey 106 (iPhone): a green gradient, the title as
   /// letter tiles, a frosted level card and frosted buttons with icons.

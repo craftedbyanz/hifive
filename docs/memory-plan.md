@@ -193,11 +193,15 @@ Before step 2: enable YouTube Data API v3 in Google Cloud project `hifive-3371b`
 
 Built on 18 November 2026. New Deck's "Generate Deck" makes a deck about the name typed, 5 to 50 words (the ruler). The app sends the topic, the learner's level and the count to the Worker (`POST /v1/decks/generate`, `worker/src/generate.ts`), which asks Workers AI (`@cf/meta/llama-3.1-8b-instruct-fp8-fast`, on the Free plan's 10,000 Neurons a day shared by every learner, about 20 Neurons a deck) for English words or short phrases, one per line, and keeps only plain words of up to three parts. The model only names words: `AppState.generateDeck` gives each one the meaning, IPA and example of its dictionary entry (hifive's own words first, then the pack) and drops any word without one, so a made-up word or meaning never becomes a card; with no word left it says to try another topic. Each account may make 5 decks a day (UTC), counted in D1 (`ai_usage`, deleted with the account) only when words came back; the sixth gets 429 and the app says to try tomorrow. Offline or with the model down (including the day's free Neurons spent), the sheet stays open and says so. Add Cards with AI is not offered; "Thêm từ" adds words to an existing deck.
 
+### FlowLetter reviews - done
+
+Built on 30 November 2026. FlowLetter's deck picker starts with "Từ cần ôn hôm nay" when learned words are due (`AppState.dueWords`, most overdue first, up to 20). A word spelled right in any game is a review through the core (`AppState.spelled`: mode `spelling`, skill `form`, source `flowLetter`, the time it was on screen as `ms`): Tốt, or Khó after a hint. Only a learned word that is due counts; spelling it earlier is practice and leaves its schedule alone, and a new word waits for its first card. A skipped word writes nothing. The review applies to the live card, also when the game was resumed from its saved copies, and waters the garden under the usual rules. The game's last screen says how many due words were reviewed.
+
 ### 6. Later - todo
 
 - Starting and hiding catalog decks, notes on catalog words (new record kinds), browsing the catalog by level and topic.
 - Keeping confusable words apart on the same day.
-- FlowLetter and dictionary saves writing reviews through the core.
+- Dictionary saves writing an intake event through the core (FlowLetter done on 30 November 2026, see below).
 - Fitting FSRS parameters to a learner's log; target retention as a setting.
 - AI: example sentences, mnemonics, grading a learner's own sentence (backend plan step 5).
 

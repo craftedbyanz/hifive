@@ -8111,6 +8111,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ.'**
   String get journalTapWord;
+
+  /// No description provided for @gameDueWords.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ cần ôn hôm nay'**
+  String get gameDueWords;
+
+  /// No description provided for @gameDueHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xếp đúng chữ sẽ tính là một lượt ôn'**
+  String get gameDueHint;
+
+  /// No description provided for @gameReviewed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ôn {n} từ đến hạn'**
+  String gameReviewed(int n);
 }
 
 class _AppLocalizationsDelegate
