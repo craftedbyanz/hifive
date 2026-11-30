@@ -51,6 +51,10 @@ class DictResultRow extends StatelessWidget {
   final String? learningIn;
   final DictAddState addState;
   final VoidCallback onTap, onAdd, onUndo, onSpeak;
+
+  /// The main sense in full, from the server, when it has come: its
+  /// explanations in Vietnamese and English go under the meanings.
+  final DictDetailSense? detail;
   const DictResultRow({
     super.key,
     required this.hit,
@@ -63,12 +67,14 @@ class DictResultRow extends StatelessWidget {
     required this.onAdd,
     required this.onUndo,
     required this.onSpeak,
+    this.detail,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
     final e = hit.entry;
+    final d = detail;
     final note = dictNote(t, hit);
     final ipa = e.ipa(american: american);
     final meanings = e.needsMeaning
@@ -142,6 +148,20 @@ class DictResultRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: D.text(13, color: D.secondary),
                     ),
+                  if (d != null && d.explanation.isNotEmpty)
+                    _Explained(
+                      key: const ValueKey('dict-featured-vi'),
+                      tag: 'VI',
+                      color: D.green,
+                      text: d.explanation,
+                    ),
+                  if (d != null && d.definition.isNotEmpty)
+                    _Explained(
+                      key: const ValueKey('dict-featured-en'),
+                      tag: 'EN',
+                      color: D.blue,
+                      text: d.definition,
+                    ),
                   if (learningIn case final deck?)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
@@ -176,6 +196,52 @@ class DictResultRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A short explanation under a result, after its language tag.
+class _Explained extends StatelessWidget {
+  final String tag, text;
+  final Color color;
+  const _Explained({
+    super.key,
+    required this.tag,
+    required this.color,
+    required this.text,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 6),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          margin: const EdgeInsets.only(top: 2, right: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 5),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(5),
+          ),
+          child: Text(
+            tag,
+            style: D.text(9.5, weight: FontWeight.w800, color: Colors.white),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: (tag == 'EN' ? D.system : D.text)(
+              13.5,
+              color: D.secondary,
+              height: 1.35,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _LevelChip extends StatelessWidget {

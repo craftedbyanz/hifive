@@ -56,6 +56,12 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   static const missHold = Duration(milliseconds: 1500);
   late final AppState _app = AppScope.read(context);
 
+  /// The full main sense of the featured result, by entry id, fetched once
+  /// the learner stops typing (one lookup a word; kept on the device).
+  final Map<String, DictDetailSense> _featured = {};
+  Timer? _featuredTimer;
+  static const featuredWait = Duration(milliseconds: 450);
+
   /// Words to learn at the learner's level, asked for once the page is in.
   Future<List<DictEntry>>? _toLearn;
   var _settled = false;
@@ -117,6 +123,36 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     _ => false,
   };
 
+  /// Fetches the full entry of [result]'s first hit when it is the word
+  /// typed (not a word it only begins), after the learner pauses, so the
+  /// featured row can explain it in Vietnamese and English.
+  void _loadFeatured(DictResult result) {
+    _featuredTimer?.cancel();
+    final first = result.hits.firstOrNull;
+    if (result.outcome != DictOutcome.found ||
+        first == null ||
+        first.match == DictMatch.prefix ||
+        first.match == DictMatch.suggestion ||
+        first.entry.curated ||
+        _featured.containsKey(first.entry.id)) {
+      return;
+    }
+    final e = first.entry;
+    _featuredTimer = Timer(featuredWait, () async {
+      final details = await _app.dictionaryDetail(e.word);
+      final detail =
+          details
+              .where(
+                (d) => d.word == e.word && d.partOfSpeech == e.partOfSpeech,
+              )
+              .firstOrNull ??
+          details.where((d) => d.partOfSpeech == e.partOfSpeech).firstOrNull;
+      final sense = detail?.senses.firstOrNull;
+      if (sense == null || !mounted) return;
+      setState(() => _featured[e.id] = sense);
+    });
+  }
+
   /// The query on screen found nothing: it counts once it stays.
   void _showMiss(String query) {
     _missTimer?.cancel();
@@ -137,6 +173,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   @override
   void dispose() {
     _settleMiss();
+    _featuredTimer?.cancel();
     unawaited(_app.flushDictionaryMisses());
     _debounce?.cancel();
     _search.dispose();
@@ -175,6 +212,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     if (!mounted || seq != _seq) return;
     _settleMiss();
     if (missed(result)) _showMiss(query);
+    _loadFeatured(result);
     setState(() {
       _result = result;
       _searching = false;
@@ -489,6 +527,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       onAdd: () => _add(hit.entry),
       onUndo: () => _undo(hit.entry),
       onSpeak: () => state.speak(hit.entry.word),
+      detail: featured ? _featured[hit.entry.id] : null,
     );
   }
 }

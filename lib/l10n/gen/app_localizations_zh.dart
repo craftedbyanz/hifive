@@ -4250,4 +4250,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalFix => '修改';
+
+  @override
+  String get dictExplainVi => '越南语释义';
+
+  @override
+  String get dictExplainEn => '英文释义';
+
+  @override
+  String get dictSynonymsTitle => '近义词';
+
+  @override
+  String get dictAntonymsTitle => '反义词';
 }

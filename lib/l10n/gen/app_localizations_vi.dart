@@ -4374,4 +4374,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get journalFix => 'Sửa';
+
+  @override
+  String get dictExplainVi => 'Giải nghĩa tiếng Việt';
+
+  @override
+  String get dictExplainEn => 'Định nghĩa tiếng Anh';
+
+  @override
+  String get dictSynonymsTitle => 'Đồng nghĩa';
+
+  @override
+  String get dictAntonymsTitle => 'Trái nghĩa';
 }

@@ -1312,5 +1312,9 @@
   "journalReminderAt": "每晚 {time}",
   "journalNoteTitle": "写今天的日记吧 ✍️",
   "journalNoteBody": "用英语写几句今天的事，AI 帮你批改。",
-  "journalFix": "修改"
+  "journalFix": "修改",
+  "dictExplainVi": "越南语释义",
+  "dictExplainEn": "英文释义",
+  "dictSynonymsTitle": "近义词",
+  "dictAntonymsTitle": "反义词"
 }

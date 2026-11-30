@@ -79,6 +79,22 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
     Navigator.of(context).pop(card);
   }
 
+  /// Opens the entry of a related word, when the dictionary has it.
+  Future<void> _openWord(String word) async {
+    final state = AppScope.read(context);
+    state.feedback.tap();
+    final found = await state.lookupWord(word);
+    final hit = found.hits
+        .where((h) => h.match != DictMatch.suggestion)
+        .firstOrNull;
+    if (hit == null || !mounted) return;
+    final card = await go<FlashWord>(
+      context,
+      DictionaryEntryScreen(entry: hit.entry, deck: widget.deck),
+    );
+    if (card != null && mounted) Navigator.of(context).pop(card);
+  }
+
   String _source(AppLocalizations t, DictEntry e) {
     final from = e.exampleSource;
     if (from.startsWith('tatoeba:')) {
@@ -249,7 +265,11 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
                 );
               }
               if (_detail case final d? when d.senses.isNotEmpty) {
-                return _Details(detail: d, onSpeak: state.speak);
+                return _Details(
+                  detail: d,
+                  onSpeak: state.speak,
+                  onWord: _openWord,
+                );
               }
               if (state.user == null && state.dictionaryDetails != null) {
                 return Padding(
@@ -395,43 +415,41 @@ class _SenseRow extends StatelessWidget {
   }
 }
 
-/// The server's full senses of one entry: meaning, Vietnamese explanation,
-/// English definition, examples with their translation, and related words.
+/// The server's full senses of one entry, a card each: the meaning, its
+/// explanation in Vietnamese and in English, examples to hear, and related
+/// words as chips that open their own entry.
 class _Details extends StatelessWidget {
   final DictDetail detail;
-  final void Function(String) onSpeak;
-  const _Details({required this.detail, required this.onSpeak});
+  final void Function(String) onSpeak, onWord;
+  const _Details({
+    required this.detail,
+    required this.onSpeak,
+    required this.onWord,
+  });
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
     return Column(
       key: const ValueKey('dict-details'),
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 16),
+        const SizedBox(height: 20),
         CapsLabel(t.dictDetails.toUpperCase()),
         const SizedBox(height: 8),
-        Surface(
-          radius: 22,
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, s) in detail.senses.indexed) ...[
-                if (i > 0) const SizedBox(height: 14),
-                _DetailSense(index: i, sense: s, onSpeak: onSpeak),
-              ],
-            ],
-          ),
-        ),
+        for (final (i, s) in detail.senses.indexed) ...[
+          if (i > 0) const SizedBox(height: 10),
+          _DetailSense(index: i, sense: s, onSpeak: onSpeak, onWord: onWord),
+        ],
         if (detail.phrases.isNotEmpty) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: 18),
           CapsLabel(t.dictPhrases.toUpperCase()),
-          const SizedBox(height: 6),
-          Text(
-            detail.phrases.join(' · '),
-            style: D.text(14, color: D.secondary),
+          const SizedBox(height: 8),
+          _WordChips(
+            words: detail.phrases,
+            color: D.blue,
+            keyPrefix: 'dict-phrase',
+            onWord: onWord,
           ),
         ],
       ],
@@ -442,81 +460,318 @@ class _Details extends StatelessWidget {
 class _DetailSense extends StatelessWidget {
   final int index;
   final DictDetailSense sense;
-  final void Function(String) onSpeak;
+  final void Function(String) onSpeak, onWord;
   const _DetailSense({
     required this.index,
     required this.sense,
     required this.onSpeak,
+    required this.onWord,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
     final s = sense;
-    return Column(
+    return Surface(
       key: ValueKey('dict-detail-$index'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '${index + 1}. ${s.meanings.join(', ')}',
-          style: D.text(15.5, weight: FontWeight.w700),
-        ),
-        if (s.labels.isNotEmpty)
-          Text(
-            s.labels.map((l) => dictLabel(t, l)).join(' · '),
-            style: D.text(12, color: s.rude ? Palette.dangerInk : D.secondary),
-          ),
-        if (s.explanation.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(s.explanation, style: D.text(14.5)),
-          ),
-        if (s.definition.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(s.definition, style: D.system(14, color: D.secondary)),
-          ),
-        for (final x in s.examples.take(2))
-          PressFade(
-            onTap: () => onSpeak(x.text),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(x.text, style: D.system(14.5, weight: FontWeight.w600)),
-                  if (x.meaning.isNotEmpty)
-                    Text(x.meaning, style: D.system(14, color: D.secondary)),
-                  if (x.source.startsWith('tatoeba:'))
-                    Text(
-                      t.dictTatoebaBy(
-                        x.source
-                            .split(':')
-                            .skip(3)
-                            .where((a) => a.isNotEmpty)
-                            .toSet()
-                            .join(', '),
-                      ),
-                      style: D.text(11, color: D.muted),
-                    ),
-                ],
+      radius: 22,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 24,
+                height: 24,
+                margin: const EdgeInsets.only(top: 1, right: 10),
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: D.ink,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  '${index + 1}',
+                  style: D.text(
+                    12,
+                    weight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
               ),
+              Expanded(
+                child: Text(
+                  s.meanings.join(', '),
+                  style: D.text(17, weight: FontWeight.w800, height: 1.3),
+                ),
+              ),
+            ],
+          ),
+          if (s.labels.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final l in s.labels)
+                  _Tag(
+                    dictLabel(t, l),
+                    color: s.rude && (l == 'vulgar' || l == 'offensive')
+                        ? Palette.dangerInk
+                        : D.secondary,
+                  ),
+              ],
             ),
-          ),
-        if (s.synonyms.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              t.dictSynonyms(s.synonyms.join(', ')),
-              style: D.text(13, color: D.secondary),
+          ],
+          if (s.explanation.isNotEmpty)
+            _Explain(
+              key: ValueKey('dict-explain-vi-$index'),
+              tag: 'VI',
+              title: t.dictExplainVi,
+              color: D.green,
+              child: Text(s.explanation, style: D.text(15, height: 1.4)),
             ),
-          ),
-        if (s.antonyms.isNotEmpty)
-          Text(
-            t.dictAntonyms(s.antonyms.join(', ')),
-            style: D.text(13, color: D.secondary),
-          ),
-      ],
+          if (s.definition.isNotEmpty)
+            _Explain(
+              key: ValueKey('dict-explain-en-$index'),
+              tag: 'EN',
+              title: t.dictExplainEn,
+              color: D.blue,
+              child: Text(s.definition, style: D.system(15, height: 1.4)),
+            ),
+          if (s.examples.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            for (final x in s.examples.take(2))
+              _Example(example: x, onSpeak: onSpeak),
+          ],
+          if (s.synonyms.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _RelatedTitle(t.dictSynonymsTitle, D.green),
+            const SizedBox(height: 6),
+            _WordChips(
+              words: s.synonyms,
+              color: D.green,
+              keyPrefix: 'dict-synonym',
+              onWord: onWord,
+            ),
+          ],
+          if (s.antonyms.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _RelatedTitle(t.dictAntonymsTitle, D.orange),
+            const SizedBox(height: 6),
+            _WordChips(
+              words: s.antonyms,
+              color: D.orange,
+              keyPrefix: 'dict-antonym',
+              onWord: onWord,
+            ),
+          ],
+        ],
+      ),
     );
   }
+}
+
+/// A small rounded tag, for a sense's labels.
+class _Tag extends StatelessWidget {
+  final String text;
+  final Color color;
+  const _Tag(this.text, {required this.color});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: .1),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Text(
+      text,
+      style: D.text(11.5, weight: FontWeight.w600, color: color),
+    ),
+  );
+}
+
+/// An explanation in one language: a coloured language tag, its name, and
+/// the text under them.
+class _Explain extends StatelessWidget {
+  final String tag, title;
+  final Color color;
+  final Widget child;
+  const _Explain({
+    super.key,
+    required this.tag,
+    required this.title,
+    required this.color,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                tag,
+                style: D.text(10, weight: FontWeight.w800, color: Colors.white),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              title,
+              style: D.text(12, weight: FontWeight.w700, color: color),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        child,
+      ],
+    ),
+  );
+}
+
+/// An example sentence behind a coloured bar, its translation and source;
+/// tapping it speaks it.
+class _Example extends StatelessWidget {
+  final DictExample example;
+  final void Function(String) onSpeak;
+  const _Example({required this.example, required this.onSpeak});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final x = example;
+    final authors = x.source.startsWith('tatoeba:')
+        ? x.source.split(':').skip(3).where((a) => a.isNotEmpty).toSet()
+        : const <String>{};
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: PressFade(
+        onTap: () => onSpeak(x.text),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+          decoration: BoxDecoration(
+            color: Palette.settingsPage,
+            borderRadius: BorderRadius.circular(12),
+            border: const Border(left: BorderSide(color: D.blue, width: 3)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      x.text,
+                      style: D.system(
+                        15,
+                        weight: FontWeight.w600,
+                        height: 1.35,
+                      ),
+                    ),
+                    if (x.meaning.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          x.meaning,
+                          style: D.system(14, color: D.secondary, height: 1.35),
+                        ),
+                      ),
+                    if (x.source.startsWith('tatoeba:'))
+                      Text(
+                        t.dictTatoebaBy(
+                          authors.isEmpty ? 'Tatoeba' : authors.join(', '),
+                        ),
+                        style: D.text(11, color: D.muted),
+                      ),
+                  ],
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(left: 6, top: 2),
+                child: Icon(
+                  CupertinoIcons.speaker_2_fill,
+                  size: 16,
+                  color: D.secondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Đồng nghĩa" or "Trái nghĩa" after a coloured dot.
+class _RelatedTitle extends StatelessWidget {
+  final String text;
+  final Color color;
+  const _RelatedTitle(this.text, this.color);
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Container(
+        width: 7,
+        height: 7,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      const SizedBox(width: 6),
+      Text(
+        text,
+        style: D.text(12.5, weight: FontWeight.w700, color: D.secondary),
+      ),
+    ],
+  );
+}
+
+/// Related words as tinted chips; tapping one looks it up.
+class _WordChips extends StatelessWidget {
+  final List<String> words;
+  final Color color;
+  final String keyPrefix;
+  final void Function(String) onWord;
+  const _WordChips({
+    required this.words,
+    required this.color,
+    required this.keyPrefix,
+    required this.onWord,
+  });
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final w in words)
+        PressFade(
+          key: ValueKey('$keyPrefix-$w'),
+          onTap: () => onWord(w),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: .1),
+              borderRadius: BorderRadius.circular(99),
+              border: Border.all(color: color.withValues(alpha: .25)),
+            ),
+            child: Text(
+              w,
+              style: D.system(14, weight: FontWeight.w600, color: D.ink),
+            ),
+          ),
+        ),
+    ],
+  );
 }

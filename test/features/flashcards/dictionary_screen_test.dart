@@ -313,6 +313,42 @@ void main() {
   });
 
   testWidgets(
+    'the word typed explains itself in Vietnamese and English once typing stops',
+    (tester) async {
+      final state = fresh(
+        dictionaryStore: SqliteDictionaryStore(dir.path),
+        dictionaryDetails: _Details(),
+        auth: MemoryAuthService(
+          signedIn: const AuthUser(uid: 'u1', method: AuthMethod.google),
+        ),
+      );
+      await tester.runAsync(state.load);
+      await mount(tester, state, const DictionaryScreen());
+      await type(tester, 'way');
+      expect(find.byKey(const ValueKey('dict-featured-vi')), findsNothing);
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('dict-featured-vi')),
+          matching: find.text('Phương pháp để làm một việc.'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('dict-featured-en')),
+          matching: find.text('A method of doing something.'),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
     'the entry page shows the full entry signed in, and asks to sign in otherwise',
     (tester) async {
       Future<void> open(AppState state) async {
@@ -341,8 +377,39 @@ void main() {
       expect(find.byKey(const ValueKey('dict-details')), findsOneWidget);
       expect(find.text('Phương pháp để làm một việc.'), findsOneWidget);
       expect(find.text('Đây là cách tốt nhất.'), findsOneWidget);
-      expect(find.text('Đồng nghĩa: method, manner'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('dict-explain-vi-0')),
+          matching: find.text('Phương pháp để làm một việc.'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('dict-explain-en-0')),
+          matching: find.text('A method of doing something.'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Đồng nghĩa'), findsOneWidget);
+      expect(find.byKey(const ValueKey('dict-synonym-manner')), findsOneWidget);
       expect(find.text('thô tục'), findsOneWidget);
+
+      // A synonym opens its own entry.
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('dict-synonym-method')),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.byKey(const ValueKey('dict-synonym-method')));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pumpAndSettle();
+      final pages = tester.widgetList<DictionaryEntryScreen>(
+        find.byType(DictionaryEntryScreen, skipOffstage: false),
+      );
+      expect(pages.map((p) => p.entry.word), ['way', 'method']);
 
       await open(
         fresh(

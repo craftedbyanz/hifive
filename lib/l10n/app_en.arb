@@ -1312,5 +1312,9 @@
   "journalReminderAt": "Every evening at {time}",
   "journalNoteTitle": "Time for today's journal ✍️",
   "journalNoteBody": "Write a few sentences in English about your day; AI will check them.",
-  "journalFix": "Fix"
+  "journalFix": "Fix",
+  "dictExplainVi": "Explained in Vietnamese",
+  "dictExplainEn": "English definition",
+  "dictSynonymsTitle": "Synonyms",
+  "dictAntonymsTitle": "Antonyms"
 }

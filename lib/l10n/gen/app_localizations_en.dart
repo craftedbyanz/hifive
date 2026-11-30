@@ -4440,4 +4440,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalFix => 'Fix';
+
+  @override
+  String get dictExplainVi => 'Explained in Vietnamese';
+
+  @override
+  String get dictExplainEn => 'English definition';
+
+  @override
+  String get dictSynonymsTitle => 'Synonyms';
+
+  @override
+  String get dictAntonymsTitle => 'Antonyms';
 }

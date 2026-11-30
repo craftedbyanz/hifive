@@ -4274,4 +4274,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get journalFix => '수정';
+
+  @override
+  String get dictExplainVi => '베트남어 설명';
+
+  @override
+  String get dictExplainEn => '영어 정의';
+
+  @override
+  String get dictSynonymsTitle => '유의어';
+
+  @override
+  String get dictAntonymsTitle => '반의어';
 }

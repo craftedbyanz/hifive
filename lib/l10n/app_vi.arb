@@ -2418,5 +2418,9 @@
   },
   "journalNoteTitle": "Viết nhật ký hôm nay ✍️",
   "journalNoteBody": "Viết vài câu tiếng Anh về ngày của bạn, AI sẽ chấm giúp.",
-  "journalFix": "Sửa"
+  "journalFix": "Sửa",
+  "dictExplainVi": "Giải nghĩa tiếng Việt",
+  "dictExplainEn": "Định nghĩa tiếng Anh",
+  "dictSynonymsTitle": "Đồng nghĩa",
+  "dictAntonymsTitle": "Trái nghĩa"
 }

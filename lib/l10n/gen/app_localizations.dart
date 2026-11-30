@@ -7955,6 +7955,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Sửa'**
   String get journalFix;
+
+  /// No description provided for @dictExplainVi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải nghĩa tiếng Việt'**
+  String get dictExplainVi;
+
+  /// No description provided for @dictExplainEn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Định nghĩa tiếng Anh'**
+  String get dictExplainEn;
+
+  /// No description provided for @dictSynonymsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng nghĩa'**
+  String get dictSynonymsTitle;
+
+  /// No description provided for @dictAntonymsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trái nghĩa'**
+  String get dictAntonymsTitle;
 }
 
 class _AppLocalizationsDelegate

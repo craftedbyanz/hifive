@@ -1312,5 +1312,9 @@
   "journalReminderAt": "매일 저녁 {time}",
   "journalNoteTitle": "오늘의 일기를 써요 ✍️",
   "journalNoteBody": "오늘 하루를 영어로 몇 문장 써 보세요. AI가 첨삭해 줘요.",
-  "journalFix": "수정"
+  "journalFix": "수정",
+  "dictExplainVi": "베트남어 설명",
+  "dictExplainEn": "영어 정의",
+  "dictSynonymsTitle": "유의어",
+  "dictAntonymsTitle": "반의어"
 }
