@@ -1212,6 +1212,7 @@
   "deleteAccountFailed": "无法删除账号。请检查网络后重试。",
   "deleteAccountWorking": "正在删除账号…",
   "dictSearchBar": "查词并加入卡组",
+  "homeDictSearch": "查英语单词",
   "activityWords": "词汇",
   "activityListening": "听力",
   "activityGames": "游戏",

@@ -7374,6 +7374,12 @@ abstract class AppLocalizations {
   /// **'Tra từ để thêm vào bộ'**
   String get dictSearchBar;
 
+  /// No description provided for @homeDictSearch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tra từ Anh – Việt'**
+  String get homeDictSearch;
+
   /// No description provided for @activityWords.
   ///
   /// In vi, this message translates to:

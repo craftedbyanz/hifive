@@ -3945,6 +3945,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dictSearchBar => '查词并加入卡组';
 
   @override
+  String get homeDictSearch => '查英语单词';
+
+  @override
   String get activityWords => '词汇';
 
   @override

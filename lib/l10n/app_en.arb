@@ -1212,6 +1212,7 @@
   "deleteAccountFailed": "The account couldn't be deleted. Check your connection and try again.",
   "deleteAccountWorking": "Deleting your account…",
   "dictSearchBar": "Look up a word to add",
+  "homeDictSearch": "Look up an English word",
   "activityWords": "Vocabulary",
   "activityListening": "Listening",
   "activityGames": "Games",

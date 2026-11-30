@@ -32,7 +32,13 @@ class HomeIntro extends StatelessWidget {
         children: [
           Text(greeting, style: HomeDesign.greeting),
           Text(state.name, style: HomeDesign.name),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
+          // Looking a word up is the most frequent task, so it starts here.
+          DictionarySearchBar(
+            key: const ValueKey('home-dictionary'),
+            hint: t.homeDictSearch,
+          ),
+          const SizedBox(height: 20),
           Text(t.homeWhatToLearn, style: HomeDesign.body),
           const SizedBox(height: 4),
           // AI lessons come later; the link shows what is coming.

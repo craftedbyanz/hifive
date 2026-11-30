@@ -3968,6 +3968,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dictSearchBar => '단어를 찾아 묶음에 추가';
 
   @override
+  String get homeDictSearch => '영어 단어 찾기';
+
+  @override
   String get activityWords => '어휘';
 
   @override

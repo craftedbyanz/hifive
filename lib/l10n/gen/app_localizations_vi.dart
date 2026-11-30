@@ -4061,6 +4061,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dictSearchBar => 'Tra từ để thêm vào bộ';
 
   @override
+  String get homeDictSearch => 'Tra từ Anh – Việt';
+
+  @override
   String get activityWords => 'Từ vựng';
 
   @override

@@ -1212,6 +1212,7 @@
   "deleteAccountFailed": "계정을 삭제하지 못했어요. 연결을 확인하고 다시 시도하세요.",
   "deleteAccountWorking": "계정을 삭제하는 중…",
   "dictSearchBar": "단어를 찾아 묶음에 추가",
+  "homeDictSearch": "영어 단어 찾기",
   "activityWords": "어휘",
   "activityListening": "듣기",
   "activityGames": "게임",

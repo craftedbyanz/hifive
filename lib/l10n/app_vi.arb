@@ -2259,6 +2259,7 @@
   "deleteAccountFailed": "Chưa xóa được tài khoản. Kiểm tra kết nối mạng rồi thử lại.",
   "deleteAccountWorking": "Đang xóa tài khoản…",
   "dictSearchBar": "Tra từ để thêm vào bộ",
+  "homeDictSearch": "Tra từ Anh – Việt",
   "activityWords": "Từ vựng",
   "activityListening": "Nghe",
   "activityGames": "Trò chơi",

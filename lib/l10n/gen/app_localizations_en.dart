@@ -4124,6 +4124,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dictSearchBar => 'Look up a word to add';
 
   @override
+  String get homeDictSearch => 'Look up an English word';
+
+  @override
   String get activityWords => 'Vocabulary';
 
   @override

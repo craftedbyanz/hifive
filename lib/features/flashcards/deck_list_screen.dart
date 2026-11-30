@@ -12,7 +12,7 @@ import '../../widgets/common.dart';
 import '../community/community.dart';
 import 'deck_edit_sheet.dart';
 import 'deck_screen.dart';
-import 'dictionary_screen.dart';
+import 'dictionary_search_bar.dart';
 
 class DeckListScreen extends StatelessWidget {
   const DeckListScreen({super.key});
@@ -69,7 +69,7 @@ class DeckListScreen extends StatelessWidget {
               children: [
                 // The dictionary, under the title rather than as a fourth
                 // header button, which covered the title.
-                const _DictionaryBar(),
+                const DictionarySearchBar(key: ValueKey('deck-dictionary')),
                 const SizedBox(height: 20),
                 if (state.decks.isEmpty)
                   SizedBox(
@@ -697,41 +697,4 @@ class _RulerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RulerPainter oldDelegate) => max != oldDelegate.max;
-}
-
-/// A search field look-alike that opens the dictionary.
-class _DictionaryBar extends StatelessWidget {
-  const _DictionaryBar();
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: context.t.dictTitle,
-    child: PressFade(
-      key: const ValueKey('deck-dictionary'),
-      onTap: () => go<void>(context, const DictionaryScreen()),
-      child: Container(
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 18),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: D.line),
-        ),
-        child: Row(
-          children: [
-            const Icon(CupertinoIcons.search, size: 21, color: D.ink),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                context.t.dictSearchBar,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: D.text(16, color: D.muted),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
 }
