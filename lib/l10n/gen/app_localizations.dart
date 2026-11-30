@@ -8147,6 +8147,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chạm để xem câu khác'**
   String get cardMoreExamples;
+
+  /// No description provided for @homeAssignmentFrom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài mới · {name}'**
+  String homeAssignmentFrom(String name);
+
+  /// No description provided for @homeAssignmentDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn {date} · {n} từ'**
+  String homeAssignmentDue(String date, int n);
+
+  /// No description provided for @homeAssignmentMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'và {n} bài khác'**
+  String homeAssignmentMore(int n);
 }
 
 class _AppLocalizationsDelegate

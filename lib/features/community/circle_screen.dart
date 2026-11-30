@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -27,7 +29,13 @@ class _CircleScreenState extends State<CircleScreen> {
   late Future<CircleDetail> _detail = _load();
   late Circle _circle = widget.circle;
 
-  Future<CircleDetail> _load() => _state.circle(widget.circle.id)..ignore();
+  Future<CircleDetail> _load() => _state.circle(widget.circle.id).then((d) {
+    // Opening the class is seeing what was set in it.
+    if (!widget.circle.owner) {
+      unawaited(_state.sawAssignments(d.assignments));
+    }
+    return d;
+  })..ignore();
 
   void _reload() => setState(() {
     _detail = _load();

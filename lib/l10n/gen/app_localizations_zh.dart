@@ -4354,4 +4354,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardMoreExamples => '点按查看下一句';
+
+  @override
+  String homeAssignmentFrom(String name) {
+    return '新作业 · $name';
+  }
+
+  @override
+  String homeAssignmentDue(String date, int n) {
+    return '截止 $date · $n 个词';
+  }
+
+  @override
+  String homeAssignmentMore(int n) {
+    return '还有 $n 项';
+  }
 }

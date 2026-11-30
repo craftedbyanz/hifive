@@ -295,6 +295,7 @@ class AppState extends ChangeNotifier {
       if (user != null) _startSyncing();
       unawaited(refreshCatalog());
       unawaited(refreshDictionary());
+      unawaited(checkAssignments());
     } catch (_) {
       // Unreadable or mistyped data must not stop the app from opening.
       _pending.clear();
@@ -1016,6 +1017,7 @@ class AppState extends ChangeNotifier {
     if (!_loaded) return;
     unawaited(refreshCatalog());
     unawaited(refreshDictionary());
+    unawaited(checkAssignments());
   }
 
   /// The app is leaving the screen: push what changed while it can.
@@ -1954,6 +1956,79 @@ class AppState extends ChangeNotifier {
   Future<Circle> joinCircle(String code) async {
     final clean = code.toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
     return _circles().join(await _token(), clean);
+  }
+
+  /// Decks teachers set in the learner's classes that they haven't opened
+  /// yet and haven't finished, soonest due first; Home announces them.
+  List<({Circle circle, Assignment assignment})> newAssignments = const [];
+
+  /// Assignments the learner has seen, kept on this device only.
+  Set<String>? _seenAssignments;
+  DateTime? _assignmentsCheckedAt;
+  static const _seenAssignmentsKey = 'seenAssignments';
+  static const assignmentsCheckEvery = Duration(minutes: 30);
+
+  Future<Set<String>> _seen() async {
+    if (_seenAssignments case final seen?) return seen;
+    final raw = await store.meta(_seenAssignmentsKey);
+    return _seenAssignments = {
+      if (raw != null) ...(jsonDecode(raw) as List).cast<String>(),
+    };
+  }
+
+  /// Looks for decks set in the learner's classes since they last looked,
+  /// at most every [assignmentsCheckEvery] unless [force]. There is no push
+  /// yet, so this runs on launch and when the app comes back. Offline, it
+  /// tries again next time.
+  Future<void> checkAssignments({bool force = false}) async {
+    if (circles == null || user == null) return;
+    final at = now();
+    final last = _assignmentsCheckedAt;
+    if (!force && last != null && at.difference(last) < assignmentsCheckEvery) {
+      return;
+    }
+    _assignmentsCheckedAt = at;
+    try {
+      final seen = await _seen();
+      final found = <({Circle circle, Assignment assignment})>[];
+      for (final c in await myCircles()) {
+        if (c.kind != CircleKind.classroom || c.owner) continue;
+        for (final a in (await circle(c.id)).assignments) {
+          // A student's progress holds only their own count.
+          final learned = a.progress.values.fold(0, max);
+          if (seen.contains(a.id) || (a.total > 0 && learned >= a.total)) {
+            continue;
+          }
+          found.add((circle: c, assignment: a));
+        }
+      }
+      found.sort((a, b) => a.assignment.due.compareTo(b.assignment.due));
+      newAssignments = found;
+      notifyListeners();
+    } on Object {
+      // Offline or signed out on the server: asked again next time.
+      _assignmentsCheckedAt = null;
+    }
+  }
+
+  /// The learner opened a class and saw [assignments]: Home stops
+  /// announcing them.
+  Future<void> sawAssignments(Iterable<Assignment> assignments) async {
+    final ids = {for (final a in assignments) a.id};
+    if (ids.isEmpty) return;
+    final seen = await _seen();
+    if (seen.containsAll(ids)) return;
+    seen.addAll(ids);
+    newAssignments = [
+      for (final n in newAssignments)
+        if (!ids.contains(n.assignment.id)) n,
+    ];
+    notifyListeners();
+    try {
+      await store.setMeta(_seenAssignmentsKey, jsonEncode([...seen]));
+    } on Object {
+      // Not kept: announced again after a restart, which is harmless.
+    }
   }
 
   /// The Monday of this week, `yyyy-mm-dd`.

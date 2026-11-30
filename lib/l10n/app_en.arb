@@ -1340,5 +1340,8 @@
   "gameReviewed": "{n} due words reviewed",
   "dictPhrasesHint": "Tap a phrase to see it and learn it as its own card.",
   "dictPhraseAdded": "Added “{phrase}”",
-  "cardMoreExamples": "Tap for another sentence"
+  "cardMoreExamples": "Tap for another sentence",
+  "homeAssignmentFrom": "New assignment · {name}",
+  "homeAssignmentDue": "Due {date} · {n} words",
+  "homeAssignmentMore": "and {n} more"
 }

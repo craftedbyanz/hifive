@@ -1340,5 +1340,8 @@
   "gameReviewed": "복습할 단어 {n}개를 복습했어요",
   "dictPhrasesHint": "구를 눌러 뜻을 보고 별도 카드로 학습하세요.",
   "dictPhraseAdded": "“{phrase}” 추가됨",
-  "cardMoreExamples": "눌러서 다른 문장 보기"
+  "cardMoreExamples": "눌러서 다른 문장 보기",
+  "homeAssignmentFrom": "새 과제 · {name}",
+  "homeAssignmentDue": "{date}까지 · 단어 {n}개",
+  "homeAssignmentMore": "외 {n}개"
 }

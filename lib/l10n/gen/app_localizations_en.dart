@@ -4550,4 +4550,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardMoreExamples => 'Tap for another sentence';
+
+  @override
+  String homeAssignmentFrom(String name) {
+    return 'New assignment · $name';
+  }
+
+  @override
+  String homeAssignmentDue(String date, int n) {
+    return 'Due $date · $n words';
+  }
+
+  @override
+  String homeAssignmentMore(int n) {
+    return 'and $n more';
+  }
 }

@@ -4378,4 +4378,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardMoreExamples => '눌러서 다른 문장 보기';
+
+  @override
+  String homeAssignmentFrom(String name) {
+    return '새 과제 · $name';
+  }
+
+  @override
+  String homeAssignmentDue(String date, int n) {
+    return '$date까지 · 단어 $n개';
+  }
+
+  @override
+  String homeAssignmentMore(int n) {
+    return '외 $n개';
+  }
 }

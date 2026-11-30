@@ -4485,4 +4485,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cardMoreExamples => 'Chạm để xem câu khác';
+
+  @override
+  String homeAssignmentFrom(String name) {
+    return 'Bài mới · $name';
+  }
+
+  @override
+  String homeAssignmentDue(String date, int n) {
+    return 'Hạn $date · $n từ';
+  }
+
+  @override
+  String homeAssignmentMore(int n) {
+    return 'và $n bài khác';
+  }
 }

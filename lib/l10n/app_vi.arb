@@ -2483,5 +2483,32 @@
       }
     }
   },
-  "cardMoreExamples": "Chạm để xem câu khác"
+  "cardMoreExamples": "Chạm để xem câu khác",
+  "homeAssignmentFrom": "Bài mới · {name}",
+  "@homeAssignmentFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAssignmentDue": "Hạn {date} · {n} từ",
+  "@homeAssignmentDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAssignmentMore": "và {n} bài khác",
+  "@homeAssignmentMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -7,6 +7,7 @@ import '../../state/state.dart';
 import '../../widgets/common.dart';
 import '../flashcards/flashcards.dart';
 import '../garden/garden.dart';
+import 'home_assignment_card.dart';
 import 'home_design.dart';
 import 'home_lower.dart';
 import 'home_painters.dart';
@@ -77,6 +78,7 @@ class HomeIntro extends StatelessWidget {
           const SizedBox(height: 39),
           const HomeTodayCard(),
           const SizedBox(height: 12),
+          const HomeAssignmentCard(),
           HomeGardenBanner(
             onTap: () => go<void>(context, const GardenScreen()),
           ),

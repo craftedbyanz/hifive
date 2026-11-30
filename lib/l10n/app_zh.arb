@@ -1340,5 +1340,8 @@
   "gameReviewed": "已复习 {n} 个到期单词",
   "dictPhrasesHint": "点按短语查看释义，并作为单独的卡片学习。",
   "dictPhraseAdded": "已添加“{phrase}”",
-  "cardMoreExamples": "点按查看下一句"
+  "cardMoreExamples": "点按查看下一句",
+  "homeAssignmentFrom": "新作业 · {name}",
+  "homeAssignmentDue": "截止 {date} · {n} 个词",
+  "homeAssignmentMore": "还有 {n} 项"
 }
