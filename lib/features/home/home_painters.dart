@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
@@ -92,6 +93,11 @@ class HomeMenuGlyph extends StatelessWidget {
     HomeMenuItem.game => const MenuArt(kind: MenuArtKind.blocks),
     HomeMenuItem.listen => const MenuArt(kind: MenuArtKind.headphones),
     HomeMenuItem.focus => const MenuArt(kind: MenuArtKind.sprout),
+    HomeMenuItem.journal => const Icon(
+      CupertinoIcons.pencil_outline,
+      size: 22,
+      color: Colors.white,
+    ),
   };
 }
 

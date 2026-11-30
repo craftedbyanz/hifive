@@ -4334,4 +4334,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String deckGenerated(int count) {
     return '$count cards made';
   }
+
+  @override
+  String get menuJournal => 'Journal';
+
+  @override
+  String get journalTitle => 'Journal';
+
+  @override
+  String get journalToday => 'Today';
+
+  @override
+  String get journalWriteToday => 'Write today\'s entry';
+
+  @override
+  String get journalContinue => 'Keep writing';
+
+  @override
+  String get journalIdeaCaps => 'TODAY\'S IDEA';
+
+  @override
+  String get journalHint => 'Write about your day in English…';
+
+  @override
+  String journalWords(int n) {
+    return '$n words';
+  }
+
+  @override
+  String journalStreak(int n) {
+    return '$n-day streak';
+  }
+
+  @override
+  String get journalReview => 'Check my writing';
+
+  @override
+  String get journalReviewAgain => 'Check again';
+
+  @override
+  String get journalReviewing => 'Checking…';
+
+  @override
+  String get journalTooShort => 'Write at least 20 characters to get feedback.';
+
+  @override
+  String get journalDailyLimit =>
+      'You\'ve used today\'s checks. Come back tomorrow.';
+
+  @override
+  String get journalReviewFailed =>
+      'Couldn\'t check it. Check your connection and try again.';
+
+  @override
+  String get journalSignIn => 'Sign in to get feedback.';
+
+  @override
+  String get journalScoreCaps => 'SCORE';
+
+  @override
+  String get journalGrammar => 'Grammar';
+
+  @override
+  String get journalSpelling => 'Spelling';
+
+  @override
+  String get journalNaturalness => 'Naturalness';
+
+  @override
+  String get journalIssuesCaps => 'TO FIX';
+
+  @override
+  String get journalNoIssues => 'No mistakes found. Great job!';
+
+  @override
+  String get journalRewriteCaps => 'A MORE NATURAL VERSION';
+
+  @override
+  String get journalEdited => 'You edited this entry after it was checked.';
+
+  @override
+  String get journalCopied => 'Copied';
+
+  @override
+  String get journalPastCaps => 'EARLIER DAYS';
+
+  @override
+  String get journalEmpty =>
+      'No entries yet. Write a few sentences about today!';
+
+  @override
+  String get journalReminder => 'Remind me to write';
+
+  @override
+  String journalReminderAt(String time) {
+    return 'Every evening at $time';
+  }
+
+  @override
+  String get journalNoteTitle => 'Time for today\'s journal ✍️';
+
+  @override
+  String get journalNoteBody =>
+      'Write a few sentences in English about your day; AI will check them.';
+
+  @override
+  String get journalFix => 'Fix';
 }

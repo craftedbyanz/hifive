@@ -7763,6 +7763,198 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã tạo {count} thẻ'**
   String deckGenerated(int count);
+
+  /// No description provided for @menuJournal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhật ký'**
+  String get menuJournal;
+
+  /// No description provided for @journalTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhật ký'**
+  String get journalTitle;
+
+  /// No description provided for @journalToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay'**
+  String get journalToday;
+
+  /// No description provided for @journalWriteToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết nhật ký hôm nay'**
+  String get journalWriteToday;
+
+  /// No description provided for @journalContinue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết tiếp'**
+  String get journalContinue;
+
+  /// No description provided for @journalIdeaCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'GỢI Ý HÔM NAY'**
+  String get journalIdeaCaps;
+
+  /// No description provided for @journalHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết bằng tiếng Anh về ngày của bạn…'**
+  String get journalHint;
+
+  /// No description provided for @journalWords.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} từ'**
+  String journalWords(int n);
+
+  /// No description provided for @journalStreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ngày liên tiếp'**
+  String journalStreak(int n);
+
+  /// No description provided for @journalReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấm bài'**
+  String get journalReview;
+
+  /// No description provided for @journalReviewAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấm lại'**
+  String get journalReviewAgain;
+
+  /// No description provided for @journalReviewing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chấm…'**
+  String get journalReviewing;
+
+  /// No description provided for @journalTooShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết ít nhất 20 ký tự để được chấm.'**
+  String get journalTooShort;
+
+  /// No description provided for @journalDailyLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn đã dùng hết lượt chấm. Mai quay lại nhé.'**
+  String get journalDailyLimit;
+
+  /// No description provided for @journalReviewFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa chấm được. Kiểm tra kết nối rồi thử lại.'**
+  String get journalReviewFailed;
+
+  /// No description provided for @journalSignIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập để được chấm bài.'**
+  String get journalSignIn;
+
+  /// No description provided for @journalScoreCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'ĐIỂM'**
+  String get journalScoreCaps;
+
+  /// No description provided for @journalGrammar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngữ pháp'**
+  String get journalGrammar;
+
+  /// No description provided for @journalSpelling.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính tả'**
+  String get journalSpelling;
+
+  /// No description provided for @journalNaturalness.
+  ///
+  /// In vi, this message translates to:
+  /// **'Độ tự nhiên'**
+  String get journalNaturalness;
+
+  /// No description provided for @journalIssuesCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'CẦN SỬA'**
+  String get journalIssuesCaps;
+
+  /// No description provided for @journalNoIssues.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy lỗi nào. Tuyệt vời!'**
+  String get journalNoIssues;
+
+  /// No description provided for @journalRewriteCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'BẢN VIẾT TỰ NHIÊN HƠN'**
+  String get journalRewriteCaps;
+
+  /// No description provided for @journalEdited.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã sửa bài sau lần chấm này.'**
+  String get journalEdited;
+
+  /// No description provided for @journalCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép'**
+  String get journalCopied;
+
+  /// No description provided for @journalPastCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'NHỮNG NGÀY TRƯỚC'**
+  String get journalPastCaps;
+
+  /// No description provided for @journalEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bài nào. Viết vài câu về hôm nay nhé!'**
+  String get journalEmpty;
+
+  /// No description provided for @journalReminder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc tôi viết nhật ký'**
+  String get journalReminder;
+
+  /// No description provided for @journalReminderAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi tối lúc {time}'**
+  String journalReminderAt(String time);
+
+  /// No description provided for @journalNoteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết nhật ký hôm nay ✍️'**
+  String get journalNoteTitle;
+
+  /// No description provided for @journalNoteBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết vài câu tiếng Anh về ngày của bạn, AI sẽ chấm giúp.'**
+  String get journalNoteBody;
+
+  /// No description provided for @journalFix.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa'**
+  String get journalFix;
 }
 
 class _AppLocalizationsDelegate

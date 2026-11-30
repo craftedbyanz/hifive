@@ -32,6 +32,10 @@ import UserNotifications
   /// The card id of a tapped word note, until Flutter takes it
   /// (`takeWordTap`), for the same reason.
   private var tappedWord: String?
+
+  /// Set when the learner taps a journal reminder, until Flutter takes it
+  /// (`takeJournalTap`).
+  private var journalTapped = false
   private var screenChannel: FlutterMethodChannel?
 
   override func userNotificationCenter(
@@ -47,6 +51,10 @@ import UserNotifications
        let word = response.notification.request.content.userInfo["word"] as? String {
       tappedWord = word
       screenChannel?.invokeMethod("wordTapped", arguments: word)
+    }
+    if response.notification.request.identifier.hasPrefix("journal-note") {
+      journalTapped = true
+      screenChannel?.invokeMethod("journalTapped", arguments: nil)
     }
     completionHandler()
   }
@@ -88,6 +96,34 @@ import UserNotifications
       case "takeWordTap":
         result(self?.tappedWord)
         self?.tappedWord = nil
+      case "takeJournalTap":
+        result(self?.journalTapped ?? false)
+        self?.journalTapped = false
+      case "scheduleJournalNotes":
+        // The evening reminders to write the journal; replaces any scheduled
+        // before, so days already written get none.
+        let list = call.arguments as? [[String: Any]] ?? []
+        alerts.getPendingNotificationRequests { pending in
+          let old = pending.map(\.identifier).filter { $0.hasPrefix("journal-note") }
+          alerts.removePendingNotificationRequests(withIdentifiers: old)
+          for (i, item) in list.enumerated() {
+            let content = UNMutableNotificationContent()
+            content.title = item["title"] as? String ?? ""
+            content.body = item["body"] as? String ?? ""
+            content.sound = .default
+            let at = Date(timeIntervalSince1970: (item["at"] as? Double ?? 0) / 1000)
+            let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: at)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+            alerts.add(UNNotificationRequest(identifier: "journal-note-\(i)", content: content, trigger: trigger))
+          }
+          DispatchQueue.main.async { result(nil) }
+        }
+      case "cancelJournalNotes":
+        alerts.getPendingNotificationRequests { pending in
+          let old = pending.map(\.identifier).filter { $0.hasPrefix("journal-note") }
+          alerts.removePendingNotificationRequests(withIdentifiers: old)
+          DispatchQueue.main.async { result(nil) }
+        }
       case "scheduleWordNotes":
         // A word and its meaning on the lock screen through the day. Silent,
         // grouped in one stack, and replacing any scheduled before.

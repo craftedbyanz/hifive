@@ -4148,4 +4148,106 @@ class AppLocalizationsZh extends AppLocalizations {
   String deckGenerated(int count) {
     return '已生成 $count 张卡片';
   }
+
+  @override
+  String get menuJournal => '日记';
+
+  @override
+  String get journalTitle => '日记';
+
+  @override
+  String get journalToday => '今天';
+
+  @override
+  String get journalWriteToday => '写今天的日记';
+
+  @override
+  String get journalContinue => '继续写';
+
+  @override
+  String get journalIdeaCaps => '今日提示';
+
+  @override
+  String get journalHint => '用英语写写你的一天…';
+
+  @override
+  String journalWords(int n) {
+    return '$n 个词';
+  }
+
+  @override
+  String journalStreak(int n) {
+    return '连续 $n 天';
+  }
+
+  @override
+  String get journalReview => '批改';
+
+  @override
+  String get journalReviewAgain => '重新批改';
+
+  @override
+  String get journalReviewing => '批改中…';
+
+  @override
+  String get journalTooShort => '至少写 20 个字符才能批改。';
+
+  @override
+  String get journalDailyLimit => '今天的批改次数已用完，明天再来吧。';
+
+  @override
+  String get journalReviewFailed => '暂时无法批改。请检查网络后重试。';
+
+  @override
+  String get journalSignIn => '登录后即可批改。';
+
+  @override
+  String get journalScoreCaps => '得分';
+
+  @override
+  String get journalGrammar => '语法';
+
+  @override
+  String get journalSpelling => '拼写';
+
+  @override
+  String get journalNaturalness => '自然度';
+
+  @override
+  String get journalIssuesCaps => '需要修改';
+
+  @override
+  String get journalNoIssues => '没有发现错误，太棒了！';
+
+  @override
+  String get journalRewriteCaps => '更自然的写法';
+
+  @override
+  String get journalEdited => '批改后你修改过这篇日记。';
+
+  @override
+  String get journalCopied => '已复制';
+
+  @override
+  String get journalPastCaps => '往日';
+
+  @override
+  String get journalEmpty => '还没有日记。写几句今天的事吧！';
+
+  @override
+  String get journalReminder => '提醒我写日记';
+
+  @override
+  String journalReminderAt(String time) {
+    return '每晚 $time';
+  }
+
+  @override
+  String get journalNoteTitle => '写今天的日记吧 ✍️';
+
+  @override
+  String get journalNoteBody => '用英语写几句今天的事，AI 帮你批改。';
+
+  @override
+  String get journalFix => '修改';
 }

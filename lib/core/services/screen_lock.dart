@@ -25,6 +25,10 @@ abstract final class ScreenLock {
 
   /// Counts taps on a word note while the app runs; see [takeWordTap].
   static final wordTaps = ValueNotifier<int>(0);
+
+  /// Counts taps on a journal reminder while the app runs; see
+  /// [takeJournalTap].
+  static final journalTaps = ValueNotifier<int>(0);
   static var _listening = false;
 
   static void listen() {
@@ -34,6 +38,7 @@ abstract final class ScreenLock {
       if (call.method == 'locked') locked.value = call.arguments == true;
       if (call.method == 'reviewTapped') reviewTaps.value++;
       if (call.method == 'wordTapped') wordTaps.value++;
+      if (call.method == 'journalTapped') journalTaps.value++;
     });
   }
 
@@ -48,6 +53,33 @@ abstract final class ScreenLock {
       return false;
     }
   }
+
+  /// Whether a journal reminder was tapped since the last call, including
+  /// the tap that launched the app; answering clears it.
+  static Future<bool> takeJournalTap() async {
+    try {
+      return await _channel.invokeMethod<bool>('takeJournalTap') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  /// The evening reminders to write the journal, replacing any scheduled
+  /// before.
+  static Future<void> scheduleJournalNotes(
+    List<({DateTime at, String title, String body})> notes,
+  ) => _call('scheduleJournalNotes', [
+    for (final n in notes)
+      {
+        'at': n.at.millisecondsSinceEpoch.toDouble(),
+        'title': n.title,
+        'body': n.body,
+      },
+  ]);
+
+  static Future<void> cancelJournalNotes() => _call('cancelJournalNotes');
 
   /// The id of the card whose word note was tapped since the last call,
   /// including the tap that launched the app; answering clears it.

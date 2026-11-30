@@ -31,6 +31,8 @@ export interface GenerateRequest {
 export type WordModel = (
   messages: { role: "system" | "user"; content: string }[],
   maxTokens: number,
+  /** The Workers AI model; the deck words' by default. */
+  name?: string,
 ) => Promise<string>;
 
 /** Checks a request body; a string names what is wrong. */

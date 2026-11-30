@@ -83,6 +83,7 @@ class _ReminderSyncState extends State<ReminderSync>
     final state = _state;
     if (state == null || !mounted) return;
     _syncWordNotes(state);
+    _syncJournal(state);
     if (!state.reminderOn) {
       ScreenLock.cancelReminder();
       return;
@@ -121,6 +122,22 @@ class _ReminderSyncState extends State<ReminderSync>
           body: wordNoteText(n.word).body,
           word: n.word.id,
         ),
+    ]);
+  }
+
+  /// The evening reminders to write the journal, or none when they are off;
+  /// a day already written gets none.
+  void _syncJournal(AppState state) {
+    final at = state.journalReminders;
+    if (at.isEmpty) {
+      ScreenLock.cancelJournalNotes();
+      return;
+    }
+    _askOnce();
+    final t = context.t;
+    ScreenLock.scheduleJournalNotes([
+      for (final a in at)
+        (at: a, title: t.journalNoteTitle, body: t.journalNoteBody),
     ]);
   }
 

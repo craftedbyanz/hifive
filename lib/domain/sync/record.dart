@@ -12,6 +12,7 @@ abstract final class RecordKind {
       focus = 'focus',
       listen = 'listen',
       share = 'share',
+      journal = 'journal',
       legacyStats = 'legacyStats',
       device = 'device';
 

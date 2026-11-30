@@ -9,6 +9,7 @@ import '../../core/services/screen_lock.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
 import '../flashcards/flashcards.dart';
+import '../journal/journal.dart';
 import '../profile/profile.dart';
 import 'home_footer.dart';
 import 'home_intro.dart';
@@ -65,8 +66,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     ScreenLock.listen();
     ScreenLock.reviewTaps.addListener(_openTappedReview);
     ScreenLock.wordTaps.addListener(_openTappedWord);
+    ScreenLock.journalTaps.addListener(_openTappedJournal);
     _openTappedReview();
     _openTappedWord();
+    _openTappedJournal();
     _refreshMenuBackdrop();
     _homeScroll.addListener(() {
       final next = _homeScroll.offset > 40;
@@ -89,6 +92,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     if (id == null || !mounted) return;
     final word = AppScope.read(context).wordById(id);
     if (word != null) await go<void>(context, WordScreen(word: word));
+  }
+
+  /// A tapped journal reminder opens today's entry, also when the tap
+  /// launched the app.
+  Future<void> _openTappedJournal() async {
+    if (!await ScreenLock.takeJournalTap() || !mounted) return;
+    final today = AppState.dayKey(AppScope.read(context).now());
+    await go<void>(context, JournalEntryScreen(day: today));
   }
 
   int selected = 0;
@@ -131,6 +142,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   void dispose() {
     ScreenLock.reviewTaps.removeListener(_openTappedReview);
     ScreenLock.wordTaps.removeListener(_openTappedWord);
+    ScreenLock.journalTaps.removeListener(_openTappedJournal);
     _menuBackdrop?.dispose();
     _ambient.dispose();
     _menuMotion.dispose();

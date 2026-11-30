@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hifive/app/app.dart';
+import 'package:hifive/features/journal/journal.dart';
+
+import '../../helpers.dart';
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  testWidgets('the Home menu opens the journal', (tester) async {
+    final s = fresh(auth: signedIn());
+    tester.view.physicalSize = const Size(393, 852);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(HifiveApp(state: s, animateAmbient: false));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nhật ký'));
+    await tester.pumpAndSettle();
+    expect(find.byType(JournalScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('writing today, checking it and reading the feedback', (
+    tester,
+  ) async {
+    final state = fresh();
+    await mount(tester, state, const JournalScreen());
+    expect(
+      find.text('Chưa có bài nào. Viết vài câu về hôm nay nhé!'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('journal-today')));
+    await tester.pumpAndSettle();
+    expect(find.byType(JournalEntryScreen), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const ValueKey('journal-text')),
+      'today i went to the  park with my dog.',
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('9 từ'), findsOneWidget);
+    expect(state.journalFor()!.text, 'today i went to the  park with my dog.');
+
+    await tester.tap(find.byKey(const ValueKey('journal-review')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('journal-result')), findsOneWidget);
+    expect(find.text('Chấm lại'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('journal-issue-0')),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('journal-entry')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Đại từ "I" luôn viết hoa.'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('journal-rewrite')),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('journal-entry')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('today I went to the park with my dog.'), findsOneWidget);
+
+    // Edited after the check: the feedback says it is of the old text.
+    await tester.enterText(
+      find.byKey(const ValueKey('journal-text')),
+      'Today I went to the park with my dog.',
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const ValueKey('journal-edited')), findsOneWidget);
+
+    // Back on the list, today's card shows the score.
+    await tester.tap(find.byTooltip('Quay lại'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 ngày liên tiếp'), findsOneWidget);
+    expect(find.text('${state.journalFor()!.review!.overall}'), findsOneWidget);
+  });
+
+  testWidgets('too short to check says so, and nothing is asked', (
+    tester,
+  ) async {
+    final state = fresh();
+    await mount(tester, state, const JournalEntryScreen(day: '2026-11-01'));
+    await tester.enterText(find.byKey(const ValueKey('journal-text')), 'Hi.');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('journal-review')));
+    await tester.pump();
+    expect(find.text('Viết ít nhất 20 ký tự để được chấm.'), findsOneWidget);
+    expect(state.journalFor()?.review, isNull);
+    await tester.pumpAndSettle(const Duration(seconds: 3));
+  });
+}

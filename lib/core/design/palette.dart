@@ -182,6 +182,7 @@ abstract final class Palette {
   static const menuGame = Color(0xff31be94);
   static const menuFocus = Color(0xff5b6cf0);
   static const menuListen = Color(0xffe8598b);
+  static const menuJournal = Color(0xff4a8fe7);
 
   // Listening screens: the menu's pink, a soft tint of it and a deep ink.
   static const listenSoft = Color(0xfffdeef3);

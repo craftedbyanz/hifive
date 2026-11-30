@@ -30,6 +30,7 @@ AppState fresh({
   GradingRepository? grading,
   ConversationRepository? conversation,
   DeckGenerator? deckGenerator,
+  JournalReviewer? journalReviewer,
   InsightRepository? insights,
   ShareRepository? shares,
   CircleRepository? circles,
@@ -53,6 +54,8 @@ AppState fresh({
             conversation ??
             const MockConversationRepository(latency: Duration.zero),
         deckGenerator: deckGenerator,
+        journalReviewer:
+            journalReviewer ?? MockJournalReviewer(latency: Duration.zero),
         insights: insights,
         shares: shares,
         circles: circles,

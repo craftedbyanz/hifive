@@ -1,5 +1,6 @@
 import '../domain/activity/activity.dart';
 import '../domain/garden/garden.dart';
+import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
 import '../domain/models/models.dart';
 import '../domain/sync/sync.dart';
@@ -28,6 +29,7 @@ const stringSettings = {
   'focusTag',
   'newPerDay',
   'reminderTime',
+  'journalTime',
 };
 const boolSettings = {
   'chatFree',
@@ -37,6 +39,7 @@ const boolSettings = {
   'onboarded',
   'reminderOn',
   'wordNotesOn',
+  'journalReminderOn',
 };
 
 /// Learning goals offered during onboarding, stored by id in the `goals`
@@ -72,6 +75,9 @@ class RestoredState {
   /// Listening, one record per video and day.
   final List<ListenDay> listenDays;
 
+  /// Journal entries by record id (`<language>@<yyyy-mm-dd>`).
+  final Map<String, JournalEntry> journal;
+
   /// Codes of the learner's decks shared by link, by deck id.
   final Map<String, String> sharedDecks;
 
@@ -106,6 +112,7 @@ class RestoredState {
     required this.firstUse,
     this.focusSessions = const [],
     this.listenDays = const [],
+    this.journal = const {},
     this.sharedDecks = const {},
     this.publicDecks = const {},
     this.studyCredits = const [],
@@ -206,6 +213,7 @@ RestoredState restore(
   final sessions = <(Hlc, StudySession)>[];
   final focus = <FocusSession>[];
   final listen = <ListenDay>[];
+  final journal = <String, JournalEntry>{};
   final games = <GameResult>[];
   final shared = <String, String>{};
   final listed = <String>{};
@@ -294,6 +302,8 @@ RestoredState restore(
         focus.add(FocusSession.fromJson(r.id, d));
       case RecordKind.listen:
         listen.add(ListenDay.fromJson(r.id, d));
+      case RecordKind.journal:
+        journal[r.id] = JournalEntry.fromJson(d);
       case RecordKind.share:
         shared[r.id] = d['code'] as String;
         if (d['public'] == true) listed.add(r.id);
@@ -372,6 +382,7 @@ RestoredState restore(
     firstUse: firstUse,
     focusSessions: focus,
     listenDays: listen,
+    journal: journal,
     sharedDecks: shared,
     publicDecks: listed,
     studyCredits: credits,

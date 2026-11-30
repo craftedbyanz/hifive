@@ -2365,5 +2365,58 @@
         "type": "int"
       }
     }
-  }
+  },
+  "menuJournal": "Nhật ký",
+  "journalTitle": "Nhật ký",
+  "journalToday": "Hôm nay",
+  "journalWriteToday": "Viết nhật ký hôm nay",
+  "journalContinue": "Viết tiếp",
+  "journalIdeaCaps": "GỢI Ý HÔM NAY",
+  "journalHint": "Viết bằng tiếng Anh về ngày của bạn…",
+  "journalWords": "{n} từ",
+  "@journalWords": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalStreak": "{n} ngày liên tiếp",
+  "@journalStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalReview": "Chấm bài",
+  "journalReviewAgain": "Chấm lại",
+  "journalReviewing": "Đang chấm…",
+  "journalTooShort": "Viết ít nhất 20 ký tự để được chấm.",
+  "journalDailyLimit": "Hôm nay bạn đã dùng hết lượt chấm. Mai quay lại nhé.",
+  "journalReviewFailed": "Chưa chấm được. Kiểm tra kết nối rồi thử lại.",
+  "journalSignIn": "Đăng nhập để được chấm bài.",
+  "journalScoreCaps": "ĐIỂM",
+  "journalGrammar": "Ngữ pháp",
+  "journalSpelling": "Chính tả",
+  "journalNaturalness": "Độ tự nhiên",
+  "journalIssuesCaps": "CẦN SỬA",
+  "journalNoIssues": "Không thấy lỗi nào. Tuyệt vời!",
+  "journalRewriteCaps": "BẢN VIẾT TỰ NHIÊN HƠN",
+  "journalEdited": "Bạn đã sửa bài sau lần chấm này.",
+  "journalCopied": "Đã sao chép",
+  "journalPastCaps": "NHỮNG NGÀY TRƯỚC",
+  "journalEmpty": "Chưa có bài nào. Viết vài câu về hôm nay nhé!",
+  "journalReminder": "Nhắc tôi viết nhật ký",
+  "journalReminderAt": "Mỗi tối lúc {time}",
+  "@journalReminderAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journalNoteTitle": "Viết nhật ký hôm nay ✍️",
+  "journalNoteBody": "Viết vài câu tiếng Anh về ngày của bạn, AI sẽ chấm giúp.",
+  "journalFix": "Sửa"
 }

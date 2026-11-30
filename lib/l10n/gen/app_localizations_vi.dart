@@ -4269,4 +4269,109 @@ class AppLocalizationsVi extends AppLocalizations {
   String deckGenerated(int count) {
     return 'Đã tạo $count thẻ';
   }
+
+  @override
+  String get menuJournal => 'Nhật ký';
+
+  @override
+  String get journalTitle => 'Nhật ký';
+
+  @override
+  String get journalToday => 'Hôm nay';
+
+  @override
+  String get journalWriteToday => 'Viết nhật ký hôm nay';
+
+  @override
+  String get journalContinue => 'Viết tiếp';
+
+  @override
+  String get journalIdeaCaps => 'GỢI Ý HÔM NAY';
+
+  @override
+  String get journalHint => 'Viết bằng tiếng Anh về ngày của bạn…';
+
+  @override
+  String journalWords(int n) {
+    return '$n từ';
+  }
+
+  @override
+  String journalStreak(int n) {
+    return '$n ngày liên tiếp';
+  }
+
+  @override
+  String get journalReview => 'Chấm bài';
+
+  @override
+  String get journalReviewAgain => 'Chấm lại';
+
+  @override
+  String get journalReviewing => 'Đang chấm…';
+
+  @override
+  String get journalTooShort => 'Viết ít nhất 20 ký tự để được chấm.';
+
+  @override
+  String get journalDailyLimit =>
+      'Hôm nay bạn đã dùng hết lượt chấm. Mai quay lại nhé.';
+
+  @override
+  String get journalReviewFailed =>
+      'Chưa chấm được. Kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get journalSignIn => 'Đăng nhập để được chấm bài.';
+
+  @override
+  String get journalScoreCaps => 'ĐIỂM';
+
+  @override
+  String get journalGrammar => 'Ngữ pháp';
+
+  @override
+  String get journalSpelling => 'Chính tả';
+
+  @override
+  String get journalNaturalness => 'Độ tự nhiên';
+
+  @override
+  String get journalIssuesCaps => 'CẦN SỬA';
+
+  @override
+  String get journalNoIssues => 'Không thấy lỗi nào. Tuyệt vời!';
+
+  @override
+  String get journalRewriteCaps => 'BẢN VIẾT TỰ NHIÊN HƠN';
+
+  @override
+  String get journalEdited => 'Bạn đã sửa bài sau lần chấm này.';
+
+  @override
+  String get journalCopied => 'Đã sao chép';
+
+  @override
+  String get journalPastCaps => 'NHỮNG NGÀY TRƯỚC';
+
+  @override
+  String get journalEmpty => 'Chưa có bài nào. Viết vài câu về hôm nay nhé!';
+
+  @override
+  String get journalReminder => 'Nhắc tôi viết nhật ký';
+
+  @override
+  String journalReminderAt(String time) {
+    return 'Mỗi tối lúc $time';
+  }
+
+  @override
+  String get journalNoteTitle => 'Viết nhật ký hôm nay ✍️';
+
+  @override
+  String get journalNoteBody =>
+      'Viết vài câu tiếng Anh về ngày của bạn, AI sẽ chấm giúp.';
+
+  @override
+  String get journalFix => 'Sửa';
 }

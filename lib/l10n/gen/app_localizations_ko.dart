@@ -4172,4 +4172,106 @@ class AppLocalizationsKo extends AppLocalizations {
   String deckGenerated(int count) {
     return '카드 $count장을 만들었어요';
   }
+
+  @override
+  String get menuJournal => '일기';
+
+  @override
+  String get journalTitle => '일기';
+
+  @override
+  String get journalToday => '오늘';
+
+  @override
+  String get journalWriteToday => '오늘 일기 쓰기';
+
+  @override
+  String get journalContinue => '이어 쓰기';
+
+  @override
+  String get journalIdeaCaps => '오늘의 아이디어';
+
+  @override
+  String get journalHint => '오늘 하루를 영어로 써 보세요…';
+
+  @override
+  String journalWords(int n) {
+    return '$n단어';
+  }
+
+  @override
+  String journalStreak(int n) {
+    return '$n일 연속';
+  }
+
+  @override
+  String get journalReview => '첨삭 받기';
+
+  @override
+  String get journalReviewAgain => '다시 첨삭';
+
+  @override
+  String get journalReviewing => '첨삭 중…';
+
+  @override
+  String get journalTooShort => '첨삭을 받으려면 20자 이상 써 주세요.';
+
+  @override
+  String get journalDailyLimit => '오늘 첨삭 횟수를 다 썼어요. 내일 다시 와 주세요.';
+
+  @override
+  String get journalReviewFailed => '첨삭하지 못했어요. 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get journalSignIn => '첨삭을 받으려면 로그인하세요.';
+
+  @override
+  String get journalScoreCaps => '점수';
+
+  @override
+  String get journalGrammar => '문법';
+
+  @override
+  String get journalSpelling => '철자';
+
+  @override
+  String get journalNaturalness => '자연스러움';
+
+  @override
+  String get journalIssuesCaps => '고칠 점';
+
+  @override
+  String get journalNoIssues => '틀린 곳이 없어요. 훌륭해요!';
+
+  @override
+  String get journalRewriteCaps => '더 자연스러운 표현';
+
+  @override
+  String get journalEdited => '첨삭 후에 글을 고쳤어요.';
+
+  @override
+  String get journalCopied => '복사했어요';
+
+  @override
+  String get journalPastCaps => '지난 날';
+
+  @override
+  String get journalEmpty => '아직 일기가 없어요. 오늘에 대해 몇 문장 써 보세요!';
+
+  @override
+  String get journalReminder => '일기 쓰기 알림';
+
+  @override
+  String journalReminderAt(String time) {
+    return '매일 저녁 $time';
+  }
+
+  @override
+  String get journalNoteTitle => '오늘의 일기를 써요 ✍️';
+
+  @override
+  String get journalNoteBody => '오늘 하루를 영어로 몇 문장 써 보세요. AI가 첨삭해 줘요.';
+
+  @override
+  String get journalFix => '수정';
 }

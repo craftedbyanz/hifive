@@ -10,6 +10,7 @@ import '../domain/activity/activity.dart';
 import '../domain/community/community.dart';
 import '../domain/dictionary/dictionary.dart';
 import '../domain/garden/garden.dart';
+import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
 import '../domain/models/models.dart';
 import '../domain/repositories/repositories.dart';
@@ -79,6 +80,7 @@ class AppState extends ChangeNotifier {
   final GradingRepository grading;
   final ConversationRepository conversation;
   final DeckGenerator deckGenerator;
+  final JournalReviewer journalReviewer;
   final InsightRepository insights;
   final FeedbackService feedback;
   final SystemActions system;
@@ -107,6 +109,7 @@ class AppState extends ChangeNotifier {
     required this.grading,
     required this.conversation,
     required this.deckGenerator,
+    required this.journalReviewer,
     required this.insights,
     required List<Deck> decks,
     List<StudySession> examples = const [],
@@ -764,9 +767,12 @@ class AppState extends ChangeNotifier {
     reminderOn = s['reminderOn'] as bool? ?? reminderOn;
     wordNotesOn = s['wordNotesOn'] as bool? ?? wordNotesOn;
     reminderTime = s['reminderTime'] as String? ?? reminderTime;
+    journalReminderOn = s['journalReminderOn'] as bool? ?? journalReminderOn;
+    journalTime = s['journalTime'] as String? ?? journalTime;
     customTags = s['focusTags'] as List<FocusTag>? ?? customTags;
     focusSessions = [...r.focusSessions];
     listenLog = ListenLog(r.listenDays);
+    journal = {...r.journal};
     sharedDecks = {...r.sharedDecks};
     publicDecks = {...r.publicDecks};
     communityRules = s['communityRules'] as bool? ?? communityRules;
@@ -1069,6 +1075,9 @@ class AppState extends ChangeNotifier {
     reminderOn = false;
     reminderTime = '20:00';
     wordNotesOn = false;
+    journalReminderOn = false;
+    journalTime = '21:00';
+    journal = {};
     customTags = const [];
     showHints = false;
     chatFree = true;
@@ -1198,6 +1207,131 @@ class AppState extends ChangeNotifier {
       _setting('reminderTime', time);
     }
     commit();
+  }
+
+  /// Journal entries by record id (`<language>@<yyyy-mm-dd>`), every
+  /// language (docs/journal-plan.md).
+  Map<String, JournalEntry> journal = {};
+
+  /// The evening reminder to write, and its time as "HH:mm".
+  bool journalReminderOn = false;
+  String journalTime = '21:00';
+
+  /// How many days of journal reminders are scheduled ahead. With the
+  /// review reminders (30) and word notes (20) this stays under the 64
+  /// notifications iOS keeps pending for an app.
+  static const journalReminderDays = 7;
+
+  void setJournalReminder({bool? on, String? time}) {
+    if (on != null) {
+      journalReminderOn = on;
+      _setting('journalReminderOn', on);
+    }
+    if (time != null) {
+      journalTime = time;
+      _setting('journalTime', time);
+    }
+    commit();
+  }
+
+  /// The studied language's entries, newest day first.
+  List<JournalEntry> get journalEntries =>
+      journal.values.where((e) => e.language == language.code).toList()
+        ..sort((a, b) => b.day.compareTo(a.day));
+
+  /// The entry for [day] (`yyyy-mm-dd`, today by default) in the studied
+  /// language, or null before anything is written.
+  JournalEntry? journalFor([String? day]) =>
+      journal[JournalEntry.recordId(language.code, day ?? dayKey(now()))];
+
+  /// Days in a row up to today (or yesterday, before today's is written)
+  /// with an entry in the studied language.
+  int get journalStreak {
+    final days = {
+      for (final e in journal.values)
+        if (e.language == language.code && e.text.trim().isNotEmpty) e.day,
+    };
+    var at = now();
+    if (!days.contains(dayKey(at))) at = at.subtract(const Duration(days: 1));
+    var n = 0;
+    while (days.contains(dayKey(at))) {
+      n++;
+      at = DateTime(at.year, at.month, at.day - 1, 12);
+    }
+    return n;
+  }
+
+  /// Keeps [text] as the entry for [day] (today by default); its review
+  /// stays, marked out of date once the text differs (`JournalEntry.edited`).
+  /// An empty text on a day never reviewed removes the entry.
+  void saveJournal(String text, {String? day}) {
+    final d = day ?? dayKey(now());
+    final id = JournalEntry.recordId(language.code, d);
+    final before = journal[id];
+    if (before?.text == text) return;
+    if (text.trim().isEmpty && before?.review == null) {
+      if (before == null) return;
+      journal.remove(id);
+      _put(RecordKind.journal, id, null);
+      commit();
+      return;
+    }
+    final entry =
+        before?.copyWith(text: text, updatedAt: now()) ??
+        JournalEntry(
+          language: language.code,
+          day: d,
+          text: text,
+          updatedAt: now(),
+        );
+    journal[id] = entry;
+    _put(RecordKind.journal, id, entry.toJson());
+    commit();
+  }
+
+  /// Asks AI to review the entry for [day] (today by default) as it is now
+  /// written, and keeps the review with it. Throws [JournalReviewException].
+  Future<JournalReview> reviewJournal({String? day}) async {
+    final entry = journalFor(day);
+    if (entry == null || entry.text.trim().isEmpty) {
+      throw const JournalReviewException(JournalReviewError.length);
+    }
+    final text = entry.text;
+    final review = await journalReviewer.review(
+      idToken: await auth.idToken(),
+      language: language,
+      level: level,
+      text: text,
+    );
+    // The learner may have typed on while waiting: the review is of [text].
+    final current = journal[entry.id] ?? entry;
+    final kept = current.copyWith(review: review, reviewedText: text);
+    journal[entry.id] = kept;
+    _put(RecordKind.journal, entry.id, kept.toJson());
+    commit();
+    return review;
+  }
+
+  /// When the coming journal reminders go off: [journalReminderDays] days
+  /// at [journalTime], from today when that time is still ahead, skipping
+  /// days already written.
+  List<DateTime> get journalReminders {
+    if (!journalReminderOn) return const [];
+    final parts = journalTime.split(':');
+    final hour = int.tryParse(parts.first) ?? 21;
+    final minute = int.tryParse(parts.length > 1 ? parts[1] : '') ?? 0;
+    final at = now();
+    return [
+          for (var i = 0; i < journalReminderDays + 1; i++)
+            DateTime(at.year, at.month, at.day + i, hour, minute),
+        ]
+        .where(
+          (t) =>
+              t.isAfter(at) &&
+              (journalFor(dayKey(t))?.text.trim().isEmpty ?? true),
+        )
+        .take(journalReminderDays)
+        .toList();
   }
 
   /// Words on the lock screen through the day (`WordNotes`).

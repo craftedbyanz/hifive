@@ -7,6 +7,7 @@ export 'deck_generator.dart';
 export 'dictionary_repository.dart';
 export 'grading_repository.dart';
 export 'insight_repository.dart';
+export 'journal_reviewer.dart';
 export 'lesson_repository.dart';
 export 'record_store.dart';
 export 'share_repository.dart';

@@ -43,6 +43,15 @@ import {
   unblockAll,
   unpublish,
 } from "./shares";
+import {
+  journalLimits,
+  journalModel,
+  journalPrompt,
+  parseJournal,
+  parseReview,
+  returnReview,
+  takeReview,
+} from "./journal";
 import { parseSyncRequest, sync } from "./sync";
 
 /** Larger bodies are refused before parsing: 500 records of 64 KiB, roughly. */
@@ -54,8 +63,8 @@ const json = (body: unknown, status = 200) =>
 /** The model behind decks made with AI, through the Worker's binding. */
 const workersAi =
   (env: Env): WordModel =>
-  async (messages, maxTokens) => {
-    const out = (await env.AI.run(wordModel, { messages, max_tokens: maxTokens })) as {
+  async (messages, maxTokens, name = wordModel) => {
+    const out = (await env.AI.run(name as typeof wordModel, { messages, max_tokens: maxTokens })) as {
       response?: string;
     };
     return out.response ?? "";
@@ -267,6 +276,33 @@ export function createHandler(
     return json({ words, left: left - 1 });
   }
 
+  /** AI feedback on a journal entry, signed in and within the day's allowance. */
+  async function journalReview(request: Request, env: Env): Promise<Response> {
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    const caller = await signedIn(request, env);
+    if (caller instanceof Response) return caller;
+    const b = await body(request, journalLimits.bodyBytes);
+    if (b instanceof Response) return b;
+    const parsed = parseJournal(b.value);
+    if (typeof parsed === "string") return json({ error: "invalid_request", detail: parsed }, 400);
+    const left = await takeReview(env.DB, caller.uid, now());
+    if (left < 0) return json({ error: "daily_limit", left: 0 }, 429);
+    let reply: string;
+    try {
+      reply = await model(env)(journalPrompt(parsed), journalLimits.maxTokens, journalModel);
+    } catch (e) {
+      console.error("workers ai failed", e instanceof Error ? e.message : String(e));
+      await returnReview(env.DB, caller.uid, now());
+      return json({ error: "ai_unavailable" }, 503);
+    }
+    const review = parseReview(reply, parsed.text);
+    if (review === null) {
+      await returnReview(env.DB, caller.uid, now());
+      return json({ error: "no_review" }, 502);
+    }
+    return json({ review, left });
+  }
+
   /** Full entries for the keys asked, signed in and within the day's allowance. */
   async function dictionary(request: Request, env: Env, url: URL): Promise<Response> {
     const path = url.pathname.slice("/v1/dictionary/".length);
@@ -303,6 +339,7 @@ export function createHandler(
       const url = new URL(request.url);
       if (url.pathname.startsWith("/v1/dictionary/")) return dictionary(request, env, url);
       if (url.pathname === "/v1/decks/generate") return generate(request, env);
+      if (url.pathname === "/v1/journal/review") return journalReview(request, env);
       if (url.pathname === "/v1/account") {
         // Deletes the caller's account data; the app then deletes the
         // Firebase account (docs/backend-plan.md, account deletion).
