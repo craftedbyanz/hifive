@@ -4512,4 +4512,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get focusBloomedTag => 'Bloomed';
+
+  @override
+  String get journalApplyFix => 'Apply fix';
+
+  @override
+  String get journalFixed => 'Fixed';
+
+  @override
+  String journalMarked(int n) {
+    return '$n mistakes underlined';
+  }
+
+  @override
+  String get journalTapWord =>
+      'Tap a word to look it up and save it to a deck.';
 }

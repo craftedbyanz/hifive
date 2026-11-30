@@ -4318,4 +4318,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get focusBloomedTag => '开花';
+
+  @override
+  String get journalApplyFix => '按建议修改';
+
+  @override
+  String get journalFixed => '已修改';
+
+  @override
+  String journalMarked(int n) {
+    return '已标出 $n 处需要修改';
+  }
+
+  @override
+  String get journalTapWord => '点按单词即可查词并存入卡组。';
 }

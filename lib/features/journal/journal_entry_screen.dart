@@ -2,17 +2,22 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/design/design.dart';
+import '../../domain/dictionary/dictionary.dart';
 import '../../domain/journal/journal.dart';
+import '../../domain/models/models.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import '../flashcards/flashcards.dart';
 import 'journal_screen.dart';
 
+part 'journal_marks.dart';
 part 'journal_review_view.dart';
 part 'journal_reviewing.dart';
 
@@ -28,7 +33,7 @@ class JournalEntryScreen extends StatefulWidget {
 
 class _JournalEntryScreenState extends State<JournalEntryScreen> {
   late final AppState _app = AppScope.read(context);
-  late final _text = TextEditingController(
+  late final _text = _MarkedController(
     text: _app.journalFor(widget.day)?.text ?? '',
   );
   final _focus = FocusNode();
@@ -52,6 +57,19 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
   }
 
   void _keep() => _app.saveJournal(_text.text, day: widget.day);
+
+  /// Puts the fix of mistake [index] in the text, in place.
+  void _apply(int index) {
+    final span = _text.spans.where((s) => s.issue == index).firstOrNull;
+    if (span == null) return;
+    final issue = _text.issues[index];
+    final caret = span.start + issue.fix.length;
+    _text.value = TextEditingValue(
+      text: applyFix(_text.text, span, issue),
+      selection: TextSelection.collapsed(offset: caret),
+    );
+    _app.feedback.tap();
+  }
 
   @override
   void dispose() {
@@ -112,6 +130,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
     final review = entry?.review;
     final today = widget.day == AppState.dayKey(state.now());
     final words = JournalEntry.wordCount(_text.text);
+    _text.issues = review?.issues ?? const [];
+    final marked = _text.spans.length;
     final bottom = MediaQuery.paddingOf(context).bottom + 32;
     return AppPage(
       title: today ? t.journalToday : journalDate(context, widget.day),
@@ -149,14 +169,42 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
                       decoration: InputDecoration(
                         hintText: t.journalHint,
                         hintStyle: D.system(16, color: D.muted, height: 1.45),
+                        // Borderless inside its card (design system, Text
+                        // fields): the theme's outline and fill stay off.
                         border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 12,
+                        ),
                         counterText: '',
                       ),
                     ),
-                    Text(
-                      t.journalWords(words),
-                      key: const ValueKey('journal-words'),
-                      style: D.text(12, color: D.muted),
+                    Row(
+                      children: [
+                        if (marked > 0 && !_reviewing) ...[
+                          const Icon(
+                            CupertinoIcons.exclamationmark_circle,
+                            size: 14,
+                            color: Palette.wrong,
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              t.journalMarked(marked),
+                              key: const ValueKey('journal-marked'),
+                              style: D.text(12, color: Palette.wrong),
+                            ),
+                          ),
+                        ] else
+                          const Spacer(),
+                        Text(
+                          t.journalWords(words),
+                          key: const ValueKey('journal-words'),
+                          style: D.text(12, color: D.muted),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -192,7 +240,14 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
               ),
               const SizedBox(height: 10),
             ],
-            _ReviewView(key: _resultKey, review: review, animate: _fresh),
+            _ReviewView(
+              key: _resultKey,
+              review: review,
+              animate: _fresh,
+              spans: _text.spans,
+              text: _text.text,
+              onApply: _apply,
+            ),
           ],
         ],
       ),

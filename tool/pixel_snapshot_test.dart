@@ -27,6 +27,7 @@ import 'package:hifive/features/history/history.dart';
 import 'package:hifive/features/home/home.dart';
 import 'package:hifive/features/information/information.dart';
 import 'package:hifive/features/insights/insights.dart';
+import 'package:hifive/features/journal/journal.dart';
 import 'package:hifive/features/learning/learning.dart';
 import 'package:hifive/features/listening/listening.dart';
 import 'package:hifive/features/profile/profile.dart';
@@ -111,6 +112,14 @@ void main() {
     'onboarding': (s) => const OnboardingScreen(),
     'appearance': (s) => const AppearanceScreen(),
     'notification': (s) => const NotificationScreen(),
+    'journal_review': (s) {
+      s.saveJournal(
+        'today i went to the  park with my dog. He was very happy and run fast.',
+        day: '2026-11-01',
+      );
+      s.reviewJournal(day: '2026-11-01');
+      return const JournalEntryScreen(day: '2026-11-01');
+    },
     'focus_timeline': (s) {
       FocusSession at(
         int day,

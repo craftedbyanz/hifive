@@ -7,7 +7,20 @@ class _ReviewView extends StatelessWidget {
 
   /// Whether it just came: the score counts up and the parts come in turn.
   final bool animate;
-  const _ReviewView({super.key, required this.review, this.animate = false});
+
+  /// Where the mistakes are in the text as it is now, the text itself, and
+  /// how to put one's fix in it.
+  final List<IssueSpan> spans;
+  final String text;
+  final ValueChanged<int> onApply;
+  const _ReviewView({
+    super.key,
+    required this.review,
+    required this.spans,
+    required this.text,
+    required this.onApply,
+    this.animate = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +86,21 @@ class _ReviewView extends StatelessWidget {
           Text(t.journalNoIssues, style: D.text(14, color: D.green))
         else
           for (final (i, issue) in review.issues.indexed) ...[
-            reveal(_IssueCard(key: ValueKey('journal-issue-$i'), issue: issue)),
+            reveal(
+              _IssueCard(
+                key: ValueKey('journal-issue-$i'),
+                issue: issue,
+                index: i,
+                // Still in the text: it can be fixed in place. Gone, with its
+                // fix there instead: fixed.
+                inText: spans.any((s) => s.issue == i),
+                fixed:
+                    !spans.any((s) => s.issue == i) &&
+                    issue.fix.isNotEmpty &&
+                    text.toLowerCase().contains(issue.fix.toLowerCase()),
+                onApply: () => onApply(i),
+              ),
+            ),
             const SizedBox(height: 10),
           ],
         if (review.rewrite.isNotEmpty) ...[
@@ -88,9 +115,23 @@ class _ReviewView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SelectableText(
-                    review.rewrite,
-                    style: D.system(15.5, height: 1.45),
+                  _TappableRewrite(text: review.rewrite),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      const Icon(
+                        CupertinoIcons.hand_point_right,
+                        size: 14,
+                        color: D.muted,
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          t.journalTapWord,
+                          style: D.text(12, color: D.muted, height: 1.35),
+                        ),
+                      ),
+                    ],
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -172,7 +213,17 @@ class _ScoreBar extends StatelessWidget {
 /// One mistake: what was written, struck out, the fix, and why.
 class _IssueCard extends StatelessWidget {
   final JournalIssue issue;
-  const _IssueCard({super.key, required this.issue});
+  final int index;
+  final bool inText, fixed;
+  final VoidCallback onApply;
+  const _IssueCard({
+    super.key,
+    required this.issue,
+    required this.index,
+    required this.inText,
+    required this.fixed,
+    required this.onApply,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -188,9 +239,36 @@ class _IssueCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            kind.toUpperCase(),
-            style: CapsLabel.smallStyle.copyWith(color: D.blue),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  kind.toUpperCase(),
+                  style: CapsLabel.smallStyle.copyWith(color: D.blue),
+                ),
+              ),
+              if (fixed)
+                Row(
+                  key: ValueKey('journal-fixed-$index'),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      CupertinoIcons.checkmark_alt,
+                      size: 14,
+                      color: D.green,
+                    ),
+                    const SizedBox(width: 3),
+                    Text(
+                      t.journalFixed,
+                      style: D.text(
+                        12,
+                        weight: FontWeight.w700,
+                        color: D.green,
+                      ),
+                    ),
+                  ],
+                ),
+            ],
           ),
           const SizedBox(height: 6),
           Text.rich(
@@ -218,6 +296,39 @@ class _IssueCard extends StatelessWidget {
             Text(
               issue.note,
               style: D.text(13, color: D.secondary, height: 1.4),
+            ),
+          ],
+          if (inText && issue.fix.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: PressFade(
+                key: ValueKey('journal-apply-$index'),
+                onTap: onApply,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        CupertinoIcons.wand_stars,
+                        size: 16,
+                        color: D.blue,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        t.journalApplyFix,
+                        style: D.text(
+                          14,
+                          weight: FontWeight.w700,
+                          color: D.blue,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ],
         ],

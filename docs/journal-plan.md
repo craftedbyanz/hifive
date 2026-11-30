@@ -22,9 +22,13 @@ Status: **built on 30 November 2026** (build 17). English only, like the courses
 - 3 checks per account per UTC day (`journal_usage`, migration `0008`); a check the model fails is given back.
 - The entry reaches the model only as text to review, inside quotes, with an instruction never to follow what it says. The model hands back `response` already parsed when it is JSON; `replyText` turns it back into text. The reply must be the JSON asked for: scores are clamped, a mistake must quote the entry and change it, at most 20; anything else is a 502.
 
-## Later
+## Marks and saved words
 
-- Underline the mistakes in the text itself.
-- Save words from the rewrite to a deck.
+Built on 30 November 2026.
+
+- The entry's field underlines, with a wavy red line on a faint red tint, each mistake of the last review still in the text (`issueSpans` in `lib/domain/journal/issue_spans.dart`: in reading order, then anywhere, then ignoring case; whole words only; the fix itself never reads as the mistake), and says how many under the text. While the keyboard composes (Telex, pinyin) the plain text is drawn. A mistake's card has "Sửa theo gợi ý", which puts its fix in the text in place (`applyFix`); once gone with its fix there, the card says "Đã sửa".
+- Every word of the rewrite is tappable: it opens the scan's lookup panel (`ScanLookupPanel`) in a sheet, and a card added there takes the sentence of the rewrite as its example and goes to saved words.
+
+## Later
 - Korean and Chinese when their courses come.
 - Android notifications (the native side doesn't exist yet).

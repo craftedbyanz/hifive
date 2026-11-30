@@ -1330,5 +1330,9 @@
   "focusOutcomeWithered": "시듦",
   "focusOutcomeCancelled": "취소됨",
   "focusMinutesOf": "{minutes}/{planned}분",
-  "focusBloomedTag": "꽃핌"
+  "focusBloomedTag": "꽃핌",
+  "journalApplyFix": "제안대로 고치기",
+  "journalFixed": "고침",
+  "journalMarked": "고칠 곳 {n}개에 밑줄을 그었어요",
+  "journalTapWord": "단어를 눌러 뜻을 찾고 덱에 저장하세요."
 }

@@ -8,6 +8,7 @@ export 'review_complete.dart';
 export 'review_guide.dart';
 export 'review_screen.dart';
 export 'scan_camera_screen.dart';
+export 'scan_lookup_panel.dart';
 export 'scan_photo_screen.dart';
 export 'topic_deck_sheet.dart';
 export 'word_screen.dart';

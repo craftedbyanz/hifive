@@ -1330,5 +1330,9 @@
   "focusOutcomeWithered": "已枯萎",
   "focusOutcomeCancelled": "已取消",
   "focusMinutesOf": "{minutes}/{planned} 分钟",
-  "focusBloomedTag": "开花"
+  "focusBloomedTag": "开花",
+  "journalApplyFix": "按建议修改",
+  "journalFixed": "已修改",
+  "journalMarked": "已标出 {n} 处需要修改",
+  "journalTapWord": "点按单词即可查词并存入卡组。"
 }

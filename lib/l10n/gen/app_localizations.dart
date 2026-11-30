@@ -8087,6 +8087,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Nở hoa'**
   String get focusBloomedTag;
+
+  /// No description provided for @journalApplyFix.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa theo gợi ý'**
+  String get journalApplyFix;
+
+  /// No description provided for @journalFixed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sửa'**
+  String get journalFixed;
+
+  /// No description provided for @journalMarked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gạch chân {n} chỗ cần sửa'**
+  String journalMarked(int n);
+
+  /// No description provided for @journalTapWord.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ.'**
+  String get journalTapWord;
 }
 
 class _AppLocalizationsDelegate

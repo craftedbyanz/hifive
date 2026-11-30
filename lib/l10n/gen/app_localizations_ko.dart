@@ -4342,4 +4342,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get focusBloomedTag => '꽃핌';
+
+  @override
+  String get journalApplyFix => '제안대로 고치기';
+
+  @override
+  String get journalFixed => '고침';
+
+  @override
+  String journalMarked(int n) {
+    return '고칠 곳 $n개에 밑줄을 그었어요';
+  }
+
+  @override
+  String get journalTapWord => '단어를 눌러 뜻을 찾고 덱에 저장하세요.';
 }

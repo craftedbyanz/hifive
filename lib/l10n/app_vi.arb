@@ -2446,5 +2446,16 @@
       }
     }
   },
-  "focusBloomedTag": "Nở hoa"
+  "focusBloomedTag": "Nở hoa",
+  "journalApplyFix": "Sửa theo gợi ý",
+  "journalFixed": "Đã sửa",
+  "journalMarked": "Đã gạch chân {n} chỗ cần sửa",
+  "@journalMarked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalTapWord": "Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ."
 }

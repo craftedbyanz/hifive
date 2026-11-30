@@ -1330,5 +1330,9 @@
   "focusOutcomeWithered": "Withered",
   "focusOutcomeCancelled": "Cancelled",
   "focusMinutesOf": "{minutes}/{planned} min",
-  "focusBloomedTag": "Bloomed"
+  "focusBloomedTag": "Bloomed",
+  "journalApplyFix": "Apply fix",
+  "journalFixed": "Fixed",
+  "journalMarked": "{n} mistakes underlined",
+  "journalTapWord": "Tap a word to look it up and save it to a deck."
 }

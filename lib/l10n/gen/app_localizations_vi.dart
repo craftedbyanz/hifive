@@ -4447,4 +4447,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get focusBloomedTag => 'Nở hoa';
+
+  @override
+  String get journalApplyFix => 'Sửa theo gợi ý';
+
+  @override
+  String get journalFixed => 'Đã sửa';
+
+  @override
+  String journalMarked(int n) {
+    return 'Đã gạch chân $n chỗ cần sửa';
+  }
+
+  @override
+  String get journalTapWord =>
+      'Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ.';
 }
