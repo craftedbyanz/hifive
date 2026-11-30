@@ -9,7 +9,7 @@ class DictSense {
 }
 
 /// A word in one part of speech and etymology, from the dictionary pack
-/// (`tool/dictionary/build.py`) or from hifive's own decks.
+/// (vilex's `export`) or from hifive's own decks.
 class DictEntry {
   /// Unique within its source; `pack:<n>` or `deck:<word id>`.
   final String id;

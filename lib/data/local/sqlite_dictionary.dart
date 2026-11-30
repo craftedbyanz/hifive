@@ -70,7 +70,7 @@ class SqliteDictionaryStore implements DictionaryStore {
   }
 }
 
-/// A pack written by vilex's `export` (pack 2: `tool/dictionary/build.py`):
+/// A pack written by vilex's `export`:
 /// tables `entry`, `form`, `alt`, `meta` and the full-text table `vi_index`
 /// over the meanings.
 class SqliteDictionaryIndex implements DictionaryIndex {
