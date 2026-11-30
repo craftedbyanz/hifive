@@ -97,7 +97,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get topicBusiness => '商务';
 
   @override
-  String get topicFood => '食物';
+  String get topicFood => '美食';
 
   @override
   String get topicShopping => '购物';
@@ -4274,4 +4274,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalStepRewrite => '正在改写得更自然…';
+
+  @override
+  String get topicSheetBody => 'Hifive 从词典中随机挑选适合你水平的该主题单词，你只需选择数量。';
+
+  @override
+  String get surpriseSheetBody => 'Hifive 从整本词典中随机挑选适合你水平的单词，你只需选择数量。';
+
+  @override
+  String get avatarTitle => '头像';
+
+  @override
+  String get avatarBody => '从你的花园里选一株植物。未解锁的植物在花园中解锁后即可使用。';
+
+  @override
+  String get avatarNone => '默认';
+
+  @override
+  String get avatarLocked => '在花园中解锁这株植物后即可使用。';
 }

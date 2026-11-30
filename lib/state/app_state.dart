@@ -686,24 +686,26 @@ class AppState extends ChangeNotifier {
   /// pack tags meanings with topics (pack 4 on).
   bool get topicDecks => _pack != null && (_packVersion ?? 0) >= 4;
 
-  /// Makes a deck of about [count] words on [topic] (one of `dictTopics`)
-  /// from the dictionary pack, on the device: words at the learner's level
-  /// first, none already in a deck, each card showing the meaning the topic
-  /// is about. Throws [GenerateException] (`noWords`) when the pack has
-  /// none left.
+  /// Makes a deck of about [count] words on [topics] (of `dictTopics`; none
+  /// means any, for "Làm tôi bất ngờ") from the dictionary pack, on the
+  /// device: words at the learner's level first, none already in a deck,
+  /// each card showing the meaning the topic is about. Throws
+  /// [GenerateException] (`noWords`) when the pack has none left.
   Future<Deck> topicDeck({
-    required String topic,
+    required List<String> topics,
     required String title,
     required String description,
     required int icon,
     required int count,
   }) async {
     final pack = _pack;
-    List<(DictEntry, int)> found;
+    final found = <(DictEntry, int)>[];
     try {
-      found = pack == null ? const [] : await pack.onTopic(topic);
+      for (final t in topics.isEmpty ? dictTopics : topics) {
+        if (pack != null) found.addAll(await pack.onTopic(t));
+      }
     } on Object {
-      found = const [];
+      // An unreadable pack: what was read so far, or nothing.
     }
     final picked = pickTopicWords(
       found,
@@ -771,6 +773,7 @@ class AppState extends ChangeNotifier {
     wordNotesPerDay =
         int.tryParse(s['wordNotesPerDay'] as String? ?? '') ?? wordNotesPerDay;
     journalTime = s['journalTime'] as String? ?? journalTime;
+    avatar = s['avatar'] as String? ?? avatar;
     customTags = s['focusTags'] as List<FocusTag>? ?? customTags;
     focusSessions = [...r.focusSessions];
     listenLog = ListenLog(r.listenDays);
@@ -1080,6 +1083,7 @@ class AppState extends ChangeNotifier {
     journalReminderOn = false;
     journalTime = '21:00';
     wordNotesPerDay = WordNotes.perDay;
+    avatar = '';
     journal = {};
     customTags = const [];
     showHints = false;
@@ -1683,6 +1687,22 @@ class AppState extends ChangeNotifier {
     name = value;
     _setting('name', value);
     commit();
+  }
+
+  /// The profile picture: a garden species id, or empty for the plain
+  /// silhouette. Synced like the name.
+  String avatar = '';
+
+  /// Sets the profile picture to [speciesId] (empty for none). Only a
+  /// species the garden has unlocked can be chosen.
+  bool setAvatar(String speciesId) {
+    if (speciesId.isNotEmpty && !gardenStats.unlocks(speciesById(speciesId))) {
+      return false;
+    }
+    avatar = speciesId;
+    _setting('avatar', speciesId);
+    commit();
+    return true;
   }
 
   void setLanguage(Language value) {

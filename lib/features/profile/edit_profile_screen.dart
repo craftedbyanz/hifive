@@ -7,6 +7,7 @@ import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
 import '../welcome/welcome.dart';
+import 'avatar_sheet.dart';
 import 'settings_kit.dart';
 
 /// The display name, the account (its email and how it signs in), and
@@ -322,18 +323,41 @@ class _BigAvatar extends StatelessWidget {
     child: Stack(
       alignment: Alignment.topCenter,
       children: [
-        Container(
-          width: 122,
-          height: 122,
-          decoration: BoxDecoration(
-            color: Palette.profileDisc,
-            shape: BoxShape.circle,
-            border: Border.all(color: Palette.settingsEdge, width: 3),
+        // Tapped to choose a plant from the garden.
+        PressFade(
+          key: const ValueKey('edit-avatar'),
+          onTap: () => sheet<void>(context, const AvatarSheet()),
+          child: Container(
+            width: 122,
+            height: 122,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Palette.settingsEdge, width: 3),
+            ),
+            child: ProfileAvatar(
+              species: AppScope.of(context).avatar,
+              size: 116,
+            ),
           ),
-          child: const Icon(
-            CupertinoIcons.person_fill,
-            size: 80,
-            color: Palette.profileMuted,
+        ),
+        Positioned(
+          right: 2,
+          top: 88,
+          child: IgnorePointer(
+            child: Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: D.ink,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 2),
+              ),
+              child: const Icon(
+                CupertinoIcons.pencil,
+                size: 15,
+                color: Colors.white,
+              ),
+            ),
           ),
         ),
         Positioned(

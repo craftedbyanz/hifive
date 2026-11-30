@@ -184,6 +184,9 @@ abstract final class Palette {
   static const menuListen = Color(0xffe8598b);
   static const menuJournal = Color(0xff4a8fe7);
 
+  /// The soft sky behind a plant chosen as the profile picture.
+  static const avatarSky = Color(0xffe6f4ec);
+
   // Listening screens: the menu's pink, a soft tint of it and a deep ink.
   static const listenSoft = Color(0xfffdeef3);
   static const listenInk = Color(0xffb3265a);

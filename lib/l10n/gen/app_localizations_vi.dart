@@ -4398,4 +4398,26 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get journalStepRewrite => 'Đang viết lại cho tự nhiên hơn…';
+
+  @override
+  String get topicSheetBody =>
+      'Hifive chọn ngẫu nhiên các từ về chủ đề này trong từ điển, hợp với trình độ của bạn. Bạn chỉ cần chọn số lượng.';
+
+  @override
+  String get surpriseSheetBody =>
+      'Hifive chọn ngẫu nhiên các từ trong cả từ điển, hợp với trình độ của bạn. Bạn chỉ cần chọn số lượng.';
+
+  @override
+  String get avatarTitle => 'Ảnh đại diện';
+
+  @override
+  String get avatarBody =>
+      'Chọn một cây trong khu vườn của bạn. Cây chưa mở khoá sẽ dùng được khi bạn mở khoá nó trong Vườn.';
+
+  @override
+  String get avatarNone => 'Mặc định';
+
+  @override
+  String get avatarLocked =>
+      'Mở khoá cây này trong Vườn để dùng làm ảnh đại diện.';
 }

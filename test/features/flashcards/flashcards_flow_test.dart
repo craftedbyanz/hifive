@@ -397,15 +397,18 @@ void main() {
       Text count() =>
           tester.widget<Text>(find.byKey(const ValueKey('deck-word-count')));
       expect(count().data, '10');
-      await tester.drag(
+      // Like a finger: many small moves.
+      await tester.timedDrag(
         find.byKey(const ValueKey('deck-ruler')),
         const Offset(-77, 0),
+        const Duration(milliseconds: 800),
       );
       await tester.pumpAndSettle();
       expect(int.parse(count().data!), greaterThan(10));
-      // Every word passed clicks, the marks every five knock.
-      expect(feedback.taps, greaterThan(0));
+      // Ten words passed: the mark at 15 knocks, the words between click.
       expect(feedback.impacts, isNotEmpty);
+      expect(feedback.taps, greaterThan(0));
+      expect(feedback.taps, greaterThan(feedback.impacts.length));
     });
   });
 }

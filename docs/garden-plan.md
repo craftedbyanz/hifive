@@ -16,6 +16,10 @@ Status values: todo, in progress, done.
 - Trees are derived on the device from session and review records and synced; days are local days.
 - Blocking other apps during a session is built for iOS (step 9); Apple granted the Family Controls distribution entitlement on 15 November 2026. Later, not now: relaxation and ambient sound, coins and a store, challenges. Never: ads or paywall screens inside the flow.
 
+## Profile picture (30 November 2026)
+
+The learner's picture is a garden plant (`ProfileAvatar`, `lib/widgets/profile_avatar.dart`), or the plain silhouette by default. Profile → the picture → Edit profile → tapping the picture opens `AvatarSheet`: every species, those the garden has unlocked to choose, the rest dimmed with a lock and a note that the Garden unlocks them, so the collection is worth growing. Stored as the synced setting `avatar` (a species id, empty for none); `AppState.setAvatar` refuses a locked species.
+
 ## Open questions
 
 1. Whether a focus session keeps the streak (proposed: no; only studying keeps it).

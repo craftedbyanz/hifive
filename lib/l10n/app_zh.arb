@@ -355,15 +355,11 @@
   "topicFeelings": "情感",
   "topicWork": "工作",
   "topicEducation": "教育",
-  "topicFood": "食物",
-  "topicTravel": "旅行",
   "topicPlaces": "地点",
   "topicHome": "家居",
   "topicClothes": "服装",
   "topicBody": "身体",
-  "topicHealth": "健康",
   "topicSports": "体育",
-  "topicEntertainment": "娱乐",
   "topicArts": "艺术",
   "topicAnimals": "动物",
   "topicNature": "自然",
@@ -1320,5 +1316,11 @@
   "journalStepSpelling": "正在检查拼写…",
   "journalStepGrammar": "正在检查语法…",
   "journalStepNatural": "正在看是否自然…",
-  "journalStepRewrite": "正在改写得更自然…"
+  "journalStepRewrite": "正在改写得更自然…",
+  "topicSheetBody": "Hifive 从词典中随机挑选适合你水平的该主题单词，你只需选择数量。",
+  "surpriseSheetBody": "Hifive 从整本词典中随机挑选适合你水平的单词，你只需选择数量。",
+  "avatarTitle": "头像",
+  "avatarBody": "从你的花园里选一株植物。未解锁的植物在花园中解锁后即可使用。",
+  "avatarNone": "默认",
+  "avatarLocked": "在花园中解锁这株植物后即可使用。"
 }

@@ -462,15 +462,11 @@
   "topicFeelings": "Cảm xúc",
   "topicWork": "Công việc",
   "topicEducation": "Giáo dục",
-  "topicFood": "Ẩm thực",
-  "topicTravel": "Du lịch",
   "topicPlaces": "Địa điểm",
   "topicHome": "Nhà cửa",
   "topicClothes": "Quần áo",
   "topicBody": "Cơ thể",
-  "topicHealth": "Sức khỏe",
   "topicSports": "Thể thao",
-  "topicEntertainment": "Giải trí",
   "topicArts": "Nghệ thuật",
   "topicAnimals": "Động vật",
   "topicNature": "Thiên nhiên",
@@ -2426,5 +2422,11 @@
   "journalStepSpelling": "Đang soát chính tả…",
   "journalStepGrammar": "Đang kiểm tra ngữ pháp…",
   "journalStepNatural": "Đang xem câu đã tự nhiên chưa…",
-  "journalStepRewrite": "Đang viết lại cho tự nhiên hơn…"
+  "journalStepRewrite": "Đang viết lại cho tự nhiên hơn…",
+  "topicSheetBody": "Hifive chọn ngẫu nhiên các từ về chủ đề này trong từ điển, hợp với trình độ của bạn. Bạn chỉ cần chọn số lượng.",
+  "surpriseSheetBody": "Hifive chọn ngẫu nhiên các từ trong cả từ điển, hợp với trình độ của bạn. Bạn chỉ cần chọn số lượng.",
+  "avatarTitle": "Ảnh đại diện",
+  "avatarBody": "Chọn một cây trong khu vườn của bạn. Cây chưa mở khoá sẽ dùng được khi bạn mở khoá nó trong Vườn.",
+  "avatarNone": "Mặc định",
+  "avatarLocked": "Mở khoá cây này trong Vườn để dùng làm ảnh đại diện."
 }

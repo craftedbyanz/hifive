@@ -112,7 +112,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get topicLife => '일상';
 
   @override
-  String get topicEntertainment => '오락';
+  String get topicEntertainment => '엔터테인먼트';
 
   @override
   String get home101Body => 'Hifive에 대해 알아야 할 모든 것과 효과적으로 공부하는 방법이에요.';
@@ -4298,4 +4298,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get journalStepRewrite => '더 자연스럽게 고쳐 쓰는 중…';
+
+  @override
+  String get topicSheetBody => '사전에서 이 주제의 단어를 수준에 맞게 무작위로 골라 드려요. 개수만 정하세요.';
+
+  @override
+  String get surpriseSheetBody => '사전 전체에서 수준에 맞는 단어를 무작위로 골라 드려요. 개수만 정하세요.';
+
+  @override
+  String get avatarTitle => '프로필 사진';
+
+  @override
+  String get avatarBody => '정원의 식물을 골라 보세요. 잠긴 식물은 정원에서 잠금을 풀면 쓸 수 있어요.';
+
+  @override
+  String get avatarNone => '기본';
+
+  @override
+  String get avatarLocked => '정원에서 이 식물의 잠금을 풀면 쓸 수 있어요.';
 }

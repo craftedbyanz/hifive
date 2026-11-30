@@ -234,17 +234,7 @@ class _Avatar extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: Palette.insightDot, width: 3),
           ),
-          child: Container(
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Palette.profileDisc,
-            ),
-            child: const Icon(
-              CupertinoIcons.person_fill,
-              size: 60,
-              color: Palette.profileMuted,
-            ),
-          ),
+          child: ProfileAvatar(species: AppScope.of(context).avatar, size: 81),
         ),
         Positioned(
           bottom: 0,

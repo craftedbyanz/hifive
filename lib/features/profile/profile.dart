@@ -1,6 +1,7 @@
 export 'account_forms.dart';
 export 'app_language_screen.dart';
 export 'appearance_screen.dart';
+export 'avatar_sheet.dart';
 export 'edit_profile_screen.dart';
 export 'language_screen.dart';
 export 'lesson_settings_screen.dart';

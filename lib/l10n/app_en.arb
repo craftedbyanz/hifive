@@ -355,15 +355,11 @@
   "topicFeelings": "Feelings",
   "topicWork": "Work",
   "topicEducation": "Education",
-  "topicFood": "Food",
-  "topicTravel": "Travel",
   "topicPlaces": "Places",
   "topicHome": "Home",
   "topicClothes": "Clothes",
   "topicBody": "Body",
-  "topicHealth": "Health",
   "topicSports": "Sports",
-  "topicEntertainment": "Entertainment",
   "topicArts": "Arts",
   "topicAnimals": "Animals",
   "topicNature": "Nature",
@@ -1320,5 +1316,11 @@
   "journalStepSpelling": "Checking spelling…",
   "journalStepGrammar": "Checking grammar…",
   "journalStepNatural": "Seeing how natural it sounds…",
-  "journalStepRewrite": "Writing a more natural version…"
+  "journalStepRewrite": "Writing a more natural version…",
+  "topicSheetBody": "Hifive picks words on this topic from the dictionary at random, at your level. Just choose how many.",
+  "surpriseSheetBody": "Hifive picks words from the whole dictionary at random, at your level. Just choose how many.",
+  "avatarTitle": "Profile picture",
+  "avatarBody": "Choose a plant from your garden. Locked plants become available once you unlock them in the Garden.",
+  "avatarNone": "Default",
+  "avatarLocked": "Unlock this plant in the Garden to use it."
 }

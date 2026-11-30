@@ -355,15 +355,11 @@
   "topicFeelings": "감정",
   "topicWork": "일",
   "topicEducation": "교육",
-  "topicFood": "음식",
-  "topicTravel": "여행",
   "topicPlaces": "장소",
   "topicHome": "집",
   "topicClothes": "옷",
   "topicBody": "신체",
-  "topicHealth": "건강",
   "topicSports": "스포츠",
-  "topicEntertainment": "오락",
   "topicArts": "예술",
   "topicAnimals": "동물",
   "topicNature": "자연",
@@ -1320,5 +1316,11 @@
   "journalStepSpelling": "철자 확인 중…",
   "journalStepGrammar": "문법 확인 중…",
   "journalStepNatural": "자연스러운지 보는 중…",
-  "journalStepRewrite": "더 자연스럽게 고쳐 쓰는 중…"
+  "journalStepRewrite": "더 자연스럽게 고쳐 쓰는 중…",
+  "topicSheetBody": "사전에서 이 주제의 단어를 수준에 맞게 무작위로 골라 드려요. 개수만 정하세요.",
+  "surpriseSheetBody": "사전 전체에서 수준에 맞는 단어를 무작위로 골라 드려요. 개수만 정하세요.",
+  "avatarTitle": "프로필 사진",
+  "avatarBody": "정원의 식물을 골라 보세요. 잠긴 식물은 정원에서 잠금을 풀면 쓸 수 있어요.",
+  "avatarNone": "기본",
+  "avatarLocked": "정원에서 이 식물의 잠금을 풀면 쓸 수 있어요."
 }

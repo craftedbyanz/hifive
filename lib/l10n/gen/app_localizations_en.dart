@@ -4464,4 +4464,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalStepRewrite => 'Writing a more natural version…';
+
+  @override
+  String get topicSheetBody =>
+      'Hifive picks words on this topic from the dictionary at random, at your level. Just choose how many.';
+
+  @override
+  String get surpriseSheetBody =>
+      'Hifive picks words from the whole dictionary at random, at your level. Just choose how many.';
+
+  @override
+  String get avatarTitle => 'Profile picture';
+
+  @override
+  String get avatarBody =>
+      'Choose a plant from your garden. Locked plants become available once you unlock them in the Garden.';
+
+  @override
+  String get avatarNone => 'Default';
+
+  @override
+  String get avatarLocked => 'Unlock this plant in the Garden to use it.';
 }

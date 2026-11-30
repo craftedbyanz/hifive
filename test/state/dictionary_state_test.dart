@@ -199,7 +199,7 @@ void main() {
       expect(state.topicDecks, isTrue);
       final have = state.uniqueWords.keys.toSet();
       final deck = await state.topicDeck(
-        topic: 'food',
+        topics: ['food'],
         title: 'Ẩm thực',
         description: 'Từ điển theo chủ đề',
         icon: 0,

@@ -8003,6 +8003,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đang viết lại cho tự nhiên hơn…'**
   String get journalStepRewrite;
+
+  /// No description provided for @topicSheetBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hifive chọn ngẫu nhiên các từ về chủ đề này trong từ điển, hợp với trình độ của bạn. Bạn chỉ cần chọn số lượng.'**
+  String get topicSheetBody;
+
+  /// No description provided for @surpriseSheetBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hifive chọn ngẫu nhiên các từ trong cả từ điển, hợp với trình độ của bạn. Bạn chỉ cần chọn số lượng.'**
+  String get surpriseSheetBody;
+
+  /// No description provided for @avatarTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ảnh đại diện'**
+  String get avatarTitle;
+
+  /// No description provided for @avatarBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một cây trong khu vườn của bạn. Cây chưa mở khoá sẽ dùng được khi bạn mở khoá nó trong Vườn.'**
+  String get avatarBody;
+
+  /// No description provided for @avatarNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mặc định'**
+  String get avatarNone;
+
+  /// No description provided for @avatarLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở khoá cây này trong Vườn để dùng làm ảnh đại diện.'**
+  String get avatarLocked;
 }
 
 class _AppLocalizationsDelegate

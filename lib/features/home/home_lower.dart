@@ -38,8 +38,6 @@ class HomeLowerContent extends StatelessWidget {
                       height: 1.2,
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  const SoonBadge(),
                 ],
               ),
               const SizedBox(height: 3),
@@ -48,28 +46,81 @@ class HomeLowerContent extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        // Each opens a deck of the dictionary's words on its topics, the
+        // learner choosing only how many; "surprise me" takes any topic.
         RecommendationRow(
           items: [
-            (t.topicSurprise, CupertinoIcons.sparkles, 38.0, true),
-            (t.topicTravel, CupertinoIcons.airplane, 41.0, false),
-            (t.topicBusiness, CupertinoIcons.briefcase_fill, 42.0, false),
-            (t.topicFood, Icons.restaurant_rounded, 40.0, false),
-            (t.topicShopping, Icons.shopping_bag_rounded, 40.0, false),
+            (t.topicSurprise, CupertinoIcons.sparkles, 38.0, true, 16, []),
+            (
+              t.topicTravel,
+              CupertinoIcons.airplane,
+              41.0,
+              false,
+              2,
+              ['travel', 'places'],
+            ),
+            (
+              t.topicBusiness,
+              CupertinoIcons.briefcase_fill,
+              42.0,
+              false,
+              0,
+              ['work', 'money'],
+            ),
+            (t.topicFood, Icons.restaurant_rounded, 40.0, false, 1, ['food']),
+            (
+              t.topicShopping,
+              Icons.shopping_bag_rounded,
+              40.0,
+              false,
+              10,
+              ['clothes', 'money'],
+            ),
           ],
         ),
         const SizedBox(height: 12),
         RecommendationRow(
           items: [
-            (t.topicHealth, CupertinoIcons.heart_fill, 40.0, false),
+            (
+              t.topicHealth,
+              CupertinoIcons.heart_fill,
+              40.0,
+              false,
+              19,
+              ['health', 'body'],
+            ),
             (
               t.topicSocial,
               CupertinoIcons.bubble_left_bubble_right_fill,
               46.0,
               false,
+              14,
+              ['people', 'feelings', 'politics'],
             ),
-            ('IELTS', Icons.school_rounded, 44.0, false),
-            (t.topicLife, CupertinoIcons.sun_max_fill, 42.0, false),
-            (t.topicEntertainment, Icons.movie_rounded, 40.0, false),
+            (
+              'IELTS',
+              Icons.school_rounded,
+              44.0,
+              false,
+              5,
+              ['education', 'science', 'technology', 'law'],
+            ),
+            (
+              t.topicLife,
+              CupertinoIcons.sun_max_fill,
+              42.0,
+              false,
+              22,
+              ['home', 'time', 'nature'],
+            ),
+            (
+              t.topicEntertainment,
+              Icons.movie_rounded,
+              40.0,
+              false,
+              18,
+              ['entertainment', 'sports', 'arts'],
+            ),
           ],
         ),
         const SizedBox(height: 23.5),
@@ -129,64 +180,68 @@ class HomeLowerContent extends StatelessWidget {
 }
 
 class RecommendationRow extends StatelessWidget {
-  /// Label, icon, where the label starts inside the chip, and whether it is
-  /// the highlighted "surprise me" chip. Chips size to their label, so every
-  /// language fits.
-  final List<(String, IconData, double, bool)> items;
+  /// Label, icon, where the label starts inside the chip, whether it is the
+  /// highlighted "surprise me" chip, the new deck's icon (`deckIcons`) and
+  /// the dictionary topics it takes words from (none: any). Chips size to
+  /// their label, so every language fits.
+  final List<(String, IconData, double, bool, int, List<String>)> items;
   const RecommendationRow({super.key, required this.items});
   @override
   Widget build(BuildContext context) => SizedBox(
     height: 38,
-    child: Opacity(
-      opacity: .5,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: items.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 9),
-        itemBuilder: (_, i) {
-          final item = items[i], special = item.$4;
-          return Material(
-            color: special ? Palette.chipSpecial : Colors.white,
+    child: ListView.separated(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      itemCount: items.length,
+      separatorBuilder: (_, _) => const SizedBox(width: 9),
+      itemBuilder: (_, i) {
+        final item = items[i], special = item.$4;
+        return Material(
+          color: special ? Palette.chipSpecial : Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          child: InkWell(
+            key: ValueKey('home-topic-${item.$1}'),
             borderRadius: BorderRadius.circular(24),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(24),
-              // The topics open AI lessons, which come later.
-              onTap: null,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(width: 14),
-                  SizedBox(
-                    width: item.$3 - 14 - 4,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Icon(
-                        item.$2,
-                        size: item.$3 > 44 ? 22 : 19,
-                        color: special ? Palette.chipSpecialIcon : D.secondary,
-                      ),
+            onTap: () {
+              AppScope.read(context).feedback.tap();
+              openTopicDeck(
+                context,
+                title: item.$1,
+                icon: item.$5,
+                topics: item.$6,
+              );
+            },
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(width: 14),
+                SizedBox(
+                  width: item.$3 - 14 - 4,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Icon(
+                      item.$2,
+                      size: item.$3 > 44 ? 22 : 19,
+                      color: special ? Palette.chipSpecialIcon : D.secondary,
                     ),
                   ),
-                  const SizedBox(width: 4),
-                  Text(
-                    item.$1,
-                    maxLines: 1,
-                    softWrap: false,
-                    style: D.text(
-                      13.5,
-                      weight: special ? FontWeight.w700 : FontWeight.w600,
-                      color: special
-                          ? Palette.chipSpecialText
-                          : Palette.chipInk,
-                    ),
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  item.$1,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: D.text(
+                    13.5,
+                    weight: special ? FontWeight.w700 : FontWeight.w600,
+                    color: special ? Palette.chipSpecialText : Palette.chipInk,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     ),
   );
 }

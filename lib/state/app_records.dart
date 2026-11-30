@@ -31,6 +31,7 @@ const stringSettings = {
   'reminderTime',
   'journalTime',
   'wordNotesPerDay',
+  'avatar',
 };
 const boolSettings = {
   'chatFree',
