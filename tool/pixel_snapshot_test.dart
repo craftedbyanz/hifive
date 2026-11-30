@@ -212,6 +212,12 @@ void main() {
       await shot(t, name);
     });
   });
+  testWidgets('review_back', (t) async {
+    await mount(t, scenes['review']!);
+    await t.tap(find.byKey(const ValueKey('review-card')));
+    await settle(t);
+    await shot(t, 'review_back');
+  });
   testWidgets('home_menu', (t) async {
     await mount(t, scenes['home']!);
     await t.tap(find.text(lookupAppLocalizations(const Locale(lang)).menu));

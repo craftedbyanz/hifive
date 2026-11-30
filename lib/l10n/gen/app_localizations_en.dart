@@ -4538,4 +4538,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String gameReviewed(int n) {
     return '$n due words reviewed';
   }
+
+  @override
+  String get dictPhrasesHint =>
+      'Tap a phrase to see it and learn it as its own card.';
+
+  @override
+  String dictPhraseAdded(String phrase) {
+    return 'Added “$phrase”';
+  }
+
+  @override
+  String get cardMoreExamples => 'Tap for another sentence';
 }

@@ -216,22 +216,58 @@ class _CardBack extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 10),
-          Container(
-            constraints: const BoxConstraints(maxWidth: 222),
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-            decoration: ShapeDecoration(
-              color: Palette.settingsPage,
-              shape: RoundedSuperellipseBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          _Examples(key: ValueKey('examples-${word.id}'), word: word),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The card's example sentences, one at a time: its own, then up to two
+/// more from the word's full entry kept on the device. With more than one,
+/// a tap shows the next. A card without any shows nothing.
+class _Examples extends StatefulWidget {
+  final FlashWord word;
+  const _Examples({super.key, required this.word});
+
+  @override
+  State<_Examples> createState() => _ExamplesState();
+}
+
+class _ExamplesState extends State<_Examples> {
+  late final Future<List<String>> _examples = AppScope.read(context)
+      .cardExamples(widget.word);
+  var _shown = 0;
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<String>>(
+    future: _examples,
+    builder: (context, snap) {
+      final t = context.t;
+      final all =
+          snap.data ??
+          [if (widget.word.example.trim().isNotEmpty) widget.word.example];
+      if (all.isEmpty) return const SizedBox.shrink();
+      final i = _shown % all.length;
+      final more = all.length > 1;
+      final box = Container(
+        constraints: const BoxConstraints(maxWidth: 222),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+        decoration: ShapeDecoration(
+          color: Palette.settingsPage,
+          shape: RoundedSuperellipseBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  context.t.example,
+                  t.example,
                   style: D.text(
                     11,
                     weight: FontWeight.w600,
@@ -239,18 +275,61 @@ class _CardBack extends StatelessWidget {
                     height: 15 / 11,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '"${word.example}"',
-                  style: D
-                      .text(12.5, height: 16 / 12.5)
-                      .copyWith(fontStyle: FontStyle.italic),
-                ),
+                if (more) ...[
+                  const SizedBox(width: 6),
+                  Text(
+                    '${i + 1}/${all.length}',
+                    key: const ValueKey('review-example-count'),
+                    style: D.text(
+                      11,
+                      weight: FontWeight.w700,
+                      color: Palette.settingsHint,
+                      height: 15 / 11,
+                    ),
+                  ),
+                ],
               ],
             ),
-          ),
-        ],
-      ),
-    ),
+            const SizedBox(height: 4),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              child: Text(
+                '"${all[i]}"',
+                key: ValueKey('review-example-$i'),
+                style: D
+                    .text(12.5, height: 16 / 12.5)
+                    .copyWith(fontStyle: FontStyle.italic),
+              ),
+            ),
+            if (more) ...[
+              const SizedBox(height: 6),
+              Text(
+                t.cardMoreExamples,
+                style: D.text(
+                  10.5,
+                  weight: FontWeight.w600,
+                  color: Palette.settingsHint,
+                  height: 13 / 10.5,
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: more
+            ? Semantics(
+                button: true,
+                label: t.cardMoreExamples,
+                child: PressFade(
+                  key: const ValueKey('review-example-next'),
+                  onTap: () => setState(() => _shown++),
+                  child: box,
+                ),
+              )
+            : box,
+      );
+    },
   );
 }

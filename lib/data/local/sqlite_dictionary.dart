@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import '../../domain/dictionary/entry.dart';
+import '../../domain/dictionary/lookup.dart' show dictKey;
 import '../../domain/repositories/dictionary_repository.dart';
 
 /// Dictionary packs installed as SQLite files in [directory], one per pair
@@ -198,6 +199,24 @@ class SqliteDictionaryIndex implements DictionaryIndex {
       'coalesce(rank, 1000000000) LIMIT ?',
       [limit],
     );
+  }
+
+  @override
+  Future<List<DictEntry>> phrasesWith(String key, {int limit = 12}) async {
+    if (key.isEmpty || key.contains(' ')) return const [];
+    final found = _entries(
+      '(norm LIKE ? OR norm LIKE ? OR norm LIKE ?) AND needs = 0 '
+      'ORDER BY norm NOT LIKE ?, coalesce(rank, 1000000000), length(norm) '
+      'LIMIT ?',
+      ['$key %', '% $key', '% $key %', '$key %', limit * 3],
+    );
+    // One entry a phrase: *look-out* and *look out* share a key, and a
+    // phrase may be listed under several parts of speech.
+    final seen = <String>{};
+    return [
+      for (final e in found)
+        if (seen.add(dictKey(e.word))) e,
+    ].take(limit).toList();
   }
 
   @override

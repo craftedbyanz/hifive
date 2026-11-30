@@ -4343,4 +4343,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String gameReviewed(int n) {
     return '已复习 $n 个到期单词';
   }
+
+  @override
+  String get dictPhrasesHint => '点按短语查看释义，并作为单独的卡片学习。';
+
+  @override
+  String dictPhraseAdded(String phrase) {
+    return '已添加“$phrase”';
+  }
+
+  @override
+  String get cardMoreExamples => '点按查看下一句';
 }

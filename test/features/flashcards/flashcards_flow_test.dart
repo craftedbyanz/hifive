@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/app/app.dart';
 import 'package:hifive/data/data.dart';
+import 'package:hifive/domain/dictionary/dictionary.dart';
 import 'package:hifive/domain/models/models.dart';
+import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/domain/vocab/vocab.dart';
 import 'package:hifive/features/flashcards/flashcards.dart';
 import 'package:hifive/state/state.dart';
@@ -210,6 +214,47 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(w.meaning), findsNothing);
     });
+
+    testWidgets(
+      'the back shows the example, and a tap goes through the kept ones',
+      (tester) async {
+        final cache = _Kept();
+        final state = fresh(dictionaryDetailCache: cache);
+        final deck = state.decks.firstWhere((d) => d.id == 'cooking');
+        final w = deck.words.first;
+        cache.kept[dictKey(w.word)] = DictionaryDetailBody(
+          1,
+          jsonEncode([
+            {
+              'word': w.word,
+              'pos': w.partOfSpeech,
+              'senses': [
+                {
+                  'vi': [w.meaning],
+                  'examples': [
+                    {'text': w.example},
+                    {'text': 'A second sentence.'},
+                    {'text': 'A third sentence.'},
+                    {'text': 'A fourth, never shown.'},
+                  ],
+                },
+              ],
+            },
+          ]),
+        );
+        await mount(tester, state, ReviewScreen(deck: deck, words: [w]));
+        await tester.tap(find.byKey(const ValueKey('review-card')));
+        await tester.pumpAndSettle();
+        expect(find.text('1/3'), findsOneWidget);
+        expect(find.text('"${w.example}"'), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('review-example-next')));
+        await tester.pumpAndSettle();
+        expect(find.text('2/3'), findsOneWidget);
+        expect(find.text('"A second sentence."'), findsOneWidget);
+        // Still on the back: the tap went to the examples, not the card.
+        expect(find.text(w.meaning), findsWidgets);
+      },
+    );
 
     testWidgets('the guide opens from the menu and closes', (tester) async {
       await open(tester);
@@ -429,4 +474,17 @@ void wideSearch() {
     await tester.pumpAndSettle();
     expect(find.text('Partnership'), findsNothing);
   });
+}
+
+/// Full entries kept on the device, without a file.
+class _Kept implements DictionaryDetailCache {
+  final kept = <String, DictionaryDetailBody>{};
+  @override
+  Future<DictionaryDetailBody?> read(String pair, String key) async =>
+      kept[key];
+  @override
+  Future<void> write(
+    String pair,
+    Map<String, DictionaryDetailBody> bodies,
+  ) async => kept.addAll(bodies);
 }

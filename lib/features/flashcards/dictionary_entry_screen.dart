@@ -7,8 +7,11 @@ import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import 'deck_edit_sheet.dart';
 import 'dictionary_result_row.dart';
 import 'dictionary_screen.dart';
+
+part 'dictionary_phrases.dart';
 
 /// One dictionary entry: every meaning to choose from (up to three go on
 /// the card), the learner's own wording, the example and its sources.
@@ -37,6 +40,13 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
 
   /// This entry's part of speech among [details], once loaded.
   DictDetail? _detail;
+
+  /// Phrases holding the word, from the full entry and the device.
+  late final Future<List<_Phrase>> _phrases = _phrasesOf(
+    AppScope.read(context),
+    widget.entry,
+    _details,
+  );
 
   String get _joined => widget.entry.meaningOf(_picked..sort());
 
@@ -93,6 +103,35 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
       DictionaryEntryScreen(entry: hit.entry, deck: widget.deck),
     );
     if (card != null && mounted) Navigator.of(context).pop(card);
+  }
+
+  /// Opens a phrase's own entry, or, without one, a card to fill in; what
+  /// is added is a card of its own, and this word's page stays.
+  Future<void> _openPhrase(_Phrase p) async {
+    final state = AppScope.read(context);
+    state.feedback.tap();
+    var entry = p.entry;
+    if (entry == null) {
+      final found = await state.lookupWord(p.text);
+      entry = found.hits
+          .where((h) => h.match == DictMatch.exact)
+          .firstOrNull
+          ?.entry;
+    }
+    if (!mounted) return;
+    final card = entry != null
+        ? await go<FlashWord>(
+            context,
+            DictionaryEntryScreen(entry: entry, deck: widget.deck),
+          )
+        : await sheet<FlashWord>(
+            context,
+            AddWordSheet(deck: widget.deck ?? state.savedDeck(), word: p.text),
+          );
+    if (card != null && mounted) {
+      toast(context, context.t.dictPhraseAdded(card.word));
+      setState(() {});
+    }
   }
 
   String _source(AppLocalizations t, DictEntry e) {
@@ -334,6 +373,15 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
               ),
             ),
           ],
+          FutureBuilder<List<_Phrase>>(
+            future: _phrases,
+            builder: (context, snap) {
+              final phrases = snap.data ?? const <_Phrase>[];
+              return phrases.isEmpty
+                  ? const SizedBox.shrink()
+                  : _Phrases(phrases: phrases, onOpen: _openPhrase);
+            },
+          ),
           const SizedBox(height: 14),
           Text(
             t.dictSource(
@@ -440,17 +488,6 @@ class _Details extends StatelessWidget {
         for (final (i, s) in detail.senses.indexed) ...[
           if (i > 0) const SizedBox(height: 10),
           _DetailSense(index: i, sense: s, onSpeak: onSpeak, onWord: onWord),
-        ],
-        if (detail.phrases.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          CapsLabel(t.dictPhrases.toUpperCase()),
-          const SizedBox(height: 8),
-          _WordChips(
-            words: detail.phrases,
-            color: D.blue,
-            keyPrefix: 'dict-phrase',
-            onWord: onWord,
-          ),
         ],
       ],
     );

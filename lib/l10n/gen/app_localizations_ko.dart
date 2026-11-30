@@ -4367,4 +4367,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String gameReviewed(int n) {
     return '복습할 단어 $n개를 복습했어요';
   }
+
+  @override
+  String get dictPhrasesHint => '구를 눌러 뜻을 보고 별도 카드로 학습하세요.';
+
+  @override
+  String dictPhraseAdded(String phrase) {
+    return '“$phrase” 추가됨';
+  }
+
+  @override
+  String get cardMoreExamples => '눌러서 다른 문장 보기';
 }

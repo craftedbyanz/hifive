@@ -300,10 +300,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DictionaryEntryScreen), findsOneWidget);
     expect(find.text('I liked the way you did that.'), findsOneWidget);
-    expect(find.textContaining('Tatoeba'), findsOneWidget);
-
     await tester.tap(find.byKey(const ValueKey('dict-sense-1')));
     await tester.pump();
+    // The source and the add button sit under the phrases.
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('dict-entry-add')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.textContaining('Tatoeba'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('dict-entry-add')));
     await tester.pumpAndSettle();
     final card = state.decks.firstWhere((d) => d.id == 'saved').words.single;
@@ -311,6 +316,53 @@ void main() {
     expect(find.byType(DictionaryScreen), findsOneWidget);
     expect(find.text('Đã thêm 1'), findsOneWidget);
   });
+
+  testWidgets(
+    'a phrase of the word opens its own entry and becomes its own card',
+    (tester) async {
+      final state = await withPack(tester);
+      final look = (await state.lookupWord('look')).hits.first.entry;
+      await mount(tester, state, DictionaryEntryScreen(entry: look));
+      await tester.pumpAndSettle();
+      final chip = find.byKey(const ValueKey('dict-phrase-look at'));
+      await tester.scrollUntilVisible(
+        chip,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text('CỤM TỪ'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('dict-phrase-add-look at')),
+        findsOneWidget,
+      );
+
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+      final pages = find.byType(DictionaryEntryScreen);
+      expect(
+        tester.widget<DictionaryEntryScreen>(pages.last).entry.word,
+        'look at',
+      );
+      final add = find.byKey(const ValueKey('dict-entry-add')).last;
+      await tester.scrollUntilVisible(
+        add,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(add);
+      await tester.pumpAndSettle();
+
+      // Back on "look": the phrase is a card of its own, and the word is not.
+      expect(pages, findsOneWidget);
+      final saved = state.decks.firstWhere((d) => d.id == 'saved').words;
+      expect(saved.map((w) => w.word), ['look at']);
+      expect(find.text('Đã thêm “look at”'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('dict-phrase-in-deck-look at')),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('opening a word puts it in recent lookups without adding it', (
     tester,

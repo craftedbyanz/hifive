@@ -64,6 +64,20 @@ class DeckDictionaryIndex implements DictionaryIndex {
   }
 
   @override
+  Future<List<DictEntry>> phrasesWith(String key, {int limit = 12}) async {
+    if (key.isEmpty || key.contains(' ')) return const [];
+    final keys =
+        [
+          for (final k in _keys)
+            if (k.contains(' ') && k.split(' ').contains(key)) k,
+        ]..sort(
+          (a, b) =>
+              (a.startsWith('$key ') ? 0 : 1) - (b.startsWith('$key ') ? 0 : 1),
+        );
+    return [for (final k in keys.take(limit)) ..._byKey[k]!.take(1)];
+  }
+
+  @override
   Future<List<(DictEntry, int)>> onTopic(String topic) async => const [];
 
   @override

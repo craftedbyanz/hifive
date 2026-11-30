@@ -557,6 +557,57 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Phrases holding [word] that have their own entry, hifive's first, then
+  /// the pack's; each can become a card of its own. An unreadable pack
+  /// leaves only hifive's.
+  Future<List<DictEntry>> phrasesFor(String word, {int limit = 12}) async {
+    final key = dictKey(word);
+    final seen = <String>{};
+    final out = <DictEntry>[];
+    for (final index in <DictionaryIndex>[_curated, ?_pack]) {
+      List<DictEntry> found;
+      try {
+        found = await index.phrasesWith(key, limit: limit);
+      } on Object {
+        continue;
+      }
+      for (final e in found) {
+        if (seen.add(dictKey(e.word))) out.add(e);
+      }
+    }
+    return out.take(limit).toList();
+  }
+
+  /// Up to [count] example sentences for [word]'s card: its own, then those
+  /// of its full entry when the device kept one (opened in the dictionary).
+  /// Never asks the server, so a review costs no lookups.
+  Future<List<String>> cardExamples(FlashWord word, {int count = 3}) async {
+    final out = <String>[if (word.example.trim().isNotEmpty) word.example];
+    final cache = dictionaryDetailCache;
+    if (cache == null || out.length >= count) return out;
+    DictionaryDetailBody? kept;
+    try {
+      kept = await cache.read(dictionaryPair, dictKey(word.word));
+    } on Object {
+      return out;
+    }
+    if (kept == null) return out;
+    final details = DictDetail.listFromJson(jsonDecode(kept.json));
+    final ordered = [
+      ...details.where((d) => d.partOfSpeech == word.partOfSpeech),
+      ...details.where((d) => d.partOfSpeech != word.partOfSpeech),
+    ];
+    String norm(String s) => s.trim().toLowerCase();
+    final seen = {for (final e in out) norm(e)};
+    for (final d in ordered) {
+      for (final x in d.senses.expand((s) => s.examples)) {
+        if (out.length >= count) return out;
+        if (seen.add(norm(x.text))) out.add(x.text);
+      }
+    }
+    return out;
+  }
+
   /// Puts [word] first in [recentLookups].
   void rememberLookup(String word) {
     recentLookups = [

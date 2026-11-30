@@ -201,7 +201,7 @@ Built on 30 November 2026. FlowLetter's deck picker starts with "Từ cần ôn 
 
 - Starting and hiding catalog decks, notes on catalog words (new record kinds), browsing the catalog by level and topic.
 - Keeping confusable words apart on the same day.
-- Dictionary saves writing an intake event through the core (FlowLetter done on 30 November 2026, see below).
+- Decided on 30 November 2026: saving a word from the dictionary writes no review. Saving is not remembering; the word comes first among today's new words and its first review is its first card.
 - Fitting FSRS parameters to a learner's log; target retention as a setting.
 - AI: example sentences, mnemonics, grading a learner's own sentence (backend plan step 5).
 

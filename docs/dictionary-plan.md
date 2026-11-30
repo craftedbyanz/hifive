@@ -143,6 +143,13 @@ Typing quickly must not show stale results: each query cancels the previous one,
 - **Where it goes:** opened from a deck, it adds to that deck. Opened from the global search, it adds to a deck picker that defaults to "Từ đã lưu". Check whether catalog and built-in decks may take learner words before building.
 - **Lessons and listening** later open the same entry card, and saving keeps the source sentence as the example.
 
+## Phrases and examples
+
+Built on 30 November 2026, decided with the product owner: a phrase is a card of its own, with its own memory.
+
+- A word's entry page lists "Cụm từ": the full entry's phrases (signed in) first, then phrases holding the word that have an entry of their own on the device (`AppState.phrasesFor`, `DictionaryIndex.phrasesWith`: hifive's words first, then the pack's, which has about 9,600 phrases; those starting with the word first, then the most frequent; one per key, so *look-out* and *look out* are one), up to 16. A chip opens the phrase's entry, or, without one, the sheet to type its meaning; what is added is its own card, the word's page stays, and its chip turns green with a tick. A phrase already in a deck shows the tick too.
+- A card's back shows up to three example sentences, one at a time with "1/3" and a tap for the next: its own, then those of the word's full entry if the device kept one (`AppState.cardExamples`). It never asks the server, so reviewing costs no lookups. A card without any example shows no example box.
+
 ## Scan
 
 Built on 26 November 2026, iOS only. The camera button in the dictionary's search field (`dict-scan`, shown while the field is empty) reads English text from the camera or a photo and looks a word up without typing it.

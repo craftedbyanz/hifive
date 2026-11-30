@@ -236,4 +236,45 @@ void main() {
       );
     },
   );
+
+  test('phrases holding a word: those starting with it first', () async {
+    final phrases = [for (final e in await pack.phrasesWith('look')) e.word];
+    expect(phrases, containsAll(['look at', 'look for']));
+    expect(phrases.toSet().length, phrases.length);
+    expect(
+      phrases.where((p) => dictKey(p) == 'look out').length,
+      lessThanOrEqualTo(1),
+    );
+    expect(phrases.every((p) => dictKey(p).contains(' ')), isTrue);
+    expect(phrases.length, lessThanOrEqualTo(12));
+    final firstOther = phrases.indexWhere(
+      (p) => !dictKey(p).startsWith('look '),
+    );
+    if (firstOther != -1) {
+      expect(
+        phrases.skip(firstOther).any((p) => dictKey(p).startsWith('look ')),
+        isFalse,
+      );
+    }
+    expect(await pack.phrasesWith('look after'), isEmpty);
+    expect(await pack.phrasesWith(''), isEmpty);
+  });
+
+  test("hifive's own words find their phrases too", () async {
+    final own = DeckDictionaryIndex([
+      Deck(
+        id: 'd',
+        title: 'D',
+        description: '',
+        words: [
+          FlashWord(id: '1', word: 'look', meaning: 'nhìn'),
+          FlashWord(id: '2', word: 'take a look', meaning: 'xem qua'),
+          FlashWord(id: '3', word: 'look after', meaning: 'chăm sóc'),
+          FlashWord(id: '4', word: 'outlook', meaning: 'triển vọng'),
+        ],
+      ),
+    ]);
+    final phrases = [for (final e in await own.phrasesWith('look')) e.word];
+    expect(phrases, ['look after', 'take a look']);
+  });
 }

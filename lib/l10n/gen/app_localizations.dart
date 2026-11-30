@@ -8129,6 +8129,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã ôn {n} từ đến hạn'**
   String gameReviewed(int n);
+
+  /// No description provided for @dictPhrasesHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào một cụm để xem nghĩa và học thành thẻ riêng.'**
+  String get dictPhrasesHint;
+
+  /// No description provided for @dictPhraseAdded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thêm “{phrase}”'**
+  String dictPhraseAdded(String phrase);
+
+  /// No description provided for @cardMoreExamples.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm để xem câu khác'**
+  String get cardMoreExamples;
 }
 
 class _AppLocalizationsDelegate

@@ -41,7 +41,7 @@ Cùng một từ ở cả hai nguồn chỉ có một hồ sơ trí nhớ.
 | | Từ điển, lưu từ (chưa lưu kèm câu gốc) | xong |
 | | Nghe: từng tập YouTube phát ngay trong app (mục Nghe trong menu), danh sách tập, lùi/tới 5 giây, tốc độ 0.5–1.25×, nhớ chỗ đang nghe, tự chuyển tập, phút nghe hôm nay (mục tiêu 15 phút), nghe 1 phút giữ chuỗi ngày học, lưu từ vừa nghe; phụ đề tính sau | xong; nguồn đầu tiên: playlist A1 của kênh REACH, 100/212 tập (gói kho từ 3, chờ deploy) |
 | Hiểu | Thẻ từ: nghĩa, phiên âm, giọng đọc, câu ví dụ | xong |
-| | Cụm từ, cụm đi kèm, nhiều câu ví dụ | chưa làm |
+| | Cụm từ, cụm đi kèm, nhiều câu ví dụ | xong 30/11/2026: cụm từ là thẻ riêng (trang từ → Cụm từ); mặt sau thẻ tối đa 3 câu ví dụ |
 | Nhớ | Flashcard với lịch ôn FSRS, cùng một từ ở nhiều bộ dùng chung một trí nhớ | xong |
 | | Tự tạo bộ thẻ (tên + 1 trong 24 biểu tượng), tự thêm từ (từ, nghĩa, ví dụ), đổi tên và biểu tượng bộ mình tạo; bộ của hệ thống (bộ có sẵn, kho từ, Từ đã lưu) giữ nguyên | xong |
 | | "Ôn hôm nay" gộp mọi bộ, đề xuất từ mới theo sức học | xong |

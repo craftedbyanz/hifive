@@ -1337,5 +1337,8 @@
   "journalTapWord": "단어를 눌러 뜻을 찾고 덱에 저장하세요.",
   "gameDueWords": "오늘 복습할 단어",
   "gameDueHint": "철자를 맞히면 복습으로 기록돼요",
-  "gameReviewed": "복습할 단어 {n}개를 복습했어요"
+  "gameReviewed": "복습할 단어 {n}개를 복습했어요",
+  "dictPhrasesHint": "구를 눌러 뜻을 보고 별도 카드로 학습하세요.",
+  "dictPhraseAdded": "“{phrase}” 추가됨",
+  "cardMoreExamples": "눌러서 다른 문장 보기"
 }

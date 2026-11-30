@@ -4473,4 +4473,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String gameReviewed(int n) {
     return 'Đã ôn $n từ đến hạn';
   }
+
+  @override
+  String get dictPhrasesHint =>
+      'Chạm vào một cụm để xem nghĩa và học thành thẻ riêng.';
+
+  @override
+  String dictPhraseAdded(String phrase) {
+    return 'Đã thêm “$phrase”';
+  }
+
+  @override
+  String get cardMoreExamples => 'Chạm để xem câu khác';
 }

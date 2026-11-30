@@ -55,6 +55,10 @@ abstract interface class DictionaryIndex {
   /// Entries whose Vietnamese meaning contains [text], diacritics optional.
   Future<List<DictEntry>> withMeaning(String text, {int limit = 60});
 
+  /// Phrases holding the word [key] (*look after*, *take a look* for
+  /// *look*): those starting with it first, then the most frequent.
+  Future<List<DictEntry>> phrasesWith(String key, {int limit = 12});
+
   /// Every meaning tagged with [topic] (one of `dictTopics`): its entry and
   /// its place in the entry's senses. Empty for a pack without topics.
   Future<List<(DictEntry, int)>> onTopic(String topic);

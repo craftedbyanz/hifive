@@ -2467,5 +2467,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "dictPhrasesHint": "Chạm vào một cụm để xem nghĩa và học thành thẻ riêng.",
+  "dictPhraseAdded": "Đã thêm “{phrase}”",
+  "@dictPhraseAdded": {
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "cardMoreExamples": "Chạm để xem câu khác"
 }

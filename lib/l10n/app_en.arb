@@ -1337,5 +1337,8 @@
   "journalTapWord": "Tap a word to look it up and save it to a deck.",
   "gameDueWords": "Words due today",
   "gameDueHint": "Spelling one right counts as a review",
-  "gameReviewed": "{n} due words reviewed"
+  "gameReviewed": "{n} due words reviewed",
+  "dictPhrasesHint": "Tap a phrase to see it and learn it as its own card.",
+  "dictPhraseAdded": "Added “{phrase}”",
+  "cardMoreExamples": "Tap for another sentence"
 }

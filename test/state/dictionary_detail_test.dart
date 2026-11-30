@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/data/data.dart';
+import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/state/state.dart';
 
@@ -166,4 +167,33 @@ void main() {
     await state.flushDictionaryMisses();
     expect(server.reported, isEmpty);
   });
+
+  test(
+    "a card's examples: its own, then the kept entry's, never asking",
+    () async {
+      final state = await make();
+      final card = FlashWord(
+        id: 'c',
+        word: 'bank',
+        meaning: 'ngân hàng',
+        example: 'The bank opens at nine.',
+      );
+      // Nothing kept yet: only the card's own, and the server isn't asked.
+      expect(await state.cardExamples(card), ['The bank opens at nine.']);
+      expect(server.calls, 0);
+
+      await state.dictionaryDetail('bank');
+      expect(server.calls, 1);
+      expect(await state.cardExamples(card), [
+        'The bank opens at nine.',
+        'I went to the bank.',
+      ]);
+      expect(server.calls, 1);
+
+      final bare = FlashWord(id: 'd', word: 'bank', meaning: 'ngân hàng');
+      expect(await state.cardExamples(bare), ['I went to the bank.']);
+      final unknown = FlashWord(id: 'e', word: 'zzz', meaning: '?');
+      expect(await state.cardExamples(unknown), isEmpty);
+    },
+  );
 }

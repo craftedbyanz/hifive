@@ -1337,5 +1337,8 @@
   "journalTapWord": "点按单词即可查词并存入卡组。",
   "gameDueWords": "今天要复习的词",
   "gameDueHint": "拼对即算一次复习",
-  "gameReviewed": "已复习 {n} 个到期单词"
+  "gameReviewed": "已复习 {n} 个到期单词",
+  "dictPhrasesHint": "点按短语查看释义，并作为单独的卡片学习。",
+  "dictPhraseAdded": "已添加“{phrase}”",
+  "cardMoreExamples": "点按查看下一句"
 }
