@@ -3535,13 +3535,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get circleInvite => '邀请';
 
   @override
-  String groupInviteMessage(String name, String code) {
-    return '在 hifive 的小组“$name”和我一起学习吧！打开 hifive，进入卡组，选择社区、学习小组、用代码加入：$code';
+  String groupInviteMessage(String name, String link, String code) {
+    return '在 hifive 的小组“$name”和我一起学习吧：$link\n或打开 hifive，进入卡组，选择社区、学习小组、用代码加入：$code';
   }
 
   @override
-  String classInviteMessage(String name, String code) {
-    return '加入 hifive 上的班级“$name”：打开 hifive，进入卡组，选择社区、班级、用代码加入：$code';
+  String classInviteMessage(String name, String link, String code) {
+    return '加入 hifive 上的班级“$name”：$link\n或打开 hifive，进入卡组，选择社区、班级、用代码加入：$code';
   }
 
   @override

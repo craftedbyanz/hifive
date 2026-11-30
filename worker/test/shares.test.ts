@@ -105,6 +105,8 @@ describe("shares", () => {
     expect(html).toContain(body.code);
     expect(html).toContain("&#60;b&#62;gate&#60;/b&#62;");
     expect(html).not.toContain("<b>gate</b>");
+    expect(html).toContain(`href="hifive://deck/${body.code}"`);
+    expect(html).toContain("Mở trong hifive");
     const missing = await req("GET", "/s/ABCDEF");
     expect(missing.status).toBe(404);
     expect(await missing.text()).toContain("Không tìm thấy bộ thẻ");

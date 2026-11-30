@@ -158,3 +158,26 @@ describe("classes", () => {
     expect((await req("POST", `/v1/circles/${id}/assignments`, "t", { shareCode: deck, due: "soon" })).status).toBe(400);
   });
 });
+
+describe("invite links", () => {
+  it("show the circle's name and size with a button into the app, never who is in it", async () => {
+    const made = await req("POST", "/v1/circles", "u1", { name: "Lớp <b>sáng</b>", goal: 3, kind: "class" });
+    const { code } = made.body.circle;
+    await req("POST", "/v1/circles/join", "u2", { code });
+    const res = await handler.fetch(new Request(`https://api.test/c/${code.toLowerCase()}`), env);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/html");
+    const html = await res.text();
+    expect(html).toContain("Lớp &#60;b&#62;sáng&#60;/b&#62;");
+    expect(html).not.toContain("<b>sáng</b>");
+    expect(html).toContain("Lời mời vào lớp học · 2 thành viên");
+    expect(html).toContain(`href="hifive://circle/${code}"`);
+    expect(html).toContain(code);
+    expect(html).not.toContain("u2");
+
+    const missing = await handler.fetch(new Request("https://api.test/c/ABCDEF"), env);
+    expect(missing.status).toBe(404);
+    expect(await missing.text()).toContain("Không tìm thấy lời mời");
+  });
+});
+

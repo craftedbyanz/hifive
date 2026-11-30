@@ -88,6 +88,8 @@ void main() {
     await tester.pump();
     expect(system.texts.single, contains(code));
     expect(system.texts.single, contains('Nhóm sáng'));
+    // The invite page opens the app to join.
+    expect(system.texts.single, contains('https://hifive.test/c/$code'));
   });
 
   testWidgets('joining checks the code, then opens the group', (tester) async {

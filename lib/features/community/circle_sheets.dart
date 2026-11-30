@@ -180,14 +180,17 @@ class _Step extends StatelessWidget {
 
 /// Joins a group or class by its code; returns the circle joined.
 class JoinCircleSheet extends StatefulWidget {
-  const JoinCircleSheet({super.key});
+  /// A code to fill in, as from an invite link; the learner still taps to
+  /// join.
+  final String initial;
+  const JoinCircleSheet({super.key, this.initial = ''});
 
   @override
   State<JoinCircleSheet> createState() => _JoinCircleSheetState();
 }
 
 class _JoinCircleSheetState extends State<JoinCircleSheet> {
-  final _code = TextEditingController();
+  late final _code = TextEditingController(text: widget.initial);
   String? _problem;
   var _busy = false;
 

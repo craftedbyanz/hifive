@@ -3700,13 +3700,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get circleInvite => 'Invite';
 
   @override
-  String groupInviteMessage(String name, String code) {
-    return 'Study with me in the group \"$name\" on hifive! Open hifive, go to Decks, choose Community, Groups, Join with code: $code';
+  String groupInviteMessage(String name, String link, String code) {
+    return 'Study with me in the group \"$name\" on hifive: $link\nOr open hifive, go to Decks, choose Community, Groups, Join with code: $code';
   }
 
   @override
-  String classInviteMessage(String name, String code) {
-    return 'Join the class \"$name\" on hifive: open hifive, go to Decks, choose Community, Classes, Join with code: $code';
+  String classInviteMessage(String name, String link, String code) {
+    return 'Join the class \"$name\" on hifive: $link\nOr open hifive, go to Decks, choose Community, Classes, Join with code: $code';
   }
 
   @override

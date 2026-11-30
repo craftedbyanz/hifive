@@ -8,6 +8,8 @@ import {
   circleCodePattern,
   createCircle,
   detail,
+  invited,
+  invitePage,
   joinCircle,
   leave,
   mine,
@@ -399,6 +401,17 @@ export function createHandler(
         const deck = codePattern.test(code) ? await read(env.DB, code) : null;
         return new Response(sharePage(code, deck), {
           status: deck ? 200 : 404,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "public, max-age=60",
+          },
+        });
+      }
+      if (request.method === "GET" && url.pathname.startsWith("/c/")) {
+        const code = url.pathname.slice(3).toUpperCase();
+        const circle = circleCodePattern.test(code) ? await invited(env.DB, code) : null;
+        return new Response(invitePage(code, circle), {
+          status: circle ? 200 : 404,
           headers: {
             "content-type": "text/html; charset=utf-8",
             "cache-control": "public, max-age=60",

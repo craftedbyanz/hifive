@@ -3556,13 +3556,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get circleInvite => '초대하기';
 
   @override
-  String groupInviteMessage(String name, String code) {
-    return 'hifive의 \"$name\" 그룹에서 같이 공부해요! hifive를 열고 카드 묶음, 커뮤니티, 스터디 그룹, 코드로 참여에서 입력하세요: $code';
+  String groupInviteMessage(String name, String link, String code) {
+    return 'hifive의 \"$name\" 그룹에서 같이 공부해요: $link\n또는 hifive를 열고 카드 묶음, 커뮤니티, 스터디 그룹, 코드로 참여에서 입력하세요: $code';
   }
 
   @override
-  String classInviteMessage(String name, String code) {
-    return 'hifive의 \"$name\" 수업에 참여하세요: hifive를 열고 카드 묶음, 커뮤니티, 수업, 코드로 참여에서 입력하세요: $code';
+  String classInviteMessage(String name, String link, String code) {
+    return 'hifive의 \"$name\" 수업에 참여하세요: $link\n또는 hifive를 열고 카드 묶음, 커뮤니티, 수업, 코드로 참여에서 입력하세요: $code';
   }
 
   @override

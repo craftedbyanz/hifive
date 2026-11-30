@@ -3,6 +3,9 @@ import '../community/community.dart';
 /// Study groups and classes on the server (`/v1/circles`). Every call needs
 /// the learner's ID token; failures throw `ShareException`, as sharing does.
 abstract interface class CircleRepository {
+  /// The invite page of a circle's [code], which opens the app to join.
+  Uri linkFor(String code);
+
   Future<List<Circle>> mine(String idToken);
 
   Future<Circle> create(

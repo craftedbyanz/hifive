@@ -293,17 +293,17 @@ export async function unblockAll(db: D1Database, uid: string): Promise<number> {
   return (await db.prepare("DELETE FROM blocks WHERE uid = ?1").bind(uid).run()).meta.changes;
 }
 
-const escape = (s: string) =>
+export const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
- * The page a shared link opens: the deck's title, size and first words, and
- * the code to enter in the app. In Vietnamese, hifive's first language.
+ * The start of a page a shared link opens, up to the brand, titled [title]
+ * (escaped here). Pages are in Vietnamese, hifive's first language.
  */
-export function sharePage(code: string, deck: SharedDeck | null): string {
-  const head = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
+export function pageHead(title: string): string {
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${deck ? `${escape(deck.title)} · hifive` : "hifive"}</title>
+<title>${escape(title)}</title>
 <style>
 body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#f8fbfc;color:#111827}
 main{max-width:440px;margin:0 auto;padding:40px 20px}
@@ -315,7 +315,21 @@ ul{list-style:none;padding:0;margin:16px 0 0}
 li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #f0f1f3;font-size:15px}
 li span:last-child{color:#6b7280;text-align:right}
 .code{font-size:34px;font-weight:800;letter-spacing:6px;text-align:center;background:#eef0ff;color:#2b2f92;border-radius:18px;padding:14px;margin:12px 0}
+.open{display:block;text-align:center;background:#111827;color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:99px;padding:16px;margin-top:20px}
 </style></head><body><main><div class="brand">hifive</div>`;
+}
+
+/** The button that opens the app at [path] (`deck/<code>`, `circle/<code>`). */
+export function openButton(path: string): string {
+  return `<a class="open" href="hifive://${escape(path)}">Mở trong hifive</a>`;
+}
+
+/**
+ * The page a shared link opens: the deck's title, size and first words, a
+ * button that opens it in the app, and the code to enter by hand.
+ */
+export function sharePage(code: string, deck: SharedDeck | null): string {
+  const head = pageHead(deck ? `${deck.title} · hifive` : "hifive");
   if (!deck) {
     return `${head}<div class="card"><h1>Không tìm thấy bộ thẻ</h1>
 <p class="muted">Mã ${escape(code)} không còn được chia sẻ, hoặc liên kết bị gõ sai.</p></div></main></body></html>`;
@@ -330,6 +344,7 @@ li span:last-child{color:#6b7280;text-align:right}
 <h1>${escape(deck.title)}</h1>
 ${deck.description ? `<p class="muted">${escape(deck.description)}</p>` : ""}
 <ul>${words}</ul>${more}</div>
-<div class="card"><p class="muted">Để học bộ thẻ này, mở hifive, vào Bộ thẻ, chọn "Nhập mã" và nhập:</p>
+${openButton(`deck/${code}`)}
+<div class="card"><p class="muted">Hoặc mở hifive, vào Bộ thẻ, chọn "Nhập mã" và nhập:</p>
 <div class="code">${escape(code)}</div></div></main></body></html>`;
 }

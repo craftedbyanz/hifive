@@ -7,6 +7,8 @@
  * record of progress, the app's own.
  */
 
+import { escape, pageHead, openButton } from "./shares";
+
 const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export const circleCodePattern = /^[A-HJ-NP-Z2-9]{6}$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
@@ -364,4 +366,42 @@ export async function unassign(db: D1Database, uid: string, id: string, assignme
     .bind(assignment, id)
     .run();
   return res.meta.changes === 1;
+}
+
+/** What an invite link shows of a circle: its kind, name and size. */
+export async function invited(
+  db: D1Database,
+  code: string,
+): Promise<{ kind: CircleKind; name: string; members: number } | null> {
+  const c = await db
+    .prepare(
+      "SELECT kind, name, (SELECT count(*) FROM circle_members m WHERE m.circle_id = c.id) AS members " +
+        "FROM circles c WHERE code = ?1",
+    )
+    .bind(code)
+    .first<{ kind: CircleKind; name: string; members: number }>();
+  return c ?? null;
+}
+
+/**
+ * The page an invite link opens: the group's or class's name and size, a
+ * button that opens the app to join, and the code to enter by hand. Who is
+ * in it is never shown.
+ */
+export function invitePage(
+  code: string,
+  circle: { kind: CircleKind; name: string; members: number } | null,
+): string {
+  const head = pageHead(circle ? `${circle.name} · hifive` : "hifive");
+  if (!circle) {
+    return `${head}<div class="card"><h1>Không tìm thấy lời mời</h1>
+<p class="muted">Mã ${escape(code)} không còn dùng được, hoặc liên kết bị gõ sai.</p></div></main></body></html>`;
+  }
+  const kind = circle.kind === "class" ? "Lớp học" : "Nhóm học";
+  return `${head}<div class="card">
+<p class="muted">Lời mời vào ${kind.toLowerCase()} · ${circle.members} thành viên</p>
+<h1>${escape(circle.name)}</h1></div>
+${openButton(`circle/${code}`)}
+<div class="card"><p class="muted">Hoặc mở hifive, vào Bộ thẻ, chọn Cộng đồng, ${kind}, "Vào bằng mã" và nhập:</p>
+<div class="code">${escape(code)}</div></div></main></body></html>`;
 }

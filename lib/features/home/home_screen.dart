@@ -6,8 +6,12 @@ import 'package:flutter/rendering.dart';
 
 import '../../core/design/design.dart';
 import '../../core/services/screen_lock.dart';
+import '../../domain/community/community.dart';
+import '../../domain/models/models.dart';
+import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import '../community/community.dart';
 import '../flashcards/flashcards.dart';
 import '../journal/journal.dart';
 import '../profile/profile.dart';
@@ -67,6 +71,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     ScreenLock.reviewTaps.addListener(_openTappedReview);
     ScreenLock.wordTaps.addListener(_openTappedWord);
     ScreenLock.journalTaps.addListener(_openTappedJournal);
+    ScreenLock.links.addListener(_openLink);
+    _openLink();
     _openTappedReview();
     _openTappedWord();
     _openTappedJournal();
@@ -92,6 +98,38 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     if (id == null || !mounted) return;
     final word = AppScope.read(context).wordById(id);
     if (word != null) await go<void>(context, WordScreen(word: word));
+  }
+
+  /// A link into the app (a shared page's "Mở trong hifive") previews the
+  /// shared deck or fills in the circle's code, also when it launched the
+  /// app; what is added or joined then opens.
+  Future<void> _openLink() async {
+    final url = await ScreenLock.takeLink();
+    final link = url == null ? null : appLinkIn(url);
+    if (link == null || !mounted) return;
+    switch (link.kind) {
+      case AppLinkKind.deck:
+        final deck = await sheet<Deck>(
+          context,
+          ImportDeckSheet(initial: link.code),
+        );
+        if (deck == null || !mounted) return;
+        toast(context, context.t.importAdded(deck.title));
+        await go<void>(context, DeckScreen(deck: deck));
+      case AppLinkKind.circle:
+        final circle = await sheet<Circle>(
+          context,
+          JoinCircleSheet(initial: link.code),
+        );
+        if (circle == null || !mounted) return;
+        await go<void>(
+          context,
+          CircleScreen(
+            circle: circle,
+            onOpenDeck: (c, deck) => go<void>(c, DeckScreen(deck: deck)),
+          ),
+        );
+    }
   }
 
   /// A tapped journal reminder opens today's entry, also when the tap
@@ -143,6 +181,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     ScreenLock.reviewTaps.removeListener(_openTappedReview);
     ScreenLock.wordTaps.removeListener(_openTappedWord);
     ScreenLock.journalTaps.removeListener(_openTappedJournal);
+    ScreenLock.links.removeListener(_openLink);
     _menuBackdrop?.dispose();
     _ambient.dispose();
     _menuMotion.dispose();

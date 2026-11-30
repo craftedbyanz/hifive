@@ -115,7 +115,7 @@ Làm từng nấc, sau khi đã có người dùng.
 
 | Nấc | Mô tả | Trạng thái |
 |---|---|---|
-| 1 | Chia sẻ bộ thẻ bằng liên kết hoặc mã | xong, chờ deploy: menu ••• của bộ thẻ → Chia sẻ (mã 6 ký tự, liên kết, gửi, ngừng chia sẻ); Bộ thẻ → Nhập mã (dán mã hoặc liên kết, xem trước, thêm bản sao). Bấm liên kết mở trang web có mã; mở thẳng app từ liên kết làm sau |
+| 1 | Chia sẻ bộ thẻ bằng liên kết hoặc mã | xong, chờ deploy: menu ••• của bộ thẻ → Chia sẻ (mã 6 ký tự, liên kết, gửi, ngừng chia sẻ); Bộ thẻ → Nhập mã (dán mã hoặc liên kết, xem trước, thêm bản sao). Trang web của liên kết có nút "Mở trong hifive" (hifive://), mở thẳng màn xem trước; universal links làm sau khi bật Associated Domains |
 | 2 | Khám phá bộ thẻ công khai; lưu hoặc tạo bản sao | xong, chờ deploy: công tắc Công khai khi chia sẻ (đồng ý quy tắc cộng đồng lần đầu, hiện tên trong Hồ sơ); Bộ thẻ → quả địa cầu → Khám phá (tìm, Phổ biến/Mới nhất, thêm bản sao, đếm lượt thêm); Báo cáo (3 người báo cáo thì tự ẩn), Chặn người tạo, Bỏ chặn tất cả. Chưa có trang duyệt báo cáo cho quản trị |
 | 3 | Nhóm học: mã mời, mục tiêu số ngày mỗi tuần | xong, chờ deploy: Bộ thẻ → quả địa cầu → Cộng đồng → Nhóm học: tạo nhóm (tên, mục tiêu 1–7 ngày), vào bằng mã, mời bạn, bảng tuần T2–CN (ôn từ, bài học, 1 phút nghe đều tính), trưởng nhóm sửa tên/mục tiêu và mời người ra, rời nhóm |
 | 4 | Lớp học: giáo viên giao bài có hạn, xem báo cáo | xong, chờ deploy: giáo viên tạo lớp, giao một bộ thẻ của mình với hạn chót, xem từng học sinh học bao nhiêu từ, Xong/Trễ hạn; học sinh bấm Học để thêm và ôn, tiến độ tính từ lượt ôn thật. Chưa có thông báo khi được giao bài |

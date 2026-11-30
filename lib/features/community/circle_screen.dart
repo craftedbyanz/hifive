@@ -327,11 +327,14 @@ class _InviteCard extends StatelessWidget {
             t.circleInvite,
             key: const ValueKey('circle-invite'),
             icon: CupertinoIcons.share,
-            onTap: () => state.system.shareText(
-              group
-                  ? t.groupInviteMessage(circle.name, circle.code)
-                  : t.classInviteMessage(circle.name, circle.code),
-            ),
+            onTap: () {
+              final link = state.circles!.linkFor(circle.code).toString();
+              state.system.shareText(
+                group
+                    ? t.groupInviteMessage(circle.name, link, circle.code)
+                    : t.classInviteMessage(circle.name, link, circle.code),
+              );
+            },
           ),
         ],
       ),

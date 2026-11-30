@@ -41,7 +41,19 @@
 				<string>com.googleusercontent.apps.440247164777-7mpacdeq807sib97q3o4v62bgvvq3ouv</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>com.anznguyen.hifive.links</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>hifive</string>
+			</array>
+		</dict>
 	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

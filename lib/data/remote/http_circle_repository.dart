@@ -18,6 +18,9 @@ class HttpCircleRepository implements CircleRepository {
     this.timeout = const Duration(seconds: 20),
   }) : _client = client ?? http.Client();
 
+  @override
+  Uri linkFor(String code) => baseUrl.resolve('/c/$code');
+
   Future<Map<String, dynamic>> _call(
     String method,
     String path,

@@ -6687,14 +6687,14 @@ abstract class AppLocalizations {
   /// No description provided for @groupInviteMessage.
   ///
   /// In vi, this message translates to:
-  /// **'Học cùng mình trong nhóm \"{name}\" trên hifive! Mở hifive, vào Bộ thẻ, chọn Cộng đồng, Nhóm học, Vào bằng mã: {code}'**
-  String groupInviteMessage(String name, String code);
+  /// **'Học cùng mình trong nhóm \"{name}\" trên hifive: {link}\nHoặc mở hifive, vào Bộ thẻ, chọn Cộng đồng, Nhóm học, Vào bằng mã: {code}'**
+  String groupInviteMessage(String name, String link, String code);
 
   /// No description provided for @classInviteMessage.
   ///
   /// In vi, this message translates to:
-  /// **'Vào lớp \"{name}\" trên hifive: mở hifive, vào Bộ thẻ, chọn Cộng đồng, Lớp học, Vào bằng mã: {code}'**
-  String classInviteMessage(String name, String code);
+  /// **'Vào lớp \"{name}\" trên hifive: {link}\nHoặc mở hifive, vào Bộ thẻ, chọn Cộng đồng, Lớp học, Vào bằng mã: {code}'**
+  String classInviteMessage(String name, String link, String code);
 
   /// No description provided for @circleThisWeek.
   ///

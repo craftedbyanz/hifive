@@ -73,6 +73,9 @@ import UserNotifications
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TextScan") {
       TextScan.shared.attach(registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppLinks") {
+      registrar.addSceneDelegate(AppLinks.shared)
+    }
   }
 
   /// Tells Flutter when the phone locks and unlocks, so a focus session keeps
@@ -80,6 +83,7 @@ import UserNotifications
   /// unavailable only on a passcode-locked phone.
   private func watchScreenLock(_ channel: FlutterMethodChannel) {
     screenChannel = channel
+    AppLinks.shared.channel = channel
     let center = NotificationCenter.default
     let alerts = UNUserNotificationCenter.current()
     let warningId = "focus-warning"
@@ -96,6 +100,8 @@ import UserNotifications
       case "takeWordTap":
         result(self?.tappedWord)
         self?.tappedWord = nil
+      case "takeLink":
+        result(AppLinks.shared.take())
       case "takeJournalTap":
         result(self?.journalTapped ?? false)
         self?.journalTapped = false
@@ -393,5 +399,43 @@ final class FocusLive {
         }
       }
     }
+  }
+}
+
+/// Links into the app (`hifive://deck/<code>`, `hifive://circle/<code>`),
+/// from the "Mở trong hifive" button of a shared page. The last one waits
+/// until Flutter takes it (`takeLink` on `hifive/screen`), so a link that
+/// launches the app still opens once Home is up; a running app is told
+/// (`linkOpened`). Other URLs (sign-in callbacks) are left to their plugins.
+final class AppLinks: NSObject, FlutterSceneLifeCycleDelegate {
+  static let shared = AppLinks()
+  weak var channel: FlutterMethodChannel?
+  private var pending: String?
+
+  func take() -> String? {
+    defer { pending = nil }
+    return pending
+  }
+
+  private func receive(_ contexts: Set<UIOpenURLContext>) -> Bool {
+    guard let url = contexts.map(\.url).first(where: { $0.scheme == "hifive" }) else {
+      return false
+    }
+    pending = url.absoluteString
+    channel?.invokeMethod("linkOpened", arguments: nil)
+    return true
+  }
+
+  func scene(
+    _ scene: UIScene,
+    willConnectTo session: UISceneSession,
+    options connectionOptions: UIScene.ConnectionOptions?
+  ) -> Bool {
+    guard let contexts = connectionOptions?.urlContexts else { return false }
+    return receive(contexts)
+  }
+
+  func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) -> Bool {
+    receive(URLContexts)
   }
 }

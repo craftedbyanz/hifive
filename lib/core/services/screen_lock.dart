@@ -29,6 +29,10 @@ abstract final class ScreenLock {
   /// Counts taps on a journal reminder while the app runs; see
   /// [takeJournalTap].
   static final journalTaps = ValueNotifier<int>(0);
+
+  /// Counts links opened into the app (`hifive://…`) while it runs; see
+  /// [takeLink].
+  static final links = ValueNotifier<int>(0);
   static var _listening = false;
 
   static void listen() {
@@ -39,6 +43,7 @@ abstract final class ScreenLock {
       if (call.method == 'reviewTapped') reviewTaps.value++;
       if (call.method == 'wordTapped') wordTaps.value++;
       if (call.method == 'journalTapped') journalTaps.value++;
+      if (call.method == 'linkOpened') links.value++;
     });
   }
 
@@ -83,6 +88,18 @@ abstract final class ScreenLock {
 
   /// The id of the card whose word note was tapped since the last call,
   /// including the tap that launched the app; answering clears it.
+  /// The last link that opened the app since the last call, including the
+  /// one that launched it; answering clears it.
+  static Future<String?> takeLink() async {
+    try {
+      return await _channel.invokeMethod<String>('takeLink');
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
+    }
+  }
+
   static Future<String?> takeWordTap() async {
     try {
       return await _channel.invokeMethod<String>('takeWordTap');

@@ -3641,13 +3641,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get circleInvite => 'Mời bạn';
 
   @override
-  String groupInviteMessage(String name, String code) {
-    return 'Học cùng mình trong nhóm \"$name\" trên hifive! Mở hifive, vào Bộ thẻ, chọn Cộng đồng, Nhóm học, Vào bằng mã: $code';
+  String groupInviteMessage(String name, String link, String code) {
+    return 'Học cùng mình trong nhóm \"$name\" trên hifive: $link\nHoặc mở hifive, vào Bộ thẻ, chọn Cộng đồng, Nhóm học, Vào bằng mã: $code';
   }
 
   @override
-  String classInviteMessage(String name, String code) {
-    return 'Vào lớp \"$name\" trên hifive: mở hifive, vào Bộ thẻ, chọn Cộng đồng, Lớp học, Vào bằng mã: $code';
+  String classInviteMessage(String name, String link, String code) {
+    return 'Vào lớp \"$name\" trên hifive: $link\nHoặc mở hifive, vào Bộ thẻ, chọn Cộng đồng, Lớp học, Vào bằng mã: $code';
   }
 
   @override

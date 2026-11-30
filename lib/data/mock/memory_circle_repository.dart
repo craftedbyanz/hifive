@@ -10,6 +10,9 @@ class MemoryCircleRepository implements CircleRepository {
   final MemoryShareRepository? shares;
   MemoryCircleRepository({this.shares});
 
+  @override
+  Uri linkFor(String code) => Uri.parse('https://hifive.test/c/$code');
+
   final circles = <String, ({Circle circle, String owner})>{};
   final members = <String, List<String>>{};
   final assignments =

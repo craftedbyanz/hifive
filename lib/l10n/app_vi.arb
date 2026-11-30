@@ -1907,10 +1907,13 @@
   "circleJoinHint": "Mã 6 ký tự",
   "circleCode": "Mã mời",
   "circleInvite": "Mời bạn",
-  "groupInviteMessage": "Học cùng mình trong nhóm \"{name}\" trên hifive! Mở hifive, vào Bộ thẻ, chọn Cộng đồng, Nhóm học, Vào bằng mã: {code}",
+  "groupInviteMessage": "Học cùng mình trong nhóm \"{name}\" trên hifive: {link}\nHoặc mở hifive, vào Bộ thẻ, chọn Cộng đồng, Nhóm học, Vào bằng mã: {code}",
   "@groupInviteMessage": {
     "placeholders": {
       "name": {
+        "type": "String"
+      },
+      "link": {
         "type": "String"
       },
       "code": {
@@ -1918,10 +1921,13 @@
       }
     }
   },
-  "classInviteMessage": "Vào lớp \"{name}\" trên hifive: mở hifive, vào Bộ thẻ, chọn Cộng đồng, Lớp học, Vào bằng mã: {code}",
+  "classInviteMessage": "Vào lớp \"{name}\" trên hifive: {link}\nHoặc mở hifive, vào Bộ thẻ, chọn Cộng đồng, Lớp học, Vào bằng mã: {code}",
   "@classInviteMessage": {
     "placeholders": {
       "name": {
+        "type": "String"
+      },
+      "link": {
         "type": "String"
       },
       "code": {
