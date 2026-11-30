@@ -2025,14 +2025,6 @@
   "dictNewDeck": "Bộ mới…",
   "dictRecent": "Gần đây",
   "dictClearRecent": "Xóa lịch sử tra",
-  "dictForYou": "Gợi ý trình độ {level}",
-  "@dictForYou": {
-    "placeholders": {
-      "level": {
-        "type": "String"
-      }
-    }
-  },
   "dictAddedCount": "Đã thêm {n}",
   "@dictAddedCount": {
     "placeholders": {

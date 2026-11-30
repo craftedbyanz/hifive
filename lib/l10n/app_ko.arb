@@ -1147,7 +1147,6 @@
   "dictNewDeck": "새 묶음…",
   "dictRecent": "최근",
   "dictClearRecent": "기록 지우기",
-  "dictForYou": "{level} 추천",
   "dictAddedCount": "{n}개 추가",
   "dictAdd": "추가",
   "dictAddWord": "{word}을(를) {deck}에 추가",

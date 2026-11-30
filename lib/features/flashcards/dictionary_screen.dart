@@ -62,8 +62,6 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   Timer? _featuredTimer;
   static const featuredWait = Duration(milliseconds: 450);
 
-  /// Words to learn at the learner's level, asked for once the page is in.
-  Future<List<DictEntry>>? _toLearn;
   var _settled = false;
 
   @override
@@ -73,7 +71,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     if (widget.query.isNotEmpty) _search.text = widget.query;
   }
 
-  /// The keyboard and the suggestions wait for the push transition to end:
+  /// The keyboard waits for the push transition to end:
   /// opening the keyboard while the page slides in made it stutter. The
   /// route's animation is read after the first frame, once it is attached to
   /// the transition (before that it reads as already complete).
@@ -100,10 +98,6 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   void _arrived() {
     if (!mounted) return;
     _focus.requestFocus();
-    final toLearn = AppScope.read(context).wordsToLearn();
-    setState(() {
-      _toLearn = toLearn;
-    });
   }
 
   /// Back: the keyboard goes first, so the page doesn't resize under it
@@ -299,6 +293,8 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
 
   Future<void> _open(DictEntry entry) async {
     final state = AppScope.read(context);
+    // Opening a word is a lookup, whether or not it is added.
+    state.rememberLookup(entry.word);
     final card = await go<FlashWord>(
       context,
       DictionaryEntryScreen(entry: entry, deck: _target),
@@ -437,12 +433,9 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       }
       return _Start(
         recent: state.recentLookups,
-        toLearn: _toLearn,
-        level: state.level,
         onLookUp: _lookUp,
         onClear: state.clearRecentLookups,
         onManual: _manual,
-        rowFor: (e) => _row(state, DictHit(e, DictMatch.exact)),
       );
     }
     final rows = <Widget>[];

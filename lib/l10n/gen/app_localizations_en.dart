@@ -3871,11 +3871,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dictClearRecent => 'Clear recent';
 
   @override
-  String dictForYou(String level) {
-    return 'Suggested for $level';
-  }
-
-  @override
   String dictAddedCount(int n) {
     return '$n added';
   }

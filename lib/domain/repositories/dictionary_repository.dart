@@ -55,9 +55,6 @@ abstract interface class DictionaryIndex {
   /// Entries whose Vietnamese meaning contains [text], diacritics optional.
   Future<List<DictEntry>> withMeaning(String text, {int limit = 60});
 
-  /// Frequent entries at CEFR [level].
-  Future<List<DictEntry>> atLevel(String level, {int limit = 60});
-
   /// Every meaning tagged with [topic] (one of `dictTopics`): its entry and
   /// its place in the entry's senses. Empty for a pack without topics.
   Future<List<(DictEntry, int)>> onTopic(String topic);

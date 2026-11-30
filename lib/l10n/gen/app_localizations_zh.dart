@@ -3701,11 +3701,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dictClearRecent => '清除记录';
 
   @override
-  String dictForYou(String level) {
-    return '$level 推荐';
-  }
-
-  @override
   String dictAddedCount(int n) {
     return '已添加 $n';
   }

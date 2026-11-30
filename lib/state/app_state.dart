@@ -557,29 +557,6 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  /// Frequent words at the learner's level that no deck has yet.
-  Future<List<DictEntry>> wordsToLearn({int count = 6}) async {
-    final pack = _pack;
-    if (pack == null) return const [];
-    final have = uniqueWords;
-    final out = <DictEntry>[];
-    final seen = <String>{};
-    final List<DictEntry> atLevel;
-    try {
-      atLevel = await pack.atLevel(level);
-    } on Object {
-      // Suggestions are extra; an unreadable pack leaves the list out.
-      return const [];
-    }
-    for (final e in atLevel) {
-      final key = wordKey(e.word);
-      if (have.containsKey(key) || !seen.add(key)) continue;
-      out.add(e);
-      if (out.length == count) break;
-    }
-    return out;
-  }
-
   /// Puts [word] first in [recentLookups].
   void rememberLookup(String word) {
     recentLookups = [

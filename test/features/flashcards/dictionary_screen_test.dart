@@ -312,6 +312,42 @@ void main() {
     expect(find.text('Đã thêm 1'), findsOneWidget);
   });
 
+  testWidgets('opening a word puts it in recent lookups without adding it', (
+    tester,
+  ) async {
+    final state = await withPack(tester);
+    state.rememberLookup('cat');
+    await mount(tester, state, const DictionaryScreen());
+    await type(tester, 'way');
+    await tester.tap(find.textContaining('cách, cách thức').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(DictionaryEntryScreen), findsOneWidget);
+    expect(state.recentLookups, ['way', 'cat']);
+    expect(
+      state.decks.expand((d) => d.words).map((w) => w.word),
+      isNot(contains('way')),
+    );
+  });
+
+  testWidgets('the empty search shows recent lookups and no level picks', (
+    tester,
+  ) async {
+    final state = await withPack(tester);
+    state.rememberLookup('cat');
+    await mount(tester, state, const DictionaryScreen());
+    await tester.pumpAndSettle();
+    expect(find.text('GẦN ĐÂY'), findsOneWidget);
+    expect(find.textContaining('GỢI Ý TRÌNH ĐỘ'), findsNothing);
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('dict-result-'),
+      ),
+      findsNothing,
+    );
+  });
+
   testWidgets(
     'the word typed explains itself in Vietnamese and English once typing stops',
     (tester) async {

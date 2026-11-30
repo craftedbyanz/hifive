@@ -166,22 +166,16 @@ class _Message extends StatelessWidget {
   );
 }
 
-/// The empty search: recent lookups, then words at the learner's level.
+/// The empty search: recent lookups, then entering a word by hand.
 class _Start extends StatelessWidget {
   final List<String> recent;
-  final Future<List<DictEntry>>? toLearn;
-  final String level;
   final ValueChanged<String> onLookUp;
   final VoidCallback onClear, onManual;
-  final Widget Function(DictEntry) rowFor;
   const _Start({
     required this.recent,
-    required this.toLearn,
-    required this.level,
     required this.onLookUp,
     required this.onClear,
     required this.onManual,
-    required this.rowFor,
   });
 
   @override
@@ -248,20 +242,6 @@ class _Start extends StatelessWidget {
           ),
           const SizedBox(height: 16),
         ],
-        FutureBuilder<List<DictEntry>>(
-          future: toLearn,
-          builder: (context, snap) {
-            final words = snap.data ?? const [];
-            if (words.isEmpty) return const SizedBox.shrink();
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _SectionLabel(t.dictForYou(level)),
-                for (final e in words) rowFor(e),
-              ],
-            );
-          },
-        ),
         const SizedBox(height: 8),
         DictManualRow(label: t.dictManualPlain, onTap: onManual),
         const _KeyboardSpace(),

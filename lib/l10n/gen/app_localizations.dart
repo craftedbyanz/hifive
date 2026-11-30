@@ -6984,12 +6984,6 @@ abstract class AppLocalizations {
   /// **'Xóa lịch sử tra'**
   String get dictClearRecent;
 
-  /// No description provided for @dictForYou.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gợi ý trình độ {level}'**
-  String dictForYou(String level);
-
   /// No description provided for @dictAddedCount.
   ///
   /// In vi, this message translates to:

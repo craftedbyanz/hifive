@@ -3809,11 +3809,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dictClearRecent => 'Xóa lịch sử tra';
 
   @override
-  String dictForYou(String level) {
-    return 'Gợi ý trình độ $level';
-  }
-
-  @override
   String dictAddedCount(int n) {
     return 'Đã thêm $n';
   }

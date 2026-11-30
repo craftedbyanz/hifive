@@ -3722,11 +3722,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dictClearRecent => '기록 지우기';
 
   @override
-  String dictForYou(String level) {
-    return '$level 추천';
-  }
-
-  @override
   String dictAddedCount(int n) {
     return '$n개 추가';
   }

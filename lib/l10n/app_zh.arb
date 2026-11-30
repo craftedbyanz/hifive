@@ -1147,7 +1147,6 @@
   "dictNewDeck": "新卡组…",
   "dictRecent": "最近",
   "dictClearRecent": "清除记录",
-  "dictForYou": "{level} 推荐",
   "dictAddedCount": "已添加 {n}",
   "dictAdd": "添加",
   "dictAddWord": "将 {word} 添加到 {deck}",

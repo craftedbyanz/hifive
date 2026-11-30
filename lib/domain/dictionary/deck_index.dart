@@ -64,10 +64,6 @@ class DeckDictionaryIndex implements DictionaryIndex {
   }
 
   @override
-  Future<List<DictEntry>> atLevel(String level, {int limit = 60}) async =>
-      const [];
-
-  @override
   Future<List<(DictEntry, int)>> onTopic(String topic) async => const [];
 
   @override

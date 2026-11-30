@@ -1147,7 +1147,6 @@
   "dictNewDeck": "New deck…",
   "dictRecent": "Recent",
   "dictClearRecent": "Clear recent",
-  "dictForYou": "Suggested for {level}",
   "dictAddedCount": "{n} added",
   "dictAdd": "Add",
   "dictAddWord": "Add {word} to {deck}",

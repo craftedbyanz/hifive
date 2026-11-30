@@ -176,19 +176,6 @@ void main() {
     },
   );
 
-  test('words to learn are at the learner level and not in a deck', () async {
-    final state = make();
-    await state.load();
-    await state.refreshDictionary();
-    final words = await state.wordsToLearn();
-    expect(words, hasLength(6));
-    expect(words.every((e) => e.level == state.level), isTrue);
-    final have = state.decks
-        .expand((d) => d.words)
-        .map((w) => w.word.toLowerCase());
-    expect(words.any((e) => have.contains(e.word.toLowerCase())), isFalse);
-  });
-
   test(
     'a deck from a topic takes words on it at the learner level, '
     'none already in a deck, each card with the meaning the topic is about',
@@ -250,6 +237,5 @@ void main() {
     final word = state.decks.first.words.first.word;
     final result = await state.lookupWord(word);
     expect(result.hits.map((h) => h.entry.word), contains(word));
-    expect(await state.wordsToLearn(), isEmpty);
   });
 }
