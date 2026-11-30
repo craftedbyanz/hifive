@@ -390,7 +390,8 @@ void main() {
     });
 
     testWidgets('dragging the ruler changes the word count', (tester) async {
-      await mount(tester, fresh(), const DeckListScreen());
+      final feedback = RecordingFeedback();
+      await mount(tester, fresh(feedback: feedback), const DeckListScreen());
       await tester.tap(find.byTooltip('Thêm bộ thẻ'));
       await tester.pumpAndSettle();
       Text count() =>
@@ -402,6 +403,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(int.parse(count().data!), greaterThan(10));
+      // Every word passed clicks, the marks every five knock.
+      expect(feedback.taps, greaterThan(0));
+      expect(feedback.impacts, isNotEmpty);
     });
   });
 }

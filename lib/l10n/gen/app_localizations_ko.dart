@@ -112,7 +112,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get topicLife => '일상';
 
   @override
-  String get topicEntertainment => '엔터테인먼트';
+  String get topicEntertainment => '오락';
 
   @override
   String get home101Body => 'Hifive에 대해 알아야 할 모든 것과 효과적으로 공부하는 방법이에요.';
@@ -1094,6 +1094,78 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get wordsToGenerateCaps => '생성할 단어 수';
+
+  @override
+  String get topicSuggestCaps => '준비된 주제';
+
+  @override
+  String get deckFromTopic => '주제별 사전 단어';
+
+  @override
+  String get topicPeople => '사람';
+
+  @override
+  String get topicFeelings => '감정';
+
+  @override
+  String get topicWork => '일';
+
+  @override
+  String get topicEducation => '교육';
+
+  @override
+  String get topicPlaces => '장소';
+
+  @override
+  String get topicHome => '집';
+
+  @override
+  String get topicClothes => '옷';
+
+  @override
+  String get topicBody => '신체';
+
+  @override
+  String get topicSports => '스포츠';
+
+  @override
+  String get topicArts => '예술';
+
+  @override
+  String get topicAnimals => '동물';
+
+  @override
+  String get topicNature => '자연';
+
+  @override
+  String get topicScience => '과학';
+
+  @override
+  String get topicTechnology => '기술';
+
+  @override
+  String get topicMoney => '돈';
+
+  @override
+  String get topicPolitics => '정치';
+
+  @override
+  String get topicLaw => '법률';
+
+  @override
+  String get topicMilitary => '군사';
+
+  @override
+  String get topicReligion => '종교';
+
+  @override
+  String get topicLanguage => '언어';
+
+  @override
+  String get topicTime => '시간';
+
+  @override
+  String get topicNumbers => '숫자';
 
   @override
   String get generateDeck => '덱 생성';

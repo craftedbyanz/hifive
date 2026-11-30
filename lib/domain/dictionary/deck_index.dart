@@ -68,5 +68,8 @@ class DeckDictionaryIndex implements DictionaryIndex {
       const [];
 
   @override
+  Future<List<(DictEntry, int)>> onTopic(String topic) async => const [];
+
+  @override
   void close() {}
 }

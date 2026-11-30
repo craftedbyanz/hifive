@@ -12,7 +12,7 @@ import 'package:hifive/state/state.dart';
 import 'package:hifive/widgets/common.dart';
 
 import '../../domain/dictionary/lookup_test.dart'
-    show addUntranslated, packBytes, packInfo;
+    show addUntranslated, detailsVersion, packBytes, packInfo;
 import '../../helpers.dart';
 
 /// The Worker's full entry for *way*, the noun.
@@ -34,7 +34,7 @@ class _Details implements DictionaryDetails {
     required String idToken,
   }) async => {
     'way': DictionaryDetailBody(
-      packInfo().version,
+      detailsVersion,
       jsonEncode([
         {
           'word': 'way',

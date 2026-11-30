@@ -1141,6 +1141,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wordsToGenerateCaps => 'WORDS TO GENERATE';
 
   @override
+  String get topicSuggestCaps => 'READY-MADE TOPICS';
+
+  @override
+  String get deckFromTopic => 'From the dictionary, by topic';
+
+  @override
+  String get topicPeople => 'People';
+
+  @override
+  String get topicFeelings => 'Feelings';
+
+  @override
+  String get topicWork => 'Work';
+
+  @override
+  String get topicEducation => 'Education';
+
+  @override
+  String get topicPlaces => 'Places';
+
+  @override
+  String get topicHome => 'Home';
+
+  @override
+  String get topicClothes => 'Clothes';
+
+  @override
+  String get topicBody => 'Body';
+
+  @override
+  String get topicSports => 'Sports';
+
+  @override
+  String get topicArts => 'Arts';
+
+  @override
+  String get topicAnimals => 'Animals';
+
+  @override
+  String get topicNature => 'Nature';
+
+  @override
+  String get topicScience => 'Science';
+
+  @override
+  String get topicTechnology => 'Technology';
+
+  @override
+  String get topicMoney => 'Money';
+
+  @override
+  String get topicPolitics => 'Politics';
+
+  @override
+  String get topicLaw => 'Law';
+
+  @override
+  String get topicMilitary => 'Military';
+
+  @override
+  String get topicReligion => 'Religion';
+
+  @override
+  String get topicLanguage => 'Language';
+
+  @override
+  String get topicTime => 'Time';
+
+  @override
+  String get topicNumbers => 'Numbers';
+
+  @override
   String get generateDeck => 'Generate Deck';
 
   @override

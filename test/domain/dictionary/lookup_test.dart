@@ -23,6 +23,10 @@ DictionaryPackInfo packInfo() {
   );
 }
 
+/// The export whose full entries the server holds for the real pack
+/// (`meta.details_version`): what a fake server answers with.
+const detailsVersion = 3;
+
 List<int> packBytes() =>
     File('worker/catalog/${packInfo().path}').readAsBytesSync();
 

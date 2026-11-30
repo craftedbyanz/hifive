@@ -25,6 +25,14 @@ class SqliteDictionaryStore implements DictionaryStore {
   }
 
   @override
+  Future<int?> detailsVersion(String pair) async {
+    final index = await open(pair);
+    final v = index?.detailsVersion;
+    index?.close();
+    return v;
+  }
+
+  @override
   Future<SqliteDictionaryIndex?> open(String pair) async {
     final file = File(_path(pair));
     if (!file.existsSync()) return null;
@@ -81,6 +89,15 @@ class SqliteDictionaryIndex implements DictionaryIndex {
   int? get version {
     final rows = _db.select("SELECT value FROM meta WHERE key = 'version'");
     return rows.isEmpty ? null : int.tryParse(rows.first['value'] as String);
+  }
+
+  /// The export whose full entries the server holds: `meta.details_version`
+  /// from pack 4 on, else the pack's own version.
+  int? get detailsVersion {
+    final rows = _db.select(
+      "SELECT value FROM meta WHERE key = 'details_version'",
+    );
+    return rows.isEmpty ? version : int.tryParse(rows.first['value'] as String);
   }
 
   static const _columns =
@@ -193,6 +210,23 @@ class SqliteDictionaryIndex implements DictionaryIndex {
         'ORDER BY coalesce(rank, 1000000000) LIMIT ?',
         [level, limit],
       );
+
+  @override
+  Future<List<(DictEntry, int)>> onTopic(String topic) async {
+    final has = _db.select(
+      "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'topic'",
+    );
+    if (has.isEmpty) return const [];
+    return [
+      for (final r in _db.select(
+        'SELECT ${_columns.split(', ').map((c) => 'e.$c').join(', ')}, t.sense '
+        'FROM topic t JOIN entry e ON e.id = t.entry WHERE t.topic = ? '
+        'ORDER BY e.id, t.sense',
+        [topic],
+      ))
+        (_entry(r), r['sense'] as int),
+    ];
+  }
 
   @override
   void close() => _db.close();

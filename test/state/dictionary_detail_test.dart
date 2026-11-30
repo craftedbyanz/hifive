@@ -6,7 +6,8 @@ import 'package:hifive/data/data.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/state/state.dart';
 
-import '../domain/dictionary/lookup_test.dart' show packBytes, packInfo;
+import '../domain/dictionary/lookup_test.dart'
+    show detailsVersion, packBytes, packInfo;
 import '../helpers.dart';
 
 /// The Worker's full entries, counting the calls.
@@ -79,7 +80,7 @@ void main() {
   setUp(() async {
     dir = Directory.systemTemp.createTempSync('hifive-dict-detail');
     await SqliteDictionaryStore(dir.path).install(packInfo(), packBytes());
-    server = _Server(packInfo().version);
+    server = _Server(detailsVersion);
   });
   tearDown(() => dir.deleteSync(recursive: true));
 
@@ -122,7 +123,7 @@ void main() {
   test(
     'a word kept from another pack is asked again, and kept when offline',
     () async {
-      server.version = packInfo().version - 1;
+      server.version = detailsVersion - 1;
       final state = await make();
       await state.dictionaryDetail('bank');
       expect(server.calls, 1);

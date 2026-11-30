@@ -2196,6 +2196,150 @@ abstract class AppLocalizations {
   /// **'WORDS TO GENERATE'**
   String get wordsToGenerateCaps;
 
+  /// No description provided for @topicSuggestCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'CHỦ ĐỀ CÓ SẴN'**
+  String get topicSuggestCaps;
+
+  /// No description provided for @deckFromTopic.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ điển theo chủ đề'**
+  String get deckFromTopic;
+
+  /// No description provided for @topicPeople.
+  ///
+  /// In vi, this message translates to:
+  /// **'Con người'**
+  String get topicPeople;
+
+  /// No description provided for @topicFeelings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cảm xúc'**
+  String get topicFeelings;
+
+  /// No description provided for @topicWork.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công việc'**
+  String get topicWork;
+
+  /// No description provided for @topicEducation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giáo dục'**
+  String get topicEducation;
+
+  /// No description provided for @topicPlaces.
+  ///
+  /// In vi, this message translates to:
+  /// **'Địa điểm'**
+  String get topicPlaces;
+
+  /// No description provided for @topicHome.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhà cửa'**
+  String get topicHome;
+
+  /// No description provided for @topicClothes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quần áo'**
+  String get topicClothes;
+
+  /// No description provided for @topicBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cơ thể'**
+  String get topicBody;
+
+  /// No description provided for @topicSports.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thể thao'**
+  String get topicSports;
+
+  /// No description provided for @topicArts.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghệ thuật'**
+  String get topicArts;
+
+  /// No description provided for @topicAnimals.
+  ///
+  /// In vi, this message translates to:
+  /// **'Động vật'**
+  String get topicAnimals;
+
+  /// No description provided for @topicNature.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiên nhiên'**
+  String get topicNature;
+
+  /// No description provided for @topicScience.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoa học'**
+  String get topicScience;
+
+  /// No description provided for @topicTechnology.
+  ///
+  /// In vi, this message translates to:
+  /// **'Công nghệ'**
+  String get topicTechnology;
+
+  /// No description provided for @topicMoney.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiền bạc'**
+  String get topicMoney;
+
+  /// No description provided for @topicPolitics.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính trị'**
+  String get topicPolitics;
+
+  /// No description provided for @topicLaw.
+  ///
+  /// In vi, this message translates to:
+  /// **'Pháp luật'**
+  String get topicLaw;
+
+  /// No description provided for @topicMilitary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quân sự'**
+  String get topicMilitary;
+
+  /// No description provided for @topicReligion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôn giáo'**
+  String get topicReligion;
+
+  /// No description provided for @topicLanguage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get topicLanguage;
+
+  /// No description provided for @topicTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian'**
+  String get topicTime;
+
+  /// No description provided for @topicNumbers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Con số'**
+  String get topicNumbers;
+
   /// No description provided for @generateDeck.
   ///
   /// In vi, this message translates to:

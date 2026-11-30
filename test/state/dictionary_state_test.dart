@@ -23,6 +23,8 @@ class _BrokenStore implements DictionaryStore {
   @override
   Future<int?> version(String pair) async => 1;
   @override
+  Future<int?> detailsVersion(String pair) async => 1;
+  @override
   Future<void> install(DictionaryPackInfo pack, List<int> bytes) async {}
 }
 
@@ -186,6 +188,55 @@ void main() {
         .map((w) => w.word.toLowerCase());
     expect(words.any((e) => have.contains(e.word.toLowerCase())), isFalse);
   });
+
+  test(
+    'a deck from a topic takes words on it at the learner level, '
+    'none already in a deck, each card with the meaning the topic is about',
+    () async {
+      final state = make();
+      await state.load();
+      await state.refreshDictionary();
+      expect(state.topicDecks, isTrue);
+      final have = state.uniqueWords.keys.toSet();
+      final deck = await state.topicDeck(
+        topic: 'food',
+        title: 'Ẩm thực',
+        description: 'Từ điển theo chủ đề',
+        icon: 0,
+        count: 12,
+      );
+      expect(state.decks, contains(deck));
+      expect(deck.words, hasLength(12));
+      expect(
+        deck.words.map((w) => w.word.toLowerCase()).toSet(),
+        hasLength(12),
+      );
+      expect(
+        deck.words.any((w) => have.contains(w.word.toLowerCase())),
+        isFalse,
+      );
+      expect(deck.words.every((w) => w.meaning.isNotEmpty), isTrue);
+      // Every meaning on the cards is one the pack tags with the topic.
+      final pack = (await SqliteDictionaryStore(dir.path).open('en-vi'))!;
+      final onTopic = {
+        for (final (e, i) in await pack.onTopic('food')) e.senses[i].meaning,
+      };
+      pack.close();
+      expect(deck.words.every((w) => onTopic.contains(w.meaning)), isTrue);
+    },
+  );
+
+  test(
+    'pack 4 keeps the full entries of export 3 that the server holds',
+    () async {
+      final state = make();
+      await state.load();
+      await state.refreshDictionary();
+      final local = SqliteDictionaryStore(dir.path);
+      expect(await local.version('en-vi'), 4);
+      expect(await local.detailsVersion('en-vi'), 3);
+    },
+  );
 
   test('a pack that cannot be read still finds hifive words', () async {
     final state = createAppState(

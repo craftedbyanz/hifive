@@ -7,10 +7,10 @@
   },
   "dictionaries": {
     "en-vi": {
-      "version": 3,
-      "path": "dictionary/en-vi/3.sqlite.gz",
-      "bytes": 4733352,
-      "sha256": "41eac96395bf2bd2f4b2e368b130d5f51957efd00543f9ac31224e7e4a3f1390"
+      "version": 4,
+      "path": "dictionary/en-vi/4.sqlite.gz",
+      "bytes": 4939432,
+      "sha256": "d0beba22afa847496c41ca23e9a025a8b19a611352696e1de16383b6df4df085"
     }
   }
 }

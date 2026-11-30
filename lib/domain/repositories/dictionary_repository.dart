@@ -58,6 +58,10 @@ abstract interface class DictionaryIndex {
   /// Frequent entries at CEFR [level].
   Future<List<DictEntry>> atLevel(String level, {int limit = 60});
 
+  /// Every meaning tagged with [topic] (one of `dictTopics`): its entry and
+  /// its place in the entry's senses. Empty for a pack without topics.
+  Future<List<(DictEntry, int)>> onTopic(String topic);
+
   /// Releases the index; it is not used afterwards.
   void close();
 }
@@ -75,6 +79,10 @@ abstract interface class DictionaryPacks {
 abstract interface class DictionaryStore {
   /// The installed version of [pair], or null.
   Future<int?> version(String pair);
+
+  /// The export whose full entries the server holds for the installed pack
+  /// of [pair] (it can be older than the pack), or null.
+  Future<int?> detailsVersion(String pair);
 
   /// The installed pack for [pair], or null when none is installed or it
   /// cannot be read.

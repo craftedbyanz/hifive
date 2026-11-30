@@ -1123,6 +1123,78 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wordsToGenerateCaps => 'WORDS TO GENERATE';
 
   @override
+  String get topicSuggestCaps => 'CHỦ ĐỀ CÓ SẴN';
+
+  @override
+  String get deckFromTopic => 'Từ điển theo chủ đề';
+
+  @override
+  String get topicPeople => 'Con người';
+
+  @override
+  String get topicFeelings => 'Cảm xúc';
+
+  @override
+  String get topicWork => 'Công việc';
+
+  @override
+  String get topicEducation => 'Giáo dục';
+
+  @override
+  String get topicPlaces => 'Địa điểm';
+
+  @override
+  String get topicHome => 'Nhà cửa';
+
+  @override
+  String get topicClothes => 'Quần áo';
+
+  @override
+  String get topicBody => 'Cơ thể';
+
+  @override
+  String get topicSports => 'Thể thao';
+
+  @override
+  String get topicArts => 'Nghệ thuật';
+
+  @override
+  String get topicAnimals => 'Động vật';
+
+  @override
+  String get topicNature => 'Thiên nhiên';
+
+  @override
+  String get topicScience => 'Khoa học';
+
+  @override
+  String get topicTechnology => 'Công nghệ';
+
+  @override
+  String get topicMoney => 'Tiền bạc';
+
+  @override
+  String get topicPolitics => 'Chính trị';
+
+  @override
+  String get topicLaw => 'Pháp luật';
+
+  @override
+  String get topicMilitary => 'Quân sự';
+
+  @override
+  String get topicReligion => 'Tôn giáo';
+
+  @override
+  String get topicLanguage => 'Ngôn ngữ';
+
+  @override
+  String get topicTime => 'Thời gian';
+
+  @override
+  String get topicNumbers => 'Con số';
+
+  @override
   String get generateDeck => 'Generate Deck';
 
   @override

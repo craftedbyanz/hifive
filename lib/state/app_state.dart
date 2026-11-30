@@ -384,9 +384,12 @@ class AppState extends ChangeNotifier {
   /// Vietnamese.
   String get dictionaryPair => '${language.code}-vi';
 
-  /// The installed pack's version: full entries kept from another version
-  /// are asked again.
+  /// The installed pack's version, sent with missed words.
   int? _packVersion;
+
+  /// The export whose full entries the server holds for the installed pack:
+  /// entries kept from another export are asked again.
+  int? _detailsVersion;
 
   /// Whether the full dictionary is on the device; without it only hifive's
   /// own words are found.
@@ -403,6 +406,9 @@ class AppState extends ChangeNotifier {
       _packVersion = _pack == null
           ? null
           : await dictionaryStore?.version(dictionaryPair);
+      _detailsVersion = _pack == null
+          ? null
+          : await dictionaryStore?.detailsVersion(dictionaryPair);
     } on Object {
       // The pack is reference data: unreadable, it is downloaded again.
       _pack = null;
@@ -463,7 +469,7 @@ class AppState extends ChangeNotifier {
     } on Object {
       kept = null;
     }
-    if (kept != null && kept.version == _packVersion) {
+    if (kept != null && kept.version == _detailsVersion) {
       return DictDetail.listFromJson(jsonDecode(kept.json));
     }
     final token = server == null ? null : await auth.idToken();
@@ -668,6 +674,50 @@ class AppState extends ChangeNotifier {
       description: description,
       icon: icon,
       words: cards,
+    );
+    addDeck(deck);
+    return deck;
+  }
+
+  /// Whether decks can be made from a topic on the device: the installed
+  /// pack tags meanings with topics (pack 4 on).
+  bool get topicDecks => _pack != null && (_packVersion ?? 0) >= 4;
+
+  /// Makes a deck of about [count] words on [topic] (one of `dictTopics`)
+  /// from the dictionary pack, on the device: words at the learner's level
+  /// first, none already in a deck, each card showing the meaning the topic
+  /// is about. Throws [GenerateException] (`noWords`) when the pack has
+  /// none left.
+  Future<Deck> topicDeck({
+    required String topic,
+    required String title,
+    required String description,
+    required int icon,
+    required int count,
+  }) async {
+    final pack = _pack;
+    List<(DictEntry, int)> found;
+    try {
+      found = pack == null ? const [] : await pack.onTopic(topic);
+    } on Object {
+      found = const [];
+    }
+    final picked = pickTopicWords(
+      found,
+      level: level,
+      count: count,
+      skip: uniqueWords.keys.toSet(),
+    );
+    if (picked.isEmpty) throw const GenerateException(GenerateError.noWords);
+    final deck = Deck(
+      id: newId(),
+      title: title.trim(),
+      description: description,
+      icon: icon,
+      words: [
+        for (final (entry, sense) in picked)
+          entry.toCard(id: newId(), picked: [sense], american: americanVoice),
+      ],
     );
     addDeck(deck);
     return deck;

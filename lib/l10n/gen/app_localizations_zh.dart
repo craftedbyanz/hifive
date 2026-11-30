@@ -97,7 +97,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get topicBusiness => '商务';
 
   @override
-  String get topicFood => '美食';
+  String get topicFood => '食物';
 
   @override
   String get topicShopping => '购物';
@@ -1086,6 +1086,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wordsToGenerateCaps => '生成单词数';
+
+  @override
+  String get topicSuggestCaps => '现成主题';
+
+  @override
+  String get deckFromTopic => '按主题选自词典';
+
+  @override
+  String get topicPeople => '人物';
+
+  @override
+  String get topicFeelings => '情感';
+
+  @override
+  String get topicWork => '工作';
+
+  @override
+  String get topicEducation => '教育';
+
+  @override
+  String get topicPlaces => '地点';
+
+  @override
+  String get topicHome => '家居';
+
+  @override
+  String get topicClothes => '服装';
+
+  @override
+  String get topicBody => '身体';
+
+  @override
+  String get topicSports => '体育';
+
+  @override
+  String get topicArts => '艺术';
+
+  @override
+  String get topicAnimals => '动物';
+
+  @override
+  String get topicNature => '自然';
+
+  @override
+  String get topicScience => '科学';
+
+  @override
+  String get topicTechnology => '科技';
+
+  @override
+  String get topicMoney => '金钱';
+
+  @override
+  String get topicPolitics => '政治';
+
+  @override
+  String get topicLaw => '法律';
+
+  @override
+  String get topicMilitary => '军事';
+
+  @override
+  String get topicReligion => '宗教';
+
+  @override
+  String get topicLanguage => '语言';
+
+  @override
+  String get topicTime => '时间';
+
+  @override
+  String get topicNumbers => '数字';
 
   @override
   String get generateDeck => '生成卡组';

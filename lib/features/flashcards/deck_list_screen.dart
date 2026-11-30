@@ -12,6 +12,7 @@ import '../../widgets/common.dart';
 import '../community/community.dart';
 import 'deck_edit_sheet.dart';
 import 'deck_screen.dart';
+import 'deck_topics.dart';
 import 'dictionary_search_bar.dart';
 
 class DeckListScreen extends StatelessWidget {
@@ -299,6 +300,10 @@ class _DeckFormState extends State<_DeckForm> {
   /// True while AI picks the words.
   bool generating = false;
 
+  /// The dictionary topic the name is (`dictTopics`): its words come from
+  /// the dictionary on the device. Any other name asks AI.
+  String? topic;
+
   @override
   void dispose() {
     title.dispose();
@@ -330,12 +335,20 @@ class _DeckFormState extends State<_DeckForm> {
     FocusScope.of(context).unfocus();
     setState(() => generating = true);
     try {
-      final deck = await state.generateDeck(
-        title: name,
-        description: t.deckMadeWithAi,
-        icon: icon,
-        count: count,
-      );
+      final deck = topic != null && state.topicDecks
+          ? await state.topicDeck(
+              topic: topic!,
+              title: name,
+              description: t.deckFromTopic,
+              icon: icon,
+              count: count,
+            )
+          : await state.generateDeck(
+              title: name,
+              description: t.deckMadeWithAi,
+              icon: icon,
+              count: count,
+            );
       if (!mounted) return;
       toast(context, t.deckGenerated(deck.words.length));
       Navigator.pop(context, deck);
@@ -349,6 +362,20 @@ class _DeckFormState extends State<_DeckForm> {
         GenerateError.unauthorized => t.generateFailed,
       });
     }
+  }
+
+  /// Each word the ruler passes clicks like a picker; passing a labelled
+  /// mark (every five) or reaching an end knocks a little harder. A fast
+  /// drag can skip values, so marks count when crossed, not only landed on.
+  void _setCount(int v) {
+    final feedback = AppScope.read(context).feedback;
+    final crossed = (count / 5).floor() != (v / 5).floor() || v % 5 == 0;
+    if (crossed || v == maxCards) {
+      feedback.impact();
+    } else {
+      feedback.tap();
+    }
+    setState(() => count = v);
   }
 
   Future<void> _pickIcon() async {
@@ -452,7 +479,8 @@ class _DeckFormState extends State<_DeckForm> {
               TextField(
                 key: const ValueKey('deck-topic'),
                 controller: title,
-                onChanged: (_) => setState(() {}),
+                onChanged: (v) =>
+                    setState(() => topic = topicNamed(context.t, v)),
                 style: D.text(14.7, weight: FontWeight.w400, height: 20 / 14.7),
                 decoration: InputDecoration(
                   hintText: context.t.topicNameHint,
@@ -490,6 +518,40 @@ class _DeckFormState extends State<_DeckForm> {
                   focusedBorder: _border,
                 ),
               ),
+              if (AppScope.of(context).topicDecks) ...[
+                const SizedBox(height: 14),
+                Text(
+                  context.t.topicSuggestCaps,
+                  style: D.text(
+                    10.5,
+                    weight: FontWeight.w600,
+                    color: Palette.settingsHint,
+                    spacing: .6,
+                    height: 13 / 10.5,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                SizedBox(
+                  height: 34,
+                  child: OverflowBox(
+                    maxWidth: MediaQuery.sizeOf(context).width,
+                    child: TopicChips(
+                      selected: topic,
+                      onPick: (id) {
+                        AppScope.read(context).feedback.tap();
+                        final name = topicName(context.t, id);
+                        title.value = TextEditingValue(
+                          text: name,
+                          selection: TextSelection.collapsed(
+                            offset: name.length,
+                          ),
+                        );
+                        setState(() => topic = id);
+                      },
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 14),
               ActionButton(
                 context.t.deckCreate,
@@ -542,7 +604,7 @@ class _DeckFormState extends State<_DeckForm> {
                   child: _Ruler(
                     value: count,
                     max: maxCards,
-                    onChanged: (v) => setState(() => count = v),
+                    onChanged: _setCount,
                   ),
                 ),
               ),
