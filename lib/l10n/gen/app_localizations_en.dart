@@ -4565,4 +4565,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeAssignmentMore(int n) {
     return 'and $n more';
   }
+
+  @override
+  String get widgetTitle => 'Today\'s review';
+
+  @override
+  String get widgetDue => 'words due';
+
+  @override
+  String get widgetDone => 'Done for today';
+
+  @override
+  String widgetNew(int n) {
+    return '+$n new';
+  }
+
+  @override
+  String widgetTree(int n, int total) {
+    return 'Study tree · $n/$total waterings';
+  }
+
+  @override
+  String widgetStreak(int n) {
+    return '$n days';
+  }
 }

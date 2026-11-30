@@ -1343,5 +1343,11 @@
   "cardMoreExamples": "눌러서 다른 문장 보기",
   "homeAssignmentFrom": "새 과제 · {name}",
   "homeAssignmentDue": "{date}까지 · 단어 {n}개",
-  "homeAssignmentMore": "외 {n}개"
+  "homeAssignmentMore": "외 {n}개",
+  "widgetTitle": "오늘의 복습",
+  "widgetDue": "복습할 단어",
+  "widgetDone": "오늘 완료",
+  "widgetNew": "새 단어 +{n}",
+  "widgetTree": "공부 나무 · 물 주기 {n}/{total}",
+  "widgetStreak": "{n}일"
 }

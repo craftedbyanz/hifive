@@ -4393,4 +4393,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String homeAssignmentMore(int n) {
     return '외 $n개';
   }
+
+  @override
+  String get widgetTitle => '오늘의 복습';
+
+  @override
+  String get widgetDue => '복습할 단어';
+
+  @override
+  String get widgetDone => '오늘 완료';
+
+  @override
+  String widgetNew(int n) {
+    return '새 단어 +$n';
+  }
+
+  @override
+  String widgetTree(int n, int total) {
+    return '공부 나무 · 물 주기 $n/$total';
+  }
+
+  @override
+  String widgetStreak(int n) {
+    return '$n일';
+  }
 }

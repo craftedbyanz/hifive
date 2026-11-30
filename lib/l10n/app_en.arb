@@ -1343,5 +1343,11 @@
   "cardMoreExamples": "Tap for another sentence",
   "homeAssignmentFrom": "New assignment · {name}",
   "homeAssignmentDue": "Due {date} · {n} words",
-  "homeAssignmentMore": "and {n} more"
+  "homeAssignmentMore": "and {n} more",
+  "widgetTitle": "Today's review",
+  "widgetDue": "words due",
+  "widgetDone": "Done for today",
+  "widgetNew": "+{n} new",
+  "widgetTree": "Study tree · {n}/{total} waterings",
+  "widgetStreak": "{n} days"
 }

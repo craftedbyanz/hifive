@@ -61,7 +61,7 @@ Still to do: Android lock detection (`ACTION_SCREEN_OFF`) and the Android warnin
 - The flashcard review summary shows "Cây học +N lượt tưới" when the session watered the study tree.
 - `docs/design-system.md` has a "Garden art" section.
 
-### 6. Tags, sharing and the home screen widget - done except the widget
+### 6. Tags, sharing and the home screen widget - done
 
 Done on 13 November 2026:
 
@@ -69,7 +69,7 @@ Done on 13 November 2026:
 - The garden screen shows the period's finished focus time by tag (`AppState.focusByTag`) as bars with time and share.
 - The share button above the garden shares a 3× PNG of the garden and its counts with a line of text, through `SystemActions.shareImage` (share_plus).
 
-Not done: the home screen widget (study tree and words due). A widget is a separate WidgetKit extension that reads the app's data through an App Group, and the personal team `WQ4W9V3W7A` can't use the App Groups capability; it waits for the Apple Developer Program (see Deferred in `docs/backend-plan.md`). Then: add the extension target, an App Group shared by both, write the study-tree species, growth and due count there after each change, and reload the widget's timeline.
+Home screen widget, built on 30 November 2026: "Ôn hôm nay" (`TodayWidget` in `ios/FocusActivity/FocusActivityWidget.swift`, the same extension as the Live Activity, small and medium). It shows the study tree as the app last drew it, the words due (or "Xong hôm nay" with a tick), today's new words until the study day ends at 04:00, the streak and, in the medium size, the tree's waterings. `HomeWidgetSync` (`lib/widgets/home_widget_sync.dart`) sends `todayWidgetData` as JSON over `hifive/widget` three seconds after a change and when the app goes to the background, with the words due now and at each of the next 24 hours, so the widget's timeline stays right while the app is closed; the tree's picture (`plantPicture`) goes only when the species or its waterings changed. `HomeWidgetBridge` in `AppDelegate.swift` keeps them in the App Group (`todayWidgetKey` in its defaults, `study-tree.png`) and reloads the widget. Its words come in the app's language. A tap opens today's review (`hifive://today`). Signed out, nothing is sent and the widget shows the logo. Built for the Simulator; not yet seen on a home screen.
 
 ### 7. Timer ruler, stopwatch and session title - done
 

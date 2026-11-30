@@ -11,6 +11,12 @@ let focusAppGroup = "group.com.anznguyen.hifive"
 /// The file name of the plant's picture for a given [version].
 func focusPlantFile(_ version: Int) -> String { "focus-plant-\(version).png" }
 
+/// The home screen widget ("Ôn hôm nay"): its kind, the key of its JSON in
+/// the App Group's defaults, and the study tree's picture beside it.
+let todayWidgetKind = "HifiveToday"
+let todayWidgetKey = "hifive.widget.today"
+let todayTreeFile = "study-tree.png"
+
 @available(iOS 16.1, *)
 struct FocusAttributes: ActivityAttributes {
   struct ContentState: Codable, Hashable {

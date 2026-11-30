@@ -108,6 +108,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     final link = url == null ? null : appLinkIn(url);
     if (link == null || !mounted) return;
     switch (link.kind) {
+      case AppLinkKind.today:
+        await openToday(context);
       case AppLinkKind.deck:
         final deck = await sheet<Deck>(
           context,

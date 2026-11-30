@@ -8165,6 +8165,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'và {n} bài khác'**
   String homeAssignmentMore(int n);
+
+  /// No description provided for @widgetTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn hôm nay'**
+  String get widgetTitle;
+
+  /// No description provided for @widgetDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'từ cần ôn'**
+  String get widgetDue;
+
+  /// No description provided for @widgetDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong hôm nay'**
+  String get widgetDone;
+
+  /// No description provided for @widgetNew.
+  ///
+  /// In vi, this message translates to:
+  /// **'+{n} từ mới'**
+  String widgetNew(int n);
+
+  /// No description provided for @widgetTree.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cây học · {n}/{total} lượt tưới'**
+  String widgetTree(int n, int total);
+
+  /// No description provided for @widgetStreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ngày'**
+  String widgetStreak(int n);
 }
 
 class _AppLocalizationsDelegate

@@ -4369,4 +4369,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String homeAssignmentMore(int n) {
     return '还有 $n 项';
   }
+
+  @override
+  String get widgetTitle => '今日复习';
+
+  @override
+  String get widgetDue => '个词待复习';
+
+  @override
+  String get widgetDone => '今天完成了';
+
+  @override
+  String widgetNew(int n) {
+    return '+$n 个新词';
+  }
+
+  @override
+  String widgetTree(int n, int total) {
+    return '学习树 · 浇水 $n/$total';
+  }
+
+  @override
+  String widgetStreak(int n) {
+    return '$n 天';
+  }
 }

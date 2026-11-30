@@ -4,6 +4,7 @@ import Flutter
 import ManagedSettings
 import UIKit
 import UserNotifications
+import WidgetKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -72,6 +73,9 @@ import UserNotifications
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TextScan") {
       TextScan.shared.attach(registrar)
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HomeWidget") {
+      HomeWidgetBridge.attach(FlutterMethodChannel(name: "hifive/widget", binaryMessenger: registrar.messenger()))
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppLinks") {
       registrar.addSceneDelegate(AppLinks.shared)
@@ -439,3 +443,25 @@ final class AppLinks: NSObject, FlutterSceneLifeCycleDelegate {
     receive(URLContexts)
   }
 }
+
+/// Feeds the home screen widget: keeps what Flutter sends (`update` on
+/// `hifive/widget`: the JSON it shows and, when it changed, the study
+/// tree's picture) in the App Group, then reloads the widget.
+enum HomeWidgetBridge {
+  static func attach(_ channel: FlutterMethodChannel) {
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "update", let args = call.arguments as? [String: Any],
+        let json = args["json"] as? String
+      else { return result(FlutterMethodNotImplemented) }
+      UserDefaults(suiteName: focusAppGroup)?.set(json, forKey: todayWidgetKey)
+      if let tree = args["tree"] as? FlutterStandardTypedData,
+        let folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: focusAppGroup)
+      {
+        try? tree.data.write(to: folder.appendingPathComponent(todayTreeFile), options: .atomic)
+      }
+      WidgetCenter.shared.reloadTimelines(ofKind: todayWidgetKind)
+      result(nil)
+    }
+  }
+}
+

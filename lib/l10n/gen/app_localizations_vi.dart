@@ -4500,4 +4500,28 @@ class AppLocalizationsVi extends AppLocalizations {
   String homeAssignmentMore(int n) {
     return 'và $n bài khác';
   }
+
+  @override
+  String get widgetTitle => 'Ôn hôm nay';
+
+  @override
+  String get widgetDue => 'từ cần ôn';
+
+  @override
+  String get widgetDone => 'Xong hôm nay';
+
+  @override
+  String widgetNew(int n) {
+    return '+$n từ mới';
+  }
+
+  @override
+  String widgetTree(int n, int total) {
+    return 'Cây học · $n/$total lượt tưới';
+  }
+
+  @override
+  String widgetStreak(int n) {
+    return '$n ngày';
+  }
 }

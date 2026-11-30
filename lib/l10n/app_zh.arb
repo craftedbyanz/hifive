@@ -1343,5 +1343,11 @@
   "cardMoreExamples": "点按查看下一句",
   "homeAssignmentFrom": "新作业 · {name}",
   "homeAssignmentDue": "截止 {date} · {n} 个词",
-  "homeAssignmentMore": "还有 {n} 项"
+  "homeAssignmentMore": "还有 {n} 项",
+  "widgetTitle": "今日复习",
+  "widgetDue": "个词待复习",
+  "widgetDone": "今天完成了",
+  "widgetNew": "+{n} 个新词",
+  "widgetTree": "学习树 · 浇水 {n}/{total}",
+  "widgetStreak": "{n} 天"
 }

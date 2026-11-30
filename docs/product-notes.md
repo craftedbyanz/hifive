@@ -83,7 +83,7 @@ Kế hoạch kỹ thuật và chi tiết từng bước: `docs/garden-plan.md`. 
 
 | Việc | Lý do hoặc điều kiện |
 |---|---|
-| Widget màn hình chính (cây đang lớn, số từ cần ôn) | Cần App Groups, tài khoản Apple cá nhân không có; chờ Apple Developer Program |
+| Widget màn hình chính (cây đang lớn, số từ cần ôn) | Xong 30/11/2026 (iOS, cỡ nhỏ và vừa); chưa thử trên màn hình chính thật |
 | Android: nhận biết khoá máy, thông báo sắp héo | Máy này chưa build được Android (lỗi chứng chỉ Gradle) |
 | Khoá máy trên iPhone không đặt mật mã | iOS không báo, nên bị tính như rời app |
 | Khoá các app gây xao nhãng | Đã làm cho iOS; Apple duyệt quyền Family Controls ngày 15/11/2026 |

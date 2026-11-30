@@ -1,6 +1,6 @@
 // The FocusActivity widget extension: a running focus session on the lock
 // screen and in the Dynamic Island, drawn in hifive's indigo with the plant
-// the learner is growing.
+// the learner is growing; and the "Ôn hôm nay" home screen widget.
 import ActivityKit
 import SwiftUI
 import WidgetKit
@@ -9,6 +9,7 @@ import WidgetKit
 struct FocusActivityBundle: WidgetBundle {
   var body: some Widget {
     FocusLiveActivity()
+    TodayWidget()
   }
 }
 
@@ -167,3 +168,249 @@ private extension Color {
       blue: Double(value & 0xff) / 255)
   }
 }
+
+// MARK: - Home screen widget
+
+/// What the app last sent (`todayWidgetData` in the app): words due now and
+/// at each coming hour, today's new words until the study day ends, the
+/// streak, the study tree, and every word already in the app's language.
+private struct TodayData: Decodable {
+  struct Point: Decodable {
+    let at: Double
+    let due: Int
+  }
+  struct Labels: Decodable {
+    let title, due, done, fresh, tree, streak: String
+  }
+  let points: [Point]
+  let fresh: Int
+  let freshUntil: Double
+  let streak: Int
+  let growing: Int
+  let needed: Int
+  let labels: Labels
+
+  static func load() -> TodayData? {
+    guard let json = UserDefaults(suiteName: focusAppGroup)?.string(forKey: todayWidgetKey),
+      let data = json.data(using: .utf8)
+    else { return nil }
+    return try? JSONDecoder().decode(TodayData.self, from: data)
+  }
+}
+
+private struct TodayEntry: TimelineEntry {
+  let date: Date
+  let data: TodayData?
+  /// Words due at [date], from the point in force then.
+  let due: Int
+  /// Whether today's new words still count at [date].
+  let freshToday: Bool
+}
+
+private struct TodayProvider: TimelineProvider {
+  func placeholder(in context: Context) -> TodayEntry {
+    TodayEntry(date: Date(), data: nil, due: 0, freshToday: false)
+  }
+
+  func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
+    completion(entries().first ?? placeholder(in: context))
+  }
+
+  func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
+    let list = entries()
+    completion(Timeline(entries: list.isEmpty ? [placeholder(in: context)] : list, policy: .atEnd))
+  }
+
+  /// One entry a point, from the one in force now on; the app sends new
+  /// ones whenever something changes.
+  private func entries() -> [TodayEntry] {
+    guard let data = TodayData.load() else { return [] }
+    let now = Date()
+    let points = data.points.map { (Date(timeIntervalSince1970: $0.at / 1000), $0.due) }
+    let current = points.last(where: { $0.0 <= now }) ?? points.first
+    let freshUntil = Date(timeIntervalSince1970: data.freshUntil / 1000)
+    var list: [TodayEntry] = []
+    if let current {
+      list.append(TodayEntry(date: now, data: data, due: current.1, freshToday: now < freshUntil))
+    }
+    for (at, due) in points where at > now {
+      list.append(TodayEntry(date: at, data: data, due: due, freshToday: at < freshUntil))
+    }
+    return list
+  }
+}
+
+struct TodayWidget: Widget {
+  var body: some WidgetConfiguration {
+    StaticConfiguration(kind: todayWidgetKind, provider: TodayProvider()) { entry in
+      TodayView(entry: entry)
+    }
+    .configurationDisplayName("hifive")
+    .description("Ôn hôm nay · Today's review")
+    .supportedFamilies([.systemSmall, .systemMedium])
+  }
+}
+
+private struct TodayView: View {
+  @Environment(\.widgetFamily) private var family
+  let entry: TodayEntry
+
+  private var fresh: Int { entry.freshToday ? entry.data?.fresh ?? 0 : 0 }
+  private var done: Bool { entry.due == 0 && fresh == 0 }
+
+  var body: some View {
+    content
+      .widgetURL(URL(string: "hifive://today"))
+      .modifier(TodayBackground())
+  }
+
+  @ViewBuilder private var content: some View {
+    if let data = entry.data {
+      if family == .systemMedium {
+        HStack(spacing: 16) {
+          TreeCircle().frame(width: 92, height: 92)
+          VStack(alignment: .leading, spacing: 6) {
+            Text(data.labels.title.uppercased())
+              .font(.system(size: 11, weight: .bold))
+              .tracking(1.2)
+              .foregroundColor(.white.opacity(0.65))
+            Count(entry: entry, data: data, done: done, size: 30)
+            if fresh > 0 && !done { FreshLabel(text: data.labels.fresh) }
+            TreeProgress(data: data)
+          }
+          Spacer(minLength: 0)
+        }
+      } else {
+        VStack(alignment: .leading, spacing: 4) {
+          HStack(alignment: .top) {
+            TreeCircle().frame(width: 52, height: 52)
+            Spacer(minLength: 0)
+            StreakLabel(data: data)
+          }
+          Spacer(minLength: 0)
+          Count(entry: entry, data: data, done: done, size: 26)
+          if fresh > 0 && !done { FreshLabel(text: data.labels.fresh) }
+        }
+      }
+    } else {
+      VStack(spacing: 8) {
+        Image(systemName: "leaf.fill").font(.system(size: 30)).foregroundColor(mint)
+        Text("hifive").font(.system(size: 17, weight: .bold)).foregroundColor(.white)
+      }
+    }
+  }
+}
+
+/// hifive's indigo behind the widget, as on the lock screen.
+private struct TodayBackground: ViewModifier {
+  private let fill = LinearGradient(
+    colors: [Color(red: 0.24, green: 0.27, blue: 0.70), ink],
+    startPoint: .topLeading, endPoint: .bottomTrailing)
+
+  func body(content: Content) -> some View {
+    if #available(iOS 17, *) {
+      content.containerBackground(for: .widget) { fill }
+    } else {
+      content.padding(16).background(fill)
+    }
+  }
+}
+
+/// The words due, or "done" with a tick once nothing is left today.
+private struct Count: View {
+  let entry: TodayEntry
+  let data: TodayData
+  let done: Bool
+  let size: CGFloat
+
+  var body: some View {
+    if done {
+      HStack(spacing: 6) {
+        Image(systemName: "checkmark.seal.fill").foregroundColor(mint)
+        Text(data.labels.done)
+          .foregroundColor(.white)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+      }
+      .font(.system(size: size * 0.62, weight: .bold))
+    } else {
+      VStack(alignment: .leading, spacing: 0) {
+        Text("\(entry.due)")
+          .font(.system(size: size + 8, weight: .heavy).monospacedDigit())
+          .foregroundColor(.white)
+        Text(data.labels.due)
+          .font(.system(size: 13, weight: .semibold))
+          .foregroundColor(.white.opacity(0.75))
+          .lineLimit(1)
+      }
+    }
+  }
+}
+
+private struct FreshLabel: View {
+  let text: String
+  var body: some View {
+    Text(text)
+      .font(.system(size: 12, weight: .bold))
+      .foregroundColor(mint)
+      .lineLimit(1)
+  }
+}
+
+private struct StreakLabel: View {
+  let data: TodayData
+  var body: some View {
+    HStack(spacing: 3) {
+      Image(systemName: "flame.fill")
+        .foregroundColor(data.streak > 0 ? Color(red: 1, green: 0.55, blue: 0.2) : .white.opacity(0.4))
+      Text(data.labels.streak).foregroundColor(.white)
+    }
+    .font(.system(size: 12, weight: .bold))
+  }
+}
+
+/// The study tree's waterings towards its next tree, with the streak.
+private struct TreeProgress: View {
+  let data: TodayData
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack {
+        Text(data.labels.tree)
+          .font(.system(size: 11, weight: .semibold))
+          .foregroundColor(.white.opacity(0.75))
+          .lineLimit(1)
+        Spacer(minLength: 4)
+        StreakLabel(data: data)
+      }
+      ProgressView(value: Double(min(data.growing, data.needed)), total: Double(max(data.needed, 1)))
+        .tint(mint)
+    }
+  }
+}
+
+/// The study tree as the app last drew it, on its sunlit patch.
+private struct TreeCircle: View {
+  var body: some View {
+    ZStack {
+      Circle().fill(
+        LinearGradient(
+          colors: [Color(red: 0.93, green: 1, blue: 0.86), Color(red: 0.80, green: 0.93, blue: 0.62)],
+          startPoint: .top, endPoint: .bottom))
+      if let url = FileManager.default
+        .containerURL(forSecurityApplicationGroupIdentifier: focusAppGroup)?
+        .appendingPathComponent(todayTreeFile),
+        let image = UIImage(contentsOfFile: url.path)
+      {
+        Image(uiImage: image).resizable().scaledToFit()
+      } else {
+        Image(systemName: "leaf.fill")
+          .resizable()
+          .scaledToFit()
+          .foregroundColor(Color(red: 0.3, green: 0.6, blue: 0.35))
+          .padding(14)
+      }
+    }
+    .clipShape(Circle())
+  }
+}
+

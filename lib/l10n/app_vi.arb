@@ -2510,5 +2510,35 @@
         "type": "int"
       }
     }
+  },
+  "widgetTitle": "Ôn hôm nay",
+  "widgetDue": "từ cần ôn",
+  "widgetDone": "Xong hôm nay",
+  "widgetNew": "+{n} từ mới",
+  "@widgetNew": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetTree": "Cây học · {n}/{total} lượt tưới",
+  "@widgetTree": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetStreak": "{n} ngày",
+  "@widgetStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

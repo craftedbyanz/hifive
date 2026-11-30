@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../state/state.dart';
 import '../widgets/ambient.dart';
 import '../widgets/app_scroll.dart';
+import '../widgets/home_widget_sync.dart';
 import '../widgets/reminder_sync.dart';
 import '../widgets/tap_feedback.dart';
 
@@ -32,11 +33,13 @@ class HifiveApp extends StatelessWidget {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           scrollBehavior: const AppScrollBehavior(),
           builder: (context, child) => ReminderSync(
-            child: TapFeedback(
-              onTap: state.feedback.buttonTap,
-              child: AmbientMotion(
-                enabled: animateAmbient,
-                child: textScaling(child!),
+            child: HomeWidgetSync(
+              child: TapFeedback(
+                onTap: state.feedback.buttonTap,
+                child: AmbientMotion(
+                  enabled: animateAmbient,
+                  child: textScaling(child!),
+                ),
               ),
             ),
           ),

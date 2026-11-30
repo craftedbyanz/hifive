@@ -13,6 +13,10 @@ void main() {
     ));
   });
 
+  test('the home screen widget opens today', () {
+    expect(appLinkIn('hifive://today')?.kind, AppLinkKind.today);
+  });
+
   test('the shared pages open the same', () {
     expect(appLinkIn('https://hifive-api.example.dev/s/XYZ789'), (
       kind: AppLinkKind.deck,
