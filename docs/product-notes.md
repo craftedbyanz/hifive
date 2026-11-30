@@ -49,7 +49,7 @@ Cùng một từ ở cả hai nguồn chỉ có một hồ sơ trí nhớ.
 | | FlowLetter, game chính tả (chưa nối bộ lõi) | xong |
 | | Nhắc học khi có từ sắp quên (thông báo cục bộ mỗi ngày) | xong trên iOS |
 | Áp dụng | Bài tập ghép câu, điền cụm, app tự chấm | chưa làm |
-| | Shadowing: nghe rồi nhắc theo, thu âm so sánh (cần nội dung có mốc thời gian) | chưa làm |
+| | Shadowing: nghe rồi nhắc theo, thu âm so sánh (cần nội dung có mốc thời gian) | gác lại 30/11/2026: YouTube không cấp phụ đề có mốc thời gian của video người khác qua API chính thức; làm khi có nguồn nghe kèm transcript |
 | | Luyện viết, Ngữ pháp (cần AI chấm) | đang khoá |
 | | Hội thoại với AI | đang khoá |
 | | Tạo bài học và bộ thẻ bằng AI | đang khoá |
