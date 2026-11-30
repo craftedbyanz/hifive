@@ -113,6 +113,16 @@ abstract interface class DictionaryDetails {
     required List<String> keys,
     required String idToken,
   });
+
+  /// Tells the server [queries] found nothing in pack [version] of [pair]
+  /// (`/v1/dictionary/<pair>/misses`), so a later pack can add them.
+  /// Throws [DictionaryDetailException].
+  Future<void> reportMisses({
+    required String pair,
+    required int version,
+    required List<String> queries,
+    required String idToken,
+  });
 }
 
 /// Full entries kept on the device once fetched, so a word opened before

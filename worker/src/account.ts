@@ -30,5 +30,7 @@ export async function deleteAccount(db: D1Database, uid: string): Promise<void> 
     db.prepare("DELETE FROM devices WHERE uid = ?1").bind(uid),
     db.prepare("DELETE FROM users WHERE uid = ?1").bind(uid),
     db.prepare("DELETE FROM ai_usage WHERE uid = ?1").bind(uid),
+    db.prepare("DELETE FROM dictionary_usage WHERE uid = ?1").bind(uid),
+    db.prepare("DELETE FROM dictionary_miss WHERE uid = ?1").bind(uid),
   ]);
 }

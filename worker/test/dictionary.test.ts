@@ -1,7 +1,8 @@
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { dictionaryLimits } from "../src/dictionary";
+import { deleteAccount } from "../src/account";
+import { dictionaryLimits, missLimits } from "../src/dictionary";
 import { createHandler } from "../src/index";
 import { keys, token } from "./helpers";
 
@@ -60,5 +61,68 @@ describe("full dictionary entries", () => {
     expect((await look("u2", "key=run")).status).toBe(200);
     clock = new Date("2026-11-30T00:00:01Z");
     expect((await look("u1", "key=run")).status).toBe(200);
+  });
+});
+
+async function miss(uid: string | null, body: unknown, pair = "en-vi", method = "POST") {
+  const res = await api.fetch(
+    new Request(`https://api.test/v1/dictionary/${pair}/misses`, {
+      method,
+      headers: { "content-type": "application/json", ...(uid ? { authorization: `Bearer ${await token(uid)}` } : {}) },
+      body: method === "POST" ? JSON.stringify(body) : undefined,
+    }),
+    env,
+  );
+  return { status: res.status, body: (await res.json()) as any };
+}
+
+async function missed() {
+  const { results } = await env.DB.prepare(
+    "SELECT pair, query, uid, version, first_day, last_day, days FROM dictionary_miss ORDER BY uid, query",
+  ).all();
+  return results;
+}
+
+describe("missing words", () => {
+  it("needs a signed-in caller, POST, a known pair shape and a valid body", async () => {
+    expect((await miss(null, { version: 3, queries: ["zorb"] })).status).toBe(401);
+    expect((await miss("u1", null, "en-vi", "GET")).status).toBe(405);
+    expect((await miss("u1", { version: 3, queries: ["zorb"] }, "english")).status).toBe(404);
+    expect((await miss("u1", { queries: ["zorb"] })).body).toEqual({ error: "invalid_request", detail: "version" });
+    expect((await miss("u1", { version: 3, queries: "zorb" })).body).toEqual({
+      error: "invalid_request",
+      detail: "queries",
+    });
+    const many = Array.from({ length: missLimits.perCall + 1 }, (_, i) => `w${i}`);
+    expect((await miss("u1", { version: 3, queries: many })).body).toEqual({
+      error: "invalid_request",
+      detail: "too_many_queries",
+    });
+  });
+
+  it("keeps each query once per learner, however it was typed, counting the days", async () => {
+    // Digits only, one letter and sentences are not words to add.
+    const sent = { version: 3, queries: ["  Zorbing ", "zorbing", "ZORB  ball", "123", "x", "a".repeat(41)] };
+    expect(await miss("u1", sent)).toEqual({ status: 200, body: { kept: 2 } });
+    await miss("u1", { version: 3, queries: ["zorbing"] });
+    clock = new Date("2026-12-01T08:00:00Z");
+    await miss("u1", { version: 4, queries: ["zorbing"] });
+    await miss("u2", { version: 3, queries: ["zorbing"] });
+    expect(await missed()).toEqual([
+      { pair: "en-vi", query: "zorb ball", uid: "u1", version: 3, first_day: "2026-11-29", last_day: "2026-11-29", days: 1 },
+      { pair: "en-vi", query: "zorbing", uid: "u1", version: 4, first_day: "2026-11-29", last_day: "2026-12-01", days: 2 },
+      { pair: "en-vi", query: "zorbing", uid: "u2", version: 3, first_day: "2026-12-01", last_day: "2026-12-01", days: 1 },
+    ]);
+  });
+
+  it("keeps at most the day's allowance an account, and goes with the account", async () => {
+    for (let i = 0; i < missLimits.perDay / missLimits.perCall; i++) {
+      const queries = Array.from({ length: missLimits.perCall }, (_, j) => `word${i}x${j}`.replace(/\d/g, (d) => "abcdefghij"[+d]));
+      expect((await miss("u1", { version: 3, queries })).body).toEqual({ kept: missLimits.perCall });
+    }
+    expect((await miss("u1", { version: 3, queries: ["zorbing"] })).body).toEqual({ kept: 0 });
+    expect((await miss("u2", { version: 3, queries: ["zorbing"] })).body).toEqual({ kept: 1 });
+    await deleteAccount(env.DB, "u1");
+    expect((await missed()).map((r: any) => r.uid)).toEqual(["u2"]);
   });
 });

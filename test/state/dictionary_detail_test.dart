@@ -16,6 +16,21 @@ class _Server implements DictionaryDetails {
   int version;
   _Server(this.version);
 
+  final reported = <(int, List<String>)>[];
+
+  @override
+  Future<void> reportMisses({
+    required String pair,
+    required int version,
+    required List<String> queries,
+    required String idToken,
+  }) async {
+    if (fail) {
+      throw const DictionaryDetailException(DictionaryDetailError.unavailable);
+    }
+    reported.add((version, queries));
+  }
+
   @override
   Future<Map<String, DictionaryDetailBody>> fetch({
     required String pair,
@@ -121,5 +136,33 @@ void main() {
     final state = await make(signedIn: false);
     expect(await state.dictionaryDetail('bank'), isEmpty);
     expect(server.calls, 0);
+  });
+
+  test(
+    'missed words are sent with the pack version and kept when offline',
+    () async {
+      final state = await make();
+      state.noteDictionaryMiss('  Zorb   Ball ');
+      state.noteDictionaryMiss('zorb ball');
+      state.noteDictionaryMiss('x');
+      server.fail = true;
+      await state.flushDictionaryMisses();
+      expect(server.reported, isEmpty);
+      server.fail = false;
+      state.noteDictionaryMiss('blorpt');
+      await state.flushDictionaryMisses();
+      expect(server.reported.single.$1, packInfo().version);
+      expect(server.reported.single.$2, ['zorb ball', 'blorpt']);
+      // Sent once only.
+      await state.flushDictionaryMisses();
+      expect(server.reported, hasLength(1));
+    },
+  );
+
+  test('signed out, missed words are not sent', () async {
+    final state = await make(signedIn: false);
+    state.noteDictionaryMiss('zorbing');
+    await state.flushDictionaryMisses();
+    expect(server.reported, isEmpty);
   });
 }

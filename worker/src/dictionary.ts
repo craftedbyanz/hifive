@@ -76,3 +76,71 @@ export async function lookUp(
   }
   return out;
 }
+
+/**
+ * Words learners looked up that the pack didn't have (docs/dictionary-plan.md,
+ * "Missing words"). The app sends them in batches:
+ *
+ * - `POST /v1/dictionary/<pair>/misses` with `{ version, queries: [...] }`,
+ *   signed in, at most [missLimits.perCall] queries. Each is kept once per
+ *   account (`dictionary_miss`), so one learner searching a word every day
+ *   counts as one learner; past [missLimits.perDay] new or renewed queries a
+ *   day the rest are dropped without an error.
+ *
+ * Read them with `npm run misses` (most learners first).
+ */
+export const missLimits = { perCall: 20, perDay: 100, length: 40 };
+
+/** The same query however it was typed: trimmed, lower-case, single spaces. */
+export function missKey(query: string): string {
+  return query.normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/** The pack version and queries of a misses body, or a reason they can't be. */
+export function parseMisses(body: unknown): { version: number; queries: string[] } | string {
+  if (typeof body !== "object" || body === null) return "body";
+  const { version, queries } = body as { version?: unknown; queries?: unknown };
+  if (typeof version !== "number" || !Number.isInteger(version) || version < 0) return "version";
+  if (!Array.isArray(queries) || queries.some((q) => typeof q !== "string")) return "queries";
+  if (queries.length > missLimits.perCall) return "too_many_queries";
+  const kept = [
+    ...new Set(
+      (queries as string[])
+        .map(missKey)
+        // A word or a short phrase: a letter in it, nothing long enough to be a sentence.
+        .filter((q) => q.length >= 2 && q.length <= missLimits.length && /\p{L}/u.test(q)),
+    ),
+  ];
+  return { version, queries: kept };
+}
+
+/** Records [queries] [uid] missed today, within the day's allowance. */
+export async function recordMisses(
+  db: D1Database,
+  uid: string,
+  pair: string,
+  version: number,
+  queries: string[],
+  now: Date,
+): Promise<number> {
+  const day = usageDay(now);
+  const used = await db
+    .prepare("SELECT count(*) AS n FROM dictionary_miss WHERE uid = ?1 AND last_day = ?2")
+    .bind(uid, day)
+    .first<{ n: number }>();
+  const room = Math.max(0, missLimits.perDay - (used?.n ?? 0));
+  const take = queries.slice(0, room);
+  if (take.length === 0) return 0;
+  await db.batch(
+    take.map((q) =>
+      db
+        .prepare(
+          "INSERT INTO dictionary_miss (pair, query, uid, version, first_day, last_day) " +
+            "VALUES (?1, ?2, ?3, ?4, ?5, ?5) ON CONFLICT (pair, query, uid) DO UPDATE SET " +
+            "days = days + (last_day <> ?5), last_day = ?5, version = max(version, ?4)",
+        )
+        .bind(pair, q, uid, version, day),
+    ),
+  );
+  return take.length;
+}

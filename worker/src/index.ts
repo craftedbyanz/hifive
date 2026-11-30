@@ -16,7 +16,7 @@ import {
   unassign,
   updateCircle,
 } from "./circles";
-import { lookUp, pairPattern, parseKeys, takeLookups } from "./dictionary";
+import { lookUp, pairPattern, parseKeys, parseMisses, recordMisses, takeLookups } from "./dictionary";
 import type { Env } from "./env";
 import {
   countUse,
@@ -269,8 +269,10 @@ export function createHandler(
 
   /** Full entries for the keys asked, signed in and within the day's allowance. */
   async function dictionary(request: Request, env: Env, url: URL): Promise<Response> {
+    const path = url.pathname.slice("/v1/dictionary/".length);
+    if (path.endsWith("/misses")) return misses(request, env, path.slice(0, -"/misses".length));
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-    const pair = url.pathname.slice("/v1/dictionary/".length);
+    const pair = path;
     if (!pairPattern.test(pair)) return json({ error: "not_found" }, 404);
     const caller = await signedIn(request, env);
     if (caller instanceof Response) return caller;
@@ -280,6 +282,20 @@ export function createHandler(
       return json({ error: "daily_limit" }, 429);
     }
     return json({ words: await lookUp(env.DB, pair, keys) });
+  }
+
+  /** Words the caller looked up that the pack didn't have. */
+  async function misses(request: Request, env: Env, pair: string): Promise<Response> {
+    if (!pairPattern.test(pair)) return json({ error: "not_found" }, 404);
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    const caller = await signedIn(request, env);
+    if (caller instanceof Response) return caller;
+    const b = await body(request, 8 * 1024);
+    if (b instanceof Response) return b;
+    const parsed = parseMisses(b.value);
+    if (typeof parsed === "string") return json({ error: "invalid_request", detail: parsed }, 400);
+    const kept = await recordMisses(env.DB, caller.uid, pair, parsed.version, parsed.queries, now());
+    return json({ kept });
   }
 
   return {

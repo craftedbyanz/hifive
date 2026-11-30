@@ -66,4 +66,39 @@ class HttpDictionaryDetails implements DictionaryDetails {
         );
     }
   }
+
+  @override
+  Future<void> reportMisses({
+    required String pair,
+    required int version,
+    required List<String> queries,
+    required String idToken,
+  }) async {
+    if (queries.isEmpty) return;
+    final http.Response res;
+    try {
+      res = await _client
+          .post(
+            baseUrl.resolve('/v1/dictionary/$pair/misses'),
+            headers: {
+              'authorization': 'Bearer $idToken',
+              'content-type': 'application/json',
+            },
+            body: jsonEncode({'version': version, 'queries': queries}),
+          )
+          .timeout(timeout);
+    } on TimeoutException {
+      throw const DictionaryDetailException(DictionaryDetailError.unavailable);
+    } on SocketException {
+      throw const DictionaryDetailException(DictionaryDetailError.unavailable);
+    } on http.ClientException {
+      throw const DictionaryDetailException(DictionaryDetailError.unavailable);
+    }
+    if (res.statusCode == 200) return;
+    throw DictionaryDetailException(
+      res.statusCode == 401
+          ? DictionaryDetailError.unauthorized
+          : DictionaryDetailError.unavailable,
+    );
+  }
 }

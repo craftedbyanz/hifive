@@ -488,6 +488,41 @@ class AppState extends ChangeNotifier {
         : DictDetail.listFromJson(jsonDecode(kept.json));
   }
 
+  /// Queries the pack had nothing for, waiting to be sent
+  /// ([flushDictionaryMisses]). Kept in memory only: a few lost when the app
+  /// closes offline don't matter, since misses count across learners.
+  final Set<String> _misses = {};
+  static const _missesKept = 20;
+
+  /// Notes that [query] found nothing in the installed pack, for the server's
+  /// list of words to add (docs/dictionary-plan.md, "Missing words").
+  void noteDictionaryMiss(String query) {
+    final q = query.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+    if (_pack == null || q.length < 2 || q.length > 40) return;
+    if (_misses.length < _missesKept) _misses.add(q);
+  }
+
+  /// Sends the noted misses when signed in; they stay for the next try if
+  /// the server can't be reached.
+  Future<void> flushDictionaryMisses() async {
+    final server = dictionaryDetails, version = _packVersion;
+    if (server == null || version == null || _misses.isEmpty) return;
+    final token = await auth.idToken();
+    if (token == null) return;
+    final sent = [..._misses];
+    try {
+      await server.reportMisses(
+        pair: dictionaryPair,
+        version: version,
+        queries: sent,
+        idToken: token,
+      );
+      _misses.removeAll(sent);
+    } on DictionaryDetailException {
+      // Offline: sent with the next batch.
+    }
+  }
+
   /// hifive's own words, found before the pack and ranked above it.
   DeckDictionaryIndex get _curated => DeckDictionaryIndex(
     _allBuiltIn,

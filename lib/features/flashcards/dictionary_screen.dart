@@ -48,6 +48,14 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   /// Cards added here, by entry id, so a second tap takes them back out.
   final AddedWords _added = {};
 
+  /// The query on screen that found nothing, and whether it stayed there long
+  /// enough to be a word the learner wanted rather than one half typed.
+  String? _miss;
+  var _missHeld = false;
+  Timer? _missTimer;
+  static const missHold = Duration(milliseconds: 1500);
+  late final AppState _app = AppScope.read(context);
+
   /// Words to learn at the learner's level, asked for once the page is in.
   Future<List<DictEntry>>? _toLearn;
   var _settled = false;
@@ -68,6 +76,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     super.didChangeDependencies();
     if (_settled) return;
     _settled = true;
+    _app;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final animation = ModalRoute.of(context)?.animation;
@@ -98,8 +107,37 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     Navigator.of(context).maybePop();
   }
 
+  /// Nothing for [result]'s query: no word, no phrase, no meaning, and the
+  /// query doesn't begin a known word (that is likely still being typed).
+  static bool missed(DictResult result) => switch (result.outcome) {
+    DictOutcome.none => true,
+    DictOutcome.suggestions => !result.hits.any(
+      (h) => h.match == DictMatch.prefix,
+    ),
+    _ => false,
+  };
+
+  /// The query on screen found nothing: it counts once it stays.
+  void _showMiss(String query) {
+    _missTimer?.cancel();
+    _miss = query;
+    _missHeld = false;
+    _missTimer = Timer(missHold, () => _missHeld = true);
+  }
+
+  /// The miss on screen is leaving: it is noted if it stayed, or [sure]ly
+  /// (the learner searched for it or adds it by hand).
+  void _settleMiss({bool sure = false}) {
+    _missTimer?.cancel();
+    if (_miss case final q? when sure || _missHeld) _app.noteDictionaryMiss(q);
+    _miss = null;
+    _missHeld = false;
+  }
+
   @override
   void dispose() {
+    _settleMiss();
+    unawaited(_app.flushDictionaryMisses());
     _debounce?.cancel();
     _search.dispose();
     _focus.dispose();
@@ -114,6 +152,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     if (v.composing.isValid && !v.composing.isCollapsed) return;
     _debounce?.cancel();
     if (_query.isEmpty) {
+      _settleMiss();
       _seq++;
       setState(() {
         _result = null;
@@ -134,6 +173,8 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     final result = await AppScope.read(context).lookupWord(query);
     slow.cancel();
     if (!mounted || seq != _seq) return;
+    _settleMiss();
+    if (missed(result)) _showMiss(query);
     setState(() {
       _result = result;
       _searching = false;
@@ -238,6 +279,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   }
 
   Future<void> _manual() async {
+    _settleMiss(sure: true);
     final state = AppScope.read(context);
     final deck = _target ?? state.savedDeck();
     final card = await sheet<FlashWord>(
@@ -330,6 +372,9 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               controller: _search,
               focus: _focus,
               onSubmitted: () {
+                if (_result case final r? when missed(r)) {
+                  _settleMiss(sure: true);
+                }
                 final first = _result?.hits.firstOrNull;
                 if (first != null) _open(first.entry);
               },

@@ -7,7 +7,8 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "migrate:remote": "wrangler d1 migrations apply hifive --remote"
+    "migrate:remote": "wrangler d1 migrations apply hifive --remote",
+    "misses": "wrangler d1 execute hifive --remote --command \"SELECT pair, query, count(*) AS learners, sum(days) AS days, max(version) AS pack, max(last_day) AS last FROM dictionary_miss GROUP BY pair, query ORDER BY learners DESC, days DESC LIMIT 200\""
   },
   "dependencies": {
     "jose": "^6.2.17"

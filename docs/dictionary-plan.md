@@ -64,58 +64,21 @@ Checked and not used:
 
 ## Build pipeline
 
-A build tool run by a developer (not in the app) turns the sources into a versioned pack, `dictionary/en-vi/<version>`, plus a quality report. A prototype written for this research (Python, 15 November 2026) runs the whole merge in about 1 minute.
+vilex builds the dictionary (`../vilex/docs/plan.md`): which sources give which field, how senses are filtered, labelled and enriched, and how the pack is exported. Until pack 2 hifive built packs itself with `tool/dictionary/build.py`; its rules moved to vilex, and git history has the old text of this section.
 
-### Entries
+What the app relies on:
 
-- One entry per (word as written, part of speech, etymology), with an id built from those three, so ids survive a new pack version. Case is kept: *Polish* and *polish*, *May* and *may*, *US* and *us* are different entries.
-- Inflections and variants are links, not entries:
-  - `form`: form → lemma, form label, part of speech.
-  - `alt`: variant → canonical.
+- The pack's tables: `entry` (one row per word, part of speech and etymology, `pos_rank` ordering them), `form` (inflection → lemma), `alt` (variant → canonical), `meta`, and a contentless FTS5 table `vi_index` over the Vietnamese meanings with `remove_diacritics 2`, for reverse search. The app's `package:sqlite3` 3.9 bundles SQLite with FTS5 on iOS and Android, so FTS5 does not depend on the OS build.
+- The pack is reference data: not records, not synced, and an unreadable pack never sets `storageError`. A new version is swapped in only after its checksum matches.
 
-  FVDP glosses such as "quá khứ của go" become links and are dropped as meanings.
-- Words with no Vietnamese meaning in any source are kept with up to 2 English definitions and `needsMeaning: true`, but only when common (CEFR-J, frequency rank ≤ 50,000, or a ≤ 4-word phrase whose head word is common). They are dropped when the same word already has a Vietnamese entry.
+## Missing words
 
-### Field priority (first source that has the field wins)
+Words learners look up that the pack lacks are collected on the server, so the next pack can add the ones many learners want. Search runs on the device, so the server only hears about a miss when the app tells it.
 
-| Field | Order |
-|---|---|
-| Vietnamese meanings (≤ 4) | hifive curated → en.wikt senses whose Vietnamese agrees with one of FVDP's first glosses → other en.wikt senses with Vietnamese → remaining FVDP glosses. Each FVDP gloss is placed under the etymology whose Vietnamese it matches, else the first |
-| IPA (UK and US, per entry) | curated → en.wikt sounds tagged RP/UK or GA/US (untagged only if neither) → ipa-dict → FVDP → none (TTS still speaks) |
-| Part of speech | en.wikt → FVDP |
-| Example | curated → Tatoeba (EN + VI, with author credit) → en.wikt (EN, must contain the word) → FVDP → none |
-| Level | CEFR-J → Octanove → none |
-| English definition | en.wikt (shown for `needsMeaning` entries and, later, for B2+ learners) |
-
-### Filters
-
-- Drop senses tagged obsolete, archaic, rare, dated, historical, nonstandard or misspelling, and FVDP glosses marked "(từ cổ)" / "(nghĩa cổ)".
-- Offensive content is filtered **per sense and per translation**, never per word:
-  - Drop en.wikt senses tagged vulgar, offensive, derogatory or slur (14,273 such senses), FVDP glosses marked "(thô tục)", and any Vietnamese translation on a profanity blocklist. Some en.wikt translations of neutral senses are vulgar, which is why translations are checked too.
-  - *cock* keeps "con gà trống"; *damn* keeps "nguyền rủa".
-- FVDP labels in parentheses ("(từ lóng)", "(thông tục)", "(nghĩa bóng)", "(từ Mỹ, nghĩa Mỹ)") become sense labels and leave the gloss text.
-- Drop repeated meanings, glosses that are only an English cross-reference ("Sealskin", "Blond"), and single-letter capitalised FVDP entries.
-- Proper names are kept only when en.wikt gives a Vietnamese name (*London* → Luân Đôn, *Hanoi* → Hà Nội) or CEFR-J lists them.
-- Apostrophes and dashes are normalised at build time (*o’clock* → *o'clock*).
-
-### Pack
-
-- SQLite tables:
-  - `entry(id, word, norm, pos, etym, uk, us, level, rank, data json)`.
-  - `form`, `alt`.
-  - A contentless FTS5 table over Vietnamese meanings, with `remove_diacritics 2`, for reverse search.
-- The app's `package:sqlite3` 3.9 bundles SQLite with FTS5 on iOS and Android, so FTS5 does not depend on the OS build.
-- Two tiers, measured on the prototype:
-  - **Core:** CEFR-J, rank ≤ 30,000, or a Vietnamese translation from en.wikt. 44 k entries, 6.9 MB gzip before compaction; target ≤ 5 MB once JSON keys are shortened and English definitions are kept only where needed.
-  - **Full:** 144 k entries, 17.4 MB gzip.
-- Delivery works like the catalog: R2 holds the pack; the Worker serves `/v1/dictionary/en-vi/latest` and the pack. The app downloads core into its own file (`dictionary-en-vi.db`) and checks for a new version about daily.
-  - The pack is reference data: not records, not synced, and an unreadable pack never sets `storageError`.
-  - Swap in a new version only after its checksum matches.
-- The quality report lists:
-  - Coverage per level.
-  - Source of each first meaning.
-  - Every `needsMeaning` entry in CEFR-J.
-  - A fixed 300-word sample for human review.
+- **What counts as a miss** (`DictionaryScreen`): a query with no entry, phrase or meaning, that also doesn't begin a known word (*beauti* is still being typed). It counts once the learner stays on it for 1.5 s, searches it with the keyboard, or adds it by hand; one passed through while typing doesn't.
+- **On the device** (`AppState.noteDictionaryMiss`): normalized (trimmed, lower-case, single spaces), 2 to 40 characters, at most 20 waiting, kept in memory only. They are sent when the dictionary page closes (`flushDictionaryMisses`), signed in; offline they wait for the next close.
+- **On the server**: `POST /v1/dictionary/<pair>/misses` with `{ version, queries }` (`worker/src/dictionary.ts`), at most 20 queries a call, each needing a letter. Table `dictionary_miss` (migration `0007`) keeps one row per pair, query and account, with the days that account missed it and the newest pack version it was missing from, so one learner searching every day counts once. An account adds at most 100 new or renewed rows a day; its rows go when the account is deleted.
+- **Reading them**: `(cd worker && npm run misses)` lists the 200 queries the most learners missed, with their days, newest pack and last day. Queries come from learners' typing, so they can hold names or other personal text: read them to choose words for vilex, don't publish the list.
 
 ## Lookup flow
 

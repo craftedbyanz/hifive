@@ -63,4 +63,29 @@ void main() {
     );
     expect(await error(offline), DictionaryDetailError.unavailable);
   });
+
+  test('reports missed words as JSON with the token', () async {
+    await answering(200, {'kept': 2}).reportMisses(
+      pair: 'en-vi',
+      version: 3,
+      queries: ['zorbing', 'blorpt'],
+      idToken: 't1',
+    );
+    expect(sent.method, 'POST');
+    expect(sent.url.path, '/v1/dictionary/en-vi/misses');
+    expect(sent.headers['authorization'], 'Bearer t1');
+    expect(jsonDecode(sent.body), {
+      'version': 3,
+      'queries': ['zorbing', 'blorpt'],
+    });
+    expect(
+      () => answering(503, {}).reportMisses(
+        pair: 'en-vi',
+        version: 3,
+        queries: ['zorbing'],
+        idToken: 't1',
+      ),
+      throwsA(isA<DictionaryDetailException>()),
+    );
+  });
 }

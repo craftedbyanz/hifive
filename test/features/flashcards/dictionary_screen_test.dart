@@ -17,6 +17,16 @@ import '../../helpers.dart';
 
 /// The Worker's full entry for *way*, the noun.
 class _Details implements DictionaryDetails {
+  final reported = <List<String>>[];
+
+  @override
+  Future<void> reportMisses({
+    required String pair,
+    required int version,
+    required List<String> queries,
+    required String idToken,
+  }) async => reported.add(queries);
+
   @override
   Future<Map<String, DictionaryDetailBody>> fetch({
     required String pair,
@@ -213,6 +223,49 @@ void main() {
     expect(saved.words.single.meaning, 'từ thử');
     expect(find.byType(DictionaryScreen), findsOneWidget);
   });
+
+  testWidgets(
+    'words the pack lacks are reported when they stay, are searched or are added by hand',
+    (tester) async {
+      final server = _Details();
+      final state = fresh(
+        dictionaryStore: SqliteDictionaryStore(dir.path),
+        dictionaryDetails: server,
+        auth: MemoryAuthService(
+          signedIn: const AuthUser(uid: 'u1', method: AuthMethod.google),
+        ),
+      );
+      await tester.runAsync(state.load);
+      await mount(tester, state, const DictionaryScreen());
+      // Passed through while typing: not a word the learner wanted.
+      await type(tester, 'qzxqzx');
+      await type(tester, 'bank');
+      // Begins a known word: still being typed.
+      await type(tester, 'ban');
+      await tester.pump(const Duration(seconds: 2));
+      // Stayed on screen, then searched with the keyboard, then added by hand.
+      await type(tester, 'zorbing');
+      await tester.pump(const Duration(seconds: 2));
+      await type(tester, 'blorpt');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      // Search opens the first suggestion, if any; come back from it.
+      if (find.byType(DictionaryEntryScreen).evaluate().isNotEmpty) {
+        tester.state<NavigatorState>(find.byType(Navigator).last).pop();
+        await tester.pumpAndSettle();
+      }
+      await type(tester, 'Snarfle');
+      await tester.tap(find.byKey(const ValueKey('dict-manual')));
+      await tester.pumpAndSettle();
+      expect(server.reported, isEmpty);
+      // Sent together when the page closes.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(server.reported, [
+        ['zorbing', 'blorpt', 'snarfle'],
+      ]);
+    },
+  );
 
   testWidgets('a word without a Vietnamese meaning asks for one', (
     tester,
