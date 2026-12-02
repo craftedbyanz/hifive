@@ -192,7 +192,8 @@ void main() {
   testWidgets('Flow Letter long press drag solves a word and awards XP', (
     tester,
   ) async {
-    final state = fresh();
+    final feedback = RecordingFeedback();
+    final state = fresh(feedback: feedback);
     await mount(
       tester,
       state,
@@ -219,6 +220,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.bestScore, 10);
     expect(state.totalXp, 10);
+    // The word spelled is said.
+    expect(feedback.spoken.map((s) => s.$1), contains('Go'));
     expect(find.text('Hoàn thành!'), findsOneWidget);
     // A solve raises the level and counts towards accuracy and combo.
     expect(find.text('LEVEL 2'), findsOneWidget);

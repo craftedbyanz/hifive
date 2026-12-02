@@ -172,6 +172,8 @@ class _GameScreenState extends State<GameScreen>
         reviewed++;
       }
       state.feedback.success();
+      // The word spelled is said, with sounds on.
+      if (state.sound) unawaited(state.speak(word.word));
       celebration.forward(from: 0);
       // The word holds about 1.07 s, then the next word's colour fades in over
       // about 0.3 s (recording 04, frame by frame).
