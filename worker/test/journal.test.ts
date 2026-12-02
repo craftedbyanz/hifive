@@ -66,11 +66,18 @@ describe("journal reviews", () => {
       [{ ...today, text: "Hi." }, "too_short"],
       [{ ...today, text: "x".repeat(journalLimits.maxChars + 1) }, "too_long"],
       [{ ...today, level: "D1" }, "level"],
-      [{ ...today, language: "ko" }, "language"],
+      [{ ...today, language: "ja" }, "language"],
     ] as const) {
       expect((await review("u1", bad)).body).toEqual({ error: "invalid_request", detail });
     }
     expect(asked).toHaveLength(0);
+  });
+
+  it("reviews a Korean entry as Korean", async () => {
+    const res = await review("u1", { ...today, language: "ko" });
+    expect(res.status).toBe(200);
+    expect(asked[0].messages[0].content).toContain("Korean teacher");
+    expect(asked[0].messages[0].content).toContain("natural Korean");
   });
 
   it("asks the larger model with the entry only as text, and checks what it says", async () => {

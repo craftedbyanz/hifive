@@ -282,7 +282,7 @@ export function createHandler(
       console.error("workers ai failed", e instanceof Error ? e.message : String(e));
       return json({ error: "ai_unavailable" }, 503);
     }
-    const words = parseWords(text, parsed.exclude, max);
+    const words = parseWords(text, parsed.exclude, max, parsed.language);
     if (words.length === 0) return json({ error: "no_words" }, 502);
     await countUse(env.DB, caller.uid, now());
     return json({ words, left: left - 1 });

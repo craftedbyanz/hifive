@@ -51,7 +51,7 @@ describe("decks made with AI", () => {
       { ...travel, level: "D1" },
       { ...travel, count: 4 },
       { ...travel, count: 51 },
-      { ...travel, language: "ko" },
+      { ...travel, language: "ja" },
       { ...travel, exclude: [1] },
     ]) {
       expect((await generate("u1", bad)).status).toBe(400);
@@ -67,6 +67,15 @@ describe("decks made with AI", () => {
     // The learner's topic and level reach the model as the topic.
     expect(asked[0][1].content).toContain("Topic: Du lịch");
     expect(asked[0][1].content).toContain("CEFR A2");
+  });
+
+  it("names Korean words in Hangul for a Korean deck", async () => {
+    reply = "1. 공항\n여권\n- 비행기 표\nairport\n타다 (to ride)";
+    const res = await generate("u1", { ...travel, language: "ko" });
+    expect(res.status).toBe(200);
+    expect(res.body.words).toEqual(["공항", "여권", "비행기 표", "타다"]);
+    expect(asked[0][0].content).toContain("Korean vocabulary");
+    expect(asked[0][1].content).toContain("common Korean words");
   });
 
   it("allows five decks a day per account, counted by UTC day", async () => {

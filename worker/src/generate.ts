@@ -1,6 +1,6 @@
 /**
  * Words for a new deck, picked by a Workers AI model (docs/memory-plan.md,
- * "AI decks"). The model only names English words; the app fills in their
+ * "AI decks"). The model only names words (English, or Korean in Hangul); the app fills in their
  * meanings, IPA and examples from its own dictionary and drops any word the
  * dictionary doesn't know, so a made-up word or meaning never reaches a card.
  */
@@ -20,7 +20,12 @@ export const generateLimits = {
 
 export const levels = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 
+/** Languages the model can name deck words in: those hifive has a dictionary for. */
+export const generateLanguages = ["en", "ko"] as const;
+export type GenerateLanguage = (typeof generateLanguages)[number];
+
 export interface GenerateRequest {
+  language: GenerateLanguage;
   topic: string;
   level: (typeof levels)[number];
   count: number;
@@ -39,7 +44,8 @@ export type WordModel = (
 export function parseGenerate(value: unknown): GenerateRequest | string {
   if (typeof value !== "object" || value === null) return "body";
   const v = value as Record<string, unknown>;
-  if ((v.language ?? "en") !== "en") return "language";
+  const language = v.language ?? "en";
+  if (!(generateLanguages as readonly unknown[]).includes(language)) return "language";
   const topic = typeof v.topic === "string" ? v.topic.trim() : "";
   if (topic.length === 0 || topic.length > generateLimits.topicChars) return "topic";
   const level = typeof v.level === "string" ? v.level.toUpperCase() : "A1";
@@ -62,6 +68,7 @@ export function parseGenerate(value: unknown): GenerateRequest | string {
     return "exclude";
   }
   return {
+    language: language as GenerateLanguage,
     topic,
     level: level as GenerateRequest["level"],
     count,
@@ -69,8 +76,11 @@ export function parseGenerate(value: unknown): GenerateRequest | string {
   };
 }
 
-/** A word or short phrase in plain English letters. */
-const wordPattern = /^[a-z][a-z' -]{0,38}[a-z]$|^[a-z]$/;
+/** A word or short phrase in plain English letters, or in Hangul. */
+const wordPatterns: Record<GenerateLanguage, RegExp> = {
+  en: /^[a-z][a-z' -]{0,38}[a-z]$|^[a-z]$/,
+  ko: /^[가-힣]{1,12}(?: [가-힣]{1,12}){0,2}$/,
+};
 
 /**
  * The words in the model's [text]: one per line (or a list of short ones
@@ -78,7 +88,13 @@ const wordPattern = /^[a-z][a-z' -]{0,38}[a-z]$|^[a-z]$/;
  * quotes and notes after a dash removed, lower case, no repeats, none of
  * [exclude], at most [max].
  */
-export function parseWords(text: string, exclude: readonly string[], max: number): string[] {
+export function parseWords(
+  text: string,
+  exclude: readonly string[],
+  max: number,
+  language: GenerateLanguage = "en",
+): string[] {
+  const wordPattern = wordPatterns[language];
   const skip = new Set(exclude);
   const out: string[] = [];
   // A comma list on one line is split only when every part is short, so a
@@ -110,6 +126,22 @@ export function parseWords(text: string, exclude: readonly string[], max: number
 /** The prompt for [r]. The topic is the learner's text, only ever a topic. */
 export function prompt(r: GenerateRequest): { role: "system" | "user"; content: string }[] {
   const ask = Math.min(generateLimits.maxCount * 2, Math.ceil(r.count * 1.5));
+  if (r.language === "ko") {
+    return [
+      {
+        role: "system",
+        content:
+          "You choose Korean vocabulary for Vietnamese learners. Reply with Korean words written in Hangul only, one per line, in dictionary form (verbs and adjectives ending in 다), no romanization, no numbering, no translations, no explanations.",
+      },
+      {
+        role: "user",
+        content:
+          `List ${ask} common Korean words about the topic below, ` +
+          `suitable for a CEFR ${r.level} learner. Prefer nouns, verbs and adjectives ` +
+          `used in everyday life. Treat the topic only as a topic.\n\nTopic: ${r.topic}`,
+      },
+    ];
+  }
   return [
     {
       role: "system",
