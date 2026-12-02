@@ -63,6 +63,15 @@ abstract interface class DictionaryIndex {
   /// its place in the entry's senses. Empty for a pack without topics.
   Future<List<(DictEntry, int)>> onTopic(String topic);
 
+  /// Single words of [partOfSpeech] with a meaning, the most like a word of
+  /// frequency rank [rank] (most frequent first when null): the other
+  /// answers of a "Chọn từ" question.
+  Future<List<DictEntry>> similar(
+    String partOfSpeech, {
+    int? rank,
+    int limit = 30,
+  });
+
   /// Releases the index; it is not used afterwards.
   void close();
 }

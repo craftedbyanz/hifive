@@ -8310,6 +8310,156 @@ abstract class AppLocalizations {
   /// **'Từ cần ôn hôm nay'**
   String get gameDueWords;
 
+  /// No description provided for @choiceTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn từ'**
+  String get choiceTitle;
+
+  /// No description provided for @choiceTagline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhìn nghĩa tiếng Việt, chọn đúng từ.'**
+  String get choiceTagline;
+
+  /// No description provided for @choicePlayHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'10 câu · chọn nhanh để được thêm điểm'**
+  String get choicePlayHint;
+
+  /// No description provided for @choiceDecksCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'BỘ THẺ CỦA BẠN'**
+  String get choiceDecksCaps;
+
+  /// No description provided for @choiceTopicsCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'CHỦ ĐỀ TRONG TỪ ĐIỂN'**
+  String get choiceTopicsCaps;
+
+  /// No description provided for @choiceTimed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính giờ {n} giây mỗi câu'**
+  String choiceTimed(int n);
+
+  /// No description provided for @choiceRelaxed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tắt để chơi thư thả, không giới hạn thời gian.'**
+  String get choiceRelaxed;
+
+  /// No description provided for @choiceHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý (−5)'**
+  String get choiceHint;
+
+  /// No description provided for @choiceTimeUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết giờ!'**
+  String get choiceTimeUp;
+
+  /// No description provided for @choiceGreat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất sắc!'**
+  String get choiceGreat;
+
+  /// No description provided for @choiceGood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm tốt lắm!'**
+  String get choiceGood;
+
+  /// No description provided for @choiceKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cố lên nhé!'**
+  String get choiceKeep;
+
+  /// No description provided for @choiceRight.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n}/{total} câu đúng'**
+  String choiceRight(int n, int total);
+
+  /// No description provided for @choiceXp.
+  ///
+  /// In vi, this message translates to:
+  /// **'+{n} XP'**
+  String choiceXp(int n);
+
+  /// No description provided for @choiceBest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỷ lục {n}'**
+  String choiceBest(int n);
+
+  /// No description provided for @choiceNewBest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỷ lục mới!'**
+  String get choiceNewBest;
+
+  /// No description provided for @choiceReviewed.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} từ đến hạn đã được ôn'**
+  String choiceReviewed(int n);
+
+  /// No description provided for @choiceMissedCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'TỪ CHỌN SAI'**
+  String get choiceMissedCaps;
+
+  /// No description provided for @choiceSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get choiceSave;
+
+  /// No description provided for @choiceSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu'**
+  String get choiceSaved;
+
+  /// No description provided for @choiceReplayMissed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chơi lại các từ sai'**
+  String get choiceReplayMissed;
+
+  /// No description provided for @choiceAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chơi ván mới'**
+  String get choiceAgain;
+
+  /// No description provided for @choiceNotEnough.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đủ từ để chơi. Hãy chọn bộ thẻ khác hoặc một chủ đề.'**
+  String get choiceNotEnough;
+
+  /// No description provided for @choiceQuit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thoát ván chơi?'**
+  String get choiceQuit;
+
+  /// No description provided for @choiceQuitBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm ván này sẽ không được tính. Các từ đã trả lời vẫn được ghi vào lịch ôn.'**
+  String get choiceQuitBody;
+
   /// No description provided for @gameDueHint.
   ///
   /// In vi, this message translates to:

@@ -81,5 +81,16 @@ class DeckDictionaryIndex implements DictionaryIndex {
   Future<List<(DictEntry, int)>> onTopic(String topic) async => const [];
 
   @override
+  Future<List<DictEntry>> similar(
+    String partOfSpeech, {
+    int? rank,
+    int limit = 30,
+  }) async => [
+    for (final list in _byKey.values)
+      for (final e in list)
+        if (e.partOfSpeech == partOfSpeech && !e.word.contains(' ')) e,
+  ].take(limit).toList();
+
+  @override
   void close() {}
 }

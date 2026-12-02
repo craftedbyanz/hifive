@@ -2573,6 +2573,69 @@
   "journalEdit": "Sửa bài",
   "journalStepReading": "Đang đọc bài của bạn…",
   "gameDueWords": "Từ cần ôn hôm nay",
+  "choiceTitle": "Chọn từ",
+  "choiceTagline": "Nhìn nghĩa tiếng Việt, chọn đúng từ.",
+  "choicePlayHint": "10 câu · chọn nhanh để được thêm điểm",
+  "choiceDecksCaps": "BỘ THẺ CỦA BẠN",
+  "choiceTopicsCaps": "CHỦ ĐỀ TRONG TỪ ĐIỂN",
+  "choiceTimed": "Tính giờ {n} giây mỗi câu",
+  "@choiceTimed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choiceRelaxed": "Tắt để chơi thư thả, không giới hạn thời gian.",
+  "choiceHint": "Gợi ý (−5)",
+  "choiceTimeUp": "Hết giờ!",
+  "choiceGreat": "Xuất sắc!",
+  "choiceGood": "Làm tốt lắm!",
+  "choiceKeep": "Cố lên nhé!",
+  "choiceRight": "{n}/{total} câu đúng",
+  "@choiceRight": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "choiceXp": "+{n} XP",
+  "@choiceXp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choiceBest": "Kỷ lục {n}",
+  "@choiceBest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choiceNewBest": "Kỷ lục mới!",
+  "choiceReviewed": "{n} từ đến hạn đã được ôn",
+  "@choiceReviewed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "choiceMissedCaps": "TỪ CHỌN SAI",
+  "choiceSave": "Lưu",
+  "choiceSaved": "Đã lưu",
+  "choiceReplayMissed": "Chơi lại các từ sai",
+  "choiceAgain": "Chơi ván mới",
+  "choiceNotEnough": "Chưa đủ từ để chơi. Hãy chọn bộ thẻ khác hoặc một chủ đề.",
+  "choiceQuit": "Thoát ván chơi?",
+  "choiceQuitBody": "Điểm ván này sẽ không được tính. Các từ đã trả lời vẫn được ghi vào lịch ôn.",
   "gameDueHint": "Xếp đúng chữ sẽ tính là một lượt ôn",
   "gameReviewed": "Đã ôn {n} từ đến hạn",
   "@gameReviewed": {

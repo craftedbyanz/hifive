@@ -16,7 +16,10 @@ import '../vocab/catalog.dart';
 class GameResult {
   final DateTime at;
   final int score;
-  const GameResult(this.at, this.score);
+
+  /// Which game: null for FlowLetter, `choice` for "Chọn từ".
+  final String? game;
+  const GameResult(this.at, this.score, {this.game});
 }
 
 /// A run of vocabulary answers with no gap longer than

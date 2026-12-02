@@ -4471,6 +4471,91 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameDueWords => '오늘 복습할 단어';
 
   @override
+  String get choiceTitle => '단어 고르기';
+
+  @override
+  String get choiceTagline => '베트남어 뜻을 보고 맞는 단어를 고르세요.';
+
+  @override
+  String get choicePlayHint => '10문제 · 빨리 고를수록 점수가 올라가요';
+
+  @override
+  String get choiceDecksCaps => '내 단어장';
+
+  @override
+  String get choiceTopicsCaps => '사전 주제';
+
+  @override
+  String choiceTimed(int n) {
+    return '문제당 $n초';
+  }
+
+  @override
+  String get choiceRelaxed => '끄면 시간 제한 없이 천천히 할 수 있어요.';
+
+  @override
+  String get choiceHint => '힌트 (−5)';
+
+  @override
+  String get choiceTimeUp => '시간 초과!';
+
+  @override
+  String get choiceGreat => '훌륭해요!';
+
+  @override
+  String get choiceGood => '잘했어요!';
+
+  @override
+  String get choiceKeep => '힘내요!';
+
+  @override
+  String choiceRight(int n, int total) {
+    return '$total문제 중 $n개 정답';
+  }
+
+  @override
+  String choiceXp(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String choiceBest(int n) {
+    return '최고 $n';
+  }
+
+  @override
+  String get choiceNewBest => '신기록!';
+
+  @override
+  String choiceReviewed(int n) {
+    return '복습할 단어 $n개 완료';
+  }
+
+  @override
+  String get choiceMissedCaps => '틀린 단어';
+
+  @override
+  String get choiceSave => '저장';
+
+  @override
+  String get choiceSaved => '저장됨';
+
+  @override
+  String get choiceReplayMissed => '틀린 단어 다시 하기';
+
+  @override
+  String get choiceAgain => '새 게임';
+
+  @override
+  String get choiceNotEnough => '단어가 부족해요. 다른 단어장이나 주제를 골라 주세요.';
+
+  @override
+  String get choiceQuit => '이번 게임을 그만할까요?';
+
+  @override
+  String get choiceQuitBody => '이번 점수는 기록되지 않아요. 이미 답한 단어는 복습에 남아요.';
+
+  @override
   String get gameDueHint => '철자를 맞히면 복습으로 기록돼요';
 
   @override

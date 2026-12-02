@@ -4448,6 +4448,91 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gameDueWords => '今天要复习的词';
 
   @override
+  String get choiceTitle => '选词';
+
+  @override
+  String get choiceTagline => '看越南语意思，选出正确的词。';
+
+  @override
+  String get choicePlayHint => '10 题 · 答得越快分越高';
+
+  @override
+  String get choiceDecksCaps => '你的卡组';
+
+  @override
+  String get choiceTopicsCaps => '词典主题';
+
+  @override
+  String choiceTimed(int n) {
+    return '每题限时 $n 秒';
+  }
+
+  @override
+  String get choiceRelaxed => '关闭后可不限时慢慢玩。';
+
+  @override
+  String get choiceHint => '提示 (−5)';
+
+  @override
+  String get choiceTimeUp => '时间到！';
+
+  @override
+  String get choiceGreat => '太棒了！';
+
+  @override
+  String get choiceGood => '做得好！';
+
+  @override
+  String get choiceKeep => '继续加油！';
+
+  @override
+  String choiceRight(int n, int total) {
+    return '答对 $n/$total';
+  }
+
+  @override
+  String choiceXp(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String choiceBest(int n) {
+    return '最高 $n';
+  }
+
+  @override
+  String get choiceNewBest => '新纪录！';
+
+  @override
+  String choiceReviewed(int n) {
+    return '复习了 $n 个到期单词';
+  }
+
+  @override
+  String get choiceMissedCaps => '答错的词';
+
+  @override
+  String get choiceSave => '保存';
+
+  @override
+  String get choiceSaved => '已保存';
+
+  @override
+  String get choiceReplayMissed => '重玩答错的词';
+
+  @override
+  String get choiceAgain => '再来一局';
+
+  @override
+  String get choiceNotEnough => '单词不够，换一个卡组或主题吧。';
+
+  @override
+  String get choiceQuit => '退出本局？';
+
+  @override
+  String get choiceQuitBody => '本局不计分。已答的单词仍计入复习。';
+
+  @override
   String get gameDueHint => '拼对即算一次复习';
 
   @override

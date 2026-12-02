@@ -10,6 +10,7 @@ import '../domain/activity/activity.dart';
 import '../domain/coach/coach.dart';
 import '../domain/community/community.dart';
 import '../domain/dictionary/dictionary.dart';
+import '../domain/game/game.dart';
 import '../domain/garden/garden.dart';
 import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
@@ -1532,6 +1533,111 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  /// Questions for a "Chọn từ" round (docs/choice-game-plan.md) from
+  /// [words], at most [count], one a word. The other answers come from the
+  /// dictionary: words of the same part of speech and about as common, none
+  /// meaning the same; without the pack, from hifive's words and [words].
+  /// A word without three such answers is left out.
+  Future<List<ChoiceQuestion>> choiceQuestions(
+    List<FlashWord> words, {
+    int count = choiceRound,
+    Random? random,
+  }) async {
+    final rnd = random ?? Random();
+    final pool = [
+      for (final w in words)
+        if (choicePrompt(w).isNotEmpty && w.word.trim().isNotEmpty) w,
+    ]..shuffle(rnd);
+    final own = [for (final w in pool) DictEntry.fromCard(w)];
+    final out = <ChoiceQuestion>[];
+    final seen = <String>{};
+    for (final w in pool) {
+      if (out.length == count) break;
+      if (!seen.add(wordKey(w.word))) continue;
+      final candidates = <DictEntry>[];
+      try {
+        final pack = _pack;
+        if (pack != null) {
+          final rank = (await pack.entries(dictKey(w.word)))
+              .where((e) => e.partOfSpeech == w.partOfSpeech)
+              .firstOrNull
+              ?.rank;
+          candidates.addAll(await pack.similar(w.partOfSpeech, rank: rank));
+        }
+      } on Object {
+        // An unreadable pack: hifive's own words instead.
+      }
+      candidates
+        ..addAll(own.where((e) => e.partOfSpeech == w.partOfSpeech))
+        ..addAll(await _curated.similar(w.partOfSpeech))
+        ..addAll(own);
+      final others = pickDistractors(w, candidates, random: rnd);
+      if (others.length == 3) {
+        out.add(choiceQuestion(w, others, random: rnd));
+      }
+    }
+    return out;
+  }
+
+  /// About [count] words on [topic] from the dictionary for the learner's
+  /// level, as cards that belong to no deck: a "Chọn từ" round on a topic.
+  Future<List<FlashWord>> topicWords(String topic, {int count = 20}) async {
+    final pack = _pack;
+    if (pack == null) return const [];
+    try {
+      final picked = pickTopicWords(
+        await pack.onTopic(topic),
+        level: level,
+        count: count,
+      );
+      return [
+        for (final (entry, sense) in picked)
+          entry.toCard(id: newId(), picked: [sense], american: americanVoice),
+      ];
+    } on Object {
+      return const [];
+    }
+  }
+
+  /// A "Chọn từ" answer on [word]: like a spelling in FlowLetter, a learned
+  /// word that is due gets a review (skill `recall`: the meaning shown, the
+  /// word chosen), rated by [choiceRating]; any other word was practice.
+  /// Returns whether a review was written.
+  bool choseWord(
+    FlashWord word, {
+    required bool correct,
+    required int ms,
+    bool hinted = false,
+  }) {
+    final live = uniqueWords[wordKey(word.word)];
+    if (live == null || live.status == 'new' || !live.isDue(now())) {
+      return false;
+    }
+    rate(
+      live,
+      choiceRating(correct: correct, ms: ms, hinted: hinted),
+      mode: 'choice',
+      skill: 'recall',
+      source: 'choiceGame',
+      ms: ms,
+      hints: hinted ? 1 : 0,
+    );
+    return true;
+  }
+
+  /// Puts [card], a word missed in a game, in saved words unless a deck
+  /// already holds it. Returns whether it was added.
+  bool saveMissed(FlashWord card) {
+    if (deckWith(card.word) != null) return false;
+    addWords(_savedDeck(), [card]);
+    return true;
+  }
+
+  /// The best "Chọn từ" score.
+  int get choiceBest => gameResults
+      .where((g) => g.game == 'choice')
+      .fold(0, (b, g) => max(b, g.score));
+
   /// The study buddy's view of today (`coachDay`): what is done and what
   /// to suggest next.
   CoachDay get coach {
@@ -2323,15 +2429,18 @@ class AppState extends ChangeNotifier {
     commit();
   }
 
-  void finishGame(int score, {required bool clearResume}) {
+  /// A game ended with [score]. [game] names one other than FlowLetter
+  /// (`choice`), whose best is kept apart from FlowLetter's [bestScore].
+  void finishGame(int score, {required bool clearResume, String? game}) {
     gamesPlayed++;
     totalXp += score;
-    bestScore = max(bestScore, score);
+    if (game == null) bestScore = max(bestScore, score);
     _put(RecordKind.game, newId(), {
       'score': score,
       'at': now().toIso8601String(),
+      'game': ?game,
     });
-    gameResults.add(GameResult(now(), score));
+    gameResults.add(GameResult(now(), score, game: game));
     if (clearResume) {
       gameResume = null;
       _device('gameResume', null);

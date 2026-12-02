@@ -4648,6 +4648,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameDueWords => 'Words due today';
 
   @override
+  String get choiceTitle => 'Pick the word';
+
+  @override
+  String get choiceTagline =>
+      'See the Vietnamese meaning, pick the right word.';
+
+  @override
+  String get choicePlayHint => '10 questions · quick answers score more';
+
+  @override
+  String get choiceDecksCaps => 'YOUR DECKS';
+
+  @override
+  String get choiceTopicsCaps => 'DICTIONARY TOPICS';
+
+  @override
+  String choiceTimed(int n) {
+    return '$n seconds a question';
+  }
+
+  @override
+  String get choiceRelaxed => 'Off to play at your own pace.';
+
+  @override
+  String get choiceHint => 'Hint (−5)';
+
+  @override
+  String get choiceTimeUp => 'Time\'s up!';
+
+  @override
+  String get choiceGreat => 'Brilliant!';
+
+  @override
+  String get choiceGood => 'Well done!';
+
+  @override
+  String get choiceKeep => 'Keep going!';
+
+  @override
+  String choiceRight(int n, int total) {
+    return '$n/$total right';
+  }
+
+  @override
+  String choiceXp(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String choiceBest(int n) {
+    return 'Best $n';
+  }
+
+  @override
+  String get choiceNewBest => 'New best!';
+
+  @override
+  String choiceReviewed(int n) {
+    return '$n due words reviewed';
+  }
+
+  @override
+  String get choiceMissedCaps => 'WORDS MISSED';
+
+  @override
+  String get choiceSave => 'Save';
+
+  @override
+  String get choiceSaved => 'Saved';
+
+  @override
+  String get choiceReplayMissed => 'Replay the missed words';
+
+  @override
+  String get choiceAgain => 'New round';
+
+  @override
+  String get choiceNotEnough =>
+      'Not enough words to play. Pick another deck or a topic.';
+
+  @override
+  String get choiceQuit => 'Leave this round?';
+
+  @override
+  String get choiceQuitBody =>
+      'This round won\'t score. Words already answered stay in your reviews.';
+
+  @override
   String get gameDueHint => 'Spelling one right counts as a review';
 
   @override

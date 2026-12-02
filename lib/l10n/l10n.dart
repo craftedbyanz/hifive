@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'gen/app_localizations.dart';
 
 export 'gen/app_localizations.dart';
+export 'topic_names.dart';
 
 /// The app's interface languages, in the order the picker lists them.
 /// Vietnamese is the fallback for any other device language.

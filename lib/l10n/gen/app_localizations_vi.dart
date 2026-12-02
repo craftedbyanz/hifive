@@ -4583,6 +4583,93 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gameDueWords => 'Từ cần ôn hôm nay';
 
   @override
+  String get choiceTitle => 'Chọn từ';
+
+  @override
+  String get choiceTagline => 'Nhìn nghĩa tiếng Việt, chọn đúng từ.';
+
+  @override
+  String get choicePlayHint => '10 câu · chọn nhanh để được thêm điểm';
+
+  @override
+  String get choiceDecksCaps => 'BỘ THẺ CỦA BẠN';
+
+  @override
+  String get choiceTopicsCaps => 'CHỦ ĐỀ TRONG TỪ ĐIỂN';
+
+  @override
+  String choiceTimed(int n) {
+    return 'Tính giờ $n giây mỗi câu';
+  }
+
+  @override
+  String get choiceRelaxed => 'Tắt để chơi thư thả, không giới hạn thời gian.';
+
+  @override
+  String get choiceHint => 'Gợi ý (−5)';
+
+  @override
+  String get choiceTimeUp => 'Hết giờ!';
+
+  @override
+  String get choiceGreat => 'Xuất sắc!';
+
+  @override
+  String get choiceGood => 'Làm tốt lắm!';
+
+  @override
+  String get choiceKeep => 'Cố lên nhé!';
+
+  @override
+  String choiceRight(int n, int total) {
+    return '$n/$total câu đúng';
+  }
+
+  @override
+  String choiceXp(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String choiceBest(int n) {
+    return 'Kỷ lục $n';
+  }
+
+  @override
+  String get choiceNewBest => 'Kỷ lục mới!';
+
+  @override
+  String choiceReviewed(int n) {
+    return '$n từ đến hạn đã được ôn';
+  }
+
+  @override
+  String get choiceMissedCaps => 'TỪ CHỌN SAI';
+
+  @override
+  String get choiceSave => 'Lưu';
+
+  @override
+  String get choiceSaved => 'Đã lưu';
+
+  @override
+  String get choiceReplayMissed => 'Chơi lại các từ sai';
+
+  @override
+  String get choiceAgain => 'Chơi ván mới';
+
+  @override
+  String get choiceNotEnough =>
+      'Chưa đủ từ để chơi. Hãy chọn bộ thẻ khác hoặc một chủ đề.';
+
+  @override
+  String get choiceQuit => 'Thoát ván chơi?';
+
+  @override
+  String get choiceQuitBody =>
+      'Điểm ván này sẽ không được tính. Các từ đã trả lời vẫn được ghi vào lịch ôn.';
+
+  @override
   String get gameDueHint => 'Xếp đúng chữ sẽ tính là một lượt ôn';
 
   @override

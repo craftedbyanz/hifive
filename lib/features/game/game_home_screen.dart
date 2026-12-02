@@ -10,6 +10,7 @@ import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import 'choice_setup_sheet.dart';
 import 'game_glass_button.dart';
 import 'game_help_screen.dart';
 import 'game_screen.dart';
@@ -317,6 +318,18 @@ class _GameHomeScreenState extends State<GameHomeScreen> {
                   icon: CupertinoIcons.play_fill,
                   label: context.t.play,
                   onTap: () => _choose(state),
+                ),
+                const SizedBox(height: 16),
+                _GameButton(
+                  key: const ValueKey('play-choice'),
+                  icon: CupertinoIcons.square_grid_2x2_fill,
+                  label: context.t.choiceTitle,
+                  onTap: () => sheet<void>(
+                    context,
+                    ChoiceSetupSheet(
+                      onPlay: (round) => go<void>(context, round),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 _GameButton(

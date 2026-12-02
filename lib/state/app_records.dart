@@ -294,12 +294,14 @@ RestoredState restore(
         reviews.add(ReviewEvent.fromJson(r.id, d, stamp: r.hlc));
       case RecordKind.game:
         final score = d['score'] as int;
+        final game = d['game'] as String?;
         if (DateTime.tryParse(d['at'] as String? ?? '') case final at?) {
-          games.add(GameResult(at, score));
+          games.add(GameResult(at, score, game: game));
         }
         played++;
         xp += score;
-        if (score > best) best = score;
+        // FlowLetter's best; another game's is kept with its results.
+        if (game == null && score > best) best = score;
       case RecordKind.focus:
         focus.add(FocusSession.fromJson(r.id, d));
       case RecordKind.listen:

@@ -252,6 +252,17 @@ class SqliteDictionaryIndex implements DictionaryIndex {
   }
 
   @override
+  Future<List<DictEntry>> similar(
+    String partOfSpeech, {
+    int? rank,
+    int limit = 30,
+  }) async => _entries(
+    "pos = ? AND needs = 0 AND instr(norm, ' ') = 0 AND rank IS NOT NULL "
+    'ORDER BY abs(rank - ?) LIMIT ?',
+    [partOfSpeech, rank ?? 0, limit],
+  );
+
+  @override
   void close() => _db.close();
 }
 
