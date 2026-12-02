@@ -42,6 +42,11 @@ class PlatformClipPlayer implements ClipPlayer {
     );
   }
 
+  /// Counts play and stop calls: a call overtaken by a newer one while it
+  /// waits on the player gives way, so a quick second tap plays its own
+  /// sentence, never the first one's.
+  var _call = 0;
+
   @override
   Future<void> play(
     String file, {
@@ -49,17 +54,24 @@ class PlatformClipPlayer implements ClipPlayer {
     required Duration end,
     double speed = 1,
   }) async {
+    final call = ++_call;
+    bool overtaken() => call != _call;
     try {
       await (_session ??= _configure());
       final player = _player ??= AudioPlayer();
       await player.stop();
+      if (overtaken()) return;
       if (_file != file) {
+        // Unknown until the file loads: a failed load is tried again.
+        _file = null;
         await player.setFilePath(file);
         _file = file;
       }
+      if (overtaken()) return;
       await player.setClip(start: start, end: end);
       await player.setSpeed(speed);
       await player.seek(Duration.zero);
+      if (overtaken()) return;
       unawaited(player.play());
     } on Object {
       // A clip that can't play leaves the lesson as it is; the learner
@@ -69,6 +81,7 @@ class PlatformClipPlayer implements ClipPlayer {
 
   @override
   Future<void> stop() async {
+    _call++;
     try {
       await _player?.stop();
     } on Object {
