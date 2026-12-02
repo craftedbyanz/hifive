@@ -33,6 +33,8 @@ npm run migrate:remote
 
 ## 3. Deploy
 
+The recorded dictation audio (`catalog/dictation/<lang>/audio/`) is not in git. Before deploying, make sure it is there (`ls catalog/dictation/en/audio | wc -l` matches the lessons in the pack); if not, copy it from `../vilex/build/export/dictation-<lang>/audio/` (`cp -c -R`), or rebuild it with `python3 -m vilex dictation en --version <n>`. A deploy without it removes the audio from the Worker.
+
 ```sh
 npx wrangler deploy
 ```

@@ -3,6 +3,7 @@ import type { JWTVerifyGetKey } from "jose";
 import { deleteAccount } from "./account";
 import { AuthUnavailable, googleKeys, verifyIdToken, type Caller } from "./auth";
 import { serveCatalog } from "./catalog";
+import { serveMedia } from "./media";
 import {
   assign,
   circleCodePattern,
@@ -381,6 +382,11 @@ export function createHandler(
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
       if (url.pathname.startsWith("/v1/dictionary/")) return dictionary(request, env, url);
+      if (request.method === "GET" && url.pathname.startsWith("/v1/media/")) {
+        const caller = await signedIn(request, env);
+        if (caller instanceof Response) return caller;
+        return (await serveMedia(request, url, env.CATALOG)) ?? json({ error: "not_found" }, 404);
+      }
       if (url.pathname === "/v1/leaderboard" || url.pathname === "/v1/leaderboard/me") {
         return leaderboard(request, env, url);
       }

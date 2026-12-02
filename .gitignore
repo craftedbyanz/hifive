@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Recorded dictation audio (vilex `dictation`), deployed as Worker assets but kept out of git
+worker/catalog/dictation/*/audio/

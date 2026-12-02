@@ -48,6 +48,22 @@ describe("catalog", () => {
     expect([...digest].map((b) => b.toString(16).padStart(2, "0")).join("")).toBe(pack.sha256);
   });
 
+  it("names the newest recorded dictation pack and serves it gzipped", async () => {
+    const manifest = (await (await get("/v1/catalog/manifest")).json()) as {
+      dictation: { en: { version: number; path: string; bytes: number; sha256: string } };
+    };
+    const pack = manifest.dictation.en;
+    expect(pack.path).toBe(`dictation/en/${pack.version}.sqlite.gz`);
+    const res = await get(`/v1/catalog/${pack.path}`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/gzip");
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    expect(bytes.length).toBe(pack.bytes);
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    expect([...digest].map((b) => b.toString(16).padStart(2, "0")).join("")).toBe(pack.sha256);
+    expect((await get("/v1/catalog/dictation/en/999.sqlite.gz")).status).toBe(404);
+  });
+
   it("answers 404 for a missing dictionary pack or pair", async () => {
     expect((await get("/v1/catalog/dictionary/en-vi/999.sqlite.gz")).status).toBe(404);
     expect((await get("/v1/catalog/dictionary/en-xx/1.sqlite.gz")).status).toBe(404);

@@ -12,9 +12,14 @@
  *   by vilex's `export`, holding what search needs; full entries come from `/v1/dictionary/…`
  *   (src/dictionary.ts). The manifest's `dictionaries` names the
  *   newest one with its size and SHA-256. Also immutable.
+ * - `GET /v1/catalog/dictation/<lang>/<version>.sqlite.gz` gives the recorded
+ *   dictation lessons' text pack (docs/dictation-plan.md), built by vilex's
+ *   `dictation`; the manifest's `dictation` names the newest. Their audio is
+ *   served signed in (src/media.ts). Also immutable.
  */
 const packPath = /^\/v1\/catalog\/([a-z]{2,3})\/(\d{1,6})\.json$/;
 const dictionaryPath = /^\/v1\/catalog\/dictionary\/([a-z]{2,3}-[a-z]{2,3})\/(\d{1,6})\.sqlite\.gz$/;
+const dictationPath = /^\/v1\/catalog\/dictation\/([a-z]{2,3})\/(\d{1,6})\.sqlite\.gz$/;
 const forever = "public, max-age=31536000, immutable";
 
 export async function serveCatalog(url: URL, files: Fetcher): Promise<Response | null> {
@@ -28,6 +33,10 @@ export async function serveCatalog(url: URL, files: Fetcher): Promise<Response |
   const dictionary = dictionaryPath.exec(url.pathname);
   if (dictionary) {
     return file(files, url, `dictionary/${dictionary[1]}/${dictionary[2]}.sqlite.gz`, forever, "application/gzip");
+  }
+  const dictation = dictationPath.exec(url.pathname);
+  if (dictation) {
+    return file(files, url, `dictation/${dictation[1]}/${dictation[2]}.sqlite.gz`, forever, "application/gzip");
   }
   return null;
 }

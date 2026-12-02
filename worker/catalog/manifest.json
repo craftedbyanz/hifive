@@ -18,5 +18,13 @@
       "bytes": 8989663,
       "sha256": "33ce76caa57334a3b73ab9e7963f9c519299a46aca06cc59b77449b8eb537f62"
     }
+  },
+  "dictation": {
+    "en": {
+      "version": 1,
+      "path": "dictation/en/1.sqlite.gz",
+      "bytes": 2920692,
+      "sha256": "9b651a56177ffb0b656ff9f55bb2a5288ca66828167cbab4ddf59bebc2d1e4aa"
+    }
   }
 }
