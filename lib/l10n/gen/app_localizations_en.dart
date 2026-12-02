@@ -286,7 +286,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuStreak => 'My streak';
 
   @override
-  String get menuGame => 'Play FlowLetter';
+  String get menuGame => 'Word games';
 
   @override
   String get streakLabel => 'Streak:';
@@ -5037,4 +5037,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachScanNoStreak => 'No streak yet';
+
+  @override
+  String get vocabGamesTitle => 'Word games';
+
+  @override
+  String get vocabGamesTagline => 'Play, and remember words longer';
+
+  @override
+  String get vocabGamesPromo => 'Spell and pick words to remember them';
+
+  @override
+  String gameBest(int n) {
+    return 'Best $n';
+  }
+
+  @override
+  String get gameSetupFlow => 'Pick words to spell';
+
+  @override
+  String get flowNoWords =>
+      'No word to spell here: a word needs at least 2 letters or syllables.';
+
+  @override
+  String get gameAgain => 'Play again';
 }

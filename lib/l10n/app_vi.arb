@@ -126,7 +126,7 @@
   "menuPlus": "Nâng cấp Hifive Plus",
   "menuFlashcards": "Học flashcard",
   "menuStreak": "Chuỗi của tôi",
-  "menuGame": "Chơi FlowLetter",
+  "menuGame": "Trò chơi từ vựng",
   "streakLabel": "Chuỗi:",
   "streakDays": "{count} ngày",
   "@streakDays": {
@@ -2866,5 +2866,19 @@
       }
     }
   },
-  "coachScanNoStreak": "Chưa có chuỗi ngày học"
+  "coachScanNoStreak": "Chưa có chuỗi ngày học",
+  "vocabGamesTitle": "Trò chơi từ vựng",
+  "vocabGamesTagline": "Chơi vui mà nhớ từ lâu",
+  "vocabGamesPromo": "Xếp chữ, chọn từ – nhớ lâu hơn",
+  "gameBest": "Kỷ lục {n}",
+  "@gameBest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gameSetupFlow": "Chọn từ để xếp chữ",
+  "flowNoWords": "Không có từ nào để xếp chữ: cần từ có ít nhất 2 chữ cái hoặc 2 âm tiết.",
+  "gameAgain": "Chơi tiếp"
 }

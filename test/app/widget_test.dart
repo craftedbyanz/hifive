@@ -165,7 +165,7 @@ void main() {
     expect(find.text('LEVEL 1'), findsOneWidget);
     expect(find.text('0%'), findsOneWidget);
     expect(s.gamesPlayed, 1);
-    await tester.tap(find.text('Về trang chủ'));
+    await tester.tap(find.text('Quay lại'));
     await tester.pumpAndSettle();
     expect(find.byType(GameScreen), findsNothing);
     expect(tester.takeException(), isNull);

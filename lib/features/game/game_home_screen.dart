@@ -1,20 +1,23 @@
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../core/design/design.dart';
 import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
-import 'choice_setup_sheet.dart';
+import 'choice_screen.dart';
 import 'game_glass_button.dart';
 import 'game_help_screen.dart';
 import 'game_screen.dart';
+import 'game_setup_sheet.dart';
 
+/// "Trò chơi từ vựng": the word games side by side, FlowLetter (spell a
+/// word from its letters) and Chọn từ (pick the word for a meaning), each
+/// with its best score; FlowLetter also offers its unfinished round. A game
+/// opens its setup sheet, and its round opens once the sheet has closed.
 class GameHomeScreen extends StatefulWidget {
   const GameHomeScreen({super.key});
   @override
@@ -22,30 +25,22 @@ class GameHomeScreen extends StatefulWidget {
 }
 
 class _GameHomeScreenState extends State<GameHomeScreen> {
-  /// "Xoay" at the bottom of the reference's game home (survey 106) turns the
-  /// screen; games opened from here start in the same orientation.
-  bool landscape = false;
-
-  void _applyOrientation() => unawaited(
-    SystemChrome.setPreferredOrientations(
-      landscape
-          ? [DeviceOrientation.landscapeLeft]
-          : [DeviceOrientation.portraitUp],
-    ),
-  );
-
-  @override
-  void dispose() {
-    unawaited(
-      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]),
-    );
-    super.dispose();
-  }
-
-  Future<void> _play(GameScreen game) async {
-    await go<void>(context, game);
-    // The game resets to portrait when it closes.
-    if (mounted) _applyOrientation();
+  Future<void> _open(VocabGame game) async {
+    AppScope.read(context).feedback.tap();
+    final setup = await sheet<GameSetup>(context, GameSetupSheet(game: game));
+    if (setup == null || !mounted) return;
+    await go<void>(context, switch (game) {
+      VocabGame.flow => GameScreen(
+        words: setup.words,
+        title: setup.title,
+        resume: true,
+      ),
+      VocabGame.choice => ChoiceScreen(
+        words: setup.words,
+        title: setup.title,
+        timed: setup.timed,
+      ),
+    });
   }
 
   void _resume(AppState state) {
@@ -53,88 +48,24 @@ class _GameHomeScreenState extends State<GameHomeScreen> {
     final words = (r['words'] as List)
         .map((w) => FlashWord.fromJson(Map<String, dynamic>.from(w as Map)))
         .toList();
-    _play(
+    go<void>(
+      context,
       GameScreen(
         words: words,
         title: r['title'] as String,
         resume: true,
         startIndex: r['index'] as int,
         startScore: r['score'] as int,
-        landscape: landscape,
       ),
     );
   }
 
-  void _choose(AppState state) {
-    final due = state.dueWords(state.now()).take(20).toList();
-    sheet<void>(
-      context,
-      Column(
-        children: [
-          SheetTitle(context.t.chooseDeck),
-          // Due words first: spelling one right is its review.
-          if (due.isNotEmpty)
-            ListTile(
-              key: const ValueKey('game-due'),
-              leading: const Icon(
-                CupertinoIcons.arrow_2_circlepath,
-                color: D.green,
-              ),
-              title: Text(context.t.gameDueWords),
-              subtitle: Text(
-                '${context.t.wordsCount(due.length)} · ${context.t.gameDueHint}',
-              ),
-              onTap: () {
-                Navigator.pop(context);
-                _play(
-                  GameScreen(
-                    words: due,
-                    title: context.t.gameDueWords,
-                    landscape: landscape,
-                  ),
-                );
-              },
-            ),
-          if (!state.decks.any((d) => d.words.isNotEmpty))
-            Padding(
-              key: const ValueKey('game-no-decks'),
-              padding: const EdgeInsets.symmetric(vertical: 24),
-              child: Text(
-                context.t.noDecks,
-                textAlign: TextAlign.center,
-                style: D.text(15, color: D.secondary),
-              ),
-            ),
-          // A deck without words would start a game that is already over.
-          for (final deck in state.decks.where((d) => d.words.isNotEmpty))
-            ListTile(
-              leading: const Icon(Icons.style_rounded),
-              title: Text(deck.title),
-              subtitle: Text(context.t.wordsCount(deck.words.length)),
-              onTap: () {
-                Navigator.pop(context);
-                _play(
-                  GameScreen(
-                    words: List.of(deck.words),
-                    title: deck.title,
-                    resume: true,
-                    landscape: landscape,
-                  ),
-                );
-              },
-            ),
-        ],
-      ),
-    );
-  }
-
-  /// Laid out from survey 106 (iPhone): a green gradient, the title as
-  /// letter tiles, a frosted level card and frosted buttons with icons.
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
     final state = AppScope.of(context);
     final resume = state.gameResume;
-    final white = Colors.white.withValues(alpha: .7);
+    final white = Colors.white.withValues(alpha: .75);
     return Scaffold(
       body: DecoratedBox(
         decoration: const BoxDecoration(
@@ -145,240 +76,173 @@ class _GameHomeScreenState extends State<GameHomeScreen> {
             stops: [0, .45, 1],
           ),
         ),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    GameGlassButton(
-                      icon: CupertinoIcons.xmark,
-                      label: context.t.close,
-                      onTap: () => Navigator.maybePop(context),
-                    ),
-                    const Spacer(),
-                    GameGlassButton(
-                      icon: CupertinoIcons.question,
-                      label: context.t.flowGuideLabel,
-                      onTap: () => go<void>(context, const GameHelpScreen()),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                const _TitleTiles(),
-                const SizedBox(height: 19),
-                Text(
-                  context.t.flowTagline,
-                  style: D.text(
-                    16,
-                    weight: FontWeight.w500,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 9),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.screen_rotation_alt_rounded,
-                      size: 15,
-                      color: white,
-                    ),
-                    const SizedBox(width: 7),
-                    Flexible(
-                      child: Text(
-                        context.t.rotateForBetter,
-                        style: D.text(14, color: white),
+        // The gradient fills the screen however short the page is.
+        child: SizedBox.expand(
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      GameGlassButton(
+                        icon: CupertinoIcons.xmark,
+                        label: t.close,
+                        onTap: () => Navigator.maybePop(context),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 22),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: _GlassPanel(
-                    radius: 22,
-                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              context.t.levelOne,
-                              style: D.text(
-                                15,
-                                weight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
-                            Text(
-                              context.t.bestScore(state.bestScore),
-                              style: D.text(
-                                13,
-                                weight: FontWeight.w700,
-                                color: Palette.gameBest,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 3),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              context.t.totalXp(state.totalXp),
-                              style: D.text(12, color: white),
-                            ),
-                            Text(
-                              context.t.comboZero,
-                              style: D.text(12, color: white),
-                            ),
-                          ],
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 9),
-                          child: Container(
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: .1),
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              context.t.gamesPlayed(state.gamesPlayed),
-                              style: D.text(12, color: white),
-                            ),
-                            if (state.gamesPlayed == 0)
-                              Text(
-                                context.t.startFirstSession,
-                                style: D.text(12, color: white),
-                              ),
-                          ],
-                        ),
-                      ],
+                      const Spacer(),
+                      GameGlassButton(
+                        icon: CupertinoIcons.question,
+                        label: t.flowGuideLabel,
+                        onTap: () => go<void>(context, const GameHelpScreen()),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    t.vocabGamesTitle,
+                    key: const ValueKey('game-home-title'),
+                    style: D.text(
+                      30,
+                      weight: FontWeight.w800,
+                      color: Colors.white,
                     ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                // The resume pill; its place stays empty without one.
-                SizedBox(
-                  height: 40,
-                  child: resume == null
-                      ? null
-                      : GestureDetector(
-                          onTap: () => _resume(state),
-                          child: _GlassPanel(
-                            radius: 20,
-                            padding: const EdgeInsets.symmetric(horizontal: 13),
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  CupertinoIcons.arrow_clockwise,
-                                  size: 15,
-                                  color: Colors.white,
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    context.t.continueTitle(
-                                      resume['title'] as String,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: D.text(
-                                      13,
-                                      weight: FontWeight.w700,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                                Text(
-                                  '${(resume['index'] as int) + 1}/'
-                                  '${(resume['words'] as List).length}',
-                                  style: D.text(
-                                    12,
-                                    weight: FontWeight.w700,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                ),
-                const SizedBox(height: 50),
-                _GameButton(
-                  key: const ValueKey('play-flowletter'),
-                  icon: CupertinoIcons.play_fill,
-                  label: context.t.play,
-                  onTap: () => _choose(state),
-                ),
-                const SizedBox(height: 16),
-                _GameButton(
-                  key: const ValueKey('play-choice'),
-                  icon: CupertinoIcons.square_grid_2x2_fill,
-                  label: context.t.choiceTitle,
-                  onTap: () => sheet<void>(
-                    context,
-                    ChoiceSetupSheet(
-                      onPlay: (round) => go<void>(context, round),
-                    ),
+                  const SizedBox(height: 4),
+                  Text(
+                    t.vocabGamesTagline,
+                    style: D.text(15, weight: FontWeight.w500, color: white),
                   ),
-                ),
-                const SizedBox(height: 16),
-                _GameButton(
-                  icon: Icons.speed_rounded,
-                  label: context.t.difficulty,
-                  onTap: () => go<void>(context, const GameDifficultyScreen()),
-                ),
-                const SizedBox(height: 16),
-                _GameButton(
-                  icon: CupertinoIcons.gear_solid,
-                  label: context.t.settingsAction,
-                  onTap: () => go<void>(context, const GameSettingsScreen()),
-                ),
-                const SizedBox(height: 24),
-                GestureDetector(
-                  key: const ValueKey('game-home-rotate'),
-                  onTap: () {
-                    setState(() => landscape = !landscape);
-                    _applyOrientation();
-                  },
-                  child: _GlassPanel(
-                    radius: 22,
-                    dark: true,
+                  const SizedBox(height: 16),
+                  _GlassPanel(
+                    radius: 18,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
-                      vertical: 11,
+                      vertical: 12,
                     ),
                     child: Row(
-                      mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
-                          Icons.crop_rotate_rounded,
-                          size: 18,
-                          color: Colors.white,
+                          CupertinoIcons.star_fill,
+                          size: 16,
+                          color: Palette.gameBest,
                         ),
-                        const SizedBox(width: 9),
-                        Text(
-                          context.t.rotate,
-                          style: D.text(
-                            15,
-                            weight: FontWeight.w700,
-                            color: Colors.white,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            t.totalXp(state.totalXp),
+                            style: D.text(
+                              14,
+                              weight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
                           ),
+                        ),
+                        Text(
+                          t.gamesPlayed(state.gamesPlayed),
+                          style: D.text(13, color: white),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 18),
+                  _Entrance(
+                    order: 0,
+                    child: _GameCard(
+                      key: const ValueKey('play-flowletter'),
+                      art: const _FlowArt(),
+                      title: 'FlowLetter',
+                      tagline: t.flowTagline,
+                      best: t.gameBest(state.bestScore),
+                      onPlay: () => _open(VocabGame.flow),
+                      extra: resume == null
+                          ? null
+                          : PressFade(
+                              key: const ValueKey('game-resume'),
+                              onTap: () => _resume(state),
+                              child: Container(
+                                height: 38,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: .18),
+                                  borderRadius: BorderRadius.circular(19),
+                                ),
+                                child: Row(
+                                  children: [
+                                    const Icon(
+                                      CupertinoIcons.arrow_clockwise,
+                                      size: 15,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        t.continueTitle(
+                                          resume['title'] as String,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: D.text(
+                                          13,
+                                          weight: FontWeight.w700,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                    Text(
+                                      '${(resume['index'] as int) + 1}/'
+                                      '${(resume['words'] as List).length}',
+                                      style: D.text(
+                                        12,
+                                        weight: FontWeight.w700,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _Entrance(
+                    order: 1,
+                    child: _GameCard(
+                      key: const ValueKey('play-choice'),
+                      art: const _ChoiceArt(),
+                      title: t.choiceTitle,
+                      tagline: t.choiceTagline,
+                      best: t.gameBest(state.choiceBest),
+                      onPlay: () => _open(VocabGame.choice),
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _GameButton(
+                          icon: Icons.speed_rounded,
+                          label: t.difficulty,
+                          onTap: () =>
+                              go<void>(context, const GameDifficultyScreen()),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _GameButton(
+                          icon: CupertinoIcons.gear_solid,
+                          label: t.settingsAction,
+                          onTap: () =>
+                              go<void>(context, const GameSettingsScreen()),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -387,46 +251,223 @@ class _GameHomeScreenState extends State<GameHomeScreen> {
   }
 }
 
-/// "FLOW / LETTER" as 53 × 52 green tiles, 58 pt apart (survey 106).
-class _TitleTiles extends StatelessWidget {
-  const _TitleTiles();
+/// Slides a card up and fades it in when the page opens, one after another.
+class _Entrance extends StatelessWidget {
+  final int order;
+  final Widget child;
+  const _Entrance({required this.order, required this.child});
+
   @override
   Widget build(BuildContext context) {
-    Widget tile(String letter) => Container(
-      width: 53,
-      height: 52,
-      margin: const EdgeInsets.symmetric(horizontal: 2.5),
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 420 + order * 120),
+      curve: Interval(order * .2, 1, curve: Curves.easeOutCubic),
+      builder: (context, v, child) => Opacity(
+        opacity: v,
+        child: Transform.translate(
+          offset: Offset(0, 24 * (1 - v)),
+          child: child,
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// One game: its picture, name, line and best score, and a play button;
+/// [extra] below, such as an unfinished round. The whole card plays.
+class _GameCard extends StatelessWidget {
+  final Widget art;
+  final String title, tagline, best;
+  final VoidCallback onPlay;
+  final Widget? extra;
+  const _GameCard({
+    super.key,
+    required this.art,
+    required this.title,
+    required this.tagline,
+    required this.best,
+    required this.onPlay,
+    this.extra,
+  });
+
+  @override
+  Widget build(BuildContext context) => PressFade(
+    onTap: onPlay,
+    child: Semantics(
+      button: true,
+      label: '$title. $tagline',
+      child: _GlassPanel(
+        radius: 26,
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                SizedBox.square(dimension: 72, child: art),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: D.text(
+                          20,
+                          weight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        tagline,
+                        style: D.text(
+                          13,
+                          color: Colors.white.withValues(alpha: .8),
+                          height: 1.3,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.emoji_events_rounded,
+                            size: 15,
+                            color: Palette.gameBest,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            best,
+                            style: D.text(
+                              12.5,
+                              weight: FontWeight.w700,
+                              color: Palette.gameBest,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    CupertinoIcons.play_fill,
+                    size: 20,
+                    color: Palette.gameMiddle,
+                  ),
+                ),
+              ],
+            ),
+            if (extra case final e?) ...[const SizedBox(height: 12), e],
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// FlowLetter's picture: letter tiles, the last one moving into place.
+class _FlowArt extends StatelessWidget {
+  const _FlowArt();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget tile(String letter, {double turn = 0}) => Transform.rotate(
+      angle: turn,
+      child: Container(
+        width: 30,
+        height: 30,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Palette.gameTileTop, Palette.gameTileBottom],
+          ),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.white.withValues(alpha: .35)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: .18),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Text(
+          letter,
+          style: D.text(16, weight: FontWeight.w800, color: Colors.white),
+        ),
+      ),
+    );
+    return Stack(
+      children: [
+        Positioned(left: 2, top: 4, child: tile('W', turn: -.12)),
+        Positioned(right: 2, top: 4, child: tile('O', turn: .1)),
+        Positioned(left: 2, bottom: 4, child: tile('R')),
+        Positioned(right: 2, bottom: 4, child: tile('D', turn: .16)),
+      ],
+    );
+  }
+}
+
+/// Chọn từ's picture: four answer cards, one ticked green.
+class _ChoiceArt extends StatelessWidget {
+  const _ChoiceArt();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget card(bool right) => Container(
+      width: 31,
+      height: 31,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Palette.gameTileTop, Palette.gameTileBottom],
-        ),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white.withValues(alpha: .28)),
+        color: right ? D.green : Colors.white.withValues(alpha: .85),
+        borderRadius: BorderRadius.circular(9),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: .18),
-            blurRadius: 6,
-            offset: const Offset(0, 3),
+            color: Colors.black.withValues(alpha: .15),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
           ),
         ],
       ),
-      child: Text(
-        letter,
-        style: D.text(26, weight: FontWeight.w800, color: Colors.white),
-      ),
+      child: right
+          ? const Icon(
+              CupertinoIcons.checkmark_alt,
+              size: 18,
+              color: Colors.white,
+            )
+          : Container(
+              width: 14,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Palette.gameMiddle.withValues(alpha: .45),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
     );
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [for (final l in 'FLOW'.split('')) tile(l)],
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [card(false), card(true)],
         ),
-        const SizedBox(height: 8),
-        FittedBox(
-          child: Row(children: [for (final l in 'LETTER'.split('')) tile(l)]),
+        const SizedBox(height: 6),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [card(false), card(false)],
         ),
       ],
     );
@@ -438,12 +479,10 @@ class _GlassPanel extends StatelessWidget {
   final Widget child;
   final double radius;
   final EdgeInsets padding;
-  final bool dark;
   const _GlassPanel({
     required this.child,
     required this.radius,
     required this.padding,
-    this.dark = false,
   });
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -453,9 +492,7 @@ class _GlassPanel extends StatelessWidget {
       child: Container(
         padding: padding,
         decoration: BoxDecoration(
-          color: (dark ? Colors.black : Colors.white).withValues(
-            alpha: dark ? .18 : .12,
-          ),
+          color: Colors.white.withValues(alpha: .12),
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(color: Colors.white.withValues(alpha: .22)),
         ),
@@ -465,13 +502,12 @@ class _GlassPanel extends StatelessWidget {
   );
 }
 
-/// The 313 × 50 frosted buttons: Chơi, Độ khó, Cài đặt.
+/// The frosted buttons under the games: Độ khó, Cài đặt.
 class _GameButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
   const _GameButton({
-    super.key,
     required this.icon,
     required this.label,
     required this.onTap,
@@ -482,7 +518,7 @@ class _GameButton extends StatelessWidget {
     child: GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.zero,
         child: _GlassPanel(
           radius: 25,
           padding: EdgeInsets.zero,

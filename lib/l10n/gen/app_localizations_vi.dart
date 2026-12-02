@@ -285,7 +285,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get menuStreak => 'Chuỗi của tôi';
 
   @override
-  String get menuGame => 'Chơi FlowLetter';
+  String get menuGame => 'Trò chơi từ vựng';
 
   @override
   String get streakLabel => 'Chuỗi:';
@@ -4971,4 +4971,28 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get coachScanNoStreak => 'Chưa có chuỗi ngày học';
+
+  @override
+  String get vocabGamesTitle => 'Trò chơi từ vựng';
+
+  @override
+  String get vocabGamesTagline => 'Chơi vui mà nhớ từ lâu';
+
+  @override
+  String get vocabGamesPromo => 'Xếp chữ, chọn từ – nhớ lâu hơn';
+
+  @override
+  String gameBest(int n) {
+    return 'Kỷ lục $n';
+  }
+
+  @override
+  String get gameSetupFlow => 'Chọn từ để xếp chữ';
+
+  @override
+  String get flowNoWords =>
+      'Không có từ nào để xếp chữ: cần từ có ít nhất 2 chữ cái hoặc 2 âm tiết.';
+
+  @override
+  String get gameAgain => 'Chơi tiếp';
 }

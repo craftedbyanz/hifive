@@ -85,7 +85,7 @@
   "menuPlus": "Hifive Plus 업그레이드",
   "menuFlashcards": "플래시카드 학습",
   "menuStreak": "내 연속 학습",
-  "menuGame": "FlowLetter 하기",
+  "menuGame": "단어 게임",
   "streakLabel": "연속:",
   "streakDays": "{count}일",
   "menu": "메뉴",
@@ -1478,5 +1478,12 @@
   "coachScanJournal": "오늘 일기를 썼어요",
   "coachScanNoJournal": "오늘 일기를 아직 안 썼어요",
   "coachScanStreak": "{n}일 연속 학습",
-  "coachScanNoStreak": "아직 연속 학습이 없어요"
+  "coachScanNoStreak": "아직 연속 학습이 없어요",
+  "vocabGamesTitle": "단어 게임",
+  "vocabGamesTagline": "놀면서 단어를 오래 기억해요",
+  "vocabGamesPromo": "글자 맞추고 단어 고르며 오래 기억해요",
+  "gameBest": "최고 {n}",
+  "gameSetupFlow": "맞출 단어 고르기",
+  "flowNoWords": "맞출 단어가 없어요. 글자나 음절이 2개 이상인 단어가 필요해요.",
+  "gameAgain": "다시 하기"
 }

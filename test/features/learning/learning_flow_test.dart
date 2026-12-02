@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/core/design/design.dart';
 import 'package:hifive/data/data.dart';
@@ -721,36 +720,23 @@ void main() {
     });
   });
 
-  testWidgets('Xoay on the game home turns the screen and the game', (
+  testWidgets('Trò chơi từ vựng opens each game after its setup closes', (
     tester,
   ) async {
-    final calls = <Object?>[];
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        if (call.method == 'SystemChrome.setPreferredOrientations') {
-          calls.add(call.arguments);
-        }
-        return null;
-      },
-    );
-    addTearDown(
-      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
-        null,
-      ),
-    );
-    await mount(tester, fresh(), const GameHomeScreen(), size: tall);
-    await tester.tap(find.byKey(const ValueKey('game-home-rotate')));
-    await tester.pump();
-    expect(calls.last, ['DeviceOrientation.landscapeLeft']);
+    final state = fresh();
+    await mount(tester, state, const GameHomeScreen(), size: tall);
+    expect(find.text('Trò chơi từ vựng'), findsOneWidget);
+    // Turning the screen is FlowLetter's own; the games' home has none.
+    expect(find.byKey(const ValueKey('game-home-rotate')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('play-flowletter')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(ListTile).first);
+    expect(find.byKey(const ValueKey('game-setup-flow')), findsOneWidget);
+    await tester.tap(find.byKey(ValueKey('game-deck-${state.decks.first.id}')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('game-setup-flow')), findsNothing);
     expect(
       tester.widget<GameScreen>(find.byType(GameScreen)).landscape,
-      isTrue,
+      isFalse,
     );
   });
 

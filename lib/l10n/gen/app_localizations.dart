@@ -615,7 +615,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuGame.
   ///
   /// In vi, this message translates to:
-  /// **'Chơi FlowLetter'**
+  /// **'Trò chơi từ vựng'**
   String get menuGame;
 
   /// No description provided for @streakLabel.
@@ -8975,6 +8975,48 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa có chuỗi ngày học'**
   String get coachScanNoStreak;
+
+  /// No description provided for @vocabGamesTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trò chơi từ vựng'**
+  String get vocabGamesTitle;
+
+  /// No description provided for @vocabGamesTagline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chơi vui mà nhớ từ lâu'**
+  String get vocabGamesTagline;
+
+  /// No description provided for @vocabGamesPromo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xếp chữ, chọn từ – nhớ lâu hơn'**
+  String get vocabGamesPromo;
+
+  /// No description provided for @gameBest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỷ lục {n}'**
+  String gameBest(int n);
+
+  /// No description provided for @gameSetupFlow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn từ để xếp chữ'**
+  String get gameSetupFlow;
+
+  /// No description provided for @flowNoWords.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có từ nào để xếp chữ: cần từ có ít nhất 2 chữ cái hoặc 2 âm tiết.'**
+  String get flowNoWords;
+
+  /// No description provided for @gameAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chơi tiếp'**
+  String get gameAgain;
 }
 
 class _AppLocalizationsDelegate

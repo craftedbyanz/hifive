@@ -149,108 +149,125 @@ class _ChoiceScreenState extends State<ChoiceScreen>
 
   List<ChoiceQuestion>? _loaded;
 
+  /// Set once leaving a round in play is confirmed.
+  var _leaving = false;
+
+  /// Whether the screen may close without asking: nothing to lose.
+  bool get _free => _done || _loaded == null || _answers == 0 || _leaving;
+
+  /// Closes, asking first in a round in play, from the close button or a
+  /// swipe back alike.
   Future<void> _quit() async {
-    if (_done || _loaded == null || _answers == 0) {
-      await Navigator.maybePop(context);
-      return;
+    if (!_free) {
+      final t = context.t;
+      final leave = await confirm(context, t.choiceQuit, t.choiceQuitBody);
+      if (!leave || !mounted) return;
+      _next?.cancel();
+      _clock.stop();
+      setState(() => _leaving = true);
+      await Future<void>.delayed(Duration.zero);
     }
-    final t = context.t;
-    final leave = await confirm(context, t.choiceQuit, t.choiceQuitBody);
-    if (leave && mounted) await Navigator.maybePop(context);
+    if (mounted) Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    return Scaffold(
-      body: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Palette.gameTop, Palette.gameMiddle, Palette.gameBottom],
-            stops: [0, .45, 1],
+    return PopScope(
+      canPop: _free,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _quit();
+      },
+      child: Scaffold(
+        body: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Palette.gameTop, Palette.gameMiddle, Palette.gameBottom],
+              stops: [0, .45, 1],
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: FutureBuilder<List<ChoiceQuestion>>(
-            future: _questions,
-            builder: (context, snap) {
-              if (snap.connectionState != ConnectionState.done) {
-                return const Center(
-                  child: CupertinoActivityIndicator(color: Colors.white),
-                );
-              }
-              final questions = snap.data ?? const <ChoiceQuestion>[];
-              if (_loaded == null && questions.isNotEmpty) {
-                _loaded = questions;
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted) _start();
-                });
-              }
-              if (questions.isEmpty) {
-                return _Empty(onClose: () => Navigator.maybePop(context));
-              }
-              if (_done) {
-                return _Result(
-                  score: _score,
-                  right: _right,
-                  asked: questions.length,
-                  reviewed: _reviewed,
-                  best: _app.choiceBest,
-                  missed: _missed,
-                  onReplayMissed: () => _again(List.of(_missed)),
-                  onAgain: () => _again(widget.words),
-                  onClose: () => Navigator.maybePop(context),
-                );
-              }
-              final q = questions[_index];
-              return Column(
-                children: [
-                  _TopBar(
-                    index: _index,
-                    total: questions.length,
+          child: SafeArea(
+            child: FutureBuilder<List<ChoiceQuestion>>(
+              future: _questions,
+              builder: (context, snap) {
+                if (snap.connectionState != ConnectionState.done) {
+                  return const Center(
+                    child: CupertinoActivityIndicator(color: Colors.white),
+                  );
+                }
+                final questions = snap.data ?? const <ChoiceQuestion>[];
+                if (_loaded == null && questions.isNotEmpty) {
+                  _loaded = questions;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) _start();
+                  });
+                }
+                if (questions.isEmpty) {
+                  return _Empty(onClose: () => Navigator.maybePop(context));
+                }
+                if (_done) {
+                  return _Result(
                     score: _score,
-                    streak: _streak,
-                    gained: _gained,
-                    answers: _answers,
-                    onClose: _quit,
-                  ),
-                  const SizedBox(height: 18),
-                  if (widget.timed)
-                    _TimerRing(clock: _clock, stopped: _picked != null)
-                  else
-                    const SizedBox(height: 58),
-                  const SizedBox(height: 14),
-                  Expanded(
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 320),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeIn,
-                      transitionBuilder: (child, a) => FadeTransition(
-                        opacity: a,
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: const Offset(.12, 0),
-                            end: Offset.zero,
-                          ).animate(a),
-                          child: child,
+                    right: _right,
+                    asked: questions.length,
+                    reviewed: _reviewed,
+                    best: _app.choiceBest,
+                    missed: _missed,
+                    onReplayMissed: () => _again(List.of(_missed)),
+                    onAgain: () => _again(widget.words),
+                    onClose: () => Navigator.maybePop(context),
+                  );
+                }
+                final q = questions[_index];
+                return Column(
+                  children: [
+                    _TopBar(
+                      index: _index,
+                      total: questions.length,
+                      score: _score,
+                      streak: _streak,
+                      gained: _gained,
+                      answers: _answers,
+                      onClose: _quit,
+                    ),
+                    const SizedBox(height: 18),
+                    if (widget.timed)
+                      _TimerRing(clock: _clock, stopped: _picked != null)
+                    else
+                      const SizedBox(height: 58),
+                    const SizedBox(height: 14),
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 320),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeIn,
+                        transitionBuilder: (child, a) => FadeTransition(
+                          opacity: a,
+                          child: SlideTransition(
+                            position: Tween(
+                              begin: const Offset(.12, 0),
+                              end: Offset.zero,
+                            ).animate(a),
+                            child: child,
+                          ),
+                        ),
+                        child: _QuestionView(
+                          key: ValueKey('choice-q-$_index'),
+                          question: q,
+                          picked: _picked,
+                          hinted: _hinted,
+                          onPick: _answer,
+                          onHint: q.hint.isEmpty ? null : _hint,
+                          timeUp: _picked == -1 ? t.choiceTimeUp : null,
                         ),
                       ),
-                      child: _QuestionView(
-                        key: ValueKey('choice-q-$_index'),
-                        question: q,
-                        picked: _picked,
-                        hinted: _hinted,
-                        onPick: _answer,
-                        onHint: q.hint.isEmpty ? null : _hint,
-                        timeUp: _picked == -1 ? t.choiceTimeUp : null,
-                      ),
                     ),
-                  ),
-                ],
-              );
-            },
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),

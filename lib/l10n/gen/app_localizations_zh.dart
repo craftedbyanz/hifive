@@ -275,7 +275,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get menuStreak => '我的连续打卡';
 
   @override
-  String get menuGame => '玩 FlowLetter';
+  String get menuGame => '单词游戏';
 
   @override
   String get streakLabel => '连续：';
@@ -4827,4 +4827,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get coachScanNoStreak => '还没有连续学习';
+
+  @override
+  String get vocabGamesTitle => '单词游戏';
+
+  @override
+  String get vocabGamesTagline => '边玩边记，记得更久';
+
+  @override
+  String get vocabGamesPromo => '拼字、选词，记得更牢';
+
+  @override
+  String gameBest(int n) {
+    return '最高 $n';
+  }
+
+  @override
+  String get gameSetupFlow => '选择要拼的单词';
+
+  @override
+  String get flowNoWords => '这里没有可拼的单词：单词至少需要 2 个字母或音节。';
+
+  @override
+  String get gameAgain => '再玩一次';
 }

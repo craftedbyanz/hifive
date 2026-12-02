@@ -177,6 +177,7 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (words.isEmpty) return _empty(context);
     if (done) return _finished(context);
     final isLandscape =
         MediaQuery.sizeOf(context).width > MediaQuery.sizeOf(context).height;
@@ -562,6 +563,45 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
+  /// No word here can be spelled (each has a single letter or syllable):
+  /// say so rather than finish a round never played.
+  Widget _empty(BuildContext context) => Scaffold(
+    body: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: Palette.gameWords[0],
+        ),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: GameGlassButton(
+                  icon: Icons.chevron_left_rounded,
+                  label: context.t.back,
+                  onTap: () => Navigator.pop(context),
+                ),
+              ),
+              const Spacer(),
+              Text(
+                context.t.flowNoWords,
+                key: const ValueKey('flow-no-words'),
+                textAlign: TextAlign.center,
+                style: D.text(17, weight: FontWeight.w600, color: Colors.white),
+              ),
+              const Spacer(flex: 2),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
   /// The end of a session (reference, 3 November 2026): the header stays,
   /// a trophy in a frosted 110 pt circle, "Hoàn thành!", four frosted stat
   /// cards, the level's XP bar and "Về trang chủ", on the purple gradient.
@@ -612,8 +652,10 @@ class _GameScreenState extends State<GameScreen>
           ),
         ),
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 10, 24, 0),
+          // Scrolls when the results don't fit: in landscape, on a small
+          // phone or with large text.
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 10, 24, 24),
             child: Column(
               children: [
                 SizedBox(
@@ -678,7 +720,13 @@ class _GameScreenState extends State<GameScreen>
                     ],
                   ),
                 ),
-                const SizedBox(height: 128),
+                SizedBox(
+                  height:
+                      MediaQuery.sizeOf(context).width >
+                          MediaQuery.sizeOf(context).height
+                      ? 16
+                      : 96,
+                ),
                 Container(
                   width: 110,
                   height: 110,
@@ -804,7 +852,7 @@ class _GameScreenState extends State<GameScreen>
                       height: 55,
                       child: Center(
                         child: Text(
-                          context.t.backHome,
+                          context.t.back,
                           style: D.text(
                             18,
                             weight: FontWeight.w700,

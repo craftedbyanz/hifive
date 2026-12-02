@@ -85,7 +85,7 @@
   "menuPlus": "升级 Hifive Plus",
   "menuFlashcards": "学习单词卡",
   "menuStreak": "我的连续打卡",
-  "menuGame": "玩 FlowLetter",
+  "menuGame": "单词游戏",
   "streakLabel": "连续：",
   "streakDays": "{count} 天",
   "menu": "菜单",
@@ -1478,5 +1478,12 @@
   "coachScanJournal": "今天的日记已写",
   "coachScanNoJournal": "今天的日记还没写",
   "coachScanStreak": "连续学习 {n} 天",
-  "coachScanNoStreak": "还没有连续学习"
+  "coachScanNoStreak": "还没有连续学习",
+  "vocabGamesTitle": "单词游戏",
+  "vocabGamesTagline": "边玩边记，记得更久",
+  "vocabGamesPromo": "拼字、选词，记得更牢",
+  "gameBest": "最高 {n}",
+  "gameSetupFlow": "选择要拼的单词",
+  "flowNoWords": "这里没有可拼的单词：单词至少需要 2 个字母或音节。",
+  "gameAgain": "再玩一次"
 }

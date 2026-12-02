@@ -431,7 +431,7 @@ class HomeGamePromo extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: 'Flow Letter — ${context.t.tryNow}',
+    label: '${context.t.vocabGamesTitle} — ${context.t.tryNow}',
     child: GestureDetector(
       onTap: onTap,
       child: AspectRatio(
@@ -457,7 +457,7 @@ class HomeGamePromo extends StatelessWidget {
                       left: 16,
                       top: 11,
                       child: Text(
-                        'Flow Letter',
+                        context.t.vocabGamesTitle,
                         style: D.text(
                           15.2,
                           weight: FontWeight.w700,
@@ -470,7 +470,7 @@ class HomeGamePromo extends StatelessWidget {
                       left: 16,
                       top: 32,
                       child: Text(
-                        context.t.flowTagline,
+                        context.t.vocabGamesPromo,
                         style: D.text(
                           11.15,
                           color: Colors.white.withValues(alpha: .7),

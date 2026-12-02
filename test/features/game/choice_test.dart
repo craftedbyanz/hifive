@@ -142,11 +142,11 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('play-choice')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('choice-setup')), findsOneWidget);
+    expect(find.byKey(const ValueKey('game-setup-choice')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('choice-timed')));
     await tester.pump();
     final deck = state.decks.firstWhere((d) => d.words.length >= 4);
-    await tester.tap(find.byKey(ValueKey('choice-deck-${deck.id}')));
+    await tester.tap(find.byKey(ValueKey('game-deck-${deck.id}')));
     await tester.pumpAndSettle();
     expect(find.byType(ChoiceScreen), findsOneWidget);
     expect(find.byKey(const ValueKey('choice-prompt')), findsOneWidget);

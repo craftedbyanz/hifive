@@ -85,7 +85,7 @@
   "menuPlus": "Upgrade to Hifive Plus",
   "menuFlashcards": "Study flashcards",
   "menuStreak": "My streak",
-  "menuGame": "Play FlowLetter",
+  "menuGame": "Word games",
   "streakLabel": "Streak:",
   "streakDays": "{count, plural, =1{1 day} other{{count} days}}",
   "menu": "Menu",
@@ -1478,5 +1478,12 @@
   "coachScanJournal": "Today's journal is written",
   "coachScanNoJournal": "Today's journal isn't written yet",
   "coachScanStreak": "A {n}-day streak",
-  "coachScanNoStreak": "No streak yet"
+  "coachScanNoStreak": "No streak yet",
+  "vocabGamesTitle": "Word games",
+  "vocabGamesTagline": "Play, and remember words longer",
+  "vocabGamesPromo": "Spell and pick words to remember them",
+  "gameBest": "Best {n}",
+  "gameSetupFlow": "Pick words to spell",
+  "flowNoWords": "No word to spell here: a word needs at least 2 letters or syllables.",
+  "gameAgain": "Play again"
 }

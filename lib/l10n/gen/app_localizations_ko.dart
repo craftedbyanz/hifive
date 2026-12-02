@@ -275,7 +275,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get menuStreak => '내 연속 학습';
 
   @override
-  String get menuGame => 'FlowLetter 하기';
+  String get menuGame => '단어 게임';
 
   @override
   String get streakLabel => '연속:';
@@ -4852,4 +4852,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get coachScanNoStreak => '아직 연속 학습이 없어요';
+
+  @override
+  String get vocabGamesTitle => '단어 게임';
+
+  @override
+  String get vocabGamesTagline => '놀면서 단어를 오래 기억해요';
+
+  @override
+  String get vocabGamesPromo => '글자 맞추고 단어 고르며 오래 기억해요';
+
+  @override
+  String gameBest(int n) {
+    return '최고 $n';
+  }
+
+  @override
+  String get gameSetupFlow => '맞출 단어 고르기';
+
+  @override
+  String get flowNoWords => '맞출 단어가 없어요. 글자나 음절이 2개 이상인 단어가 필요해요.';
+
+  @override
+  String get gameAgain => '다시 하기';
 }

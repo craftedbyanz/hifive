@@ -107,12 +107,13 @@ void main() {
     await tester.tap(find.text('Menu'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 133));
-    double y(String label) => tester.getCenter(find.text(label)).dy;
-    final bottom = y('Chơi FlowLetter');
+    // The last match is the menu's row; Home's game card shares its name.
+    double y(String label) => tester.getCenter(find.text(label).last).dy;
+    final bottom = y('Trò chơi từ vựng');
     final far = bottom - y('Insight'), near = bottom - y('Học flashcard');
     expect(far / near, closeTo(2, .02));
     await tester.pumpAndSettle();
-    expect(y('Chơi FlowLetter') - y('Insight'), closeTo(280, 1));
+    expect(y('Trò chơi từ vựng') - y('Insight'), closeTo(280, 1));
   });
 
   test('carousel settles without overshoot at the measured rate', () {
