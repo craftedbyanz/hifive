@@ -291,9 +291,6 @@ abstract final class Palette {
   static const promoAccent = Color(0xffb9e8fc);
   static const promoCard = Color(0xfff0f5ff);
   static const promoCardLine = Color(0xffd3e3fc);
-  static const gamePromoStart = Color(0xff5a29aa);
-  static const gamePromoEnd = Color(0xff120923);
-  static const gamePromoAccent = Color(0xffa35df2);
   static const miniArtPurple = Color(0xff8b5cf6);
   static const helpTeal = Color(0xff14b8ad);
   static const deckRow = Color(0xfff8f9fa);

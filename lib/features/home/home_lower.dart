@@ -444,11 +444,18 @@ class HomeGamePromo extends StatelessWidget {
               width: 361,
               height: 120,
               child: DecoratedBox(
+                // The green of the games' own page, so the card and
+                // the page it opens read as one place.
                 decoration: const BoxDecoration(
                   gradient: RadialGradient(
                     center: Alignment(.16, .03),
                     radius: 1.7,
-                    colors: [Palette.gamePromoStart, Palette.gamePromoEnd],
+                    colors: [
+                      Palette.gameTop,
+                      Palette.gameMiddle,
+                      Palette.gameBottom,
+                    ],
+                    stops: [0, .45, 1],
                   ),
                 ),
                 child: Stack(
