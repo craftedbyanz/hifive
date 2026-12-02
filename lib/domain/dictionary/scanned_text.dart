@@ -3,8 +3,9 @@
 /// example.
 library;
 
-/// Latin letters, with the accented ones English borrows (*café*).
-const _letter = 'A-Za-zÀ-ÖØ-öø-ÿ';
+/// Latin letters, with the accented ones English borrows (*café*), and
+/// Hangul syllables and letters for Korean.
+const _letter = 'A-Za-zÀ-ÖØ-öø-ÿ가-힣ᄀ-ᇿㄱ-ㆎ';
 final _word = RegExp("[$_letter]+(?:['’\\-][$_letter]+)*");
 
 /// The words in [text] that can be looked up, as `(start, end)` offsets:

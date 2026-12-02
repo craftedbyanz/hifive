@@ -8,6 +8,7 @@ import '../../core/services/text_scan.dart';
 import '../../domain/dictionary/dictionary.dart';
 import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
+import '../../state/state.dart';
 import '../../widgets/common.dart';
 import 'scan_lookup_panel.dart';
 
@@ -117,7 +118,10 @@ class _ScanPhotoScreenState extends State<ScanPhotoScreen> {
   }
 
   void _read() {
-    _scan = TextScan.recognize(widget.photo).then(scanTokens);
+    _scan = TextScan.recognize(
+      widget.photo,
+      locale: AppScope.read(context).language.speechLocale,
+    ).then(scanTokens);
   }
 
   /// The token under [point] (in the photo's pixels on screen), if any.

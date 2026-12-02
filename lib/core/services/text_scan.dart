@@ -136,12 +136,17 @@ abstract final class TextScan {
     }
   }
 
-  /// The lines of English text in [photo], in Vision's reading order.
-  /// Throws [ScanException].
-  static Future<List<ScanLine>> recognize(ScanPhoto photo) async {
+  /// The lines of text in [photo] read as [locale] (a BCP 47 tag, the
+  /// study language's `speechLocale`), in Vision's reading order. Throws
+  /// [ScanException].
+  static Future<List<ScanLine>> recognize(
+    ScanPhoto photo, {
+    String locale = 'en-US',
+  }) async {
     try {
       final raw = await _channel.invokeListMethod<Object?>('recognize', {
         'path': photo.path,
+        'language': locale,
       });
       return [
         for (final l in raw ?? const []) _line(l! as Map<Object?, Object?>),

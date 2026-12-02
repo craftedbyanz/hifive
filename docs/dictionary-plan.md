@@ -162,7 +162,7 @@ Built on 26 November 2026, iOS only. The camera button in the dictionary's searc
 - **Meaning** (`ScanLookupPanel`): a panel under the photo with the best three results, the same rows as the search (🔊, [+], undo, "Đã có trong bộ này"), or "Tự nhập" when nothing is found. Cards go to the dictionary's chosen deck and count in its "Đã thêm".
 - **Without the live camera** (before iOS 16, older phones): the button opens a menu to take a photo or choose one. When the camera was refused it offers "Chọn ảnh" and "Cho phép dùng camera" (Settings). The camera's purpose string is in `ios/Runner/<lang>.lproj/InfoPlist.strings`.
 
-Not built: Android (ML Kit or its own Vision-like service), scanning other study languages (Vision's language follows `AppState.language` once a second course exists), and translating a whole sentence.
+Vision reads the study language (`speechLocale` for photos, its code for the live camera), so Korean pages are scanned as Korean and their words looked up from their dictionary form. Not built: Android (ML Kit or its own Vision-like service), and translating a whole sentence.
 
 ## Edge cases
 

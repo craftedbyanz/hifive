@@ -44,7 +44,7 @@ final class TextScan: NSObject {
         guard let path = args["path"] as? String else {
           return result(FlutterError(code: "failed", message: "no path", details: nil))
         }
-        self.recognize(path, result)
+        self.recognize(path, language: args["language"] as? String ?? "en-US", result)
       case "capture": self.capture(result)
       case "livePause", "liveResume":
         if #available(iOS 16, *), let camera = self.camera as? ScanCameraView {
@@ -169,11 +169,11 @@ final class TextScan: NSObject {
 
   // MARK: Text
 
-  private func recognize(_ path: String, _ result: @escaping FlutterResult) {
+  private func recognize(_ path: String, language: String, _ result: @escaping FlutterResult) {
     DispatchQueue.global(qos: .userInitiated).async {
       let out: Any
       do {
-        out = try Self.lines(in: path)
+        out = try Self.lines(in: path, language: language)
       } catch {
         out = FlutterError(code: "failed", message: "\(error)", details: nil)
       }
@@ -181,13 +181,15 @@ final class TextScan: NSObject {
     }
   }
 
-  private static func lines(in path: String) throws -> [[String: Any]] {
+  /// The text lines of the photo at [path], read as [language] (a BCP 47
+  /// tag such as `ko-KR`, the study language's).
+  private static func lines(in path: String, language: String) throws -> [[String: Any]] {
     guard let image = UIImage(contentsOfFile: path)?.cgImage else {
       throw NSError(domain: "hifive.scan", code: 1, userInfo: [NSLocalizedDescriptionKey: "unreadable photo"])
     }
     let request = VNRecognizeTextRequest()
     request.recognitionLevel = .accurate
-    request.recognitionLanguages = ["en-US"]
+    request.recognitionLanguages = [language]
     request.usesLanguageCorrection = true
     try VNImageRequestHandler(cgImage: image, orientation: .up).perform([request])
     return (request.results ?? []).compactMap { line in
@@ -255,28 +257,36 @@ final class ScanCameraFactory: NSObject, FlutterPlatformViewFactory {
   func create(withFrame frame: CGRect, viewIdentifier viewId: Int64, arguments args: Any?) -> FlutterPlatformView {
     // Flutter makes platform views on the main thread.
     MainActor.assumeIsolated {
-      let view = ScanCameraView(frame: frame)
+      let language = (args as? [String: Any])?["language"] as? String ?? "en"
+      let view = ScanCameraView(frame: frame, language: language)
       TextScan.shared.camera = view
       return view
     }
   }
+
+  func createArgsCodec() -> FlutterMessageCodec & NSObjectProtocol {
+    FlutterStandardMessageCodec.sharedInstance()
+  }
 }
 
-/// VisionKit's data scanner, highlighting English text as the camera moves.
+/// VisionKit's data scanner, highlighting text in the study language as the
+/// camera moves.
 @available(iOS 16, *)
 final class ScanCameraView: NSObject, FlutterPlatformView, DataScannerViewControllerDelegate {
-  let scanner = DataScannerViewController(
-    recognizedDataTypes: [.text(languages: ["en"])],
-    qualityLevel: .balanced,
-    recognizesMultipleItems: true,
-    isHighFrameRateTrackingEnabled: false,
-    isPinchToZoomEnabled: true,
-    isGuidanceEnabled: false,
-    isHighlightingEnabled: true
-  )
+  let scanner: DataScannerViewController
   private let container: UIView
 
-  init(frame: CGRect) {
+  /// [language] is the study language's code (`en`, `ko`).
+  init(frame: CGRect, language: String) {
+    scanner = DataScannerViewController(
+      recognizedDataTypes: [.text(languages: [language])],
+      qualityLevel: .balanced,
+      recognizesMultipleItems: true,
+      isHighFrameRateTrackingEnabled: false,
+      isPinchToZoomEnabled: true,
+      isGuidanceEnabled: false,
+      isHighlightingEnabled: true
+    )
     container = UIView(frame: frame)
     super.init()
     container.backgroundColor = .black

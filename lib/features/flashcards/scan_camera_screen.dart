@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/design/design.dart';
 import '../../core/services/text_scan.dart';
@@ -73,7 +74,7 @@ Future<void> pickAndScan(
   );
 }
 
-/// The live camera: English text is highlighted as the camera moves; tap
+/// The live camera: text in the study language is highlighted as the camera moves; tap
 /// it to pick a word from it and see its meaning, or take a photo to pick
 /// single words or phrases on it. VisionKit, iOS 16+.
 class ScanCameraScreen extends StatefulWidget {
@@ -249,9 +250,11 @@ class _Camera extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!TextScan.showsCamera) return const SizedBox.expand();
-    return const UiKitView(
+    return UiKitView(
       viewType: TextScan.viewType,
-      gestureRecognizers: {
+      creationParams: {'language': AppScope.read(context).language.code},
+      creationParamsCodec: const StandardMessageCodec(),
+      gestureRecognizers: const {
         Factory<OneSequenceGestureRecognizer>(EagerGestureRecognizer.new),
       },
     );
