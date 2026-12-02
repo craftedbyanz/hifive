@@ -5266,4 +5266,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTryIt => 'Tap an answer';
+
+  @override
+  String get journalReviewReady => 'Your entry has been checked!';
+
+  @override
+  String get dictationAudioReady => 'The lesson is ready!';
 }

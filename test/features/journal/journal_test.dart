@@ -153,6 +153,40 @@ void main() {
     expect(score.data, '${state.journalFor('2026-11-01')!.review!.overall}');
   });
 
+  testWidgets('tic-tac-toe fills a long check and stays until Tiếp tục', (
+    tester,
+  ) async {
+    final state = fresh(
+      journalReviewer: MockJournalReviewer(latency: const Duration(seconds: 6)),
+    );
+    await mount(tester, state, const JournalEntryScreen(day: '2026-11-01'));
+    await tester.enterText(
+      find.byKey(const ValueKey('journal-text')),
+      'today i went to the park with my dog. We played a lot.',
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('journal-review')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.byKey(const ValueKey('play-while-waiting')));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const ValueKey('waiting-game')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('tic-cell-4')));
+    await tester.pump(const Duration(milliseconds: 700));
+
+    // The check ends mid-game: the game says so and stays open.
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('waiting-game')), findsOneWidget);
+    expect(find.text('Đã chấm xong bài viết!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('tic-mark-4')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('tic-continue')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('waiting-game')), findsNothing);
+    expect(find.byKey(const ValueKey('journal-result')), findsOneWidget);
+  });
+
   testWidgets('too short to check says so, and nothing is asked', (
     tester,
   ) async {

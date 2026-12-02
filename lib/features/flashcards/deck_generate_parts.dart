@@ -61,38 +61,7 @@ class _GeneratingState extends State<_Generating>
           style: D.text(13.5, color: Palette.settingsHint),
         ),
         const SizedBox(height: 18),
-        PressFade(
-          key: const ValueKey('deck-generating-play'),
-          onTap: widget.onPlay,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-            decoration: BoxDecoration(
-              color: D.blue.withValues(alpha: .08),
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  CupertinoIcons.game_controller_solid,
-                  size: 16,
-                  color: D.blue,
-                ),
-                const SizedBox(width: 7),
-                Text(
-                  t.deckGeneratingPlay,
-                  style: D.text(13, weight: FontWeight.w700, color: D.blue),
-                ),
-                const SizedBox(width: 3),
-                const Icon(
-                  CupertinoIcons.chevron_right,
-                  size: 13,
-                  color: D.blue,
-                ),
-              ],
-            ),
-          ),
-        ),
+        PlayWhileWaiting(onTap: widget.onPlay),
       ],
     );
   }

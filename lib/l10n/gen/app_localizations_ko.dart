@@ -5072,4 +5072,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpTryIt => '답을 눌러 보세요';
+
+  @override
+  String get journalReviewReady => '일기 검토가 끝났어요!';
+
+  @override
+  String get dictationAudioReady => '강의가 준비됐어요!';
 }

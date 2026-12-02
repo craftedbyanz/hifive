@@ -1546,5 +1546,7 @@
   "choiceTipTimer": "Turn on the timer: 10 seconds a question",
   "choiceTipHint": "Hint (−5) shows an example with a gap",
   "choiceTipMissed": "After a round, replay the words you missed",
-  "helpTryIt": "Tap an answer"
+  "helpTryIt": "Tap an answer",
+  "journalReviewReady": "Your entry has been checked!",
+  "dictationAudioReady": "The lesson is ready!"
 }

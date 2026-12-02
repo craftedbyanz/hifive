@@ -1,28 +1,44 @@
-part of 'deck_list_screen.dart';
+import 'dart:async';
+import 'dart:math';
 
-/// Tic-tac-toe against the bot while AI makes the deck. The learner is X
-/// and starts each round; the bot answers after a short think. Marks are
-/// drawn stroke by stroke, the winning three light up, and a win throws
-/// confetti. The game is never closed for the deck: when it is ready, or
-/// could not be made, a banner says so and the learner plays on until
-/// "Tiếp tục".
-class _TicTacToe extends StatefulWidget {
-  final bool ready;
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
-  /// Why the deck could not be made, when it couldn't.
+import '../core/design/design.dart';
+import '../domain/game/game.dart';
+import '../l10n/l10n.dart';
+import '../state/state.dart';
+import 'buttons.dart';
+import 'confetti_painter.dart';
+import 'press.dart';
+
+/// Tic-tac-toe against the bot, played while something takes a while: AI
+/// making a deck or checking a journal entry, a long lesson downloading.
+/// The learner is X and starts each round; the bot answers after a short
+/// think. Marks are drawn stroke by stroke, the winning three light up, and
+/// a win throws confetti. The game never closes itself: when the wait is
+/// over a banner says so ([ready]) or says why it failed ([failure]), and
+/// the learner plays on until "Tiếp tục".
+class WaitingGame extends StatefulWidget {
+  /// What finished, once it has.
+  final String? ready;
+
+  /// Why it failed, when it did.
   final String? failure;
   final VoidCallback onContinue;
-  const _TicTacToe({
-    required this.ready,
+  const WaitingGame({
+    super.key,
     required this.onContinue,
+    this.ready,
     this.failure,
   });
 
   @override
-  State<_TicTacToe> createState() => _TicTacToeState();
+  State<WaitingGame> createState() => _WaitingGameState();
 }
 
-class _TicTacToeState extends State<_TicTacToe>
+class _WaitingGameState extends State<WaitingGame>
     with SingleTickerProviderStateMixin {
   final _random = Random();
   late final _confetti = AnimationController(
@@ -90,7 +106,7 @@ class _TicTacToeState extends State<_TicTacToe>
     };
     final line = _board.line;
     return Stack(
-      key: const ValueKey('deck-tic-tac-toe'),
+      key: const ValueKey('waiting-game'),
       clipBehavior: Clip.none,
       children: [
         Column(
@@ -101,7 +117,7 @@ class _TicTacToeState extends State<_TicTacToe>
               duration: const Duration(milliseconds: 250),
               child: widget.failure != null
                   ? Container(
-                      key: const ValueKey('deck-failed-banner'),
+                      key: const ValueKey('wait-failed-banner'),
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
@@ -128,9 +144,9 @@ class _TicTacToeState extends State<_TicTacToe>
                         ],
                       ),
                     )
-                  : widget.ready
+                  : widget.ready != null
                   ? Container(
-                      key: const ValueKey('deck-ready-banner'),
+                      key: const ValueKey('wait-ready-banner'),
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
@@ -150,7 +166,7 @@ class _TicTacToeState extends State<_TicTacToe>
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              t.deckReadyBanner,
+                              widget.ready!,
                               style: D.text(13, weight: FontWeight.w700),
                             ),
                           ),
@@ -399,3 +415,82 @@ class _MarkPainter extends CustomPainter {
   bool shouldRepaint(_MarkPainter old) =>
       old.drawn != drawn || old.color != color || old.mark != mark;
 }
+
+/// "Chờ lâu? Chơi cờ caro ›": the way into [WaitingGame].
+class PlayWhileWaiting extends StatelessWidget {
+  final VoidCallback onTap;
+
+  /// White on a dark or coloured page.
+  final bool light;
+  const PlayWhileWaiting({super.key, required this.onTap, this.light = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = light ? Colors.white : D.blue;
+    return PressFade(
+      key: const ValueKey('play-while-waiting'),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(
+          color: light
+              ? Colors.white.withValues(alpha: .18)
+              : D.blue.withValues(alpha: .08),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(CupertinoIcons.game_controller_solid, size: 16, color: ink),
+            const SizedBox(width: 7),
+            Text(
+              context.t.deckGeneratingPlay,
+              style: D.text(13, weight: FontWeight.w700, color: ink),
+            ),
+            const SizedBox(width: 3),
+            Icon(CupertinoIcons.chevron_right, size: 13, color: ink),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// [WaitingGame] in a bottom sheet, over a page that goes on waiting: the
+/// banner follows [outcome] (what finished, or why it failed) and only
+/// "Tiếp tục" closes it.
+Future<void> playWhileWaiting(
+  BuildContext context,
+  ValueListenable<({String? ready, String? failure})> outcome,
+) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+  barrierColor: Palette.sheetBarrier,
+  elevation: 0,
+  builder: (ctx) => Padding(
+    padding: const EdgeInsets.fromLTRB(9, 0, 9, 9),
+    child: ClipRSuperellipse(
+      borderRadius: BorderRadius.circular(38),
+      child: ColoredBox(
+        color: Colors.white,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            23,
+            22,
+            23,
+            MediaQuery.paddingOf(ctx).bottom + 18,
+          ),
+          child: ValueListenableBuilder(
+            valueListenable: outcome,
+            builder: (ctx, o, _) => WaitingGame(
+              ready: o.ready,
+              failure: o.failure,
+              onContinue: () => Navigator.pop(ctx),
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+);

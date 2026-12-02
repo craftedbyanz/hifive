@@ -9383,6 +9383,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chạm vào một đáp án'**
   String get helpTryIt;
+
+  /// No description provided for @journalReviewReady.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chấm xong bài viết!'**
+  String get journalReviewReady;
+
+  /// No description provided for @dictationAudioReady.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tải xong bài nghe!'**
+  String get dictationAudioReady;
 }
 
 class _AppLocalizationsDelegate

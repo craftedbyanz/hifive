@@ -5198,4 +5198,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpTryIt => 'Chạm vào một đáp án';
+
+  @override
+  String get journalReviewReady => 'Đã chấm xong bài viết!';
+
+  @override
+  String get dictationAudioReady => 'Đã tải xong bài nghe!';
 }

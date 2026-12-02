@@ -620,7 +620,10 @@ class _Result extends StatelessWidget {
 /// A recorded lesson's audio coming down: how much of it.
 class _Downloading extends StatelessWidget {
   final ValueNotifier<double> received;
-  const _Downloading({required this.received});
+
+  /// Opens tic-tac-toe for a long download; null for a short one.
+  final VoidCallback? onPlay;
+  const _Downloading({required this.received, this.onPlay});
 
   @override
   Widget build(BuildContext context) => Center(
@@ -647,6 +650,10 @@ class _Downloading extends StatelessWidget {
             key: const ValueKey('dictation-downloading'),
             style: D.text(14, color: D.secondary),
           ),
+          if (onPlay case final play?) ...[
+            const SizedBox(height: 18),
+            PlayWhileWaiting(onTap: play),
+          ],
         ],
       ),
     ),

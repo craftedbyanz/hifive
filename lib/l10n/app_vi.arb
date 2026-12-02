@@ -2993,5 +2993,7 @@
   "choiceTipTimer": "Bật tính giờ: 10 giây mỗi câu",
   "choiceTipHint": "Gợi ý (−5) hiện câu ví dụ có chỗ trống",
   "choiceTipMissed": "Hết ván, chơi lại các từ bạn chọn sai",
-  "helpTryIt": "Chạm vào một đáp án"
+  "helpTryIt": "Chạm vào một đáp án",
+  "journalReviewReady": "Đã chấm xong bài viết!",
+  "dictationAudioReady": "Đã tải xong bài nghe!"
 }

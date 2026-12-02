@@ -267,7 +267,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 300));
     }
     await shot(t, 'deck_generating');
-    await t.tap(find.byKey(const ValueKey('deck-generating-play')));
+    await t.tap(find.byKey(const ValueKey('play-while-waiting')));
     for (final cell in [4, 0, 8]) {
       await settle(t);
       final free = find.byKey(ValueKey('tic-cell-$cell'));

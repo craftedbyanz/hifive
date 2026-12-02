@@ -155,6 +155,8 @@ Future<void> mount(
   AppState state,
   Widget page, {
   Size size = const Size(393, 852),
+  // False for a page that animates until something it waits for comes.
+  bool settle = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -175,7 +177,7 @@ Future<void> mount(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) await tester.pumpAndSettle();
 }
 
 /// Records what was spoken, and in which locale.

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/domain/dictation/dictation.dart';
@@ -68,6 +70,9 @@ class _Store implements RecordedStore {
 
 class _Packs implements RecordedPacks {
   var fail = false;
+
+  /// When set, the audio comes only once it completes.
+  Completer<void>? wait;
   final tokens = <String>[];
   @override
   Future<DictionaryPackInfo?> latest(String lang) async => null;
@@ -79,6 +84,7 @@ class _Packs implements RecordedPacks {
     required String idToken,
     void Function(double)? progress,
   }) async {
+    await wait?.future;
     if (fail) throw StateError('offline');
     tokens.add(idToken);
     progress?.call(1);
@@ -162,6 +168,66 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('dictation-continue')));
     await tester.pumpAndSettle();
     expect(find.text('2/2'), findsOneWidget);
+  });
+
+  testWidgets(
+    'a long download offers tic-tac-toe; the lesson starts after it',
+    (tester) async {
+      const big = RecordedLesson(
+        id: 12,
+        title: 'Conversation 2',
+        section: 'Practice Test 1',
+        ms: 9000,
+        sentences: 2,
+        audio: 'dictation/en/12.bbbbbbbbbbbb.m4a',
+        bytes: 6 * 1000 * 1000,
+        sha256: 'x',
+      );
+      final clips = SilentClipPlayer();
+      final packs = _Packs()..wait = Completer();
+      final state = fresh(
+        auth: signedIn(),
+        clips: clips,
+        recordedStore: _Store(),
+        recordedPacks: packs,
+      );
+      await mount(
+        tester,
+        state,
+        const DictationScreen(title: 'Conversation 2', recorded: big),
+        settle: false,
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.byKey(const ValueKey('play-while-waiting')));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const ValueKey('waiting-game')), findsOneWidget);
+
+      packs.wait!.complete();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      // Downloaded: the game says so; nothing plays until it is left.
+      expect(find.text('Đã tải xong bài nghe!'), findsOneWidget);
+      expect(clips.played, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('tic-continue')));
+      await tester.pumpAndSettle();
+      expect(find.text('1/2'), findsOneWidget);
+      expect(clips.played, hasLength(1));
+    },
+  );
+
+  testWidgets('a short download offers no game', (tester) async {
+    final packs = _Packs()..wait = Completer();
+    await mount(
+      tester,
+      fresh(auth: signedIn(), recordedStore: _Store(), recordedPacks: packs),
+      const DictationScreen(title: 'Conversation 2', recorded: _lesson),
+      settle: false,
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('dictation-downloading')), findsOneWidget);
+    expect(find.byKey(const ValueKey('play-while-waiting')), findsNothing);
+    packs.wait!.complete();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('a lesson whose audio can\'t be fetched offers to try again', (

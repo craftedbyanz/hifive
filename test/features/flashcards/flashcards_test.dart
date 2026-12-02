@@ -142,7 +142,7 @@ void main() {
     expect(find.byKey(const ValueKey('deck-generating')), findsOneWidget);
     expect(find.text('Đang chọn 10 từ cho bạn…'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('deck-generating-play')));
+    await tester.tap(find.byKey(const ValueKey('play-while-waiting')));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Lượt của bạn'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('tic-cell-4')));
@@ -167,7 +167,7 @@ void main() {
     generator.wait!.complete();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.byKey(const ValueKey('deck-ready-banner')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wait-ready-banner')), findsOneWidget);
     expect(find.byKey(const ValueKey('deck-tic-tac-toe')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('tic-continue')));
     await tester.pumpAndSettle();
@@ -187,7 +187,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('deck-generate')));
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.tap(find.byKey(const ValueKey('deck-generating-play')));
+    await tester.tap(find.byKey(const ValueKey('play-while-waiting')));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const ValueKey('tic-cell-4')));
     await tester.pump(const Duration(milliseconds: 700));
@@ -197,7 +197,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     // Still playing, told why.
     expect(find.byKey(const ValueKey('deck-tic-tac-toe')), findsOneWidget);
-    expect(find.byKey(const ValueKey('deck-failed-banner')), findsOneWidget);
+    expect(find.byKey(const ValueKey('wait-failed-banner')), findsOneWidget);
     expect(find.byKey(const ValueKey('tic-mark-4')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('tic-continue')));
     await tester.pumpAndSettle();

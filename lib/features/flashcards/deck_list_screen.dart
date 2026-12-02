@@ -5,7 +5,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
-import '../../domain/game/game.dart';
 import '../../domain/models/models.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../l10n/l10n.dart';
@@ -19,7 +18,6 @@ import 'dictionary_search_bar.dart';
 import 'word_count_picker.dart';
 
 part 'deck_generate_parts.dart';
-part 'deck_tic_tac_toe.dart';
 
 class DeckListScreen extends StatelessWidget {
   const DeckListScreen({super.key});
@@ -478,8 +476,9 @@ class _DeckFormState extends State<_DeckForm> {
                       count: count,
                       onPlay: () => setState(() => stage = _Stage.game),
                     ),
-                    _Stage.game => _TicTacToe(
-                      ready: draft != null,
+                    _Stage.game => WaitingGame(
+                      key: const ValueKey('deck-tic-tac-toe'),
+                      ready: draft != null ? context.t.deckReadyBanner : null,
                       failure: failure,
                       onContinue: () {
                         final why = failure;

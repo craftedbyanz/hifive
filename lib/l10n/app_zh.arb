@@ -1546,5 +1546,7 @@
   "choiceTipTimer": "开启计时：每题 10 秒",
   "choiceTipHint": "提示（−5）会显示带空格的例句",
   "choiceTipMissed": "一局结束后重玩答错的单词",
-  "helpTryIt": "点一个选项"
+  "helpTryIt": "点一个选项",
+  "journalReviewReady": "日记已批改完成！",
+  "dictationAudioReady": "听力课已下载完成！"
 }

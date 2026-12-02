@@ -44,6 +44,14 @@ class _JournalEntryScreenState extends State<JournalEntryScreen>
   Timer? _save;
   var _reviewing = false;
 
+  /// What the check came to, for the game played while it runs; and
+  /// whether that game is open, which then says so in place of a toast.
+  final _outcome = ValueNotifier<({String? ready, String? failure})>((
+    ready: null,
+    failure: null,
+  ));
+  var _playing = false;
+
   /// Writing, or reading an earlier day.
   late var _editing =
       widget.day == AppState.dayKey(_app.now()) || _text.text.trim().isEmpty;
@@ -143,6 +151,7 @@ class _JournalEntryScreenState extends State<JournalEntryScreen>
     scheduleMicrotask(() => app.saveJournal(text, day: day));
     _text.dispose();
     _focus.dispose();
+    _outcome.dispose();
     super.dispose();
   }
 
@@ -153,10 +162,12 @@ class _JournalEntryScreenState extends State<JournalEntryScreen>
     _save?.cancel();
     _keep();
     setState(() => _reviewing = true);
+    _outcome.value = (ready: null, failure: null);
     _startReading();
     try {
       final review = await _app.reviewJournal(day: widget.day);
       _app.feedback.success();
+      _outcome.value = (ready: t.journalReviewReady, failure: null);
       if (mounted) {
         _stopReading();
         setState(() => _fresh = true);
@@ -175,18 +186,29 @@ class _JournalEntryScreenState extends State<JournalEntryScreen>
         });
       }
     } on JournalReviewException catch (e) {
+      final why = switch (e.error) {
+        JournalReviewError.dailyLimit => t.journalDailyLimit,
+        JournalReviewError.length => t.journalTooShort,
+        JournalReviewError.unauthorized => t.journalSignIn,
+        JournalReviewError.unavailable => t.journalReviewFailed,
+      };
+      _outcome.value = (ready: null, failure: why);
       if (mounted) {
         _stopReading();
-        toast(context, switch (e.error) {
-          JournalReviewError.dailyLimit => t.journalDailyLimit,
-          JournalReviewError.length => t.journalTooShort,
-          JournalReviewError.unauthorized => t.journalSignIn,
-          JournalReviewError.unavailable => t.journalReviewFailed,
-        });
+        // The game, when open, says why and stays until "Tiếp tục".
+        if (!_playing) toast(context, why);
       }
     } finally {
       if (mounted) setState(() => _reviewing = false);
     }
+  }
+
+  /// Tic-tac-toe while AI checks the entry; the feedback waits under the
+  /// entry until the learner is done playing.
+  Future<void> _play() async {
+    _playing = true;
+    await playWhileWaiting(context, _outcome);
+    _playing = false;
   }
 
   @override
@@ -292,7 +314,14 @@ class _JournalEntryScreenState extends State<JournalEntryScreen>
               duration: const Duration(milliseconds: 260),
               switchInCurve: Curves.easeOutCubic,
               child: _reviewing
-                  ? const _ReviewStatus()
+                  ? Column(
+                      key: const ValueKey('journal-reviewing-wait'),
+                      children: [
+                        const _ReviewStatus(),
+                        const SizedBox(height: 12),
+                        PlayWhileWaiting(onTap: _play),
+                      ],
+                    )
                   : ActionButton(
                       review == null ? t.journalReview : t.journalReviewAgain,
                       key: const ValueKey('journal-review'),

@@ -41,3 +41,5 @@ Built on 30 November 2026.
 ## Later
 - Chinese when its course comes.
 - Android notifications (the native side doesn't exist yet).
+
+While AI checks an entry (5 to 20 seconds with Llama 3.3 70B), "Chờ lâu? Chơi cờ caro" under the status opens tic-tac-toe in a sheet (`playWhileWaiting`, `lib/widgets/waiting_game.dart`). The feedback appears under the entry behind it; the sheet says "Đã chấm xong bài viết!" or why the check failed (in place of the toast) and closes only on "Tiếp tục" (2 December 2026).

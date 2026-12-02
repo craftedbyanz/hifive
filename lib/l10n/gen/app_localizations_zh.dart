@@ -5047,4 +5047,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpTryIt => '点一个选项';
+
+  @override
+  String get journalReviewReady => '日记已批改完成！';
+
+  @override
+  String get dictationAudioReady => '听力课已下载完成！';
 }

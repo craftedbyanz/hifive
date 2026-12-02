@@ -71,6 +71,11 @@ class _DictationScreenState extends State<DictationScreen>
   String? _audio;
   final _received = ValueNotifier<double>(0);
 
+  /// Lessons this large take a while to download: tic-tac-toe is offered
+  /// meanwhile, and the lesson starts only once the game is left.
+  static const _longDownload = 5 * 1000 * 1000;
+  var _playing = false;
+
   Future<List<DictationSentence>> _load() async {
     final lesson = widget.recorded;
     if (lesson == null) {
@@ -227,11 +232,28 @@ class _DictationScreenState extends State<DictationScreen>
       child: FutureBuilder<List<DictationSentence>>(
         future: _lesson,
         builder: (context, snap) {
+          if (_playing) {
+            final done = snap.connectionState == ConnectionState.done;
+            return SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+              child: WaitingGame(
+                ready: done && !snap.hasError ? t.dictationAudioReady : null,
+                failure: done && snap.hasError ? t.dictationAudioFailed : null,
+                onContinue: () => setState(() => _playing = false),
+              ),
+            );
+          }
           if (snap.connectionState != ConnectionState.done) {
-            if (widget.recorded == null) {
+            final lesson = widget.recorded;
+            if (lesson == null) {
               return const Center(child: CupertinoActivityIndicator());
             }
-            return _Downloading(received: _received);
+            return _Downloading(
+              received: _received,
+              onPlay: lesson.bytes >= _longDownload
+                  ? () => setState(() => _playing = true)
+                  : null,
+            );
           }
           if (snap.hasError) {
             return _AudioFailed(

@@ -1546,5 +1546,7 @@
   "choiceTipTimer": "타이머: 문제당 10초",
   "choiceTipHint": "힌트(−5)는 빈칸 예문을 보여 줘요",
   "choiceTipMissed": "판이 끝나면 틀린 단어를 다시 풀어요",
-  "helpTryIt": "답을 눌러 보세요"
+  "helpTryIt": "답을 눌러 보세요",
+  "journalReviewReady": "일기 검토가 끝났어요!",
+  "dictationAudioReady": "강의가 준비됐어요!"
 }
