@@ -26,6 +26,8 @@ class StreakBarsPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
+/// The AI's orb. With [animation] it sways in its own layer, repainting
+/// without a rebuild, so the words beside it aren't painted on every frame.
 class AiOrb extends StatelessWidget {
   final double size;
   final Animation<double>? animation;
@@ -33,20 +35,31 @@ class AiOrb extends StatelessWidget {
   @override
   Widget build(BuildContext context) => animation == null
       ? CustomPaint(size: Size.square(size), painter: const AiOrbPainter())
-      : AnimatedBuilder(
-          animation: animation!,
-          builder: (_, _) => CustomPaint(
+      : RepaintBoundary(
+          child: CustomPaint(
             size: Size.square(size),
-            painter: AiOrbPainter(phase: animation!.value),
+            painter: AiOrbPainter.animated(animation!),
           ),
         );
 }
 
 class AiOrbPainter extends CustomPainter {
-  final double phase;
-  const AiOrbPainter({this.phase = 0});
+  /// The phase drawn without an animation.
+  final double rest;
+  final Animation<double>? _animation;
+  const AiOrbPainter({this.rest = 0}) : _animation = null;
+
+  /// Repaints as [animation] runs, without building anything again.
+  AiOrbPainter.animated(Animation<double> animation)
+    : rest = 0,
+      _animation = animation,
+      super(repaint: animation);
+
+  double get phase => _animation?.value ?? rest;
+
   @override
   void paint(Canvas c, Size s) {
+    final phase = this.phase;
     c.save();
     c.translate(s.width / 2, s.height / 2);
     c.rotate(math.sin(phase * 2 * math.pi) * .35);
@@ -77,7 +90,8 @@ class AiOrbPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(AiOrbPainter oldDelegate) => oldDelegate.phase != phase;
+  bool shouldRepaint(AiOrbPainter oldDelegate) =>
+      oldDelegate._animation != _animation || oldDelegate.rest != rest;
 }
 
 /// The glyph in a Home menu row: the streak flame, or an animated [MenuArt].
