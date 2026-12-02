@@ -20,14 +20,20 @@ class DictEntry {
   /// `NOUN`, `VERB`, `ADJECTIVE`… as cards store it.
   final String partOfSpeech;
 
-  /// CEFR level (`A1`…`C2`) when a word list has one.
+  /// CEFR level (`A1`…`C2`), or for Korean krdict's (`beginner`,
+  /// `intermediate`, `advanced`), when a word list has one.
   final String? level;
 
   /// Frequency rank in spoken English, 1 = most common; null when unranked.
   final int? rank;
 
-  /// IPA, British and American; either may be empty.
+  /// IPA, British and American; either may be empty. A Korean word has its
+  /// pronunciation in both (`[학꾜] hakgyo`).
   final String uk, us;
+
+  /// A Sino-Korean word's hanja and their Hán-Việt reading (學校, học
+  /// hiệu); empty for other words.
+  final String hanja, hanviet;
 
   /// Up to four meanings, the most useful first. Empty when [needsMeaning].
   final List<DictSense> senses;
@@ -60,6 +66,8 @@ class DictEntry {
     this.rank,
     this.uk = '',
     this.us = '',
+    this.hanja = '',
+    this.hanviet = '',
     this.senses = const [],
     this.definition = '',
     this.example = '',

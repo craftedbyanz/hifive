@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
 import '../../domain/dictionary/dictionary.dart';
+import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
+import '../../state/state.dart';
 import '../../widgets/common.dart';
 
 /// How a result's add button looks.
@@ -42,6 +44,30 @@ String dictLabel(AppLocalizations t, String code) => switch (code) {
   _ => code,
 };
 
+/// A word list level's name: CEFR levels as they are, krdict's
+/// (`beginner`…) by name ("Sơ cấp").
+String dictLevel(AppLocalizations t, String level) => switch (level) {
+  'beginner' => t.dictLevelBeginner,
+  'intermediate' => t.dictLevelIntermediate,
+  'advanced' => t.dictLevelAdvanced,
+  _ => level,
+};
+
+/// The tag and title of a definition in the studied language's own words:
+/// English's (EN) or Korean's (KO).
+(String, String) dictDefinitionTag(AppLocalizations t, Language language) =>
+    language == Language.korean
+    ? ('KO', t.dictExplainKo)
+    : ('EN', t.dictExplainEn);
+
+/// A Sino-Korean word's hanja and Hán-Việt reading on one line (學校 · học
+/// hiệu), or null for any other word.
+String? dictHanja(DictEntry e) => e.hanja.isEmpty
+    ? null
+    : e.hanviet.isEmpty
+    ? e.hanja
+    : '${e.hanja} · ${e.hanviet}';
+
 /// One result: word, IPA, part of speech, level, meanings or a link note,
 /// and the speak and add buttons. Tapping it opens the entry.
 class DictResultRow extends StatelessWidget {
@@ -77,6 +103,8 @@ class DictResultRow extends StatelessWidget {
     final d = detail;
     final note = dictNote(t, hit);
     final ipa = e.ipa(american: american);
+    final hanja = dictHanja(e);
+    final (defTag, _) = dictDefinitionTag(t, AppScope.read(context).language);
     final meanings = e.needsMeaning
         ? [t.dictNeedsMeaning]
         : [for (final s in e.senses.take(featured ? 3 : 1)) s.meaning];
@@ -115,9 +143,16 @@ class DictResultRow extends StatelessWidget {
                           spacing: .4,
                         ),
                       ),
-                      if (e.level case final level?) _LevelChip(level),
+                      if (e.level case final level?)
+                        _LevelChip(dictLevel(t, level)),
                     ],
                   ),
+                  if (hanja != null)
+                    Text(
+                      hanja,
+                      key: const ValueKey('dict-hanja'),
+                      style: D.text(12.5, color: D.secondary),
+                    ),
                   if (note != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
@@ -158,7 +193,7 @@ class DictResultRow extends StatelessWidget {
                   if (d != null && d.definition.isNotEmpty)
                     _Explained(
                       key: const ValueKey('dict-featured-en'),
-                      tag: 'EN',
+                      tag: defTag,
                       color: D.blue,
                       text: d.definition,
                     ),
@@ -232,7 +267,7 @@ class _Explained extends StatelessWidget {
             text,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: (tag == 'EN' ? D.system : D.text)(
+            style: (tag == 'VI' ? D.text : D.system)(
               13.5,
               color: D.secondary,
               height: 1.35,

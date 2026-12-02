@@ -1,5 +1,6 @@
 import '../repositories/dictionary_repository.dart';
 import 'entry.dart';
+import 'korean.dart';
 
 /// The key a word is stored and searched under: lower case, typographic
 /// apostrophes made plain, and spaces, hyphens and underscores collapsed
@@ -143,6 +144,12 @@ class DictionaryLookup {
 
     final found = await _english(key, typed);
     if (found.isNotEmpty) return DictResult(typed, DictOutcome.found, found);
+    if (hasHangul(key)) {
+      final bases = await _korean(key);
+      if (bases.isNotEmpty) {
+        return DictResult(typed, DictOutcome.found, bases);
+      }
+    }
 
     final suggestions = [
       ...await _corrections(key),
@@ -226,6 +233,28 @@ class DictionaryLookup {
       }
     }
     return _ranked(_unique(hits), typed);
+  }
+
+  /// A Korean word as a sentence writes it, read back to the nouns and
+  /// predicates the dictionary has (학교에서 → 학교, 갔어요 → 가다).
+  Future<List<DictHit>> _korean(String key) async {
+    const predicates = {'VERB', 'ADJECTIVE'};
+    final hits = <DictHit>[];
+    for (final base in koreanNounBases(key)) {
+      for (final e in await _all((i) => i.entries(base))) {
+        if (!predicates.contains(e.partOfSpeech)) {
+          hits.add(DictHit(e, DictMatch.form, form: key, formLabel: ''));
+        }
+      }
+    }
+    for (final base in koreanPredicateBases(key)) {
+      for (final e in await _all((i) => i.entries(base))) {
+        if (predicates.contains(e.partOfSpeech)) {
+          hits.add(DictHit(e, DictMatch.form, form: key, formLabel: ''));
+        }
+      }
+    }
+    return _ranked(_unique(hits), key);
   }
 
   Future<List<DictForm>> _allForms(String key) async => [

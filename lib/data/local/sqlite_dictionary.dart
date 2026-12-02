@@ -101,8 +101,17 @@ class SqliteDictionaryIndex implements DictionaryIndex {
     return rows.isEmpty ? version : int.tryParse(rows.first['value'] as String);
   }
 
-  static const _columns =
-      'id, word, pos, pos_rank, level, rank, uk, us, senses, en, ex, ex_vi, ex_src, needs';
+  /// Whether the pack is Korean's, which pronounces words in Hangul and
+  /// Revised Romanization (`hangul`, `rr`) and gives the hanja of
+  /// Sino-Korean words with their Hán-Việt reading, instead of IPA.
+  late final bool _korean = _db
+      .select("SELECT 1 FROM pragma_table_info('entry') WHERE name = 'hangul'")
+      .isNotEmpty;
+
+  static const _common =
+      'id, word, pos, pos_rank, level, rank, senses, en, ex, ex_vi, ex_src, needs';
+  String get _columns =>
+      _korean ? '$_common, hangul, rr, hanja, hanviet' : '$_common, uk, us';
 
   List<DictEntry> _entries(String where, List<Object?> args) => [
     for (final r in _db.select(
@@ -121,15 +130,21 @@ class SqliteDictionaryIndex implements DictionaryIndex {
               DictSense(s.first as String, s.skip(1).cast<String>().toList()),
         )
         .toList();
+    final word = r['word'] as String;
+    final pron = _korean
+        ? koreanPronunciation(word, r['hangul'] as String, r['rr'] as String)
+        : null;
     return DictEntry(
       id: 'pack:${r['id']}',
-      word: r['word'] as String,
+      word: word,
       partOfSpeech: r['pos'] as String,
       posRank: r['pos_rank'] as int,
       level: r['level'] as String?,
       rank: r['rank'] as int?,
-      uk: r['uk'] as String,
-      us: r['us'] as String,
+      uk: pron ?? r['uk'] as String,
+      us: pron ?? r['us'] as String,
+      hanja: _korean ? r['hanja'] as String : '',
+      hanviet: _korean ? r['hanviet'] as String : '',
       senses: senses,
       definition: r['en'] as String,
       example: r['ex'] as String,
@@ -238,6 +253,15 @@ class SqliteDictionaryIndex implements DictionaryIndex {
 
   @override
   void close() => _db.close();
+}
+
+/// How a Korean word is said, for a card: krdict's standard pronunciation
+/// in brackets when it differs from the spelling, then its romanization
+/// (학교: `[학꾜] hakgyo`, 가다: `gada`).
+String koreanPronunciation(String word, String hangul, String rr) {
+  final said = hangul.replaceAll('ː', '');
+  if (hangul.isEmpty || said == word) return rr;
+  return rr.isEmpty ? '[$hangul]' : '[$hangul] $rr';
 }
 
 /// [DictionaryDetailCache] in `dictionary-details.db` beside the packs: one

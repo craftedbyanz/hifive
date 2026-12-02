@@ -4443,6 +4443,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dictExplainEn => 'English definition';
 
   @override
+  String get dictExplainKo => 'Korean definition';
+
+  @override
+  String get dictLevelBeginner => 'Beginner';
+
+  @override
+  String get dictLevelIntermediate => 'Intermediate';
+
+  @override
+  String get dictLevelAdvanced => 'Advanced';
+
+  @override
   String get dictSynonymsTitle => 'Synonyms';
 
   @override

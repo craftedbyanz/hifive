@@ -36,12 +36,19 @@ const dictTopics = [
 
 const _levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
+/// krdict's levels for Korean words; a learner's CEFR level falls in one of
+/// them two by two (A1, A2: beginner).
+const _krdictLevels = ['beginner', 'intermediate', 'advanced'];
+
 /// How far [entry]'s level is from a learner at [level], as the order a
 /// deck takes words in: the learner's own level, one below, one above, two
 /// below, any other graded level, then common words no list grades. Null
 /// for a rare ungraded word, which a topic deck leaves out.
 int? _band(DictEntry entry, String level) {
-  final at = _levels.indexOf(level), own = _levels.indexOf(entry.level ?? '');
+  final korean = _krdictLevels.indexOf(entry.level ?? '');
+  final cefr = _levels.indexOf(level);
+  final at = korean < 0 || cefr < 0 ? cefr : cefr ~/ 2;
+  final own = korean < 0 ? _levels.indexOf(entry.level ?? '') : korean;
   if (own < 0) return entry.common ? 5 : null;
   if (at < 0) return 4;
   return switch (own - at) {

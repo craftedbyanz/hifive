@@ -52,4 +52,22 @@ void main() {
     );
     expect(got.map((f) => f.$1.word), ['dog', 'puppy']);
   });
+
+  test('a Korean word\'s krdict level counts as two CEFR levels', () {
+    final korean = [
+      (e('학교', 'beginner', rank: 400), 0),
+      (e('교육', 'intermediate', rank: 2000), 0),
+      (e('학문', 'advanced', rank: 9000), 0),
+      (e('학생증', null, rank: 20000), 0),
+    ];
+    String order(String level) => pickTopicWords(
+      korean,
+      level: level,
+      count: 4,
+      random: Random(1),
+    ).map((f) => f.$1.word).join(' ');
+    expect(order('A2'), '학교 교육 학문 학생증');
+    expect(order('B1'), '교육 학교 학문 학생증');
+    expect(order('C2'), '학문 교육 학교 학생증');
+  });
 }

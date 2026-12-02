@@ -7962,6 +7962,30 @@ abstract class AppLocalizations {
   /// **'Định nghĩa tiếng Anh'**
   String get dictExplainEn;
 
+  /// No description provided for @dictExplainKo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Định nghĩa tiếng Hàn'**
+  String get dictExplainKo;
+
+  /// No description provided for @dictLevelBeginner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sơ cấp'**
+  String get dictLevelBeginner;
+
+  /// No description provided for @dictLevelIntermediate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trung cấp'**
+  String get dictLevelIntermediate;
+
+  /// No description provided for @dictLevelAdvanced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cao cấp'**
+  String get dictLevelAdvanced;
+
   /// No description provided for @dictSynonymsTitle.
   ///
   /// In vi, this message translates to:

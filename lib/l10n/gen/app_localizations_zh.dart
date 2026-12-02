@@ -4253,6 +4253,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dictExplainEn => '英文释义';
 
   @override
+  String get dictExplainKo => '韩文释义';
+
+  @override
+  String get dictLevelBeginner => '初级';
+
+  @override
+  String get dictLevelIntermediate => '中级';
+
+  @override
+  String get dictLevelAdvanced => '高级';
+
+  @override
   String get dictSynonymsTitle => '近义词';
 
   @override

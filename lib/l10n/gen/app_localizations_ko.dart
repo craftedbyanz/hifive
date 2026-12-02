@@ -4277,6 +4277,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dictExplainEn => '영어 정의';
 
   @override
+  String get dictExplainKo => '한국어 정의';
+
+  @override
+  String get dictLevelBeginner => '초급';
+
+  @override
+  String get dictLevelIntermediate => '중급';
+
+  @override
+  String get dictLevelAdvanced => '고급';
+
+  @override
   String get dictSynonymsTitle => '유의어';
 
   @override

@@ -4377,6 +4377,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dictExplainEn => 'Định nghĩa tiếng Anh';
 
   @override
+  String get dictExplainKo => 'Định nghĩa tiếng Hàn';
+
+  @override
+  String get dictLevelBeginner => 'Sơ cấp';
+
+  @override
+  String get dictLevelIntermediate => 'Trung cấp';
+
+  @override
+  String get dictLevelAdvanced => 'Cao cấp';
+
+  @override
   String get dictSynonymsTitle => 'Đồng nghĩa';
 
   @override

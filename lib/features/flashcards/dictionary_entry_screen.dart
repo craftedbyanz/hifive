@@ -189,7 +189,7 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
               ),
               if (e.level case final level?)
                 Text(
-                  level,
+                  dictLevel(t, level),
                   style: D.text(
                     12,
                     weight: FontWeight.w700,
@@ -198,6 +198,15 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
                 ),
             ],
           ),
+          if (dictHanja(e) case final hanja?)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                hanja,
+                key: const ValueKey('dict-entry-hanja'),
+                style: D.text(16, color: D.secondary),
+              ),
+            ),
           if (holder != null && !inDeck)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -509,6 +518,10 @@ class _DetailSense extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.t;
     final s = sense;
+    final (defTag, defTitle) = dictDefinitionTag(
+      t,
+      AppScope.read(context).language,
+    );
     return Surface(
       key: ValueKey('dict-detail-$index'),
       radius: 22,
@@ -572,8 +585,8 @@ class _DetailSense extends StatelessWidget {
           if (s.definition.isNotEmpty)
             _Explain(
               key: ValueKey('dict-explain-en-$index'),
-              tag: 'EN',
-              title: t.dictExplainEn,
+              tag: defTag,
+              title: defTitle,
               color: D.blue,
               child: Text(s.definition, style: D.system(15, height: 1.4)),
             ),
