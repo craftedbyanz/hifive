@@ -11,6 +11,12 @@
       "path": "dictionary/en-vi/4.sqlite.gz",
       "bytes": 4939432,
       "sha256": "d0beba22afa847496c41ca23e9a025a8b19a611352696e1de16383b6df4df085"
+    },
+    "ko-vi": {
+      "version": 1,
+      "path": "dictionary/ko-vi/1.sqlite.gz",
+      "bytes": 8989663,
+      "sha256": "33ce76caa57334a3b73ab9e7963f9c519299a46aca06cc59b77449b8eb537f62"
     }
   }
 }
