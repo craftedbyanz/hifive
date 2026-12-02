@@ -439,9 +439,9 @@ void main() {
       await mount(tester, fresh(feedback: feedback), const DeckListScreen());
       await tester.tap(find.byTooltip('Thêm bộ thẻ'));
       await tester.pumpAndSettle();
-      Text count() =>
-          tester.widget<Text>(find.byKey(const ValueKey('deck-word-count')));
-      expect(count().data, '10');
+      String? count() =>
+          '${tester.widget<RollingNumber>(find.byKey(const ValueKey('deck-word-count'))).value}';
+      expect(count(), '10');
       // Like a finger: many small moves.
       await tester.timedDrag(
         find.byKey(const ValueKey('deck-ruler')),
@@ -449,7 +449,7 @@ void main() {
         const Duration(milliseconds: 800),
       );
       await tester.pumpAndSettle();
-      expect(int.parse(count().data!), greaterThan(10));
+      expect(int.parse(count()!), greaterThan(10));
       // Ten words passed: the mark at 15 knocks, the words between click.
       expect(feedback.impacts, isNotEmpty);
       expect(feedback.taps, greaterThan(0));

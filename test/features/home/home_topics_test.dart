@@ -6,6 +6,7 @@ import 'package:hifive/data/data.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/features/flashcards/flashcards.dart';
 import 'package:hifive/features/home/home.dart';
+import 'package:hifive/widgets/common.dart';
 
 import '../../domain/dictionary/lookup_test.dart' show packBytes, packInfo;
 import '../../helpers.dart';
@@ -58,17 +59,22 @@ void main() {
       ); // the practice modes still are
       await pick(tester, 'Ẩm thực');
       expect(find.byKey(const ValueKey('topic-deck-sheet')), findsOneWidget);
-      expect(find.text('10'), findsOneWidget);
+      expect(
+        tester
+            .widget<RollingNumber>(
+              find.byKey(const ValueKey('deck-word-count')),
+            )
+            .value,
+        10,
+      );
       await tester.drag(
         find.byKey(const ValueKey('deck-ruler')),
         const Offset(-77, 0),
       );
       await tester.pumpAndSettle();
-      final count = int.parse(
-        tester
-            .widget<Text>(find.byKey(const ValueKey('deck-word-count')))
-            .data!,
-      );
+      final count = tester
+          .widget<RollingNumber>(find.byKey(const ValueKey('deck-word-count')))
+          .value;
       expect(count, greaterThan(10));
       final before = state.decks.length;
       await tester.runAsync(() async {

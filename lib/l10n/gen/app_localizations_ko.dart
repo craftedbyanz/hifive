@@ -4961,4 +4961,70 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get zoomLetters => '글자 크기';
+
+  @override
+  String get deckGeneratingTitle => '단어장 만드는 중';
+
+  @override
+  String deckGeneratingBody(int n) {
+    return '$n개 단어를 고르는 중…';
+  }
+
+  @override
+  String get deckGeneratingPlay => '기다리는 동안 틱택토 한 판';
+
+  @override
+  String get deckReadyBanner => '단어장이 준비됐어요!';
+
+  @override
+  String get ticCaps => '틱택토';
+
+  @override
+  String get ticYourTurn => '내 차례';
+
+  @override
+  String get ticBotTurn => '봇 차례';
+
+  @override
+  String get ticYouWin => '이겼어요! 🎉';
+
+  @override
+  String get ticBotWin => '봇이 이겼어요! 🤖';
+
+  @override
+  String get ticDraw => '무승부! 🤝';
+
+  @override
+  String get ticYou => '나';
+
+  @override
+  String get ticBot => '봇';
+
+  @override
+  String get ticAgain => '다시 하기';
+
+  @override
+  String get ticMedium => '보통';
+
+  @override
+  String get deckReviewTitle => '단어 고르기';
+
+  @override
+  String get deckReviewCaps => '단어 목록';
+
+  @override
+  String deckReviewSelected(int n, int total) {
+    return '$n/$total개 선택';
+  }
+
+  @override
+  String get deckReviewAll => '모두 선택';
+
+  @override
+  String get deckReviewNone => '모두 해제';
+
+  @override
+  String deckReviewAdd(int n) {
+    return '$n개 단어 추가';
+  }
 }

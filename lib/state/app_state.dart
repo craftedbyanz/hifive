@@ -780,12 +780,15 @@ class AppState extends ChangeNotifier {
   /// AI for the learner's level. Each word takes its meaning, IPA and
   /// example from the dictionary (hifive's words first, then the pack); a
   /// word the dictionary doesn't know is left out, so no made-up word or
-  /// meaning becomes a card. Throws [GenerateException].
+  /// meaning becomes a card. Without [add] the deck is only a draft, for
+  /// the learner to pick its words before [addDeck]. Throws
+  /// [GenerateException].
   Future<Deck> generateDeck({
     required String title,
     required String description,
     required int icon,
     required int count,
+    bool add = true,
   }) async {
     final topic = title.trim();
     final words = await deckGenerator.suggest(
@@ -813,7 +816,7 @@ class AppState extends ChangeNotifier {
       language: language.code,
       words: cards,
     );
-    addDeck(deck);
+    if (add) addDeck(deck);
     return deck;
   }
 
@@ -821,7 +824,8 @@ class AppState extends ChangeNotifier {
   /// pack tags meanings with topics (pack 4 on).
   bool get topicDecks => _pack != null && (_packVersion ?? 0) >= 4;
 
-  /// Makes a deck of about [count] words on [topics] (of `dictTopics`; none
+  /// Makes a deck (a draft without [add]) of about [count] words on
+  /// [topics] (of `dictTopics`; none
   /// means any, for "Làm tôi bất ngờ") from the dictionary pack, on the
   /// device: words at the learner's level first, none already in a deck,
   /// each card showing the meaning the topic is about. Throws
@@ -832,6 +836,7 @@ class AppState extends ChangeNotifier {
     required String description,
     required int icon,
     required int count,
+    bool add = true,
   }) async {
     final pack = _pack;
     final found = <(DictEntry, int)>[];
@@ -860,7 +865,7 @@ class AppState extends ChangeNotifier {
           entry.toCard(id: newId(), picked: [sense], american: americanVoice),
       ],
     );
-    addDeck(deck);
+    if (add) addDeck(deck);
     return deck;
   }
 

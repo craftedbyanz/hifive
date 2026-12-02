@@ -5151,4 +5151,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zoomLetters => 'Letter size';
+
+  @override
+  String get deckGeneratingTitle => 'Making your deck';
+
+  @override
+  String deckGeneratingBody(int n) {
+    return 'Picking $n words for you…';
+  }
+
+  @override
+  String get deckGeneratingPlay => 'Waiting? Play tic-tac-toe';
+
+  @override
+  String get deckReadyBanner => 'Your deck is ready!';
+
+  @override
+  String get ticCaps => 'TIC-TAC-TOE';
+
+  @override
+  String get ticYourTurn => 'Your turn';
+
+  @override
+  String get ticBotTurn => 'Bot\'s turn';
+
+  @override
+  String get ticYouWin => 'You win! 🎉';
+
+  @override
+  String get ticBotWin => 'Bot wins! 🤖';
+
+  @override
+  String get ticDraw => 'Draw! 🤝';
+
+  @override
+  String get ticYou => 'You';
+
+  @override
+  String get ticBot => 'Bot';
+
+  @override
+  String get ticAgain => 'Play again';
+
+  @override
+  String get ticMedium => 'Medium';
+
+  @override
+  String get deckReviewTitle => 'Choose words';
+
+  @override
+  String get deckReviewCaps => 'WORD LIST';
+
+  @override
+  String deckReviewSelected(int n, int total) {
+    return '$n/$total selected';
+  }
+
+  @override
+  String get deckReviewAll => 'Select all';
+
+  @override
+  String get deckReviewNone => 'Clear all';
+
+  @override
+  String deckReviewAdd(int n) {
+    return 'Add $n words';
+  }
 }

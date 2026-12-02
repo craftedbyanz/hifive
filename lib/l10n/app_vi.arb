@@ -2934,5 +2934,49 @@
   "dictationContinueCaps": "HỌC TIẾP",
   "dictationSentencesCaps": "CÂU NGẮN · GIỌNG MÁY",
   "dictationSentencesHint": "Câu ví dụ trong từ điển, máy đọc, chọn theo cấp độ hoặc chủ đề.",
-  "zoomLetters": "Cỡ chữ cái"
+  "zoomLetters": "Cỡ chữ cái",
+  "deckGeneratingTitle": "Đang tạo bộ từ",
+  "deckGeneratingBody": "Đang chọn {n} từ cho bạn…",
+  "@deckGeneratingBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "deckGeneratingPlay": "Chờ lâu? Chơi cờ caro",
+  "deckReadyBanner": "Bộ từ đã sẵn sàng!",
+  "ticCaps": "CỜ CARO",
+  "ticYourTurn": "Lượt của bạn",
+  "ticBotTurn": "Lượt của máy",
+  "ticYouWin": "Bạn thắng! 🎉",
+  "ticBotWin": "Máy thắng! 🤖",
+  "ticDraw": "Hòa! 🤝",
+  "ticYou": "Bạn",
+  "ticBot": "Máy",
+  "ticAgain": "Chơi lại",
+  "ticMedium": "Trung bình",
+  "deckReviewTitle": "Chọn từ",
+  "deckReviewCaps": "DANH SÁCH TỪ",
+  "deckReviewSelected": "Đã chọn {n}/{total}",
+  "@deckReviewSelected": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deckReviewAll": "Chọn tất cả",
+  "deckReviewNone": "Bỏ chọn tất cả",
+  "deckReviewAdd": "Thêm {n} từ vào bộ thẻ",
+  "@deckReviewAdd": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -20,6 +20,7 @@ export 'page.dart';
 export 'plus_banner.dart';
 export 'press.dart';
 export 'profile_avatar.dart';
+export 'rolling_number.dart';
 export 'sheets.dart';
 export 'speech.dart';
 export 'streak_flame.dart';

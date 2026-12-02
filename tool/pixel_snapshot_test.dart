@@ -1,3 +1,4 @@
+import 'dart:async';
 // Renders every screen to PNG, to prove a refactor changes no pixels:
 //   flutter test tool/pixel_snapshot_test.dart --dart-define=PIX_OUT=<dir>
 // Add --dart-define=PIX_LANG=en (or zh, ko) to render another language.
@@ -43,11 +44,13 @@ AppState make({
   ShareRepository? shares,
   CircleRepository? circles,
   AuthService? auth,
+  DeckGenerator? deckGenerator,
 }) => createAppState(
   store: MemoryRecordStore(),
   shares: shares,
   circles: circles,
   auth: auth,
+  deckGenerator: deckGenerator,
   feedback: SilentFeedback(),
   includeExamples: true,
   now: () => DateTime(2026, 11, 1, 9, 30),
@@ -244,6 +247,38 @@ void main() {
     await t.tapAt(t.getRect(ruler).centerRight - const Offset(2, 0));
     await settle(t);
     await shot(t, 'game_zoom');
+  });
+  testWidgets('deck_generate', (t) async {
+    final wait = Completer<void>();
+    await mount(
+      t,
+      (_) => const DeckListScreen(),
+      state: make(deckGenerator: _SlowGenerator(wait.future)),
+    );
+    await t.tap(
+      find.byTooltip(lookupAppLocalizations(const Locale(lang)).addDeck),
+    );
+    await settle(t);
+    await t.enterText(find.byKey(const ValueKey('deck-topic')), 'Office');
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('deck-generate')));
+    for (var i = 0; i < 4; i++) {
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    await shot(t, 'deck_generating');
+    await t.tap(find.byKey(const ValueKey('deck-generating-play')));
+    for (final cell in [4, 0, 8]) {
+      await settle(t);
+      final free = find.byKey(ValueKey('tic-cell-$cell'));
+      await t.tap(free, warnIfMissed: false);
+    }
+    await settle(t);
+    await shot(t, 'deck_tic_tac_toe');
+    wait.complete();
+    await settle(t);
+    await t.tap(find.byKey(const ValueKey('tic-continue')));
+    await settle(t);
+    await shot(t, 'deck_review');
   });
   testWidgets('home_menu', (t) async {
     await mount(t, scenes['home']!);
@@ -521,4 +556,23 @@ void main() {
     }
     await t.pump(length);
   });
+}
+
+/// Names a few office words once [wait] completes.
+class _SlowGenerator implements DeckGenerator {
+  final Future<void> wait;
+  _SlowGenerator(this.wait);
+
+  @override
+  Future<List<String>> suggest({
+    required String? idToken,
+    required Language language,
+    required String topic,
+    required String level,
+    required int count,
+    List<String> exclude = const [],
+  }) async {
+    await wait;
+    return ['deadline', 'meeting', 'office', 'colleague', 'manager', 'report'];
+  }
 }

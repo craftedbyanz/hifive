@@ -5084,4 +5084,70 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get zoomLetters => 'Cỡ chữ cái';
+
+  @override
+  String get deckGeneratingTitle => 'Đang tạo bộ từ';
+
+  @override
+  String deckGeneratingBody(int n) {
+    return 'Đang chọn $n từ cho bạn…';
+  }
+
+  @override
+  String get deckGeneratingPlay => 'Chờ lâu? Chơi cờ caro';
+
+  @override
+  String get deckReadyBanner => 'Bộ từ đã sẵn sàng!';
+
+  @override
+  String get ticCaps => 'CỜ CARO';
+
+  @override
+  String get ticYourTurn => 'Lượt của bạn';
+
+  @override
+  String get ticBotTurn => 'Lượt của máy';
+
+  @override
+  String get ticYouWin => 'Bạn thắng! 🎉';
+
+  @override
+  String get ticBotWin => 'Máy thắng! 🤖';
+
+  @override
+  String get ticDraw => 'Hòa! 🤝';
+
+  @override
+  String get ticYou => 'Bạn';
+
+  @override
+  String get ticBot => 'Máy';
+
+  @override
+  String get ticAgain => 'Chơi lại';
+
+  @override
+  String get ticMedium => 'Trung bình';
+
+  @override
+  String get deckReviewTitle => 'Chọn từ';
+
+  @override
+  String get deckReviewCaps => 'DANH SÁCH TỪ';
+
+  @override
+  String deckReviewSelected(int n, int total) {
+    return 'Đã chọn $n/$total';
+  }
+
+  @override
+  String get deckReviewAll => 'Chọn tất cả';
+
+  @override
+  String get deckReviewNone => 'Bỏ chọn tất cả';
+
+  @override
+  String deckReviewAdd(int n) {
+    return 'Thêm $n từ vào bộ thẻ';
+  }
 }

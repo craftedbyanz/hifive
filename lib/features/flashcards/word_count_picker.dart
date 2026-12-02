@@ -42,8 +42,8 @@ class WordCountPicker extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Text(
-            '$value',
+          RollingNumber(
+            value: value,
             key: const ValueKey('deck-word-count'),
             style: D.text(
               45,

@@ -214,6 +214,7 @@ Use these instead of building a new one.
 | Toast | `toast()` | `widgets/navigation.dart` |
 | Completion medal and confetti | `MedalPainter`, `StillConfettiPainter`, `ConfettiPainter` | `widgets/medal.dart`, `widgets/confetti_painter.dart` |
 | Size that holds text | `context.grow(value)` | `widgets/text_grow.dart` |
+| A number that changes as something is dragged (each digit rolls up as it grows, down as it shrinks) | `RollingNumber` | `widgets/rolling_number.dart` |
 
 Icons: Cupertino icons first (`CupertinoIcons`), Material rounded icons where none fits. The reference's two-tone illustrations are approximated; say so in a comment.
 

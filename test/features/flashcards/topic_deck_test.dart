@@ -49,6 +49,9 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 200));
       });
       await tester.pumpAndSettle();
+      // The words come to choose from, all kept.
+      await tester.tap(find.byKey(const ValueKey('deck-review-add')));
+      await tester.pumpAndSettle();
       expect(state.decks, hasLength(before + 1));
       final deck = state.decks.firstWhere((d) => d.title == 'Ẩm thực');
       expect(deck.description, 'Từ điển theo chủ đề');

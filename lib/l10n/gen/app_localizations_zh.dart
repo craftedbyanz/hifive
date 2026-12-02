@@ -4936,4 +4936,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get zoomLetters => '字母大小';
+
+  @override
+  String get deckGeneratingTitle => '正在生成词组';
+
+  @override
+  String deckGeneratingBody(int n) {
+    return '正在为你挑选 $n 个单词……';
+  }
+
+  @override
+  String get deckGeneratingPlay => '等太久？玩井字棋';
+
+  @override
+  String get deckReadyBanner => '词组已准备好！';
+
+  @override
+  String get ticCaps => '井字棋';
+
+  @override
+  String get ticYourTurn => '轮到你了';
+
+  @override
+  String get ticBotTurn => '轮到机器';
+
+  @override
+  String get ticYouWin => '你赢了！🎉';
+
+  @override
+  String get ticBotWin => '机器赢了！🤖';
+
+  @override
+  String get ticDraw => '平局！🤝';
+
+  @override
+  String get ticYou => '你';
+
+  @override
+  String get ticBot => '机器';
+
+  @override
+  String get ticAgain => '再玩一次';
+
+  @override
+  String get ticMedium => '中等';
+
+  @override
+  String get deckReviewTitle => '选择单词';
+
+  @override
+  String get deckReviewCaps => '单词列表';
+
+  @override
+  String deckReviewSelected(int n, int total) {
+    return '已选 $n/$total';
+  }
+
+  @override
+  String get deckReviewAll => '全选';
+
+  @override
+  String get deckReviewNone => '全部取消';
+
+  @override
+  String deckReviewAdd(int n) {
+    return '添加 $n 个单词';
+  }
 }

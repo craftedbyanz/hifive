@@ -9173,6 +9173,126 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Cỡ chữ cái'**
   String get zoomLetters;
+
+  /// No description provided for @deckGeneratingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tạo bộ từ'**
+  String get deckGeneratingTitle;
+
+  /// No description provided for @deckGeneratingBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chọn {n} từ cho bạn…'**
+  String deckGeneratingBody(int n);
+
+  /// No description provided for @deckGeneratingPlay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ lâu? Chơi cờ caro'**
+  String get deckGeneratingPlay;
+
+  /// No description provided for @deckReadyBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bộ từ đã sẵn sàng!'**
+  String get deckReadyBanner;
+
+  /// No description provided for @ticCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'CỜ CARO'**
+  String get ticCaps;
+
+  /// No description provided for @ticYourTurn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lượt của bạn'**
+  String get ticYourTurn;
+
+  /// No description provided for @ticBotTurn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lượt của máy'**
+  String get ticBotTurn;
+
+  /// No description provided for @ticYouWin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn thắng! 🎉'**
+  String get ticYouWin;
+
+  /// No description provided for @ticBotWin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy thắng! 🤖'**
+  String get ticBotWin;
+
+  /// No description provided for @ticDraw.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hòa! 🤝'**
+  String get ticDraw;
+
+  /// No description provided for @ticYou.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn'**
+  String get ticYou;
+
+  /// No description provided for @ticBot.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy'**
+  String get ticBot;
+
+  /// No description provided for @ticAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chơi lại'**
+  String get ticAgain;
+
+  /// No description provided for @ticMedium.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trung bình'**
+  String get ticMedium;
+
+  /// No description provided for @deckReviewTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn từ'**
+  String get deckReviewTitle;
+
+  /// No description provided for @deckReviewCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'DANH SÁCH TỪ'**
+  String get deckReviewCaps;
+
+  /// No description provided for @deckReviewSelected.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chọn {n}/{total}'**
+  String deckReviewSelected(int n, int total);
+
+  /// No description provided for @deckReviewAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tất cả'**
+  String get deckReviewAll;
+
+  /// No description provided for @deckReviewNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ chọn tất cả'**
+  String get deckReviewNone;
+
+  /// No description provided for @deckReviewAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm {n} từ vào bộ thẻ'**
+  String deckReviewAdd(int n);
 }
 
 class _AppLocalizationsDelegate
