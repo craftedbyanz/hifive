@@ -3964,39 +3964,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanRetake => '다시 찍기';
 
   @override
-  String get dictSourcesTitle => '사전 데이터 출처';
-
-  @override
-  String get dictSourcesIntro =>
-      'hifive의 사전은 아래 공개 자료로 만들었어요. 사전 데이터는 CC BY-SA 4.0 라이선스로 배포되며, hifive가 내용을 고르고 순서를 바꾸고 줄였어요.';
-
-  @override
-  String get dictSourcesLicense => 'CC BY-SA 4.0 라이선스 보기';
-
-  @override
-  String get dictSourceWiktionaryVi =>
-      '호응옥득의 영어-베트남어 사전(무료 베트남어 사전 프로젝트), 베트남어 위키낱말사전 경유. CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceWiktionaryEn =>
-      '영어 위키낱말사전: 뜻 순서, 발음, 예문, 구동사, 활용형. kaikki.org(Wiktextract) 추출. CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceIpa => 'ipa-dict: 추가 IPA 발음. MIT 라이선스.';
-
-  @override
-  String get dictSourceCefr =>
-      'The CEFR-J Wordlist Version 1.5, 도쿄외국어대학 Yukio Tono 편찬; Octanove C1/C2(CC BY-SA 4.0): 단어 등급.';
-
-  @override
-  String get dictSourceFrequency =>
-      'FrequencyWords(Hermit Dave, OpenSubtitles 자막): 단어 빈도. CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceTatoeba =>
-      'Tatoeba: 영어-베트남어 예문, 문장마다 기여자 표기. CC BY 2.0 FR.';
-
-  @override
   String dictTatoebaBy(String authors) {
     return 'Tatoeba · $authors';
   }
@@ -4368,6 +4335,70 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get journalTapWord => '단어를 눌러 뜻을 찾고 덱에 저장하세요.';
+
+  @override
+  String get journalProgressCaps => '최근 30일 변화';
+
+  @override
+  String get journalAverage => '평균 점수';
+
+  @override
+  String journalChangeUp(int n) {
+    return '이전 30일보다 +$n';
+  }
+
+  @override
+  String journalChangeDown(int n) {
+    return '이전 30일보다 −$n';
+  }
+
+  @override
+  String get journalProgressEmpty => '2일 이상 첨삭을 받으면 변화 그래프가 보여요.';
+
+  @override
+  String journalWrittenDays(int n) {
+    return '$n일 작성';
+  }
+
+  @override
+  String journalIssueCount(int n) {
+    return '오류 $n개';
+  }
+
+  @override
+  String get journalProgressNote => '하루 첫 첨삭을 기준으로 해요.';
+
+  @override
+  String get journalMonthCaps => '이달의 일기';
+
+  @override
+  String get journalMonthEmpty => '이달에는 아직 일기가 없어요.';
+
+  @override
+  String get journalPrevMonth => '이전 달';
+
+  @override
+  String get journalNextMonth => '다음 달';
+
+  @override
+  String get journalAttemptsCaps => '첨삭 기록';
+
+  @override
+  String journalAttempt(int n) {
+    return '$n번째';
+  }
+
+  @override
+  String get journalAttemptLatest => '최신';
+
+  @override
+  String get journalAttemptText => '첨삭 당시 글';
+
+  @override
+  String get journalEdit => '일기 수정';
+
+  @override
+  String get journalStepReading => '일기를 읽고 있어요…';
 
   @override
   String get gameDueWords => '오늘 복습할 단어';

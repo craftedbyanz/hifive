@@ -2241,15 +2241,6 @@
   "scanPhotoHint": "Chạm vào một từ để tra. Giữ rồi kéo để chọn cả cụm.",
   "scanPickWord": "Chạm vào từ cần tra",
   "scanRetake": "Chụp lại",
-  "dictSourcesTitle": "Nguồn dữ liệu từ điển",
-  "dictSourcesIntro": "Từ điển của hifive được ghép từ các nguồn mở dưới đây. Gói dữ liệu từ điển được phát hành theo giấy phép CC BY-SA 4.0; hifive đã chọn lọc, sắp xếp và lược bớt nội dung.",
-  "dictSourcesLicense": "Xem giấy phép CC BY-SA 4.0",
-  "dictSourceWiktionaryVi": "Từ điển Anh–Việt của Hồ Ngọc Đức (Dự án Từ điển tiếng Việt miễn phí), qua Wiktionary tiếng Việt. CC BY-SA 4.0.",
-  "dictSourceWiktionaryEn": "Wiktionary tiếng Anh: thứ tự nghĩa, phát âm, ví dụ, cụm động từ và dạng biến đổi, trích bởi kaikki.org (Wiktextract). CC BY-SA 4.0.",
-  "dictSourceIpa": "ipa-dict: phiên âm IPA bổ sung. Giấy phép MIT.",
-  "dictSourceCefr": "The CEFR-J Wordlist Version 1.5, Yukio Tono biên soạn, Đại học Ngoại ngữ Tokyo; Octanove C1/C2 (CC BY-SA 4.0): trình độ của từ.",
-  "dictSourceFrequency": "FrequencyWords (Hermit Dave, phụ đề OpenSubtitles): độ phổ biến của từ. CC BY-SA 4.0.",
-  "dictSourceTatoeba": "Tatoeba: câu ví dụ Anh–Việt, ghi tên người đóng góp ở từng câu. CC BY 2.0 FR.",
   "dictTatoebaBy": "Tatoeba · {authors}",
   "@dictTatoebaBy": {
     "placeholders": {
@@ -2468,6 +2459,59 @@
     }
   },
   "journalTapWord": "Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ.",
+  "journalProgressCaps": "TIẾN BỘ 30 NGÀY",
+  "journalAverage": "Điểm trung bình",
+  "journalChangeUp": "+{n} so với 30 ngày trước",
+  "@journalChangeUp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalChangeDown": "−{n} so với 30 ngày trước",
+  "@journalChangeDown": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalProgressEmpty": "Chấm bài ít nhất 2 ngày để thấy đường tiến bộ của bạn.",
+  "journalWrittenDays": "{n} ngày đã viết",
+  "@journalWrittenDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalIssueCount": "{n} lỗi",
+  "@journalIssueCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalProgressNote": "Tính theo lần chấm đầu tiên mỗi ngày.",
+  "journalMonthCaps": "BÀI VIẾT TRONG THÁNG",
+  "journalMonthEmpty": "Tháng này chưa có bài nào.",
+  "journalPrevMonth": "Tháng trước",
+  "journalNextMonth": "Tháng sau",
+  "journalAttemptsCaps": "CÁC LẦN CHẤM",
+  "journalAttempt": "Lần {n}",
+  "@journalAttempt": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "journalAttemptLatest": "Mới nhất",
+  "journalAttemptText": "BÀI KHI CHẤM",
+  "journalEdit": "Sửa bài",
+  "journalStepReading": "Đang đọc bài của bạn…",
   "gameDueWords": "Từ cần ôn hôm nay",
   "gameDueHint": "Xếp đúng chữ sẽ tính là một lượt ôn",
   "gameReviewed": "Đã ôn {n} từ đến hạn",

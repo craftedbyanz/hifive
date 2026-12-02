@@ -3943,38 +3943,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanRetake => '重拍';
 
   @override
-  String get dictSourcesTitle => '词典数据来源';
-
-  @override
-  String get dictSourcesIntro =>
-      'hifive 的词典由以下开放资源整理而成。词典数据以 CC BY-SA 4.0 许可发布；hifive 对内容做了筛选、排序和删减。';
-
-  @override
-  String get dictSourcesLicense => '查看 CC BY-SA 4.0 许可';
-
-  @override
-  String get dictSourceWiktionaryVi =>
-      '胡玉德的英越词典（越南语免费词典项目），来自越南语维基词典。CC BY-SA 4.0。';
-
-  @override
-  String get dictSourceWiktionaryEn =>
-      '英语维基词典：义项顺序、发音、例句、短语动词和词形变化，由 kaikki.org（Wiktextract）提取。CC BY-SA 4.0。';
-
-  @override
-  String get dictSourceIpa => 'ipa-dict：补充音标。MIT 许可。';
-
-  @override
-  String get dictSourceCefr =>
-      'The CEFR-J Wordlist Version 1.5，东京外国语大学投野由纪夫编；Octanove C1/C2（CC BY-SA 4.0）：单词等级。';
-
-  @override
-  String get dictSourceFrequency =>
-      'FrequencyWords（Hermit Dave，OpenSubtitles 字幕）：词频。CC BY-SA 4.0。';
-
-  @override
-  String get dictSourceTatoeba => 'Tatoeba：英越例句，每句注明贡献者。CC BY 2.0 FR。';
-
-  @override
   String dictTatoebaBy(String authors) {
     return 'Tatoeba · $authors';
   }
@@ -4344,6 +4312,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalTapWord => '点按单词即可查词并存入卡组。';
+
+  @override
+  String get journalProgressCaps => '近 30 天进步';
+
+  @override
+  String get journalAverage => '平均分';
+
+  @override
+  String journalChangeUp(int n) {
+    return '比之前 30 天 +$n';
+  }
+
+  @override
+  String journalChangeDown(int n) {
+    return '比之前 30 天 −$n';
+  }
+
+  @override
+  String get journalProgressEmpty => '至少批改 2 天的日记，就能看到进步曲线。';
+
+  @override
+  String journalWrittenDays(int n) {
+    return '写了 $n 天';
+  }
+
+  @override
+  String journalIssueCount(int n) {
+    return '$n 处错误';
+  }
+
+  @override
+  String get journalProgressNote => '按每天第一次批改计算。';
+
+  @override
+  String get journalMonthCaps => '本月日记';
+
+  @override
+  String get journalMonthEmpty => '这个月还没有日记。';
+
+  @override
+  String get journalPrevMonth => '上个月';
+
+  @override
+  String get journalNextMonth => '下个月';
+
+  @override
+  String get journalAttemptsCaps => '批改记录';
+
+  @override
+  String journalAttempt(int n) {
+    return '第 $n 次';
+  }
+
+  @override
+  String get journalAttemptLatest => '最新';
+
+  @override
+  String get journalAttemptText => '批改时的日记';
+
+  @override
+  String get journalEdit => '编辑日记';
+
+  @override
+  String get journalStepReading => '正在阅读你的日记…';
 
   @override
   String get gameDueWords => '今天要复习的词';

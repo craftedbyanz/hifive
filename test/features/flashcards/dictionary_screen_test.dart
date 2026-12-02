@@ -7,7 +7,6 @@ import 'package:hifive/data/data.dart';
 import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/features/flashcards/flashcards.dart';
-import 'package:hifive/features/information/information.dart';
 import 'package:hifive/state/state.dart';
 import 'package:hifive/widgets/common.dart';
 
@@ -550,21 +549,6 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('deck-dictionary')));
     await tester.pumpAndSettle();
     expect(find.byType(DictionaryScreen), findsOneWidget);
-  });
-
-  testWidgets('the sources page credits the data and opens the licence', (
-    tester,
-  ) async {
-    final state = fresh();
-    await mount(tester, state, const DictionarySourcesScreen());
-    expect(find.textContaining('Hồ Ngọc Đức'), findsOneWidget);
-    expect(find.textContaining('Tatoeba'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('dict-license')));
-    await tester.pump();
-    expect(
-      (state.system as RecordingSystemActions).calls,
-      contains('dictionaryLicense'),
-    );
   });
 
   testWidgets(

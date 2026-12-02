@@ -4056,39 +4056,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanRetake => 'Chụp lại';
 
   @override
-  String get dictSourcesTitle => 'Nguồn dữ liệu từ điển';
-
-  @override
-  String get dictSourcesIntro =>
-      'Từ điển của hifive được ghép từ các nguồn mở dưới đây. Gói dữ liệu từ điển được phát hành theo giấy phép CC BY-SA 4.0; hifive đã chọn lọc, sắp xếp và lược bớt nội dung.';
-
-  @override
-  String get dictSourcesLicense => 'Xem giấy phép CC BY-SA 4.0';
-
-  @override
-  String get dictSourceWiktionaryVi =>
-      'Từ điển Anh–Việt của Hồ Ngọc Đức (Dự án Từ điển tiếng Việt miễn phí), qua Wiktionary tiếng Việt. CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceWiktionaryEn =>
-      'Wiktionary tiếng Anh: thứ tự nghĩa, phát âm, ví dụ, cụm động từ và dạng biến đổi, trích bởi kaikki.org (Wiktextract). CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceIpa => 'ipa-dict: phiên âm IPA bổ sung. Giấy phép MIT.';
-
-  @override
-  String get dictSourceCefr =>
-      'The CEFR-J Wordlist Version 1.5, Yukio Tono biên soạn, Đại học Ngoại ngữ Tokyo; Octanove C1/C2 (CC BY-SA 4.0): trình độ của từ.';
-
-  @override
-  String get dictSourceFrequency =>
-      'FrequencyWords (Hermit Dave, phụ đề OpenSubtitles): độ phổ biến của từ. CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceTatoeba =>
-      'Tatoeba: câu ví dụ Anh–Việt, ghi tên người đóng góp ở từng câu. CC BY 2.0 FR.';
-
-  @override
   String dictTatoebaBy(String authors) {
     return 'Tatoeba · $authors';
   }
@@ -4474,6 +4441,71 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get journalTapWord =>
       'Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ.';
+
+  @override
+  String get journalProgressCaps => 'TIẾN BỘ 30 NGÀY';
+
+  @override
+  String get journalAverage => 'Điểm trung bình';
+
+  @override
+  String journalChangeUp(int n) {
+    return '+$n so với 30 ngày trước';
+  }
+
+  @override
+  String journalChangeDown(int n) {
+    return '−$n so với 30 ngày trước';
+  }
+
+  @override
+  String get journalProgressEmpty =>
+      'Chấm bài ít nhất 2 ngày để thấy đường tiến bộ của bạn.';
+
+  @override
+  String journalWrittenDays(int n) {
+    return '$n ngày đã viết';
+  }
+
+  @override
+  String journalIssueCount(int n) {
+    return '$n lỗi';
+  }
+
+  @override
+  String get journalProgressNote => 'Tính theo lần chấm đầu tiên mỗi ngày.';
+
+  @override
+  String get journalMonthCaps => 'BÀI VIẾT TRONG THÁNG';
+
+  @override
+  String get journalMonthEmpty => 'Tháng này chưa có bài nào.';
+
+  @override
+  String get journalPrevMonth => 'Tháng trước';
+
+  @override
+  String get journalNextMonth => 'Tháng sau';
+
+  @override
+  String get journalAttemptsCaps => 'CÁC LẦN CHẤM';
+
+  @override
+  String journalAttempt(int n) {
+    return 'Lần $n';
+  }
+
+  @override
+  String get journalAttemptLatest => 'Mới nhất';
+
+  @override
+  String get journalAttemptText => 'BÀI KHI CHẤM';
+
+  @override
+  String get journalEdit => 'Sửa bài';
+
+  @override
+  String get journalStepReading => 'Đang đọc bài của bạn…';
 
   @override
   String get gameDueWords => 'Từ cần ôn hôm nay';

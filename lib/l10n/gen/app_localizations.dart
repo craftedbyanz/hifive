@@ -7392,60 +7392,6 @@ abstract class AppLocalizations {
   /// **'Chụp lại'**
   String get scanRetake;
 
-  /// No description provided for @dictSourcesTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Nguồn dữ liệu từ điển'**
-  String get dictSourcesTitle;
-
-  /// No description provided for @dictSourcesIntro.
-  ///
-  /// In vi, this message translates to:
-  /// **'Từ điển của hifive được ghép từ các nguồn mở dưới đây. Gói dữ liệu từ điển được phát hành theo giấy phép CC BY-SA 4.0; hifive đã chọn lọc, sắp xếp và lược bớt nội dung.'**
-  String get dictSourcesIntro;
-
-  /// No description provided for @dictSourcesLicense.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xem giấy phép CC BY-SA 4.0'**
-  String get dictSourcesLicense;
-
-  /// No description provided for @dictSourceWiktionaryVi.
-  ///
-  /// In vi, this message translates to:
-  /// **'Từ điển Anh–Việt của Hồ Ngọc Đức (Dự án Từ điển tiếng Việt miễn phí), qua Wiktionary tiếng Việt. CC BY-SA 4.0.'**
-  String get dictSourceWiktionaryVi;
-
-  /// No description provided for @dictSourceWiktionaryEn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Wiktionary tiếng Anh: thứ tự nghĩa, phát âm, ví dụ, cụm động từ và dạng biến đổi, trích bởi kaikki.org (Wiktextract). CC BY-SA 4.0.'**
-  String get dictSourceWiktionaryEn;
-
-  /// No description provided for @dictSourceIpa.
-  ///
-  /// In vi, this message translates to:
-  /// **'ipa-dict: phiên âm IPA bổ sung. Giấy phép MIT.'**
-  String get dictSourceIpa;
-
-  /// No description provided for @dictSourceCefr.
-  ///
-  /// In vi, this message translates to:
-  /// **'The CEFR-J Wordlist Version 1.5, Yukio Tono biên soạn, Đại học Ngoại ngữ Tokyo; Octanove C1/C2 (CC BY-SA 4.0): trình độ của từ.'**
-  String get dictSourceCefr;
-
-  /// No description provided for @dictSourceFrequency.
-  ///
-  /// In vi, this message translates to:
-  /// **'FrequencyWords (Hermit Dave, phụ đề OpenSubtitles): độ phổ biến của từ. CC BY-SA 4.0.'**
-  String get dictSourceFrequency;
-
-  /// No description provided for @dictSourceTatoeba.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tatoeba: câu ví dụ Anh–Việt, ghi tên người đóng góp ở từng câu. CC BY 2.0 FR.'**
-  String get dictSourceTatoeba;
-
   /// No description provided for @dictTatoebaBy.
   ///
   /// In vi, this message translates to:
@@ -8135,6 +8081,114 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chạm vào một từ để tra nghĩa và lưu vào bộ thẻ.'**
   String get journalTapWord;
+
+  /// No description provided for @journalProgressCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'TIẾN BỘ 30 NGÀY'**
+  String get journalProgressCaps;
+
+  /// No description provided for @journalAverage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm trung bình'**
+  String get journalAverage;
+
+  /// No description provided for @journalChangeUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'+{n} so với 30 ngày trước'**
+  String journalChangeUp(int n);
+
+  /// No description provided for @journalChangeDown.
+  ///
+  /// In vi, this message translates to:
+  /// **'−{n} so với 30 ngày trước'**
+  String journalChangeDown(int n);
+
+  /// No description provided for @journalProgressEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấm bài ít nhất 2 ngày để thấy đường tiến bộ của bạn.'**
+  String get journalProgressEmpty;
+
+  /// No description provided for @journalWrittenDays.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ngày đã viết'**
+  String journalWrittenDays(int n);
+
+  /// No description provided for @journalIssueCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} lỗi'**
+  String journalIssueCount(int n);
+
+  /// No description provided for @journalProgressNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính theo lần chấm đầu tiên mỗi ngày.'**
+  String get journalProgressNote;
+
+  /// No description provided for @journalMonthCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'BÀI VIẾT TRONG THÁNG'**
+  String get journalMonthCaps;
+
+  /// No description provided for @journalMonthEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng này chưa có bài nào.'**
+  String get journalMonthEmpty;
+
+  /// No description provided for @journalPrevMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng trước'**
+  String get journalPrevMonth;
+
+  /// No description provided for @journalNextMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng sau'**
+  String get journalNextMonth;
+
+  /// No description provided for @journalAttemptsCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'CÁC LẦN CHẤM'**
+  String get journalAttemptsCaps;
+
+  /// No description provided for @journalAttempt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần {n}'**
+  String journalAttempt(int n);
+
+  /// No description provided for @journalAttemptLatest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới nhất'**
+  String get journalAttemptLatest;
+
+  /// No description provided for @journalAttemptText.
+  ///
+  /// In vi, this message translates to:
+  /// **'BÀI KHI CHẤM'**
+  String get journalAttemptText;
+
+  /// No description provided for @journalEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa bài'**
+  String get journalEdit;
+
+  /// No description provided for @journalStepReading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đọc bài của bạn…'**
+  String get journalStepReading;
 
   /// No description provided for @gameDueWords.
   ///

@@ -4119,39 +4119,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanRetake => 'Retake';
 
   @override
-  String get dictSourcesTitle => 'Dictionary sources';
-
-  @override
-  String get dictSourcesIntro =>
-      'hifive\'s dictionary is built from the open sources below. The dictionary data is published under CC BY-SA 4.0; hifive selected, reordered and shortened its content.';
-
-  @override
-  String get dictSourcesLicense => 'Read the CC BY-SA 4.0 licence';
-
-  @override
-  String get dictSourceWiktionaryVi =>
-      'Hồ Ngọc Đức\'s English–Vietnamese dictionary (Free Vietnamese Dictionary Project), via the Vietnamese Wiktionary. CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceWiktionaryEn =>
-      'English Wiktionary: sense order, pronunciation, examples, phrasal verbs and inflections, extracted by kaikki.org (Wiktextract). CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceIpa => 'ipa-dict: additional IPA. MIT licence.';
-
-  @override
-  String get dictSourceCefr =>
-      'The CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies; Octanove C1/C2 (CC BY-SA 4.0): word levels.';
-
-  @override
-  String get dictSourceFrequency =>
-      'FrequencyWords (Hermit Dave, OpenSubtitles subtitles): word frequency. CC BY-SA 4.0.';
-
-  @override
-  String get dictSourceTatoeba =>
-      'Tatoeba: English–Vietnamese example sentences, credited to each contributor. CC BY 2.0 FR.';
-
-  @override
   String dictTatoebaBy(String authors) {
     return 'Tatoeba · $authors';
   }
@@ -4539,6 +4506,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journalTapWord =>
       'Tap a word to look it up and save it to a deck.';
+
+  @override
+  String get journalProgressCaps => 'LAST 30 DAYS';
+
+  @override
+  String get journalAverage => 'Average score';
+
+  @override
+  String journalChangeUp(int n) {
+    return '+$n on the 30 days before';
+  }
+
+  @override
+  String journalChangeDown(int n) {
+    return '−$n on the 30 days before';
+  }
+
+  @override
+  String get journalProgressEmpty =>
+      'Check your entry on at least 2 days to see your progress.';
+
+  @override
+  String journalWrittenDays(int n) {
+    return '$n days written';
+  }
+
+  @override
+  String journalIssueCount(int n) {
+    return '$n mistakes';
+  }
+
+  @override
+  String get journalProgressNote => 'Measured on each day\'s first check.';
+
+  @override
+  String get journalMonthCaps => 'ENTRIES THIS MONTH';
+
+  @override
+  String get journalMonthEmpty => 'No entries this month.';
+
+  @override
+  String get journalPrevMonth => 'Previous month';
+
+  @override
+  String get journalNextMonth => 'Next month';
+
+  @override
+  String get journalAttemptsCaps => 'CHECKS';
+
+  @override
+  String journalAttempt(int n) {
+    return 'Check $n';
+  }
+
+  @override
+  String get journalAttemptLatest => 'Latest';
+
+  @override
+  String get journalAttemptText => 'THE ENTRY AS CHECKED';
+
+  @override
+  String get journalEdit => 'Edit entry';
+
+  @override
+  String get journalStepReading => 'Reading your entry…';
 
   @override
   String get gameDueWords => 'Words due today';
