@@ -4875,4 +4875,72 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gameAgain => '다시 하기';
+
+  @override
+  String get dictationRecordedCaps => '실제 음성 듣기';
+
+  @override
+  String get dictationRecordedHint => '대화, 뉴스, 시험 연습… 각 강의는 열 때 내려받아요.';
+
+  @override
+  String get dictationRecordedLoading => '강의 목록을 불러오는 중…';
+
+  @override
+  String dictationLessonCount(int n) {
+    return '강의 $n개';
+  }
+
+  @override
+  String dictationSentenceCount(int n) {
+    return '$n문장';
+  }
+
+  @override
+  String get dictationAllLevels => '전체';
+
+  @override
+  String dictationAudioDownloading(int percent) {
+    return '오디오 내려받는 중… $percent%';
+  }
+
+  @override
+  String get dictationAudioFailed => '강의 오디오를 내려받지 못했어요. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get dictationStorage => '내려받은 오디오';
+
+  @override
+  String get dictationStorageTitle => '내려받은 오디오를 삭제할까요?';
+
+  @override
+  String dictationStorageText(String size) {
+    return '내려받은 오디오가 $size를 차지해요. 강의를 열면 다시 내려받아요.';
+  }
+
+  @override
+  String get dictationStorageDelete => '삭제';
+
+  @override
+  String get dictationCourseConversations => '일상 대화';
+
+  @override
+  String get dictationCourseStories => '짧은 이야기';
+
+  @override
+  String get dictationCourseKids => '어린이 이야기';
+
+  @override
+  String get dictationCourseNumbers => '숫자와 알파벳';
+
+  @override
+  String get dictationCourseSpelling => '이름 철자';
+
+  @override
+  String get dictationCourseNews => '뉴스';
+
+  @override
+  String get dictationCourseMedical => '의료 영어 (OET)';
+
+  @override
+  String get dictationCourseYoutube => '유튜브 영상';
 }

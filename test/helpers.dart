@@ -38,6 +38,9 @@ AppState fresh({
   DictionaryStore? dictionaryStore,
   DictionaryDetails? dictionaryDetails,
   DictionaryDetailCache? dictionaryDetailCache,
+  RecordedStore? recordedStore,
+  RecordedPacks? recordedPacks,
+  ClipPlayer? clips,
   bool onboarded = true,
   DateTime Function()? now,
   // Tests read the Vietnamese copy (see flutter_test_config.dart).
@@ -48,6 +51,7 @@ AppState fresh({
         legacy: legacy,
         auth: auth,
         feedback: feedback ?? SilentFeedback(),
+        clips: clips ?? SilentClipPlayer(),
         system: system ?? RecordingSystemActions(),
         includeExamples: includeExamples,
         lessons: lessons ?? MockLessonRepository(latency: Duration.zero),
@@ -65,6 +69,8 @@ AppState fresh({
         dictionaryStore: dictionaryStore,
         dictionaryDetails: dictionaryDetails,
         dictionaryDetailCache: dictionaryDetailCache,
+        recordedStore: recordedStore,
+        recordedPacks: recordedPacks,
         now: now ?? () => DateTime(2026, 11, 1, 1, 43),
       )
       ..onboarded = onboarded

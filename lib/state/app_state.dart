@@ -4,12 +4,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../core/services/clip_player.dart';
 import '../core/services/feedback_service.dart';
 import '../core/services/system_actions.dart';
 import '../domain/activity/activity.dart';
 import '../domain/coach/coach.dart';
 import '../domain/community/community.dart';
 import '../domain/dictation/dictation.dart';
+import '../domain/dictation/recorded.dart';
 import '../domain/dictionary/dictionary.dart';
 import '../domain/game/game.dart';
 import '../domain/garden/garden.dart';
@@ -50,6 +52,17 @@ class AppState extends ChangeNotifier {
 
   /// Full entries kept on the device once fetched; null keeps none.
   final DictionaryDetailCache? dictionaryDetailCache;
+
+  /// Installed recorded dictation packs and downloaded lesson audio
+  /// (docs/dictation-plan.md); null in tests that don't use them.
+  final RecordedStore? recordedStore;
+
+  /// The server's recorded dictation packs and audio; null when the build
+  /// has no server.
+  final RecordedPacks? recordedPacks;
+
+  /// Plays a recorded dictation sentence.
+  final ClipPlayer clips;
 
   /// Decks shared by link or code; null when the build has no server, which
   /// hides sharing.
@@ -117,6 +130,8 @@ class AppState extends ChangeNotifier {
     this.dictionaryPacks,
     this.dictionaryDetails,
     this.dictionaryDetailCache,
+    this.recordedStore,
+    this.recordedPacks,
     this.shares,
     this.circles,
     this.leaderboards,
@@ -129,6 +144,7 @@ class AppState extends ChangeNotifier {
     required List<Deck> decks,
     List<StudySession> examples = const [],
     FeedbackService? feedback,
+    ClipPlayer? clips,
     SystemActions? system,
     DateTime Function()? now,
   }) : _builtIn = List.unmodifiable(decks),
@@ -137,6 +153,7 @@ class AppState extends ChangeNotifier {
        allDecks = [...decks],
        history = [...examples],
        feedback = feedback ?? PlatformFeedback(),
+       clips = clips ?? PlatformClipPlayer(),
        system = system ?? const PlatformSystemActions(),
        now = now ?? DateTime.now {
     _clock = HlcClock(node: _deviceId, now: this.now);
@@ -1238,6 +1255,8 @@ class AppState extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _recorded?.close();
+    unawaited(clips.stop());
     _stopSyncing();
     _authChanges.cancel();
     super.dispose();
@@ -1775,6 +1794,185 @@ class AppState extends ChangeNotifier {
     if (seconds <= 0) return;
     listened(dictationVideo, position: 0, heard: seconds);
   }
+
+  // Recorded lessons (docs/dictation-plan.md): the text pack is on the
+  // device; a lesson's audio is downloaded when it is opened.
+
+  /// The open recorded pack, its opening (shared by callers that ask
+  /// meanwhile), and its language.
+  RecordedIndex? _recorded;
+  Future<RecordedIndex?>? _recordedOpening;
+  String? _recordedLang;
+
+  /// Whether a recorded pack is downloading.
+  bool recordedDownloading = false;
+
+  Future<RecordedIndex?> _recordedIndex() {
+    final lang = language.code;
+    if (_recordedLang != lang || _recordedOpening == null) {
+      _recorded?.close();
+      _recorded = null;
+      _recordedLang = lang;
+      _recordedOpening = () async {
+        try {
+          return _recorded = await recordedStore?.open(lang);
+        } on Object {
+          // Unreadable: downloaded again.
+          return null;
+        }
+      }();
+    }
+    return _recordedOpening!;
+  }
+
+  /// Downloads a newer recorded pack for the studied language about once a
+  /// day, or when none is installed. Offline or failing, it keeps the
+  /// installed one.
+  Future<void> refreshRecorded({bool force = false}) =>
+      _recordedRefresh ??= _refreshRecorded(force: force)
+          .whenComplete(() => _recordedRefresh = null);
+  Future<void>? _recordedRefresh;
+
+  Future<void> _refreshRecorded({required bool force}) async {
+    final packs = recordedPacks, local = recordedStore;
+    if (packs == null || local == null) return;
+    final lang = language.code;
+    try {
+      final installed = await _recordedIndex();
+      final checked = DateTime.tryParse(
+        await store.meta('dictationChecked:$lang') ?? '',
+      );
+      if (!force &&
+          installed != null &&
+          checked != null &&
+          now().difference(checked) < dictionaryCheckEvery) {
+        return;
+      }
+      final latest = await packs.latest(lang);
+      if (latest == null) return;
+      await store.setMeta('dictationChecked:$lang', now().toIso8601String());
+      if (installed?.version == latest.version) return;
+      recordedDownloading = true;
+      notifyListeners();
+      final bytes = await packs.download(latest);
+      _recorded?.close();
+      _recorded = null;
+      _recordedOpening = null;
+      await local.install(latest, bytes);
+    } on Object {
+      // Offline or a bad download: the installed pack, if any, stays.
+    } finally {
+      if (recordedDownloading) {
+        recordedDownloading = false;
+        if (!_disposed) notifyListeners();
+      }
+    }
+  }
+
+  /// The studied language's recorded courses, easiest first; empty when
+  /// its pack isn't on the device.
+  Future<List<RecordedCourse>> recordedCourses() async {
+    try {
+      return await (await _recordedIndex())?.courses() ?? const [];
+    } on Object {
+      return const [];
+    }
+  }
+
+  /// The lessons of [course], in order.
+  Future<List<RecordedLesson>> recordedLessons(int course) async =>
+      await (await _recordedIndex())?.lessons(course) ?? const [];
+
+  /// The sentences of [lesson], timed in its audio.
+  Future<List<DictationSentence>> recordedSentences(int lesson) async =>
+      await (await _recordedIndex())?.sentences(lesson) ?? const [];
+
+  /// File names of the lesson audio on the device.
+  Future<Set<String>> recordedDownloaded() async =>
+      await recordedStore?.downloaded() ?? const {};
+
+  /// [lesson]'s audio file: the device's, or downloaded now, signed in;
+  /// [progress] hears the share received. Throws offline or signed out.
+  Future<String> recordedAudio(
+    RecordedLesson lesson, {
+    void Function(double)? progress,
+  }) async {
+    final local = recordedStore;
+    if (local == null) throw StateError('no recorded store');
+    final kept = await local.audioFile(lesson);
+    if (kept != null) return kept;
+    final packs = recordedPacks;
+    final token = packs == null ? null : await auth.idToken();
+    if (packs == null || token == null) throw StateError('offline');
+    final bytes = await packs.audio(lesson, idToken: token, progress: progress);
+    return local.saveAudio(lesson, bytes);
+  }
+
+  /// Bytes of lesson audio on the device.
+  Future<int> recordedAudioBytes() async =>
+      await recordedStore?.audioBytes() ?? 0;
+
+  /// Deletes the lesson audio on the device; lessons download it again.
+  Future<void> clearRecordedAudio() async {
+    await clips.stop();
+    await recordedStore?.clearAudio();
+    notifyListeners();
+  }
+
+  String get _recordedProgressKey => 'dictationProgress:${language.code}';
+
+  /// How far the learner got in each recorded lesson on this device, by
+  /// lesson id.
+  Future<Map<int, RecordedProgress>> recordedProgress() async {
+    try {
+      final raw = await store.meta(_recordedProgressKey);
+      if (raw == null) return {};
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      return {
+        for (final e in map.entries)
+          ?int.tryParse(e.key): RecordedProgress.fromJson(e.value),
+      };
+    } on Object {
+      return {};
+    }
+  }
+
+  /// Keeps [progress] for [lesson]; a finished lesson keeps its best score.
+  Future<void> saveRecordedProgress(
+    int lesson,
+    RecordedProgress progress,
+  ) async {
+    final all = await recordedProgress();
+    final old = all[lesson];
+    final best = [
+      ?old?.best,
+      ?progress.best,
+    ].fold<int?>(null, (a, b) => a == null || b > a ? b : a);
+    all[lesson] = RecordedProgress(next: progress.next, best: best);
+    try {
+      await store.setMeta(
+        _recordedProgressKey,
+        jsonEncode({for (final e in all.entries) '${e.key}': e.value.toJson()}),
+      );
+    } on Object {
+      // Progress is a convenience: the lesson still works without it.
+    }
+  }
+
+  /// Plays recorded [sentence] from [file], slower when [slow].
+  Future<void> playSentence(
+    String file,
+    DictationSentence sentence, {
+    bool slow = false,
+  }) => clips.play(
+    file,
+    start: Duration(milliseconds: sentence.start ?? 0),
+    end: Duration(milliseconds: sentence.end ?? 0),
+    speed: slow ? .75 : 1,
+  );
+
+  /// Stops a recorded sentence playing.
+  Future<void> stopSentence() => clips.stop();
 
   /// The study buddy's view of today (`coachDay`): what is done and what
   /// to suggest next.

@@ -616,3 +616,69 @@ class _Result extends StatelessWidget {
     );
   }
 }
+
+/// A recorded lesson's audio coming down: how much of it.
+class _Downloading extends StatelessWidget {
+  final ValueNotifier<double> received;
+  const _Downloading({required this.received});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ValueListenableBuilder<double>(
+      valueListenable: received,
+      builder: (context, v, _) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 160,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: v > 0 ? v : null,
+                minHeight: 7,
+                backgroundColor: D.line,
+                color: Palette.listenInk,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            context.t.dictationAudioDownloading((v * 100).round()),
+            key: const ValueKey('dictation-downloading'),
+            style: D.text(14, color: D.secondary),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A recorded lesson's audio couldn't be fetched: offline, most likely.
+class _AudioFailed extends StatelessWidget {
+  final VoidCallback onRetry;
+  const _AudioFailed({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(32),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Icon(CupertinoIcons.wifi_slash, size: 34, color: D.muted),
+        const SizedBox(height: 12),
+        Text(
+          context.t.dictationAudioFailed,
+          key: const ValueKey('dictation-audio-failed'),
+          textAlign: TextAlign.center,
+          style: D.text(15, color: D.secondary, height: 1.4),
+        ),
+        const SizedBox(height: 16),
+        ActionButton(
+          context.t.retry,
+          key: const ValueKey('dictation-audio-retry'),
+          onTap: onRetry,
+        ),
+      ],
+    ),
+  );
+}

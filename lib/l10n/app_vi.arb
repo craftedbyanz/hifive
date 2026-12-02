@@ -2880,5 +2880,53 @@
   },
   "gameSetupFlow": "Chọn từ để xếp chữ",
   "flowNoWords": "Không có từ nào để xếp chữ: cần từ có ít nhất 2 chữ cái hoặc 2 âm tiết.",
-  "gameAgain": "Chơi tiếp"
+  "gameAgain": "Chơi tiếp",
+  "dictationRecordedCaps": "BÀI NGHE GIỌNG THẬT",
+  "dictationRecordedHint": "Hội thoại, tin tức, đề thi… Mỗi bài tải về khi bạn mở.",
+  "dictationRecordedLoading": "Đang tải danh sách bài nghe…",
+  "dictationLessonCount": "{n} bài",
+  "@dictationLessonCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dictationSentenceCount": "{n} câu",
+  "@dictationSentenceCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dictationAllLevels": "Tất cả",
+  "dictationAudioDownloading": "Đang tải audio… {percent}%",
+  "@dictationAudioDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dictationAudioFailed": "Không tải được audio của bài. Kiểm tra mạng rồi thử lại.",
+  "dictationStorage": "Audio đã tải",
+  "dictationStorageTitle": "Xoá audio đã tải?",
+  "dictationStorageText": "Audio đã tải đang dùng {size}. Bài nào mở lại sẽ tự tải về.",
+  "@dictationStorageText": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "dictationStorageDelete": "Xoá",
+  "dictationCourseConversations": "Hội thoại hằng ngày",
+  "dictationCourseStories": "Truyện ngắn",
+  "dictationCourseKids": "Truyện thiếu nhi",
+  "dictationCourseNumbers": "Con số và chữ cái",
+  "dictationCourseSpelling": "Đánh vần tên",
+  "dictationCourseNews": "Tin tức",
+  "dictationCourseMedical": "Tiếng Anh y khoa (OET)",
+  "dictationCourseYoutube": "Video YouTube"
 }

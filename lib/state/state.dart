@@ -1,3 +1,4 @@
+export '../core/services/clip_player.dart';
 export '../core/services/feedback_service.dart';
 export '../core/services/system_actions.dart';
 export '../domain/repositories/app_repository.dart';

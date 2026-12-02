@@ -26,6 +26,8 @@ dependencies:
   intl: any
   webview_flutter: ^4.14.1
   webview_flutter_wkwebview: ^3.27.2
+  just_audio: ^0.10.6
+  audio_session: ^0.2.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

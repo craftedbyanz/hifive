@@ -9017,6 +9017,126 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chơi tiếp'**
   String get gameAgain;
+
+  /// No description provided for @dictationRecordedCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'BÀI NGHE GIỌNG THẬT'**
+  String get dictationRecordedCaps;
+
+  /// No description provided for @dictationRecordedHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hội thoại, tin tức, đề thi… Mỗi bài tải về khi bạn mở.'**
+  String get dictationRecordedHint;
+
+  /// No description provided for @dictationRecordedLoading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải danh sách bài nghe…'**
+  String get dictationRecordedLoading;
+
+  /// No description provided for @dictationLessonCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} bài'**
+  String dictationLessonCount(int n);
+
+  /// No description provided for @dictationSentenceCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} câu'**
+  String dictationSentenceCount(int n);
+
+  /// No description provided for @dictationAllLevels.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get dictationAllLevels;
+
+  /// No description provided for @dictationAudioDownloading.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải audio… {percent}%'**
+  String dictationAudioDownloading(int percent);
+
+  /// No description provided for @dictationAudioFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được audio của bài. Kiểm tra mạng rồi thử lại.'**
+  String get dictationAudioFailed;
+
+  /// No description provided for @dictationStorage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Audio đã tải'**
+  String get dictationStorage;
+
+  /// No description provided for @dictationStorageTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá audio đã tải?'**
+  String get dictationStorageTitle;
+
+  /// No description provided for @dictationStorageText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Audio đã tải đang dùng {size}. Bài nào mở lại sẽ tự tải về.'**
+  String dictationStorageText(String size);
+
+  /// No description provided for @dictationStorageDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá'**
+  String get dictationStorageDelete;
+
+  /// No description provided for @dictationCourseConversations.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hội thoại hằng ngày'**
+  String get dictationCourseConversations;
+
+  /// No description provided for @dictationCourseStories.
+  ///
+  /// In vi, this message translates to:
+  /// **'Truyện ngắn'**
+  String get dictationCourseStories;
+
+  /// No description provided for @dictationCourseKids.
+  ///
+  /// In vi, this message translates to:
+  /// **'Truyện thiếu nhi'**
+  String get dictationCourseKids;
+
+  /// No description provided for @dictationCourseNumbers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Con số và chữ cái'**
+  String get dictationCourseNumbers;
+
+  /// No description provided for @dictationCourseSpelling.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh vần tên'**
+  String get dictationCourseSpelling;
+
+  /// No description provided for @dictationCourseNews.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tin tức'**
+  String get dictationCourseNews;
+
+  /// No description provided for @dictationCourseMedical.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếng Anh y khoa (OET)'**
+  String get dictationCourseMedical;
+
+  /// No description provided for @dictationCourseYoutube.
+  ///
+  /// In vi, this message translates to:
+  /// **'Video YouTube'**
+  String get dictationCourseYoutube;
 }
 
 class _AppLocalizationsDelegate

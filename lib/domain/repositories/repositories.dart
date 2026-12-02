@@ -11,5 +11,6 @@ export 'journal_reviewer.dart';
 export 'leaderboard_repository.dart';
 export 'lesson_repository.dart';
 export 'record_store.dart';
+export 'recorded_repository.dart';
 export 'share_repository.dart';
 export 'sync_service.dart';

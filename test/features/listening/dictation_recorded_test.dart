@@ -1,0 +1,185 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hifive/domain/dictation/dictation.dart';
+import 'package:hifive/domain/dictation/recorded.dart';
+import 'package:hifive/domain/repositories/repositories.dart';
+import 'package:hifive/features/listening/listening.dart';
+import 'package:hifive/state/state.dart';
+
+import '../../helpers.dart';
+
+const _lesson = RecordedLesson(
+  id: 12,
+  title: 'Conversation 2',
+  section: 'Practice Test 1',
+  level: 'A2',
+  ms: 9000,
+  sentences: 2,
+  audio: 'dictation/en/12.bbbbbbbbbbbb.m4a',
+  bytes: 3,
+  sha256: 'x',
+);
+
+class _Index implements RecordedIndex {
+  @override
+  int get version => 1;
+  @override
+  Future<List<RecordedCourse>> courses() async => const [
+    RecordedCourse(id: 1, slug: 'toeic', title: 'Toeic', lessons: 1),
+  ];
+  @override
+  Future<List<RecordedLesson>> lessons(int course) async => const [_lesson];
+  @override
+  Future<List<DictationSentence>> sentences(int lesson) async => const [
+    DictationSentence('Hi Amanda.', start: 130, end: 1180),
+    DictationSentence('I need a big house.', start: 1180, end: 9000),
+  ];
+  @override
+  void close() {}
+}
+
+/// The pack on the device; audio is "saved" by name.
+class _Store implements RecordedStore {
+  final files = <String>{};
+  @override
+  Future<RecordedIndex?> open(String lang) async =>
+      lang == 'en' ? _Index() : null;
+  @override
+  Future<void> install(DictionaryPackInfo pack, List<int> bytes) async {}
+  @override
+  Future<String?> audioFile(RecordedLesson lesson) async =>
+      files.contains(lesson.file) ? '/audio/${lesson.file}' : null;
+  @override
+  Future<String> saveAudio(RecordedLesson lesson, List<int> bytes) async {
+    files.add(lesson.file);
+    return '/audio/${lesson.file}';
+  }
+
+  @override
+  Future<Set<String>> downloaded() async => {...files};
+  @override
+  Future<int> audioBytes() async => files.length * 3;
+  @override
+  Future<void> clearAudio() async => files.clear();
+}
+
+class _Packs implements RecordedPacks {
+  var fail = false;
+  final tokens = <String>[];
+  @override
+  Future<DictionaryPackInfo?> latest(String lang) async => null;
+  @override
+  Future<List<int>> download(DictionaryPackInfo pack) async => const [];
+  @override
+  Future<List<int>> audio(
+    RecordedLesson lesson, {
+    required String idToken,
+    void Function(double)? progress,
+  }) async {
+    if (fail) throw StateError('offline');
+    tokens.add(idToken);
+    progress?.call(1);
+    return const [1, 2, 3];
+  }
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  testWidgets('a recorded lesson downloads its audio, plays each sentence '
+      'from it and resumes where it was left', (tester) async {
+    final clips = SilentClipPlayer();
+    final store = _Store(), packs = _Packs();
+    final state = fresh(
+      auth: signedIn(),
+      clips: clips,
+      recordedStore: store,
+      recordedPacks: packs,
+    );
+    await mount(
+      tester,
+      state,
+      const DictationHomeScreen(),
+      size: const Size(393, 1400),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('dictation-course-toeic')));
+    await tester.pumpAndSettle();
+    expect(find.text('PRACTICE TEST 1'), findsOneWidget);
+    expect(find.text('A2 · 0:09 · 2 câu'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('dictation-lesson-12')));
+    await tester.pumpAndSettle();
+    expect(packs.tokens, hasLength(1));
+    expect(store.files, {_lesson.file});
+    // The first sentence plays from its stretch of the audio.
+    expect(clips.played.last, (
+      '/audio/12.bbbbbbbbbbbb.m4a',
+      const Duration(milliseconds: 130),
+      const Duration(milliseconds: 1180),
+      1.0,
+    ));
+    await tester.tap(find.byKey(const ValueKey('dictation-slow')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('dictation-play')));
+    await tester.pump();
+    expect(clips.played.last.$4, .75);
+
+    await tester.enterText(
+      find.byKey(const ValueKey('dictation-text')),
+      'hi amanda',
+    );
+    await tester.tap(find.byKey(const ValueKey('dictation-check')));
+    await tester.pumpAndSettle();
+    expect(find.text('Chính xác hoàn toàn!'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('dictation-next')));
+    await tester.pumpAndSettle();
+    expect(find.text('2/2'), findsOneWidget);
+    expect((await state.recordedProgress())[12]?.next, 1);
+
+    // Leaving and coming back starts at the second sentence, from the
+    // audio already on the device.
+    await tester.tap(find.byTooltip('Quay lại').last);
+    await tester.pumpAndSettle();
+    expect(find.text('1/2'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('dictation-lesson-12')));
+    await tester.pumpAndSettle();
+    expect(find.text('2/2'), findsOneWidget);
+    expect(packs.tokens, hasLength(1));
+    expect(clips.played.last.$2, const Duration(milliseconds: 1180));
+  });
+
+  testWidgets('a lesson whose audio can\'t be fetched offers to try again', (
+    tester,
+  ) async {
+    final packs = _Packs()..fail = true;
+    final state = fresh(
+      auth: signedIn(),
+      recordedStore: _Store(),
+      recordedPacks: packs,
+    );
+    await mount(
+      tester,
+      state,
+      const DictationScreen(title: 'Conversation 2', recorded: _lesson),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('dictation-audio-failed')),
+      findsOneWidget,
+    );
+    packs.fail = false;
+    await tester.tap(find.byKey(const ValueKey('dictation-audio-retry')));
+    await tester.pumpAndSettle();
+    expect(find.text('1/2'), findsOneWidget);
+  });
+
+  testWidgets('without a recorded pack the home shows no recorded courses', (
+    tester,
+  ) async {
+    await mount(tester, fresh(), const DictationHomeScreen());
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('dictation-course-toeic')), findsNothing);
+    expect(find.byKey(const ValueKey('dictation-level-A1')), findsOneWidget);
+  });
+}

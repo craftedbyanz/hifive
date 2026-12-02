@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app/app.dart';
+import 'core/services/clip_player.dart';
 import 'data/data.dart';
 import 'firebase_options.dart';
 
@@ -37,6 +38,9 @@ Future<void> main() async {
         ? null
         : HttpDictionaryDetails(Uri.parse(_api)),
     dictionaryDetailCache: SqliteDictionaryDetailCache(dir.path),
+    recordedStore: SqliteRecordedStore(dir.path),
+    recordedPacks: _api.isEmpty ? null : HttpRecordedPacks(Uri.parse(_api)),
+    clips: PlatformClipPlayer(),
     shares: _api.isEmpty ? null : HttpShareRepository(Uri.parse(_api)),
     circles: _api.isEmpty ? null : HttpCircleRepository(Uri.parse(_api)),
     leaderboards: _api.isEmpty

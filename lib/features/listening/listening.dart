@@ -1,4 +1,5 @@
 export 'dictation_home_screen.dart';
+export 'dictation_recorded_screen.dart';
 export 'dictation_screen.dart';
 export 'listen_player.dart';
 export 'listen_screen.dart';

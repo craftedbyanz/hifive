@@ -9,10 +9,21 @@ import 'dart:math';
 const dictationVideo = 'dictation';
 
 /// One sentence of a lesson: the text said, its Vietnamese meaning, and the
-/// dictionary word it is an example of.
+/// dictionary word it is an example of. A recorded lesson's sentence has
+/// its [start] and [end] in the lesson's audio, in milliseconds; the
+/// device's voice says the others.
 class DictationSentence {
   final String text, meaning, word;
-  const DictationSentence(this.text, {this.meaning = '', this.word = ''});
+  final int? start, end;
+  const DictationSentence(
+    this.text, {
+    this.meaning = '',
+    this.word = '',
+    this.start,
+    this.end,
+  });
+
+  bool get recorded => start != null && end != null;
 }
 
 /// How a word of the sentence came out in what was typed.

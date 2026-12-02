@@ -4995,4 +4995,74 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get gameAgain => 'Chơi tiếp';
+
+  @override
+  String get dictationRecordedCaps => 'BÀI NGHE GIỌNG THẬT';
+
+  @override
+  String get dictationRecordedHint =>
+      'Hội thoại, tin tức, đề thi… Mỗi bài tải về khi bạn mở.';
+
+  @override
+  String get dictationRecordedLoading => 'Đang tải danh sách bài nghe…';
+
+  @override
+  String dictationLessonCount(int n) {
+    return '$n bài';
+  }
+
+  @override
+  String dictationSentenceCount(int n) {
+    return '$n câu';
+  }
+
+  @override
+  String get dictationAllLevels => 'Tất cả';
+
+  @override
+  String dictationAudioDownloading(int percent) {
+    return 'Đang tải audio… $percent%';
+  }
+
+  @override
+  String get dictationAudioFailed =>
+      'Không tải được audio của bài. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get dictationStorage => 'Audio đã tải';
+
+  @override
+  String get dictationStorageTitle => 'Xoá audio đã tải?';
+
+  @override
+  String dictationStorageText(String size) {
+    return 'Audio đã tải đang dùng $size. Bài nào mở lại sẽ tự tải về.';
+  }
+
+  @override
+  String get dictationStorageDelete => 'Xoá';
+
+  @override
+  String get dictationCourseConversations => 'Hội thoại hằng ngày';
+
+  @override
+  String get dictationCourseStories => 'Truyện ngắn';
+
+  @override
+  String get dictationCourseKids => 'Truyện thiếu nhi';
+
+  @override
+  String get dictationCourseNumbers => 'Con số và chữ cái';
+
+  @override
+  String get dictationCourseSpelling => 'Đánh vần tên';
+
+  @override
+  String get dictationCourseNews => 'Tin tức';
+
+  @override
+  String get dictationCourseMedical => 'Tiếng Anh y khoa (OET)';
+
+  @override
+  String get dictationCourseYoutube => 'Video YouTube';
 }

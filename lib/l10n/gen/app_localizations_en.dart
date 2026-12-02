@@ -5061,4 +5061,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameAgain => 'Play again';
+
+  @override
+  String get dictationRecordedCaps => 'REAL VOICES';
+
+  @override
+  String get dictationRecordedHint =>
+      'Conversations, news, test practice… Each lesson downloads when you open it.';
+
+  @override
+  String get dictationRecordedLoading => 'Loading the lessons…';
+
+  @override
+  String dictationLessonCount(int n) {
+    return '$n lessons';
+  }
+
+  @override
+  String dictationSentenceCount(int n) {
+    return '$n sentences';
+  }
+
+  @override
+  String get dictationAllLevels => 'All';
+
+  @override
+  String dictationAudioDownloading(int percent) {
+    return 'Downloading audio… $percent%';
+  }
+
+  @override
+  String get dictationAudioFailed =>
+      'Couldn\'t download this lesson\'s audio. Check your connection and try again.';
+
+  @override
+  String get dictationStorage => 'Downloaded audio';
+
+  @override
+  String get dictationStorageTitle => 'Delete downloaded audio?';
+
+  @override
+  String dictationStorageText(String size) {
+    return 'Downloaded audio uses $size. A lesson downloads it again when opened.';
+  }
+
+  @override
+  String get dictationStorageDelete => 'Delete';
+
+  @override
+  String get dictationCourseConversations => 'Everyday conversations';
+
+  @override
+  String get dictationCourseStories => 'Short stories';
+
+  @override
+  String get dictationCourseKids => 'Stories for kids';
+
+  @override
+  String get dictationCourseNumbers => 'Numbers and letters';
+
+  @override
+  String get dictationCourseSpelling => 'Spelling names';
+
+  @override
+  String get dictationCourseNews => 'News';
+
+  @override
+  String get dictationCourseMedical => 'Medical English (OET)';
+
+  @override
+  String get dictationCourseYoutube => 'YouTube videos';
 }

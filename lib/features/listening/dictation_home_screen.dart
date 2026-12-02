@@ -6,12 +6,14 @@ import '../../domain/dictionary/dictionary.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import 'dictation_recorded_screen.dart';
 import 'dictation_screen.dart';
 
 /// "Nghe – Chép" (docs/dictation-plan.md): the four steps of a sentence,
-/// then lessons by level (the learner's own first), the sentences of the
-/// learner's words, and lessons by topic. Lessons come from the dictionary
-/// pack's translated examples, said by the device's voice.
+/// the recorded courses (real voices), then lessons by level (the
+/// learner's own first), the sentences of the learner's words, and lessons
+/// by topic. Those come from the dictionary pack's translated examples,
+/// said by the device's voice.
 class DictationHomeScreen extends StatelessWidget {
   const DictationHomeScreen({super.key});
 
@@ -39,6 +41,7 @@ class DictationHomeScreen extends StatelessWidget {
         children: [
           const _Steps(),
           const SizedBox(height: 22),
+          const RecordedCourses(),
           if (!ready)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),

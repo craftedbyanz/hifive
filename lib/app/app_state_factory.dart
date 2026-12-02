@@ -19,6 +19,8 @@ AppState createAppState({
   DictionaryPacks? dictionaryPacks,
   DictionaryDetails? dictionaryDetails,
   DictionaryDetailCache? dictionaryDetailCache,
+  RecordedStore? recordedStore,
+  RecordedPacks? recordedPacks,
   ShareRepository? shares,
   CircleRepository? circles,
   LeaderboardRepository? leaderboards,
@@ -31,6 +33,7 @@ AppState createAppState({
   JournalReviewer? journalReviewer,
   InsightRepository? insights,
   FeedbackService? feedback,
+  ClipPlayer? clips,
   SystemActions? system,
   DateTime Function()? now,
 }) => AppState(
@@ -43,6 +46,8 @@ AppState createAppState({
   dictionaryPacks: dictionaryPacks,
   dictionaryDetails: dictionaryDetails,
   dictionaryDetailCache: dictionaryDetailCache,
+  recordedStore: recordedStore,
+  recordedPacks: recordedPacks,
   shares: shares,
   circles: circles,
   leaderboards: leaderboards,
@@ -55,6 +60,7 @@ AppState createAppState({
   decks: sampleDecks ? seedDecks() : <Deck>[],
   examples: includeExamples ? sampleHistory() : const [],
   feedback: feedback,
+  clips: clips,
   system: system,
   now: now,
 );

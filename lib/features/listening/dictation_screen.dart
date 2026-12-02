@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
 import '../../domain/dictation/dictation.dart';
+import '../../domain/dictation/recorded.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
@@ -17,16 +18,22 @@ part 'dictation_parts.dart';
 /// word against what was said, fixed and checked again at will; reading it
 /// aloud comes later. The time spent counts as listening. At the end, the
 /// lesson's accuracy and the words misheard.
+///
+/// A [recorded] lesson plays each sentence from its audio, downloaded on
+/// arrival when the device doesn't have it, and starts where the learner
+/// left it.
 class DictationScreen extends StatefulWidget {
   final String title;
 
   /// The lesson's level or topic; with neither, the learner's own words.
   final String? level, topic;
+  final RecordedLesson? recorded;
   const DictationScreen({
     super.key,
     required this.title,
     this.level,
     this.topic,
+    this.recorded,
   });
 
   @override
@@ -57,12 +64,33 @@ class _DictationScreenState extends State<DictationScreen>
   var _seconds = 0;
   var _done = false;
 
-  Future<List<DictationSentence>> _load() =>
-      _app.dictationLesson(level: widget.level, topic: widget.topic);
+  /// Sentences whose first check is counted.
+  final _counted = <int>{};
+
+  /// A recorded lesson's audio file, and the share of it downloaded.
+  String? _audio;
+  final _received = ValueNotifier<double>(0);
+
+  Future<List<DictationSentence>> _load() async {
+    final lesson = widget.recorded;
+    if (lesson == null) {
+      return _app.dictationLesson(level: widget.level, topic: widget.topic);
+    }
+    final sentences = await _app.recordedSentences(lesson.id);
+    _audio = await _app.recordedAudio(
+      lesson,
+      progress: (v) => _received.value = v,
+    );
+    final next = (await _app.recordedProgress())[lesson.id]?.next ?? 0;
+    if (next > 0 && next < sentences.length) _index = next;
+    return sentences;
+  }
 
   @override
   void dispose() {
     _record();
+    if (widget.recorded != null) unawaited(_app.stopSentence());
+    _received.dispose();
     _wave.dispose();
     _text.dispose();
     _focus.dispose();
@@ -95,16 +123,21 @@ class _DictationScreenState extends State<DictationScreen>
   void _play() {
     final sentence = _sentences?[_index];
     if (sentence == null) return;
-    final rate = _slow
-        ? FeedbackService.normalRate * .65
-        : FeedbackService.normalRate;
-    unawaited(_app.speak(sentence.text, rate: rate));
+    final audio = _audio;
+    final int ms;
+    if (sentence.recorded && audio != null) {
+      unawaited(_app.playSentence(audio, sentence, slow: _slow));
+      ms = ((sentence.end! - sentence.start!) / (_slow ? .75 : 1)).round();
+    } else {
+      final rate = _slow
+          ? FeedbackService.normalRate * .65
+          : FeedbackService.normalRate;
+      unawaited(_app.speak(sentence.text, rate: rate));
+      ms = (dictationSeconds(sentence.text, rate: _slow ? .65 : 1) * 1000)
+          .round();
+    }
     if (MediaQuery.disableAnimationsOf(context)) return;
-    _wave.duration = Duration(
-      milliseconds:
-          (dictationSeconds(sentence.text, rate: _slow ? .65 : 1) * 1000)
-              .round(),
-    );
+    _wave.duration = Duration(milliseconds: math.max(ms, 300));
     _wave.forward(from: 0);
   }
 
@@ -122,7 +155,7 @@ class _DictationScreenState extends State<DictationScreen>
     final check = checkDictation(s.text, _text.text);
     // The lesson counts each sentence's first check; fixing it after is
     // practice.
-    if (_scores.length == _index) {
+    if (_counted.add(_index)) {
       _scores.add(check.accuracy);
       _misheard.addAll([
         for (final w in check.words)
@@ -144,9 +177,30 @@ class _DictationScreenState extends State<DictationScreen>
   void _next() {
     _record();
     final count = _sentences?.length ?? 0;
+    final lesson = widget.recorded;
     if (_index + 1 >= count) {
+      if (lesson != null) {
+        unawaited(
+          _app.saveRecordedProgress(
+            lesson.id,
+            RecordedProgress(
+              best: _scores.isEmpty
+                  ? 0
+                  : (_scores.reduce((a, b) => a + b) / _scores.length).round(),
+            ),
+          ),
+        );
+      }
       setState(() => _done = true);
       return;
+    }
+    if (lesson != null) {
+      unawaited(
+        _app.saveRecordedProgress(
+          lesson.id,
+          RecordedProgress(next: _index + 1),
+        ),
+      );
     }
     setState(() => _index++);
     _arrive();
@@ -158,6 +212,7 @@ class _DictationScreenState extends State<DictationScreen>
       _sentences = null;
       _index = _seconds = 0;
       _scores.clear();
+      _counted.clear();
       _misheard.clear();
       _done = false;
     });
@@ -173,7 +228,18 @@ class _DictationScreenState extends State<DictationScreen>
         future: _lesson,
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
-            return const Center(child: CupertinoActivityIndicator());
+            if (widget.recorded == null) {
+              return const Center(child: CupertinoActivityIndicator());
+            }
+            return _Downloading(received: _received);
+          }
+          if (snap.hasError) {
+            return _AudioFailed(
+              onRetry: () => setState(() {
+                _received.value = 0;
+                _lesson = _load();
+              }),
+            );
           }
           final sentences = snap.data ?? const <DictationSentence>[];
           if (sentences.isEmpty) {
@@ -246,7 +312,7 @@ class _DictationScreenState extends State<DictationScreen>
                         last: _index + 1 >= sentences.length,
                         onRetry: _retry,
                         onNext: _next,
-                        onSpeak: () => _app.speak(s.text),
+                        onSpeak: s.recorded ? _play : () => _app.speak(s.text),
                       ),
               ),
             ],

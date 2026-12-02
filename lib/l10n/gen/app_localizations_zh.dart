@@ -4850,4 +4850,72 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gameAgain => '再玩一次';
+
+  @override
+  String get dictationRecordedCaps => '真人录音';
+
+  @override
+  String get dictationRecordedHint => '对话、新闻、考试练习……每课在打开时下载。';
+
+  @override
+  String get dictationRecordedLoading => '正在加载课程……';
+
+  @override
+  String dictationLessonCount(int n) {
+    return '$n 课';
+  }
+
+  @override
+  String dictationSentenceCount(int n) {
+    return '$n 句';
+  }
+
+  @override
+  String get dictationAllLevels => '全部';
+
+  @override
+  String dictationAudioDownloading(int percent) {
+    return '正在下载音频……$percent%';
+  }
+
+  @override
+  String get dictationAudioFailed => '无法下载本课音频。请检查网络后重试。';
+
+  @override
+  String get dictationStorage => '已下载的音频';
+
+  @override
+  String get dictationStorageTitle => '删除已下载的音频？';
+
+  @override
+  String dictationStorageText(String size) {
+    return '已下载的音频占用 $size。再次打开课程时会重新下载。';
+  }
+
+  @override
+  String get dictationStorageDelete => '删除';
+
+  @override
+  String get dictationCourseConversations => '日常对话';
+
+  @override
+  String get dictationCourseStories => '短篇故事';
+
+  @override
+  String get dictationCourseKids => '儿童故事';
+
+  @override
+  String get dictationCourseNumbers => '数字和字母';
+
+  @override
+  String get dictationCourseSpelling => '拼写名字';
+
+  @override
+  String get dictationCourseNews => '新闻';
+
+  @override
+  String get dictationCourseMedical => '医学英语（OET）';
+
+  @override
+  String get dictationCourseYoutube => 'YouTube 视频';
 }
