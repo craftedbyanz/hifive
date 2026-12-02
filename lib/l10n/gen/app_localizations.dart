@@ -8735,6 +8735,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{n} ngày'**
   String widgetStreak(int n);
+
+  /// No description provided for @importOtherLanguage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bộ thẻ này dành cho {language}. Nó sẽ hiện trong danh sách bộ thẻ khi bạn chuyển sang học {language}.'**
+  String importOtherLanguage(String language);
 }
 
 class _AppLocalizationsDelegate

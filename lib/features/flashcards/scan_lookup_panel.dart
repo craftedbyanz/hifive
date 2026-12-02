@@ -66,7 +66,8 @@ class _ScanLookupPanelState extends State<ScanLookupPanel> {
   }
 
   Deck? _target(AppState state) =>
-      widget.deck ?? state.decks.where((d) => d.id == 'saved').firstOrNull;
+      widget.deck ??
+      state.decks.where((d) => d.id == state.savedId).firstOrNull;
 
   String get _example => widget.sentence.isEmpty ? '' : widget.sentence;
 

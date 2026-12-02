@@ -71,8 +71,13 @@ class AppState extends ChangeNotifier {
   /// Catalog decks cached on the device, shown beside the bundled ones.
   List<Deck> _catalogDecks = const [];
 
-  /// Listening sources from the cached catalog.
-  List<ListeningSource> listening = const [];
+  /// Listening sources from the cached catalogs, by language code.
+  final _listening = <String, List<ListeningSource>>{};
+
+  /// The studied language's listening sources.
+  List<ListeningSource> get listening => _listening[language.code] ?? const [];
+  set listening(List<ListeningSource> sources) =>
+      _listening[language.code] = sources;
 
   /// What the learner listened to, by video and day.
   ListenLog listenLog = ListenLog();
@@ -122,7 +127,7 @@ class AppState extends ChangeNotifier {
   }) : _builtIn = List.unmodifiable(decks),
        _examples = examples,
        // A copy: adding a deck must never add it to hifive's own.
-       decks = [...decks],
+       allDecks = [...decks],
        history = [...examples],
        feedback = feedback ?? PlatformFeedback(),
        system = system ?? const PlatformSystemActions(),
@@ -162,7 +167,17 @@ class AppState extends ChangeNotifier {
     StudyMode.grammar,
     StudyMode.conversation,
   ];
-  List<Deck> decks;
+
+  /// Every deck, of every language.
+  List<Deck> allDecks;
+
+  /// The decks of the studied language: what flashcards, reviews, games,
+  /// the garden and word counts see.
+  List<Deck> get decks =>
+      List.unmodifiable(allDecks.where((d) => d.language == language.code));
+
+  /// The id of the studied language's saved words deck.
+  String get savedId => savedDeckId(language.code);
   List<StudySession> history;
 
   /// The species the next study tree grows as.
@@ -188,7 +203,16 @@ class AppState extends ChangeNotifier {
   List<ReviewEvent> reviewLog = [];
 
   MemoryInsight get memoryInsight =>
-      MemoryInsight.of(uniqueWords.values, rated, now());
+      MemoryInsight.of(uniqueWords.values, _ratedHere, now());
+
+  /// Ratings of the studied language's cards.
+  List<Rated> get _ratedHere {
+    final ids = {for (final w in decks.expand((d) => d.words)) w.id};
+    return [
+      for (final r in rated)
+        if (ids.contains(r.event.wordId)) r,
+    ];
+  }
 
   /// The log of ratings for [word] (any card holding the same word).
   List<ReviewEvent> historyOf(FlashWord word) {
@@ -308,22 +332,28 @@ class AppState extends ChangeNotifier {
     _syncFeedback();
   }
 
-  static const _catalogLanguage = 'en';
   static const catalogCheckEvery = Duration(hours: 20);
 
+  /// Every language's cached catalog decks, and fills [_listening].
   Future<List<Deck>> _cachedCatalog() async {
-    final text = await store.meta('catalog:$_catalogLanguage');
-    if (text == null) return const [];
-    try {
-      listening = parseListening(text);
-      return parseCatalog(text);
-    } on Object {
-      return const [];
+    final out = <Deck>[];
+    for (final l in Language.values) {
+      final text = await store.meta('catalog:${l.code}');
+      if (text == null) continue;
+      try {
+        final decks = parseCatalog(text, language: l.code);
+        _listening[l.code] = parseListening(text);
+        out.addAll(decks);
+      } on Object {
+        // An unreadable pack is fetched again.
+      }
     }
+    return out;
   }
 
-  /// Fetches a newer catalog pack, about once a day, and shows its decks.
-  /// Offline or failing, it keeps what is cached; nothing is lost.
+  /// Fetches a newer catalog pack of the studied language, about once a
+  /// day, and shows its decks. Offline or failing, it keeps what is cached;
+  /// nothing is lost.
   Future<void> refreshCatalog({bool force = false}) =>
       _catalogRefresh ??= _refreshCatalog(force: force)
           .whenComplete(() => _catalogRefresh = null);
@@ -332,33 +362,33 @@ class AppState extends ChangeNotifier {
   Future<void> _refreshCatalog({required bool force}) async {
     final repo = catalog;
     if (repo == null || storageError != null) return;
+    final lang = language.code;
     try {
       final checked = DateTime.tryParse(
-        await store.meta('catalogChecked:$_catalogLanguage') ?? '',
+        await store.meta('catalogChecked:$lang') ?? '',
       );
       if (!force &&
           checked != null &&
           now().difference(checked) < catalogCheckEvery) {
         return;
       }
-      final latest = await repo.latestVersion(_catalogLanguage);
+      final latest = await repo.latestVersion(lang);
       // A server without a catalog yet is asked again next launch.
       if (latest == null) return;
-      await store.setMeta(
-        'catalogChecked:$_catalogLanguage',
-        now().toIso8601String(),
-      );
-      final have = int.tryParse(
-        await store.meta('catalogVersion:$_catalogLanguage') ?? '',
-      );
+      await store.setMeta('catalogChecked:$lang', now().toIso8601String());
+      final have = int.tryParse(await store.meta('catalogVersion:$lang') ?? '');
       if (latest == have) return;
-      final text = await repo.pack(_catalogLanguage, latest);
-      final decks = parseCatalog(text);
-      listening = parseListening(text);
-      await store.setMeta('catalog:$_catalogLanguage', text);
-      await store.setMeta('catalogVersion:$_catalogLanguage', '$latest');
+      final text = await repo.pack(lang, latest);
+      final decks = parseCatalog(text, language: lang);
+      _listening[lang] = parseListening(text);
+      await store.setMeta('catalog:$lang', text);
+      await store.setMeta('catalogVersion:$lang', '$latest');
       await flush();
-      _catalogDecks = decks;
+      _catalogDecks = [
+        for (final d in _catalogDecks)
+          if (d.language != lang) d,
+        ...decks,
+      ];
       _apply(
         restore(
           await store.loadAll(),
@@ -437,6 +467,12 @@ class AppState extends ChangeNotifier {
   void _followLanguage() {
     if (_loaded && _openPair != null && _openPair != dictionaryPair) {
       unawaited(_switchDictionary());
+      // A refresh for the language left behind finishes first.
+      unawaited(
+        (_catalogRefresh ?? Future<void>.value()).then((_) {
+          if (!_disposed) return refreshCatalog();
+        }),
+      );
     }
   }
 
@@ -672,8 +708,8 @@ class AppState extends ChangeNotifier {
   List<Deck> get ownDecks {
     final builtIn = {for (final d in _allBuiltIn) d.id};
     return [
-      ...decks.where((d) => d.id == 'saved'),
-      ...decks.where((d) => d.id != 'saved' && !builtIn.contains(d.id)),
+      ...decks.where((d) => d.id == savedId),
+      ...decks.where((d) => d.id != savedId && !builtIn.contains(d.id)),
     ];
   }
 
@@ -737,6 +773,7 @@ class AppState extends ChangeNotifier {
       title: topic,
       description: description,
       icon: icon,
+      language: language.code,
       words: cards,
     );
     addDeck(deck);
@@ -780,6 +817,7 @@ class AppState extends ChangeNotifier {
       title: title.trim(),
       description: description,
       icon: icon,
+      language: language.code,
       words: [
         for (final (entry, sense) in picked)
           entry.toCard(id: newId(), picked: [sense], american: americanVoice),
@@ -856,7 +894,7 @@ class AppState extends ChangeNotifier {
     sound = r.sound ?? sound;
     haptic = r.haptic ?? haptic;
     gameResume = r.gameResume;
-    decks = r.decks;
+    allDecks = r.decks;
     history = r.history;
     gamesPlayed = r.gamesPlayed;
     gameResults = [...r.games];
@@ -1484,7 +1522,7 @@ class AppState extends ChangeNotifier {
 
   /// The card a word note names, by id, from any deck.
   FlashWord? wordById(String id) =>
-      decks.expand((d) => d.words).where((w) => w.id == id).firstOrNull;
+      allDecks.expand((d) => d.words).where((w) => w.id == id).firstOrNull;
 
   /// The next moment the reminder would fire, from now.
   DateTime get nextReminder {
@@ -1744,8 +1782,8 @@ class AppState extends ChangeNotifier {
   TodayPlan get today {
     final builtIn = {for (final d in _allBuiltIn) d.id};
     final ordered = [
-      ...decks.where((d) => d.id == 'saved'),
-      ...decks.where((d) => d.id != 'saved' && !builtIn.contains(d.id)),
+      ...decks.where((d) => d.id == savedId),
+      ...decks.where((d) => d.id != savedId && !builtIn.contains(d.id)),
       ...decks.where((d) => builtIn.contains(d.id)),
     ];
     return planToday(
@@ -1935,22 +1973,23 @@ class AppState extends ChangeNotifier {
 
   /// The saved words deck, made (and queued) the first time it is needed.
   Deck _savedDeck() {
-    final saved = decks.where((d) => d.id == 'saved').firstOrNull;
+    final saved = decks.where((d) => d.id == savedId).firstOrNull;
     if (saved != null) return saved;
     final deck = Deck(
-      id: 'saved',
+      id: savedId,
       title: 'Từ đã lưu',
       description: 'Từ vựng của riêng bạn',
+      language: language.code,
       words: [],
     );
-    decks.add(deck);
+    allDecks.add(deck);
     _put(RecordKind.deck, deck.id, deckData(deck, now()));
     return deck;
   }
 
   /// The saved words deck, made the first time it is asked for.
   Deck savedDeck() {
-    final had = decks.any((d) => d.id == 'saved');
+    final had = decks.any((d) => d.id == savedId);
     final deck = _savedDeck();
     if (!had) commit();
     return deck;
@@ -2113,7 +2152,7 @@ class AppState extends ChangeNotifier {
     final code = await repo.publish(
       token,
       deck.id,
-      SharedDeck.of(deck, language.code),
+      SharedDeck.of(deck, deck.language),
       public: listed,
       author: name.trim(),
     );
@@ -2309,7 +2348,7 @@ class AppState extends ChangeNotifier {
 
   /// The learner's copy of the deck shared as [code], if they added it.
   Deck? deckFrom(String code) =>
-      decks.where((d) => d.source == code).firstOrNull;
+      allDecks.where((d) => d.source == code).firstOrNull;
 
   /// Opens an assignment's deck: the learner's copy, made now if needed.
   Future<Deck> assignedDeck(Assignment a) async =>
@@ -2356,6 +2395,7 @@ class AppState extends ChangeNotifier {
       description: shared.description,
       icon: shared.icon,
       source: shared.code.isEmpty ? null : shared.code,
+      language: shared.language,
       words: [
         for (final w in shared.words)
           FlashWord(
@@ -2394,7 +2434,7 @@ class AppState extends ChangeNotifier {
   void addDeck(Deck deck) {
     deck.createdAt ??= now();
     _carryMemory(deck.words);
-    decks.add(deck);
+    allDecks.add(deck);
     _put(RecordKind.deck, deck.id, deckData(deck, deck.createdAt!));
     _putWords(deck, deck.words);
     commit();
@@ -2419,7 +2459,7 @@ class AppState extends ChangeNotifier {
         _put(RecordKind.share, deck.id, null);
       }
     }
-    decks.removeWhere((d) => d.id == deck.id);
+    allDecks.removeWhere((d) => d.id == deck.id);
     for (final w in deck.words) {
       _put(RecordKind.word, w.id, null);
     }

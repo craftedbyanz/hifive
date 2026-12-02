@@ -38,7 +38,7 @@ const deckIcons = <IconData>[
 ];
 
 /// A deck's icon. Saved words show a bookmark until given another.
-IconData deckIcon(Deck deck) => deck.id == 'saved' && deck.icon == 0
+IconData deckIcon(Deck deck) => isSavedDeck(deck.id) && deck.icon == 0
     ? CupertinoIcons.bookmark_fill
     : deckIcons[deck.icon.clamp(0, deckIcons.length - 1)];
 

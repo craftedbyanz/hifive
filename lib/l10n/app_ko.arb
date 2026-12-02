@@ -1438,5 +1438,6 @@
   "widgetDone": "오늘 완료",
   "widgetNew": "새 단어 +{n}",
   "widgetTree": "공부 나무 · 물 주기 {n}/{total}",
-  "widgetStreak": "{n}일"
+  "widgetStreak": "{n}일",
+  "importOtherLanguage": "이 묶음은 {language} 묶음이에요. {language} 학습으로 바꾸면 묶음 목록에 보여요."
 }

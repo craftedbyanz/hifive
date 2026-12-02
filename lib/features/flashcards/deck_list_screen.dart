@@ -321,6 +321,7 @@ class _DeckFormState extends State<_DeckForm> {
       title: name,
       description: context.t.deckMine,
       icon: icon,
+      language: state.language.code,
       words: [],
     );
     state.addDeck(deck);

@@ -90,6 +90,11 @@ class Deck {
   /// The share code it was copied from, for a deck added from a link,
   /// Explore or a class; null otherwise.
   String? source;
+
+  /// The code of the language its words are in (`Language.code`). Decks
+  /// show only while that language is studied; those saved before decks
+  /// had a language are English.
+  final String language;
   Deck({
     required this.id,
     required this.title,
@@ -98,12 +103,14 @@ class Deck {
     this.icon = 0,
     this.createdAt,
     this.source,
+    this.language = 'en',
   });
   Map<String, dynamic> toJson() => {
     'id': id,
     'title': title,
     'description': description,
     'icon': icon,
+    if (language != 'en') 'language': language,
     'words': words.map((w) => w.toJson()).toList(),
   };
   factory Deck.fromJson(Map<String, dynamic> j) => Deck(
@@ -111,8 +118,17 @@ class Deck {
     title: j['title'] as String,
     description: j['description'] as String,
     icon: j['icon'] as int? ?? 0,
+    language: j['language'] as String? ?? 'en',
     words: (j['words'] as List)
         .map((w) => FlashWord.fromJson(Map<String, dynamic>.from(w as Map)))
         .toList(),
   );
 }
+
+/// The id of the saved words deck for [language] (a `Language.code`):
+/// English's keeps the id it had before decks had a language.
+String savedDeckId(String language) =>
+    language == 'en' ? 'saved' : 'saved-$language';
+
+/// Whether [id] is a saved words deck, of any language.
+bool isSavedDeck(String id) => id == 'saved' || id.startsWith('saved-');

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
 import '../../domain/community/community.dart';
+import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
@@ -200,6 +201,19 @@ class _ImportDeckSheetState extends State<ImportDeckSheet> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Preview(deck: deck, onAdd: () => _add(deck)),
+                    if (deck.language != _state.language.code)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text(
+                          t.importOtherLanguage(
+                            Language.fromCode(deck.language)?.nativeTitle ??
+                                deck.language,
+                          ),
+                          key: const ValueKey('import-other-language'),
+                          textAlign: TextAlign.center,
+                          style: D.text(13, color: D.secondary, height: 1.4),
+                        ),
+                      ),
                     if (listed != null)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,

@@ -4695,4 +4695,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n 天';
   }
+
+  @override
+  String importOtherLanguage(String language) {
+    return '这个卡组属于$language。切换到学习$language时，它会出现在你的卡组中。';
+  }
 }

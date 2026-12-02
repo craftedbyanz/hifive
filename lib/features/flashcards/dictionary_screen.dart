@@ -224,18 +224,18 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   String _deckName(Deck? deck) => deck?.title ?? savedDeckTitle;
 
   Deck? _currentTarget(AppState state) =>
-      _target ?? state.decks.where((d) => d.id == 'saved').firstOrNull;
+      _target ?? state.decks.where((d) => d.id == state.savedId).firstOrNull;
 
   Future<void> _pickDeck(BuildContext anchor) async {
     final state = AppScope.read(context);
     final decks = [...state.ownDecks];
     if (widget.deck case final d? when !decks.contains(d)) decks.insert(0, d);
-    final hasSaved = decks.any((d) => d.id == 'saved');
+    final hasSaved = decks.any((d) => d.id == state.savedId);
     final current = _currentTarget(state);
     final picked = await showGlassMenu<String>(anchor, [
       if (!hasSaved)
         GlassMenuItem(
-          'saved',
+          state.savedId,
           savedDeckTitle,
           icon: CupertinoIcons.bookmark_fill,
           checked: current == null,
@@ -250,7 +250,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     ]);
     if (picked == null || !mounted) return;
     setState(() {
-      _target = picked == 'saved' && !hasSaved
+      _target = picked == state.savedId && !hasSaved
           ? null
           : decks.firstWhere((d) => d.id == picked);
     });

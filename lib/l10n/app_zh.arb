@@ -1438,5 +1438,6 @@
   "widgetDone": "今天完成了",
   "widgetNew": "+{n} 个新词",
   "widgetTree": "学习树 · 浇水 {n}/{total}",
-  "widgetStreak": "{n} 天"
+  "widgetStreak": "{n} 天",
+  "importOtherLanguage": "这个卡组属于{language}。切换到学习{language}时，它会出现在你的卡组中。"
 }

@@ -4718,4 +4718,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n일';
   }
+
+  @override
+  String importOtherLanguage(String language) {
+    return '이 묶음은 $language 묶음이에요. $language 학습으로 바꾸면 묶음 목록에 보여요.';
+  }
 }

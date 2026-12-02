@@ -139,6 +139,7 @@ Deck _copyDeck(Deck deck, List<FlashWord> extra) => Deck(
   title: deck.title,
   description: deck.description,
   icon: deck.icon,
+  language: deck.language,
   words: [for (final w in deck.words) _copyWord(w), ...extra],
 );
 
@@ -180,6 +181,7 @@ Map<String, dynamic> deckData(Deck d, DateTime createdAt) => {
   'icon': d.icon,
   'createdAt': createdAt.toIso8601String(),
   if (d.source != null) 'from': d.source,
+  if (d.language != 'en') 'language': d.language,
 };
 
 Map<String, dynamic> sessionData(StudySession s) => s.toJson()..remove('id');
@@ -274,6 +276,7 @@ RestoredState restore(
             title: d['title'] as String,
             description: d['description'] as String,
             icon: d['icon'] as int? ?? 0,
+            language: d['language'] as String? ?? 'en',
             words: [],
           ),
         ));

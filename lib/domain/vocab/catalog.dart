@@ -75,7 +75,8 @@ List<ListeningSource> parseListening(String text) {
 
 /// The decks of a catalog pack (`worker/catalog/<lang>/<version>.json`).
 /// Their ids are fixed, so reviews of catalog words survive a new version.
-List<Deck> parseCatalog(String text) {
+/// The decks are in [language], the pack's.
+List<Deck> parseCatalog(String text, {String language = 'en'}) {
   final pack = jsonDecode(text) as Map<String, dynamic>;
   return [
     for (final d in (pack['decks'] as List).cast<Map<String, dynamic>>())
@@ -84,6 +85,7 @@ List<Deck> parseCatalog(String text) {
         title: d['title'] as String,
         description: d['description'] as String? ?? '',
         icon: d['icon'] as int? ?? 0,
+        language: language,
         words: [
           for (final w in (d['words'] as List).cast<Map<String, dynamic>>())
             FlashWord(

@@ -4902,4 +4902,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n days';
   }
+
+  @override
+  String importOtherLanguage(String language) {
+    return 'This deck is for $language. It shows in your decks when you switch to studying $language.';
+  }
 }

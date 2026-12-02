@@ -154,7 +154,8 @@ class _DictionaryEntryScreenState extends State<DictionaryEntryScreen> {
     final state = AppScope.of(context);
     final e = widget.entry;
     final target =
-        widget.deck ?? state.decks.where((d) => d.id == 'saved').firstOrNull;
+        widget.deck ??
+        state.decks.where((d) => d.id == state.savedId).firstOrNull;
     final holder = state.deckWith(e.word, deck: target);
     final inDeck = holder != null && identical(holder, target);
     final ipa = e.ipa(american: state.americanVoice);

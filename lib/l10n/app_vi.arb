@@ -2781,5 +2781,13 @@
         "type": "int"
       }
     }
+  },
+  "importOtherLanguage": "Bộ thẻ này dành cho {language}. Nó sẽ hiện trong danh sách bộ thẻ khi bạn chuyển sang học {language}.",
+  "@importOtherLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
   }
 }

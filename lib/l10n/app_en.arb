@@ -1438,5 +1438,6 @@
   "widgetDone": "Done for today",
   "widgetNew": "+{n} new",
   "widgetTree": "Study tree · {n}/{total} waterings",
-  "widgetStreak": "{n} days"
+  "widgetStreak": "{n} days",
+  "importOtherLanguage": "This deck is for {language}. It shows in your decks when you switch to studying {language}."
 }

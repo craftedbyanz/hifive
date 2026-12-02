@@ -4836,4 +4836,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n ngày';
   }
+
+  @override
+  String importOtherLanguage(String language) {
+    return 'Bộ thẻ này dành cho $language. Nó sẽ hiện trong danh sách bộ thẻ khi bạn chuyển sang học $language.';
+  }
 }
