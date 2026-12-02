@@ -23,6 +23,9 @@ class GameScreen extends StatefulWidget {
 
   /// Starts with the screen turned, as chosen on the game home.
   final bool landscape;
+
+  /// Shuffles the letters; tests pass a seeded one.
+  final Random? random;
   const GameScreen({
     super.key,
     required this.words,
@@ -31,6 +34,7 @@ class GameScreen extends StatefulWidget {
     this.startIndex = 0,
     this.startScore = 0,
     this.landscape = false,
+    this.random,
   });
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -39,6 +43,7 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin {
   late int index = widget.startIndex, score = widget.startScore;
+  late final Random _random = widget.random ?? Random();
   late List<(int, String)> letters;
   late final AnimationController celebration = AnimationController(
     vsync: this,
@@ -85,11 +90,7 @@ class _GameScreenState extends State<GameScreen>
 
   void prepare() {
     final chars = flowTiles(word.word);
-    letters = List.generate(chars.length, (i) => (i, chars[i]));
-    if (letters.length > 1) {
-      final first = letters.removeAt(0);
-      letters.add(first);
-    }
+    letters = [for (final i in flowScramble(chars, _random)) (i, chars[i])];
     solved = false;
     hint = false;
     _clock

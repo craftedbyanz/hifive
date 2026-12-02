@@ -196,11 +196,13 @@ void main() {
     await mount(
       tester,
       state,
+      // Two letters shuffle only one way: O G.
       GameScreen(
-        words: [FlashWord(id: 'cat', word: 'Cat', meaning: 'Con mèo')],
+        words: [FlashWord(id: 'go', word: 'Go', meaning: 'Đi')],
         title: 'Animals',
       ),
     );
+    expect(find.text('O G'), findsOneWidget);
     final source = tester.getCenter(find.byKey(const ValueKey('letter-0')));
     final target = tester.getTopLeft(find.byKey(const ValueKey('letter-1')));
     final gesture = await tester.startGesture(source);

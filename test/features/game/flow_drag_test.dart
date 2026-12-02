@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hifive/domain/game/game.dart';
 import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/features/game/game.dart';
 
@@ -10,8 +13,14 @@ void main() {
 
   Finder tile(String id) => find.byKey(ValueKey('letter-$id'));
 
-  /// "Cat" starts as A T C (its first letter moved to the end); ids are the
-  /// letters' places in the word: C 0, A 1, T 2.
+  /// The first seed that shuffles "Cat" into A T C.
+  final seed = [
+    for (var s = 0; s < 500; s++)
+      if (flowScramble(flowTiles('Cat'), Random(s)).join() == '120') s,
+  ].first;
+
+  /// "Cat" shuffled into A T C; ids are the letters' places in the word:
+  /// C 0, A 1, T 2.
   Future<void> start(WidgetTester tester) async {
     await mount(
       tester,
@@ -19,6 +28,7 @@ void main() {
       GameScreen(
         words: [FlashWord(id: 'w', word: 'Cat', meaning: 'Con mèo')],
         title: 'T',
+        random: Random(seed),
       ),
     );
     await tester.pump();
