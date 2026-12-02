@@ -352,18 +352,34 @@ class _GameScreenState extends State<GameScreen>
                 SizedBox(
                   height: isLandscape ? 58 : 46,
                   child: Center(
+                    // The tiles always fit the width, so the row never
+                    // scrolls: a scroll would take a finger that slips
+                    // while it holds a letter. A letter moves as soon as
+                    // it is dragged, held first or not, and grows while it
+                    // is carried.
                     child: ReorderableListView(
                       scrollDirection: Axis.horizontal,
                       shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
                       buildDefaultDragHandles: false,
                       onReorderItem: reorder,
-                      proxyDecorator: (child, _, animation) => Material(
-                        color: Colors.transparent,
-                        child: Transform.scale(scale: 1.08, child: child),
+                      proxyDecorator: (child, _, animation) => AnimatedBuilder(
+                        animation: animation,
+                        builder: (_, child) => Transform.scale(
+                          scale:
+                              1 +
+                              .25 *
+                                  Curves.easeOutBack.transform(animation.value),
+                          child: child,
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: child,
+                        ),
                       ),
                       children: [
                         for (var i = 0; i < letters.length; i++)
-                          ReorderableDelayedDragStartListener(
+                          ReorderableDragStartListener(
                             key: ValueKey('letter-${letters[i].$1}'),
                             index: i,
                             child: Container(
