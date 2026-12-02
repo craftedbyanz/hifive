@@ -1531,5 +1531,6 @@
   "deckReviewSelected": "{n}/{total} selected",
   "deckReviewAll": "Select all",
   "deckReviewNone": "Clear all",
-  "deckReviewAdd": "Add {n} words"
+  "deckReviewAdd": "Add {n} words",
+  "deckCreateEmpty": "Or start an empty deck and add words yourself"
 }

@@ -175,6 +175,35 @@ void main() {
     expect(find.text('Đã chọn 2/2'), findsOneWidget);
   });
 
+  testWidgets('a failure mid-game never closes the game', (tester) async {
+    final generator = _Generator(const [])
+      ..wait = Completer()
+      ..error = GenerateError.dailyLimit;
+    final state = fresh(deckGenerator: generator);
+    await mount(tester, state, const DeckListScreen());
+    await tester.tap(find.byTooltip('Thêm bộ thẻ'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('deck-topic')), 'Bếp');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('deck-generate')));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const ValueKey('deck-generating-play')));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const ValueKey('tic-cell-4')));
+    await tester.pump(const Duration(milliseconds: 700));
+
+    generator.wait!.complete();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    // Still playing, told why.
+    expect(find.byKey(const ValueKey('deck-tic-tac-toe')), findsOneWidget);
+    expect(find.byKey(const ValueKey('deck-failed-banner')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tic-mark-4')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('tic-continue')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('deck-generate')), findsOneWidget);
+  });
+
   testWidgets('a failed generation keeps the sheet open and says why', (
     tester,
   ) async {

@@ -1267,7 +1267,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get topicNumbers => 'Con số';
 
   @override
-  String get generateDeck => 'Generate Deck';
+  String get generateDeck => 'Tạo bằng AI';
 
   @override
   String get sortNewest => 'Newest';
@@ -5150,4 +5150,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String deckReviewAdd(int n) {
     return 'Thêm $n từ vào bộ thẻ';
   }
+
+  @override
+  String get deckCreateEmpty => 'Hoặc tạo bộ trống để tự thêm từ';
 }

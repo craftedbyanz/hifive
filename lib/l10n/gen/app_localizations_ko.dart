@@ -5027,4 +5027,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String deckReviewAdd(int n) {
     return '$n개 단어 추가';
   }
+
+  @override
+  String get deckCreateEmpty => '또는 빈 묶음을 만들어 직접 단어 추가';
 }

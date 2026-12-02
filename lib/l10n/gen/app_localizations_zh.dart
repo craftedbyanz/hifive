@@ -5002,4 +5002,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String deckReviewAdd(int n) {
     return '添加 $n 个单词';
   }
+
+  @override
+  String get deckCreateEmpty => '或创建空卡组，自己添加单词';
 }

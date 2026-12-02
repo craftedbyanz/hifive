@@ -540,7 +540,7 @@
   "topicLanguage": "Ngôn ngữ",
   "topicTime": "Thời gian",
   "topicNumbers": "Con số",
-  "generateDeck": "Generate Deck",
+  "generateDeck": "Tạo bằng AI",
   "sortNewest": "Newest",
   "sortOldest": "Oldest",
   "sortAZ": "A-Z",
@@ -2978,5 +2978,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "deckCreateEmpty": "Hoặc tạo bộ trống để tự thêm từ"
 }

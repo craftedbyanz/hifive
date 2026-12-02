@@ -1531,5 +1531,6 @@
   "deckReviewSelected": "{n}/{total}개 선택",
   "deckReviewAll": "모두 선택",
   "deckReviewNone": "모두 해제",
-  "deckReviewAdd": "{n}개 단어 추가"
+  "deckReviewAdd": "{n}개 단어 추가",
+  "deckCreateEmpty": "또는 빈 묶음을 만들어 직접 단어 추가"
 }

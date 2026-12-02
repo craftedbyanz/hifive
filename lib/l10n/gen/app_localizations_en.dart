@@ -5217,4 +5217,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String deckReviewAdd(int n) {
     return 'Add $n words';
   }
+
+  @override
+  String get deckCreateEmpty => 'Or start an empty deck and add words yourself';
 }

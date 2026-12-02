@@ -3,12 +3,20 @@ part of 'deck_list_screen.dart';
 /// Tic-tac-toe against the bot while AI makes the deck. The learner is X
 /// and starts each round; the bot answers after a short think. Marks are
 /// drawn stroke by stroke, the winning three light up, and a win throws
-/// confetti. "Tiếp tục" goes back to the deck: still being made, or ready
-/// to review (a banner says so mid-game).
+/// confetti. The game is never closed for the deck: when it is ready, or
+/// could not be made, a banner says so and the learner plays on until
+/// "Tiếp tục".
 class _TicTacToe extends StatefulWidget {
   final bool ready;
+
+  /// Why the deck could not be made, when it couldn't.
+  final String? failure;
   final VoidCallback onContinue;
-  const _TicTacToe({required this.ready, required this.onContinue});
+  const _TicTacToe({
+    required this.ready,
+    required this.onContinue,
+    this.failure,
+  });
 
   @override
   State<_TicTacToe> createState() => _TicTacToeState();
@@ -91,7 +99,36 @@ class _TicTacToeState extends State<_TicTacToe>
           children: [
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 250),
-              child: widget.ready
+              child: widget.failure != null
+                  ? Container(
+                      key: const ValueKey('deck-failed-banner'),
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Palette.dangerFill,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            CupertinoIcons.exclamationmark_circle_fill,
+                            size: 17,
+                            color: Palette.dangerInk,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              widget.failure!,
+                              style: D.text(13, weight: FontWeight.w600),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : widget.ready
                   ? Container(
                       key: const ValueKey('deck-ready-banner'),
                       margin: const EdgeInsets.only(bottom: 10),

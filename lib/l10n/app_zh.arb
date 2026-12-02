@@ -1531,5 +1531,6 @@
   "deckReviewSelected": "已选 {n}/{total}",
   "deckReviewAll": "全选",
   "deckReviewNone": "全部取消",
-  "deckReviewAdd": "添加 {n} 个单词"
+  "deckReviewAdd": "添加 {n} 个单词",
+  "deckCreateEmpty": "或创建空卡组，自己添加单词"
 }

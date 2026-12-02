@@ -2457,7 +2457,7 @@ abstract class AppLocalizations {
   /// No description provided for @generateDeck.
   ///
   /// In vi, this message translates to:
-  /// **'Generate Deck'**
+  /// **'Tạo bằng AI'**
   String get generateDeck;
 
   /// No description provided for @sortNewest.
@@ -9293,6 +9293,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thêm {n} từ vào bộ thẻ'**
   String deckReviewAdd(int n);
+
+  /// No description provided for @deckCreateEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoặc tạo bộ trống để tự thêm từ'**
+  String get deckCreateEmpty;
 }
 
 class _AppLocalizationsDelegate

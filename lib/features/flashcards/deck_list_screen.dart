@@ -310,6 +310,10 @@ class _DeckFormState extends State<_DeckForm> {
 
   /// The deck AI made, not added yet, and the ids of its words kept.
   Deck? draft;
+
+  /// Why making the deck failed while the learner was playing: the game
+  /// goes on and says so, and "Tiếp tục" goes back to the form.
+  String? failure;
   Set<String> picked = {};
 
   /// The dictionary topic the name is (`dictTopics`): its words come from
@@ -347,7 +351,11 @@ class _DeckFormState extends State<_DeckForm> {
     if (name.isEmpty || generating) return;
     final state = AppScope.read(context), t = context.t;
     FocusScope.of(context).unfocus();
-    setState(() => stage = _Stage.generating);
+    setState(() {
+      stage = _Stage.generating;
+      draft = null;
+      failure = null;
+    });
     try {
       final deck = topic != null && state.topicDecks
           ? await state.topicDeck(
@@ -375,13 +383,19 @@ class _DeckFormState extends State<_DeckForm> {
       });
     } on GenerateException catch (e) {
       if (!mounted) return;
-      setState(() => stage = _Stage.form);
-      toast(context, switch (e.error) {
+      final why = switch (e.error) {
         GenerateError.dailyLimit => t.generateDailyLimit,
         GenerateError.noWords => t.generateNoWords,
         GenerateError.unavailable ||
         GenerateError.unauthorized => t.generateFailed,
-      });
+      };
+      // A game in progress is never closed for it.
+      if (stage == _Stage.game) {
+        setState(() => failure = why);
+        return;
+      }
+      setState(() => stage = _Stage.form);
+      toast(context, why);
     }
   }
 
@@ -466,11 +480,19 @@ class _DeckFormState extends State<_DeckForm> {
                     ),
                     _Stage.game => _TicTacToe(
                       ready: draft != null,
-                      onContinue: () => setState(
-                        () => stage = draft != null
-                            ? _Stage.review
-                            : _Stage.generating,
-                      ),
+                      failure: failure,
+                      onContinue: () {
+                        final why = failure;
+                        setState(() {
+                          failure = null;
+                          stage = why != null
+                              ? _Stage.form
+                              : draft != null
+                              ? _Stage.review
+                              : _Stage.generating;
+                        });
+                        if (why != null) toast(context, why);
+                      },
                     ),
                     _Stage.review => _WordReview(
                       draft: draft!,
@@ -634,29 +656,15 @@ class _DeckFormState extends State<_DeckForm> {
                             ),
                           ),
                         ],
-                        const SizedBox(height: 14),
-                        ActionButton(
-                          context.t.deckCreate,
-                          key: const ValueKey('deck-create'),
-                          onTap: title.text.trim().isEmpty ? null : _create,
-                        ),
                         const SizedBox(height: 22),
-                        Text(
-                          context.t.deckOrAi,
-                          textAlign: TextAlign.center,
-                          style: D.text(
-                            12.5,
-                            weight: FontWeight.w600,
-                            color: Palette.settingsHint,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
+                        // One way to make a deck: AI fills it with words on
+                        // the topic. An empty deck is the quiet way out.
                         WordCountPicker(
                           value: count,
                           max: maxCards,
                           onChanged: (v) => setState(() => count = v),
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 28),
                         // AI names the words; the dictionary gives their meanings.
                         ActionButton(
                           generating
@@ -667,6 +675,34 @@ class _DeckFormState extends State<_DeckForm> {
                           onTap: generating || title.text.trim().isEmpty
                               ? null
                               : _generate,
+                        ),
+                        const SizedBox(height: 6),
+                        Center(
+                          child: PressFade(
+                            key: const ValueKey('deck-create'),
+                            onTap: title.text.trim().isEmpty ? null : _create,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 10,
+                              ),
+                              child: Text(
+                                context.t.deckCreateEmpty,
+                                textAlign: TextAlign.center,
+                                style: D
+                                    .text(
+                                      13,
+                                      weight: FontWeight.w600,
+                                      color: title.text.trim().isEmpty
+                                          ? Palette.settingsHint
+                                          : D.secondary,
+                                    )
+                                    .copyWith(
+                                      decoration: TextDecoration.underline,
+                                    ),
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),
