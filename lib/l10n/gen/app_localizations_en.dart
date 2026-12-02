@@ -4921,4 +4921,77 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get topikBody =>
       'The Test of Proficiency in Korean (TOPIK) has 6 levels: 1–2 are beginner, 3–4 intermediate, 5–6 advanced.';
+
+  @override
+  String get leaderTitle => 'Leaderboard';
+
+  @override
+  String get leaderStudy => 'Study';
+
+  @override
+  String get leaderFocus => 'Focus';
+
+  @override
+  String get leaderWeek => 'This week';
+
+  @override
+  String get leaderMonth => 'This month';
+
+  @override
+  String get leaderStudyHint => 'Time on cards, listening and Listen & Type';
+
+  @override
+  String get leaderFocusHint => 'Minutes of finished focus sessions';
+
+  @override
+  String get leaderJoinTitle => 'Show your name on the leaderboard';
+
+  @override
+  String get leaderJoinBody =>
+      'Everyone will see your name, picture and study time. You can leave any time.';
+
+  @override
+  String get leaderJoin => 'Join';
+
+  @override
+  String get leaderLeave => 'Leave the leaderboard';
+
+  @override
+  String get leaderNeedName => 'Set your name in Profile first to join.';
+
+  @override
+  String get leaderSignIn =>
+      'Sign in from Profile to see the leaderboard and compare with others.';
+
+  @override
+  String get leaderEmpty => 'No one is on the board yet. Be the first!';
+
+  @override
+  String get leaderYou => 'You';
+
+  @override
+  String leaderRank(int rank) {
+    return '#$rank';
+  }
+
+  @override
+  String get leaderNotRanked => 'Not ranked';
+
+  @override
+  String get leaderFailed => 'Couldn\'t load the leaderboard. Try again.';
+
+  @override
+  String get leaderAnonymous => 'Learner';
+
+  @override
+  String get leaderOpenFocus => 'Focus leaderboard';
+
+  @override
+  String get leaderOpenStudy => 'Study leaderboard';
+
+  @override
+  String get leaderOpenHint => 'See who worked hardest this week';
+
+  @override
+  String get leaderCircle => 'Leaderboard';
 }

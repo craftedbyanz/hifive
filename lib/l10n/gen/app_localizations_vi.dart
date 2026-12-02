@@ -4855,4 +4855,77 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get topikBody =>
       'Kỳ thi năng lực tiếng Hàn (TOPIK) chia trình độ thành 6 cấp: cấp 1–2 là sơ cấp, 3–4 trung cấp, 5–6 cao cấp.';
+
+  @override
+  String get leaderTitle => 'Bảng xếp hạng';
+
+  @override
+  String get leaderStudy => 'Học tập';
+
+  @override
+  String get leaderFocus => 'Tập trung';
+
+  @override
+  String get leaderWeek => 'Tuần này';
+
+  @override
+  String get leaderMonth => 'Tháng này';
+
+  @override
+  String get leaderStudyHint => 'Thời gian ôn thẻ, nghe và Nghe – Chép';
+
+  @override
+  String get leaderFocusHint => 'Số phút của các phiên trồng cây đã hoàn thành';
+
+  @override
+  String get leaderJoinTitle => 'Hiện tên bạn trên bảng xếp hạng';
+
+  @override
+  String get leaderJoinBody =>
+      'Mọi người sẽ thấy tên, ảnh đại diện và thời gian học của bạn. Bạn có thể rời bảng bất cứ lúc nào.';
+
+  @override
+  String get leaderJoin => 'Tham gia';
+
+  @override
+  String get leaderLeave => 'Rời bảng xếp hạng';
+
+  @override
+  String get leaderNeedName => 'Đặt tên trong Hồ sơ trước để tham gia.';
+
+  @override
+  String get leaderSignIn =>
+      'Đăng nhập trong Hồ sơ để xem bảng xếp hạng và so tài với mọi người.';
+
+  @override
+  String get leaderEmpty => 'Chưa có ai trên bảng. Hãy là người đầu tiên!';
+
+  @override
+  String get leaderYou => 'Bạn';
+
+  @override
+  String leaderRank(int rank) {
+    return 'Hạng $rank';
+  }
+
+  @override
+  String get leaderNotRanked => 'Chưa có hạng';
+
+  @override
+  String get leaderFailed => 'Chưa tải được bảng xếp hạng. Hãy thử lại.';
+
+  @override
+  String get leaderAnonymous => 'Người học';
+
+  @override
+  String get leaderOpenFocus => 'Bảng xếp hạng tập trung';
+
+  @override
+  String get leaderOpenStudy => 'Bảng xếp hạng học tập';
+
+  @override
+  String get leaderOpenHint => 'Xem ai chăm nhất tuần này';
+
+  @override
+  String get leaderCircle => 'Bảng xếp hạng';
 }

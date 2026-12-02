@@ -4737,4 +4737,76 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get topikBody =>
       '한국어능력시험(TOPIK)은 6등급이에요. 1–2급은 초급, 3–4급은 중급, 5–6급은 고급이에요.';
+
+  @override
+  String get leaderTitle => '랭킹';
+
+  @override
+  String get leaderStudy => '학습';
+
+  @override
+  String get leaderFocus => '집중';
+
+  @override
+  String get leaderWeek => '이번 주';
+
+  @override
+  String get leaderMonth => '이번 달';
+
+  @override
+  String get leaderStudyHint => '카드 복습, 듣기, 받아쓰기 시간';
+
+  @override
+  String get leaderFocusHint => '끝까지 마친 집중 시간';
+
+  @override
+  String get leaderJoinTitle => '랭킹에 내 이름 보이기';
+
+  @override
+  String get leaderJoinBody =>
+      '모두가 내 이름, 프로필 사진, 학습 시간을 볼 수 있어요. 언제든 나갈 수 있어요.';
+
+  @override
+  String get leaderJoin => '참여하기';
+
+  @override
+  String get leaderLeave => '랭킹에서 나가기';
+
+  @override
+  String get leaderNeedName => '먼저 프로필에서 이름을 정해 주세요.';
+
+  @override
+  String get leaderSignIn => '프로필에서 로그인하면 랭킹을 보고 다른 사람과 겨룰 수 있어요.';
+
+  @override
+  String get leaderEmpty => '아직 아무도 없어요. 첫 번째가 되어 보세요!';
+
+  @override
+  String get leaderYou => '나';
+
+  @override
+  String leaderRank(int rank) {
+    return '$rank위';
+  }
+
+  @override
+  String get leaderNotRanked => '순위 없음';
+
+  @override
+  String get leaderFailed => '랭킹을 불러오지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get leaderAnonymous => '학습자';
+
+  @override
+  String get leaderOpenFocus => '집중 랭킹';
+
+  @override
+  String get leaderOpenStudy => '학습 랭킹';
+
+  @override
+  String get leaderOpenHint => '이번 주 누가 가장 열심히 했는지 보세요';
+
+  @override
+  String get leaderCircle => '랭킹';
 }

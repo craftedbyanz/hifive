@@ -4713,4 +4713,75 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get topikBody => '韩国语能力考试（TOPIK）分为 6 级：1–2 级为初级，3–4 级为中级，5–6 级为高级。';
+
+  @override
+  String get leaderTitle => '排行榜';
+
+  @override
+  String get leaderStudy => '学习';
+
+  @override
+  String get leaderFocus => '专注';
+
+  @override
+  String get leaderWeek => '本周';
+
+  @override
+  String get leaderMonth => '本月';
+
+  @override
+  String get leaderStudyHint => '复习卡片、听力和听写的时间';
+
+  @override
+  String get leaderFocusHint => '已完成的专注时长';
+
+  @override
+  String get leaderJoinTitle => '在排行榜上显示你的名字';
+
+  @override
+  String get leaderJoinBody => '大家会看到你的名字、头像和学习时间。你可以随时退出。';
+
+  @override
+  String get leaderJoin => '加入';
+
+  @override
+  String get leaderLeave => '退出排行榜';
+
+  @override
+  String get leaderNeedName => '请先在个人资料中设置名字。';
+
+  @override
+  String get leaderSignIn => '在个人资料中登录，即可查看排行榜并与大家比拼。';
+
+  @override
+  String get leaderEmpty => '榜上还没有人，来做第一个吧！';
+
+  @override
+  String get leaderYou => '你';
+
+  @override
+  String leaderRank(int rank) {
+    return '第 $rank 名';
+  }
+
+  @override
+  String get leaderNotRanked => '未上榜';
+
+  @override
+  String get leaderFailed => '排行榜加载失败，请重试。';
+
+  @override
+  String get leaderAnonymous => '学习者';
+
+  @override
+  String get leaderOpenFocus => '专注排行榜';
+
+  @override
+  String get leaderOpenStudy => '学习排行榜';
+
+  @override
+  String get leaderOpenHint => '看看本周谁最努力';
+
+  @override
+  String get leaderCircle => '排行榜';
 }

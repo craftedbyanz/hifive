@@ -6,11 +6,13 @@ import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/design/design.dart';
+import '../../domain/community/community.dart';
 import '../../domain/garden/garden.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
 import '../../widgets/garden/garden_art.dart';
+import '../leaderboard/leaderboard.dart';
 import 'focus_screen.dart';
 import 'focus_timeline_screen.dart';
 import 'tag_sheet.dart';
@@ -225,6 +227,8 @@ class _GardenScreenState extends State<GardenScreen> {
             t.gardenSunWater,
             style: D.text(11.5, color: D.secondary, height: 1.4),
           ),
+          const SizedBox(height: 10),
+          const LeaderboardLink(board: LeaderBoard.focus),
           const SizedBox(height: 10),
           Surface(
             key: const ValueKey('garden-by-tag'),

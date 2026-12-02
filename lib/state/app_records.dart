@@ -42,6 +42,7 @@ const boolSettings = {
   'reminderOn',
   'wordNotesOn',
   'journalReminderOn',
+  'leaderboardJoined',
 };
 
 /// Learning goals offered during onboarding, stored by id in the `goals`

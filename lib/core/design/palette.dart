@@ -34,6 +34,16 @@ abstract final class Palette {
   static const medalGold = Color(0xfffbd038);
   static const medalOrange = Color(0xfff59e0b);
   static const medalRibbon = Color(0xffd97f06);
+
+  // Leaderboard podium (`lib/features/leaderboard/`): gold, silver and bronze
+  // steps, each a light top and a deeper base.
+  static const podiumGold = Color(0xfffcd34d);
+  static const podiumGoldDeep = Color(0xfff59e0b);
+  static const podiumSilver = Color(0xffe2e8f0);
+  static const podiumSilverDeep = Color(0xff94a3b8);
+  static const podiumBronze = Color(0xfffed7aa);
+  static const podiumBronzeDeep = Color(0xffea8a3c);
+  static const leaderMe = Color(0xffecfdf5);
   static const statSeen = Color(0xff6366f1);
   static const statKnown = Color(0xff22c55e);
   static const guideBarrier = Color(0x8c3c3c3c);

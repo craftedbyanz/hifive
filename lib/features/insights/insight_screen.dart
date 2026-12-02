@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/design/design.dart';
+import '../../domain/community/community.dart';
 import '../../domain/vocab/vocab.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import '../leaderboard/leaderboard.dart';
 import 'memory_screen.dart';
 
 part 'insight_cards.dart';
@@ -105,6 +107,8 @@ class _InsightScreenState extends State<InsightScreen> {
           ),
           const SizedBox(height: 20),
           const _MemoryCard(),
+          const SizedBox(height: 12),
+          const LeaderboardLink(board: LeaderBoard.study),
           const SizedBox(height: 32),
           _StatRow(
             stats: [

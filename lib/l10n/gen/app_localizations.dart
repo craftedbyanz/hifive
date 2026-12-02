@@ -8759,6 +8759,144 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Kỳ thi năng lực tiếng Hàn (TOPIK) chia trình độ thành 6 cấp: cấp 1–2 là sơ cấp, 3–4 trung cấp, 5–6 cao cấp.'**
   String get topikBody;
+
+  /// No description provided for @leaderTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng xếp hạng'**
+  String get leaderTitle;
+
+  /// No description provided for @leaderStudy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Học tập'**
+  String get leaderStudy;
+
+  /// No description provided for @leaderFocus.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tập trung'**
+  String get leaderFocus;
+
+  /// No description provided for @leaderWeek.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuần này'**
+  String get leaderWeek;
+
+  /// No description provided for @leaderMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng này'**
+  String get leaderMonth;
+
+  /// No description provided for @leaderStudyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian ôn thẻ, nghe và Nghe – Chép'**
+  String get leaderStudyHint;
+
+  /// No description provided for @leaderFocusHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số phút của các phiên trồng cây đã hoàn thành'**
+  String get leaderFocusHint;
+
+  /// No description provided for @leaderJoinTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện tên bạn trên bảng xếp hạng'**
+  String get leaderJoinTitle;
+
+  /// No description provided for @leaderJoinBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi người sẽ thấy tên, ảnh đại diện và thời gian học của bạn. Bạn có thể rời bảng bất cứ lúc nào.'**
+  String get leaderJoinBody;
+
+  /// No description provided for @leaderJoin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tham gia'**
+  String get leaderJoin;
+
+  /// No description provided for @leaderLeave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rời bảng xếp hạng'**
+  String get leaderLeave;
+
+  /// No description provided for @leaderNeedName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt tên trong Hồ sơ trước để tham gia.'**
+  String get leaderNeedName;
+
+  /// No description provided for @leaderSignIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập trong Hồ sơ để xem bảng xếp hạng và so tài với mọi người.'**
+  String get leaderSignIn;
+
+  /// No description provided for @leaderEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ai trên bảng. Hãy là người đầu tiên!'**
+  String get leaderEmpty;
+
+  /// No description provided for @leaderYou.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn'**
+  String get leaderYou;
+
+  /// No description provided for @leaderRank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạng {rank}'**
+  String leaderRank(int rank);
+
+  /// No description provided for @leaderNotRanked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có hạng'**
+  String get leaderNotRanked;
+
+  /// No description provided for @leaderFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được bảng xếp hạng. Hãy thử lại.'**
+  String get leaderFailed;
+
+  /// No description provided for @leaderAnonymous.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người học'**
+  String get leaderAnonymous;
+
+  /// No description provided for @leaderOpenFocus.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng xếp hạng tập trung'**
+  String get leaderOpenFocus;
+
+  /// No description provided for @leaderOpenStudy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng xếp hạng học tập'**
+  String get leaderOpenStudy;
+
+  /// No description provided for @leaderOpenHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem ai chăm nhất tuần này'**
+  String get leaderOpenHint;
+
+  /// No description provided for @leaderCircle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng xếp hạng'**
+  String get leaderCircle;
 }
 
 class _AppLocalizationsDelegate

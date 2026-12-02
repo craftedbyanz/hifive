@@ -39,6 +39,9 @@ Future<void> main() async {
     dictionaryDetailCache: SqliteDictionaryDetailCache(dir.path),
     shares: _api.isEmpty ? null : HttpShareRepository(Uri.parse(_api)),
     circles: _api.isEmpty ? null : HttpCircleRepository(Uri.parse(_api)),
+    leaderboards: _api.isEmpty
+        ? null
+        : HttpLeaderboardRepository(Uri.parse(_api)),
     deckGenerator: _api.isEmpty ? null : HttpDeckGenerator(Uri.parse(_api)),
     journalReviewer: _api.isEmpty ? null : HttpJournalReviewer(Uri.parse(_api)),
     // No sample decks or results: learners start from hifive's catalog.

@@ -58,6 +58,9 @@ class AppState extends ChangeNotifier {
   /// Study groups and classes; null when the build has no server.
   final CircleRepository? circles;
 
+  /// The leaderboards on the server; null offline.
+  final LeaderboardRepository? leaderboards;
+
   /// Codes of the learner's decks shared by link, by deck id.
   Map<String, String> sharedDecks = {};
 
@@ -67,6 +70,9 @@ class AppState extends ChangeNotifier {
   /// Whether the learner agreed to the community rules, asked the first
   /// time they make a deck public.
   bool communityRules = false;
+
+  /// Whether the learner is on the app-wide leaderboards, by their name.
+  bool leaderboardJoined = false;
 
   /// Catalog decks cached on the device, shown beside the bundled ones.
   List<Deck> _catalogDecks = const [];
@@ -113,6 +119,7 @@ class AppState extends ChangeNotifier {
     this.dictionaryDetailCache,
     this.shares,
     this.circles,
+    this.leaderboards,
     required this.lessons,
     required this.grading,
     required this.conversation,
@@ -891,6 +898,7 @@ class AppState extends ChangeNotifier {
     sharedDecks = {...r.sharedDecks};
     publicDecks = {...r.publicDecks};
     communityRules = s['communityRules'] as bool? ?? communityRules;
+    leaderboardJoined = s['leaderboardJoined'] as bool? ?? leaderboardJoined;
     studyCredits = [...r.studyCredits];
     rated = [...r.rated];
     reviewLog = [...r.reviews];
@@ -1205,6 +1213,7 @@ class AppState extends ChangeNotifier {
     language = Language.english;
     chatTipSeen = false;
     communityRules = false;
+    leaderboardJoined = false;
     onboarded = false;
     goals = const [];
     modeOrder = [StudyMode.writing, StudyMode.grammar, StudyMode.conversation];
@@ -2230,6 +2239,55 @@ class AppState extends ChangeNotifier {
     final repo = shares;
     if (repo == null) throw const ShareException(ShareError.unavailable);
     await repo.blockOwner(await _token(), code);
+  }
+
+  // ---- Leaderboards (docs/leaderboard-plan.md) ----
+
+  LeaderboardRepository _boards() =>
+      leaderboards ?? (throw const ShareException(ShareError.unavailable));
+
+  /// The app-wide [board] for this [period].
+  Future<Leaderboard> leaderboard(
+    LeaderBoard board,
+    LeaderPeriod period,
+  ) async =>
+      _boards().board(await _token(), board, leaderPeriodKey(period, now()));
+
+  /// Circle [id]'s [board] for this [period].
+  Future<Leaderboard> circleLeaderboard(
+    String id,
+    LeaderBoard board,
+    LeaderPeriod period,
+  ) async => _boards().circleBoard(
+    await _token(),
+    id,
+    board,
+    leaderPeriodKey(period, now()),
+  );
+
+  /// Puts the learner on the app-wide boards by their name, or takes them
+  /// off. The server is told first, so the switch shows what it holds.
+  Future<void> setLeaderboardJoined(bool on) async {
+    await _boards().setJoined(await _token(), on, [
+      for (final p in LeaderPeriod.values) leaderPeriodKey(p, now()),
+    ]);
+    leaderboardJoined = on;
+    _setting('leaderboardJoined', on);
+    commit();
+  }
+
+  /// This week's or month's own totals as this device counts them: seconds
+  /// studying and minutes of focus, shown while the board loads or offline.
+  ({int study, int focus}) myTotals(LeaderPeriod period) {
+    final n = now();
+    final from = period == LeaderPeriod.week
+        ? DateTime(n.year, n.month, n.day - (n.weekday - 1))
+        : DateTime(n.year, n.month);
+    final to = period == LeaderPeriod.week
+        ? from.add(const Duration(days: 7))
+        : DateTime(n.year, n.month + 1);
+    final a = activityBetween(from, to);
+    return (study: a.seconds, focus: a.focusMinutes);
   }
 
   CircleRepository _circles() =>

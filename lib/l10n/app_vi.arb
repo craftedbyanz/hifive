@@ -2809,5 +2809,35 @@
       }
     }
   },
-  "topikBody": "Kỳ thi năng lực tiếng Hàn (TOPIK) chia trình độ thành 6 cấp: cấp 1–2 là sơ cấp, 3–4 trung cấp, 5–6 cao cấp."
+  "topikBody": "Kỳ thi năng lực tiếng Hàn (TOPIK) chia trình độ thành 6 cấp: cấp 1–2 là sơ cấp, 3–4 trung cấp, 5–6 cao cấp.",
+  "leaderTitle": "Bảng xếp hạng",
+  "leaderStudy": "Học tập",
+  "leaderFocus": "Tập trung",
+  "leaderWeek": "Tuần này",
+  "leaderMonth": "Tháng này",
+  "leaderStudyHint": "Thời gian ôn thẻ, nghe và Nghe – Chép",
+  "leaderFocusHint": "Số phút của các phiên trồng cây đã hoàn thành",
+  "leaderJoinTitle": "Hiện tên bạn trên bảng xếp hạng",
+  "leaderJoinBody": "Mọi người sẽ thấy tên, ảnh đại diện và thời gian học của bạn. Bạn có thể rời bảng bất cứ lúc nào.",
+  "leaderJoin": "Tham gia",
+  "leaderLeave": "Rời bảng xếp hạng",
+  "leaderNeedName": "Đặt tên trong Hồ sơ trước để tham gia.",
+  "leaderSignIn": "Đăng nhập trong Hồ sơ để xem bảng xếp hạng và so tài với mọi người.",
+  "leaderEmpty": "Chưa có ai trên bảng. Hãy là người đầu tiên!",
+  "leaderYou": "Bạn",
+  "leaderRank": "Hạng {rank}",
+  "@leaderRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "leaderNotRanked": "Chưa có hạng",
+  "leaderFailed": "Chưa tải được bảng xếp hạng. Hãy thử lại.",
+  "leaderAnonymous": "Người học",
+  "leaderOpenFocus": "Bảng xếp hạng tập trung",
+  "leaderOpenStudy": "Bảng xếp hạng học tập",
+  "leaderOpenHint": "Xem ai chăm nhất tuần này",
+  "leaderCircle": "Bảng xếp hạng"
 }

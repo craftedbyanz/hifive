@@ -11,6 +11,7 @@ import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import '../leaderboard/leaderboard.dart';
 import 'circle_sheets.dart';
 
 /// One group or class: its invite code, this week's study days for each
@@ -196,6 +197,8 @@ class _CircleScreenState extends State<CircleScreen> {
                         ? (p) => _remove(p, _nameOf(t, p))
                         : null,
                   ),
+                const SizedBox(height: 16),
+                LeaderboardLink(circleId: _circle.id, circleName: _circle.name),
               ],
               const SizedBox(height: 28),
               Center(
