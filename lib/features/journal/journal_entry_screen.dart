@@ -21,8 +21,10 @@ part 'journal_marks.dart';
 part 'journal_review_view.dart';
 part 'journal_reviewing.dart';
 
-/// Writing the entry for [day] (`yyyy-mm-dd`) in the studied language, and
-/// AI's feedback on it. What is typed is kept as it goes.
+/// The entry for [day] (`yyyy-mm-dd`) in the studied language, and AI's
+/// feedback on it. Today's opens to write; an earlier day opens to read,
+/// with its mistakes marked and every check it had, and the pencil turns it
+/// back to writing. What is typed is kept as it goes.
 class JournalEntryScreen extends StatefulWidget {
   final String day;
   const JournalEntryScreen({super.key, required this.day});
@@ -31,18 +33,28 @@ class JournalEntryScreen extends StatefulWidget {
   State<JournalEntryScreen> createState() => _JournalEntryScreenState();
 }
 
-class _JournalEntryScreenState extends State<JournalEntryScreen> {
+class _JournalEntryScreenState extends State<JournalEntryScreen>
+    with SingleTickerProviderStateMixin {
   late final AppState _app = AppScope.read(context);
   late final _text = _MarkedController(
     text: _app.journalFor(widget.day)?.text ?? '',
   );
+  late String _last = _text.text;
   final _focus = FocusNode();
   Timer? _save;
   var _reviewing = false;
 
+  /// Writing, or reading an earlier day.
+  late var _editing =
+      widget.day == AppState.dayKey(_app.now()) || _text.text.trim().isEmpty;
+
   /// Whether the feedback on screen just came, so it animates in.
   var _fresh = false;
   final _resultKey = GlobalKey();
+
+  /// Moves the reading tint along the sentences while AI checks the entry.
+  late final _read = AnimationController(vsync: this)..addListener(_reading);
+  Timer? _marks;
 
   @override
   void initState() {
@@ -51,12 +63,56 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
   }
 
   void _changed() {
+    // The controller also tells when only the reading or the marks move.
+    if (_text.text == _last) return;
+    _last = _text.text;
     _save?.cancel();
     _save = Timer(const Duration(milliseconds: 500), _keep);
     setState(() {});
   }
 
   void _keep() => _app.saveJournal(_text.text, day: widget.day);
+
+  void _reading() {
+    final n = sentenceRanges(_text.text).length;
+    if (n == 0) return;
+    final at = _read.value * n;
+    final sentence = math.min(n - 1, at.floor());
+    _text.reading = (
+      sentence: sentence,
+      fade: Curves.easeOut.transform(((at - sentence) * 3).clamp(0, 1)),
+    );
+    _text.redraw();
+  }
+
+  /// Sweeps the reading tint over the sentences, about 0.9 s each, again
+  /// and again until the check comes.
+  void _startReading() {
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    final n = math.max(1, sentenceRanges(_text.text).length);
+    _read.duration = Duration(milliseconds: 900 * n);
+    _read.repeat();
+  }
+
+  void _stopReading() {
+    _read.stop();
+    _text.reading = null;
+    _text.redraw();
+  }
+
+  /// The marks of a check that just came appear one by one.
+  void _showMarks(int count) {
+    _marks?.cancel();
+    if (count == 0 || MediaQuery.disableAnimationsOf(context)) return;
+    _text.shown = 0;
+    _text.redraw();
+    _marks = Timer.periodic(const Duration(milliseconds: 160), (timer) {
+      final next = (_text.shown ?? count) + 1;
+      _text.shown = next >= count ? null : next;
+      if (_text.shown == null) timer.cancel();
+      _text.redraw();
+    });
+  }
 
   /// Puts the fix of mistake [index] in the text, in place.
   void _apply(int index) {
@@ -71,9 +127,16 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
     _app.feedback.tap();
   }
 
+  void _edit() {
+    setState(() => _editing = true);
+    _focus.requestFocus();
+  }
+
   @override
   void dispose() {
     _save?.cancel();
+    _marks?.cancel();
+    _read.dispose();
     // Saving notifies listeners, which can't happen while the tree is
     // being torn down.
     final text = _text.text, app = _app, day = widget.day;
@@ -90,11 +153,14 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
     _save?.cancel();
     _keep();
     setState(() => _reviewing = true);
+    _startReading();
     try {
-      await _app.reviewJournal(day: widget.day);
+      final review = await _app.reviewJournal(day: widget.day);
       _app.feedback.success();
       if (mounted) {
+        _stopReading();
         setState(() => _fresh = true);
+        _showMarks(review.issues.length);
         // The feedback comes into view under the entry.
         WidgetsBinding.instance.addPostFrameCallback((_) {
           final at = _resultKey.currentContext;
@@ -110,6 +176,7 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
       }
     } on JournalReviewException catch (e) {
       if (mounted) {
+        _stopReading();
         toast(context, switch (e.error) {
           JournalReviewError.dailyLimit => t.journalDailyLimit,
           JournalReviewError.length => t.journalTooShort,
@@ -132,104 +199,108 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
     final words = JournalEntry.wordCount(_text.text);
     _text.issues = review?.issues ?? const [];
     final marked = _text.spans.length;
+    final attempts = entry?.attempts ?? const <JournalAttempt>[];
     final bottom = MediaQuery.paddingOf(context).bottom + 32;
     return AppPage(
       title: today ? t.journalToday : journalDate(context, widget.day),
       background: Palette.settingsPage,
+      trailing: _editing
+          ? null
+          : RoundButton(
+              key: const ValueKey('journal-edit'),
+              icon: CupertinoIcons.pencil,
+              label: t.journalEdit,
+              onTap: _edit,
+            ),
       child: ListView(
         key: const ValueKey('journal-entry'),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: EdgeInsets.fromLTRB(20, 4, 20, bottom),
         children: [
-          CapsLabel(t.journalIdeaCaps),
-          const SizedBox(height: 4),
-          Text(
-            promptFor(state.language.code, widget.day),
-            style: D.system(16, weight: FontWeight.w600, height: 1.35),
-          ),
-          const SizedBox(height: 14),
-          Stack(
-            children: [
-              Surface(
-                padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
-                radius: 22,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+          if (_editing) ...[
+            CapsLabel(t.journalIdeaCaps),
+            const SizedBox(height: 4),
+            Text(
+              promptFor(state.language.code, widget.day),
+              style: D.system(16, weight: FontWeight.w600, height: 1.35),
+            ),
+            const SizedBox(height: 14),
+          ] else
+            const SizedBox(height: 6),
+          Surface(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+            radius: 22,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                TextField(
+                  key: const ValueKey('journal-text'),
+                  controller: _text,
+                  focusNode: _focus,
+                  readOnly: !_editing || _reviewing,
+                  showCursor: _editing && !_reviewing,
+                  minLines: _editing ? 8 : 1,
+                  maxLines: null,
+                  maxLength: 2000,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: D.system(16, height: 1.45),
+                  decoration: InputDecoration(
+                    hintText: t.journalHint,
+                    hintStyle: D.system(16, color: D.muted, height: 1.45),
+                    // Borderless inside its card (design system, Text
+                    // fields): the theme's outline and fill stay off.
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                    counterText: '',
+                  ),
+                ),
+                Row(
                   children: [
-                    TextField(
-                      key: const ValueKey('journal-text'),
-                      controller: _text,
-                      focusNode: _focus,
-                      minLines: 8,
-                      maxLines: null,
-                      maxLength: 2000,
-                      keyboardType: TextInputType.multiline,
-                      textCapitalization: TextCapitalization.sentences,
-                      style: D.system(16, height: 1.45),
-                      decoration: InputDecoration(
-                        hintText: t.journalHint,
-                        hintStyle: D.system(16, color: D.muted, height: 1.45),
-                        // Borderless inside its card (design system, Text
-                        // fields): the theme's outline and fill stay off.
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                        filled: false,
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 12,
-                        ),
-                        counterText: '',
+                    if (marked > 0 && !_reviewing) ...[
+                      const Icon(
+                        CupertinoIcons.exclamationmark_circle,
+                        size: 14,
+                        color: Palette.wrong,
                       ),
-                    ),
-                    Row(
-                      children: [
-                        if (marked > 0 && !_reviewing) ...[
-                          const Icon(
-                            CupertinoIcons.exclamationmark_circle,
-                            size: 14,
-                            color: Palette.wrong,
-                          ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              t.journalMarked(marked),
-                              key: const ValueKey('journal-marked'),
-                              style: D.text(12, color: Palette.wrong),
-                            ),
-                          ),
-                        ] else
-                          const Spacer(),
-                        Text(
-                          t.journalWords(words),
-                          key: const ValueKey('journal-words'),
-                          style: D.text(12, color: D.muted),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          t.journalMarked(marked),
+                          key: const ValueKey('journal-marked'),
+                          style: D.text(12, color: Palette.wrong),
                         ),
-                      ],
+                      ),
+                    ] else
+                      const Spacer(),
+                    Text(
+                      t.journalWords(words),
+                      key: const ValueKey('journal-words'),
+                      style: D.text(12, color: D.muted),
                     ),
                   ],
                 ),
-              ),
-              if (_reviewing) const Positioned.fill(child: _ScanSweep()),
-            ],
+              ],
+            ),
           ),
-          const SizedBox(height: 16),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 260),
-            child: _reviewing
-                ? const _ReviewingPanel()
-                : ActionButton(
-                    _reviewing
-                        ? t.journalReviewing
-                        : review == null
-                        ? t.journalReview
-                        : t.journalReviewAgain,
-                    key: const ValueKey('journal-review'),
-                    icon: CupertinoIcons.sparkles,
-                    onTap: _reviewing || _text.text.trim().isEmpty
-                        ? null
-                        : _review,
-                  ),
-          ),
+          if (_editing || review == null) ...[
+            const SizedBox(height: 16),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 260),
+              switchInCurve: Curves.easeOutCubic,
+              child: _reviewing
+                  ? const _ReviewStatus()
+                  : ActionButton(
+                      review == null ? t.journalReview : t.journalReviewAgain,
+                      key: const ValueKey('journal-review'),
+                      icon: CupertinoIcons.sparkles,
+                      onTap: _text.text.trim().isEmpty ? null : _review,
+                    ),
+            ),
+          ],
           if (review != null && !_reviewing) ...[
             const SizedBox(height: 26),
             if (entry!.edited) ...[
@@ -247,7 +318,12 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
               spans: _text.spans,
               text: _text.text,
               onApply: _apply,
+              canApply: _editing,
             ),
+            if (attempts.length > 1) ...[
+              const SizedBox(height: 26),
+              _Attempts(attempts: attempts),
+            ],
           ],
         ],
       ),

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/app/app.dart';
 import 'package:hifive/data/data.dart';
+import 'package:hifive/domain/journal/journal.dart';
 import 'package:hifive/features/journal/journal.dart';
+import 'package:hifive/state/state.dart';
 
 import '../../helpers.dart';
 
@@ -100,24 +102,45 @@ void main() {
     expect(find.text('${state.journalFor()!.review!.overall}'), findsOneWidget);
   });
 
-  testWidgets('while AI reads, the entry is swept and the steps go by', (
+  testWidgets('while AI reads, the entry is read sentence by sentence', (
     tester,
   ) async {
     final state = fresh(
-      journalReviewer: MockJournalReviewer(latency: const Duration(seconds: 3)),
+      journalReviewer: MockJournalReviewer(latency: const Duration(seconds: 4)),
     );
     await mount(tester, state, const JournalEntryScreen(day: '2026-11-01'));
     await tester.enterText(
       find.byKey(const ValueKey('journal-text')),
-      'today i went to the park with my dog.',
+      'today i went to the park with my dog. We played a lot.',
     );
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('journal-review')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const ValueKey('journal-reviewing')), findsOneWidget);
+    expect(find.text('Đang đọc bài của bạn…'), findsWidgets);
+    List<TextSpan> spans() =>
+        (tester
+                    .state<EditableTextState>(find.byType(EditableText))
+                    .buildTextSpan()
+                    .children ??
+                const [])
+            .cast<TextSpan>();
+    // The first sentence is being read, on a tint.
+    expect(spans().first.style?.backgroundColor, isNotNull);
+    await tester.pump(const Duration(milliseconds: 900));
+    // Then the second; the first is read and lighter.
+    expect(spans().first.style?.backgroundColor, isNull);
+    expect(spans().first.style?.color, isNotNull);
+    expect(spans().last.style?.backgroundColor, isNotNull);
+    await tester.pump(const Duration(milliseconds: 1300));
     expect(find.text('Đang soát chính tả…'), findsWidgets);
-    await tester.pump(const Duration(milliseconds: 1200));
-    expect(find.text('Đang kiểm tra ngữ pháp…'), findsWidgets);
+    // Nothing can be typed while it is checked.
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const ValueKey('journal-text')))
+          .readOnly,
+      isTrue,
+    );
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('journal-reviewing')), findsNothing);
@@ -260,5 +283,214 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('scan-panel-close')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('scan-panel')), findsNothing);
+  });
+
+  JournalReview check(int score, {String original = 'go'}) => JournalReview(
+    grammar: score,
+    spelling: score,
+    naturalness: score,
+    at: DateTime(2026, 10, 20, 21, 5),
+    issues: [
+      JournalIssue(
+        kind: JournalIssueKind.grammar,
+        original: original,
+        fix: 'went',
+        note: 'Quá khứ.',
+      ),
+    ],
+    summary: 'Cố lên!',
+  );
+
+  JournalEntry day(String d, String text, {List<int> scores = const []}) {
+    var e = JournalEntry(
+      language: 'en',
+      day: d,
+      text: text,
+      updatedAt: DateTime(2026, 10, 20),
+    );
+    for (final s in scores) {
+      e = e.reviewed(check(s), text);
+    }
+    return e;
+  }
+
+  /// A learner who wrote three days in October, checking one twice.
+  AppState journaled() => fresh()
+    ..journal = {
+      for (final e in [
+        day('2026-10-20', 'Yesterday I go to school.', scores: [60, 90]),
+        day('2026-10-25', 'I go to the zoo with my sister.', scores: [80]),
+        day('2026-10-28', 'A quiet day at home.'),
+      ])
+        e.id: e,
+    };
+
+  Finder scrollable() => find
+      .descendant(
+        of: find.byKey(const ValueKey('journal-list')),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+
+  testWidgets('the calendar dots the days written and opens one to read', (
+    tester,
+  ) async {
+    final state = journaled();
+    await mount(
+      tester,
+      state,
+      const JournalScreen(),
+      size: const Size(393, 1400),
+    );
+    // November has nothing yet; October has the three days.
+    expect(find.byKey(const ValueKey('journal-month-empty')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('journal-cal-2026-11-01')),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('journal-month-back')));
+    await tester.pumpAndSettle();
+    for (final d in ['2026-10-20', '2026-10-25', '2026-10-28']) {
+      expect(find.byKey(ValueKey('journal-dot-$d')), findsOneWidget);
+      expect(find.byKey(ValueKey('journal-day-$d')), findsOneWidget);
+    }
+    // The first month written has nothing before it.
+    await tester.tap(find.byKey(const ValueKey('journal-month-back')));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('journal-cal-2026-10-20')),
+      findsOneWidget,
+    );
+    // A day not written doesn't open.
+    await tester.tap(find.byKey(const ValueKey('journal-cal-2026-10-21')));
+    await tester.pumpAndSettle();
+    expect(find.byType(JournalEntryScreen), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('journal-cal-2026-10-20')));
+    await tester.pumpAndSettle();
+    expect(find.byType(JournalEntryScreen), findsOneWidget);
+    // An earlier day opens to read: nothing to type, no check button.
+    final field = tester.widget<TextField>(
+      find.byKey(const ValueKey('journal-text')),
+    );
+    expect(field.readOnly, isTrue);
+    expect(find.byKey(const ValueKey('journal-review')), findsNothing);
+    expect(find.byKey(const ValueKey('journal-edit')), findsOneWidget);
+    expect(find.text('90'), findsWidgets);
+  });
+
+  testWidgets('every check of a day can be read again', (tester) async {
+    final state = journaled();
+    await mount(
+      tester,
+      state,
+      const JournalEntryScreen(day: '2026-10-20'),
+      size: const Size(393, 2400),
+    );
+    expect(find.byKey(const ValueKey('journal-attempts')), findsOneWidget);
+    expect(find.text('Lần 2 · Mới nhất'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('journal-attempt-0')));
+    await tester.pumpAndSettle();
+    final sheet = find.byKey(const ValueKey('journal-attempt-sheet'));
+    expect(sheet, findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.text('60')), findsWidgets);
+    // Reading an old check offers no fix to put in the text.
+    expect(find.byKey(const ValueKey('journal-apply-0')), findsNothing);
+    // The latest check is the one on the page; it doesn't open.
+    await tester.tapAt(const Offset(200, 20));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('journal-attempt-1')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('journal-attempt-sheet')), findsNothing);
+  });
+
+  testWidgets('the pencil turns an earlier day back to writing', (
+    tester,
+  ) async {
+    final state = journaled();
+    await mount(tester, state, const JournalEntryScreen(day: '2026-10-25'));
+    await tester.tap(find.byKey(const ValueKey('journal-edit')));
+    await tester.pumpAndSettle();
+    final field = tester.widget<TextField>(
+      find.byKey(const ValueKey('journal-text')),
+    );
+    expect(field.readOnly, isFalse);
+    expect(find.text('Chấm lại'), findsOneWidget);
+    expect(find.byKey(const ValueKey('journal-edit')), findsNothing);
+  });
+
+  testWidgets('progress shows the average of each day\'s first check', (
+    tester,
+  ) async {
+    final empty = fresh();
+    await mount(
+      tester,
+      empty,
+      const JournalScreen(),
+      size: const Size(393, 1600),
+    );
+    expect(
+      find.byKey(const ValueKey('journal-progress-empty')),
+      findsOneWidget,
+    );
+
+    final state = journaled();
+    await mount(
+      tester,
+      state,
+      const JournalScreen(),
+      size: const Size(393, 1600),
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('journal-average')),
+      200,
+      scrollable: scrollable(),
+    );
+    // 60 (the first of two checks on the 20th) and 80.
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('journal-average'))).data,
+      '70',
+    );
+    expect(find.byKey(const ValueKey('journal-chart')), findsOneWidget);
+    expect(find.text('3 ngày đã viết'), findsOneWidget);
+  });
+
+  testWidgets('a check\'s marks come into the text one by one', (tester) async {
+    final state = fresh(
+      journalReviewer: MockJournalReviewer(latency: Duration.zero),
+    );
+    await mount(
+      tester,
+      state,
+      const JournalEntryScreen(day: '2026-11-01'),
+      size: const Size(393, 2400),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('journal-text')),
+      'today i went to the  park with my dog.',
+    );
+    await tester.pump();
+    int marks() =>
+        (tester
+                    .state<EditableTextState>(find.byType(EditableText))
+                    .buildTextSpan()
+                    .children ??
+                const [])
+            .where(
+              (c) =>
+                  (c as TextSpan).style?.decorationStyle ==
+                  TextDecorationStyle.wavy,
+            )
+            .length;
+    await tester.tap(find.byKey(const ValueKey('journal-review')));
+    await tester.pump();
+    await tester.pump();
+    expect(marks(), 0);
+    await tester.pump(const Duration(milliseconds: 170));
+    expect(marks(), 1);
+    await tester.pump(const Duration(milliseconds: 170));
+    expect(marks(), 2);
+    await tester.pumpAndSettle();
+    expect(marks(), 2);
   });
 }

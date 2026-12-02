@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -9,10 +11,25 @@ import '../../state/state.dart';
 import '../../widgets/common.dart';
 import 'journal_entry_screen.dart';
 
+part 'journal_calendar.dart';
+part 'journal_progress.dart';
+
 /// The journal (docs/journal-plan.md): today's entry first, its idea and
-/// the streak, the evening reminder, then earlier days.
-class JournalScreen extends StatelessWidget {
+/// the streak; a month's calendar, each written day dotted in its score's
+/// color, and that month's entries; the progress of the last 30 days; the
+/// evening reminder.
+class JournalScreen extends StatefulWidget {
   const JournalScreen({super.key});
+
+  @override
+  State<JournalScreen> createState() => _JournalScreenState();
+}
+
+class _JournalScreenState extends State<JournalScreen> {
+  /// The month the calendar shows, as its first day.
+  late DateTime _month = _monthOf(AppScope.read(context).now());
+
+  static DateTime _monthOf(DateTime d) => DateTime(d.year, d.month);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +37,16 @@ class JournalScreen extends StatelessWidget {
     final state = AppScope.of(context);
     final today = AppState.dayKey(state.now());
     final entry = state.journalFor(today);
-    final past = state.journalEntries.where((e) => e.day != today).toList();
+    final all = state.journalEntries
+        .where((e) => e.text.trim().isNotEmpty)
+        .toList();
+    final prefix =
+        '${_month.year.toString().padLeft(4, '0')}-'
+        '${_month.month.toString().padLeft(2, '0')}-';
+    final inMonth = all
+        .where((e) => e.day.startsWith(prefix) && e.day != today)
+        .toList();
+    final first = all.isEmpty ? null : DateTime.parse(all.last.day);
     final bottom = MediaQuery.paddingOf(context).bottom + 24;
     return AppPage(
       title: t.journalTitle,
@@ -30,24 +56,38 @@ class JournalScreen extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(20, 4, 20, bottom),
         children: [
           _TodayCard(day: today, entry: entry, streak: state.journalStreak),
-          const SizedBox(height: 12),
-          const _ReminderRow(),
-          const SizedBox(height: 26),
-          CapsLabel(t.journalPastCaps),
+          const SizedBox(height: 22),
+          _Calendar(
+            month: _month,
+            today: state.now(),
+            earliest: _monthOf(first ?? state.now()),
+            entries: {for (final e in all) e.day: e},
+            onMonth: (m) => setState(() => _month = m),
+            onOpen: (day) => go<void>(context, JournalEntryScreen(day: day)),
+          ),
+          const SizedBox(height: 18),
+          CapsLabel(t.journalMonthCaps),
           const SizedBox(height: 10),
-          if (past.isEmpty)
+          if (inMonth.isEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
+              padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                t.journalEmpty,
+                all.where((e) => e.day != today).isEmpty
+                    ? t.journalEmpty
+                    : t.journalMonthEmpty,
+                key: const ValueKey('journal-month-empty'),
                 style: D.text(14, color: D.secondary),
               ),
             )
           else
-            for (final e in past) ...[
+            for (final e in inMonth) ...[
               _PastRow(entry: e),
               const SizedBox(height: 10),
             ],
+          const SizedBox(height: 16),
+          _ProgressCard(progress: state.journalProgressNow),
+          const SizedBox(height: 16),
+          const _ReminderRow(),
         ],
       ),
     );
@@ -134,7 +174,8 @@ class _TodayCard extends StatelessWidget {
                 style: D.text(14, weight: FontWeight.w700, color: D.blue),
               ),
               const Spacer(),
-              if (entry?.review case final r?) _ScoreBadge(score: r.overall),
+              if (entry?.review case final r?)
+                JournalScoreBadge(score: r.overall),
             ],
           ),
         ],
@@ -175,17 +216,19 @@ class _PastRow extends StatelessWidget {
         ),
         if (entry.review case final r?) ...[
           const SizedBox(width: 12),
-          _ScoreBadge(score: r.overall),
+          JournalScoreBadge(score: r.overall),
         ],
+        const SizedBox(width: 4),
+        const Icon(CupertinoIcons.chevron_right, size: 15, color: D.muted),
       ],
     ),
   );
 }
 
-/// A review's overall score in a pill, green when good.
-class _ScoreBadge extends StatelessWidget {
+/// A check's overall score in a pill, green when good.
+class JournalScoreBadge extends StatelessWidget {
   final int score;
-  const _ScoreBadge({required this.score});
+  const JournalScoreBadge({super.key, required this.score});
 
   @override
   Widget build(BuildContext context) {
@@ -202,6 +245,62 @@ class _ScoreBadge extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One score out of 100 as a labelled bar, in its color.
+class JournalScoreBar extends StatelessWidget {
+  final String label;
+  final int score;
+
+  /// An extra note after the label (*3 lỗi*), or null.
+  final String? note;
+  const JournalScoreBar({
+    super.key,
+    required this.label,
+    required this.score,
+    this.note,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 5),
+    child: Row(
+      children: [
+        SizedBox(
+          width: 104,
+          child: Text(label, style: D.text(13, color: D.secondary)),
+        ),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: score / 100,
+              minHeight: 7,
+              backgroundColor: D.line,
+              color: journalScoreColor(score),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 38,
+          child: Text(
+            '$score',
+            textAlign: TextAlign.right,
+            style: D.text(13, weight: FontWeight.w700),
+          ),
+        ),
+        if (note case final n?)
+          SizedBox(
+            width: 58,
+            child: Text(
+              n,
+              textAlign: TextAlign.right,
+              style: D.text(12, color: D.muted),
+            ),
+          ),
+      ],
+    ),
+  );
 }
 
 /// Green from 80, orange from 50, red below.

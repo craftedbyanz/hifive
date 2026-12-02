@@ -15,6 +15,13 @@ class JournalEntry {
   final JournalReview? review;
   final String reviewedText;
 
+  /// The reviews before [review], oldest first, each with the text it was
+  /// of: checking again keeps the last one here, so the learner can read
+  /// what they wrote and how it was marked. At most [keepEarlier].
+  final List<JournalAttempt> earlier;
+
+  static const keepEarlier = 9;
+
   const JournalEntry({
     required this.language,
     required this.day,
@@ -22,7 +29,41 @@ class JournalEntry {
     required this.updatedAt,
     this.review,
     this.reviewedText = '',
+    this.earlier = const [],
   });
+
+  /// Every review of the day, oldest first, the current one last.
+  List<JournalAttempt> get attempts => [
+    ...earlier,
+    if (review case final r?) JournalAttempt(text: reviewedText, review: r),
+  ];
+
+  /// The day's first review: how the entry read as the learner wrote it,
+  /// before any fix. Progress is measured on it.
+  JournalReview? get firstReview =>
+      earlier.isEmpty ? review : earlier.first.review;
+
+  /// This entry with [next] as its review of [text]; the review it had
+  /// goes to [earlier].
+  JournalEntry reviewed(JournalReview next, String text) {
+    final kept = [
+      ...earlier,
+      if (review case final r?) JournalAttempt(text: reviewedText, review: r),
+    ];
+    // The first review stays: progress is measured on it.
+    final trimmed = kept.length <= keepEarlier
+        ? kept
+        : [kept.first, ...kept.skip(kept.length - keepEarlier + 1)];
+    return JournalEntry(
+      language: language,
+      day: day,
+      text: this.text,
+      updatedAt: updatedAt,
+      review: next,
+      reviewedText: text,
+      earlier: trimmed,
+    );
+  }
 
   String get id => recordId(language, day);
   static String recordId(String language, String day) => '$language@$day';
@@ -47,6 +88,7 @@ class JournalEntry {
     updatedAt: updatedAt ?? this.updatedAt,
     review: review ?? this.review,
     reviewedText: reviewedText ?? this.reviewedText,
+    earlier: earlier,
   );
 
   Map<String, dynamic> toJson() => {
@@ -56,6 +98,7 @@ class JournalEntry {
     'updatedAt': updatedAt.toIso8601String(),
     if (review case final r?) 'review': r.toJson(),
     if (review != null) 'reviewedText': reviewedText,
+    if (earlier.isNotEmpty) 'earlier': [for (final a in earlier) a.toJson()],
   };
 
   factory JournalEntry.fromJson(Map<String, dynamic> j) => JournalEntry(
@@ -67,6 +110,27 @@ class JournalEntry {
         ? JournalReview.fromJson(Map<String, dynamic>.from(j['review'] as Map))
         : null,
     reviewedText: j['reviewedText'] as String? ?? '',
+    earlier: [
+      for (final a in j['earlier'] as List? ?? const [])
+        if (a is Map && a['review'] is Map)
+          JournalAttempt.fromJson(Map<String, dynamic>.from(a)),
+    ],
+  );
+}
+
+/// One review of an entry and the text it was of.
+class JournalAttempt {
+  final String text;
+  final JournalReview review;
+  const JournalAttempt({required this.text, required this.review});
+
+  Map<String, dynamic> toJson() => {'text': text, 'review': review.toJson()};
+
+  factory JournalAttempt.fromJson(Map<String, dynamic> j) => JournalAttempt(
+    text: j['text'] as String? ?? '',
+    review: JournalReview.fromJson(
+      Map<String, dynamic>.from(j['review'] as Map),
+    ),
   );
 }
 

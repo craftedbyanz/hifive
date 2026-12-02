@@ -1,9 +1,61 @@
 part of 'journal_entry_screen.dart';
 
+/// Where each sentence of [text] is: up to and including its end mark
+/// (. ! ? … and their full-width forms) or a line break, spaces left out.
+List<TextRange> sentenceRanges(String text) {
+  final out = <TextRange>[];
+  final ends = RegExp(r'[.!?…。！？]+["”’)\]]*|\n');
+  var at = 0;
+  void add(int end) {
+    var a = at, b = end;
+    while (a < b && text[a].trim().isEmpty) {
+      a++;
+    }
+    while (b > a && text[b - 1].trim().isEmpty) {
+      b--;
+    }
+    if (b > a) out.add(TextRange(start: a, end: b));
+  }
+
+  for (final m in ends.allMatches(text)) {
+    add(m.end);
+    at = m.end;
+  }
+  add(text.length);
+  return out;
+}
+
+/// How a mistake is drawn in the text: a wavy red underline on a faint red
+/// tint.
+final _mark = TextStyle(
+  decoration: TextDecoration.underline,
+  decorationStyle: TextDecorationStyle.wavy,
+  decorationColor: Palette.wrong,
+  decorationThickness: 1.6,
+  backgroundColor: Palette.wrong.withValues(alpha: .07),
+);
+
+/// [text] with [spans] marked as mistakes.
+List<TextSpan> _markedSpans(String text, List<IssueSpan> spans) {
+  final children = <TextSpan>[];
+  var at = 0;
+  for (final s in spans) {
+    if (s.start > at) children.add(TextSpan(text: text.substring(at, s.start)));
+    children.add(TextSpan(text: text.substring(s.start, s.end), style: _mark));
+    at = s.end;
+  }
+  if (at < text.length) children.add(TextSpan(text: text.substring(at)));
+  return children;
+}
+
 /// The entry's text controller: it underlines, with a wavy red line, each
 /// mistake the last review found that is still in the text, so the learner
 /// sees it where it was written. While the keyboard composes a word (Telex,
 /// pinyin) the plain text is drawn, so the composing underline stays right.
+///
+/// While AI checks the entry it draws [reading] instead: the sentences
+/// already read a shade lighter, the one being read on a soft violet tint.
+/// When the check comes, the marks come in one by one ([shown]).
 class _MarkedController extends TextEditingController {
   _MarkedController({super.text});
 
@@ -11,16 +63,18 @@ class _MarkedController extends TextEditingController {
   /// draws them in the same frame, so listeners aren't told.
   List<JournalIssue> issues = const [];
 
+  /// The sentence being read (an index in [sentenceRanges]) and how far its
+  /// tint has come in (0–1), while AI checks the entry; null otherwise.
+  ({int sentence, double fade})? reading;
+
+  /// How many marks show while they come in after a check; null for all.
+  int? shown;
+
+  /// Draws [reading] or [shown] again.
+  void redraw() => notifyListeners();
+
   /// Where the mistakes are in the current text.
   List<IssueSpan> get spans => issueSpans(text, issues);
-
-  static final _mark = TextStyle(
-    decoration: TextDecoration.underline,
-    decorationStyle: TextDecorationStyle.wavy,
-    decorationColor: Palette.wrong,
-    decorationThickness: 1.6,
-    backgroundColor: Palette.wrong.withValues(alpha: .07),
-  );
 
   @override
   TextSpan buildTextSpan({
@@ -28,11 +82,41 @@ class _MarkedController extends TextEditingController {
     TextStyle? style,
     required bool withComposing,
   }) {
+    if (reading case final r?) {
+      final children = <TextSpan>[];
+      var at = 0;
+      for (final (i, range) in sentenceRanges(text).indexed) {
+        if (range.start > at) {
+          children.add(TextSpan(text: text.substring(at, range.start)));
+        }
+        children.add(
+          TextSpan(
+            text: range.textInside(text),
+            style: i < r.sentence
+                ? const TextStyle(color: D.secondary)
+                : i == r.sentence
+                ? TextStyle(
+                    backgroundColor: D.violet.withValues(alpha: .15 * r.fade),
+                  )
+                : null,
+          ),
+        );
+        at = range.end;
+      }
+      if (at < text.length) children.add(TextSpan(text: text.substring(at)));
+      return TextSpan(style: style, children: children);
+    }
     final composing =
         withComposing &&
         value.isComposingRangeValid &&
         !value.composing.isCollapsed;
-    final spans = composing ? const <IssueSpan>[] : this.spans;
+    var spans = composing ? const <IssueSpan>[] : this.spans;
+    if (shown case final n?) {
+      spans = [
+        for (final s in spans)
+          if (s.issue < n) s,
+      ];
+    }
     if (spans.isEmpty) {
       return super.buildTextSpan(
         context: context,
@@ -40,19 +124,7 @@ class _MarkedController extends TextEditingController {
         withComposing: withComposing,
       );
     }
-    final children = <TextSpan>[];
-    var at = 0;
-    for (final s in spans) {
-      if (s.start > at) {
-        children.add(TextSpan(text: text.substring(at, s.start)));
-      }
-      children.add(
-        TextSpan(text: text.substring(s.start, s.end), style: _mark),
-      );
-      at = s.end;
-    }
-    if (at < text.length) children.add(TextSpan(text: text.substring(at)));
-    return TextSpan(style: style, children: children);
+    return TextSpan(style: style, children: _markedSpans(text, spans));
   }
 }
 

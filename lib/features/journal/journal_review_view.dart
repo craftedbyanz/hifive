@@ -13,6 +13,10 @@ class _ReviewView extends StatelessWidget {
   final List<IssueSpan> spans;
   final String text;
   final ValueChanged<int> onApply;
+
+  /// Whether fixes can be put in the text: not for an earlier check read
+  /// again.
+  final bool canApply;
   const _ReviewView({
     super.key,
     required this.review,
@@ -20,6 +24,7 @@ class _ReviewView extends StatelessWidget {
     required this.text,
     required this.onApply,
     this.animate = false,
+    this.canApply = true,
   });
 
   @override
@@ -35,28 +40,37 @@ class _ReviewView extends StatelessWidget {
       children: [
         reveal(
           Surface(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
             radius: 24,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CapsLabel(t.journalScoreCaps),
-                const SizedBox(height: 2),
-                _CountUp(
-                  value: review.overall,
-                  animate: animate,
-                  builder: (shown, _) => Text(
-                    '$shown',
-                    key: const ValueKey('journal-score'),
-                    style: D.text(
-                      44,
-                      weight: FontWeight.w800,
-                      spacing: -1,
-                      color: journalScoreColor(shown),
+                Row(
+                  children: [
+                    _ScoreRing(score: review.overall, animate: animate),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CapsLabel(t.journalScoreCaps),
+                          if (review.summary.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              review.summary,
+                              style: D.text(
+                                13.5,
+                                color: D.secondary,
+                                height: 1.4,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 for (final (label, score) in [
                   (t.journalGrammar, review.grammar),
                   (t.journalSpelling, review.spelling),
@@ -66,15 +80,8 @@ class _ReviewView extends StatelessWidget {
                     value: score,
                     animate: animate,
                     builder: (shown, _) =>
-                        _ScoreBar(label: label, score: shown),
+                        JournalScoreBar(label: label, score: shown),
                   ),
-                if (review.summary.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    review.summary,
-                    style: D.text(14, color: D.secondary, height: 1.4),
-                  ),
-                ],
               ],
             ),
           ),
@@ -93,8 +100,9 @@ class _ReviewView extends StatelessWidget {
                 index: i,
                 // Still in the text: it can be fixed in place. Gone, with its
                 // fix there instead: fixed.
-                inText: spans.any((s) => s.issue == i),
+                inText: canApply && spans.any((s) => s.issue == i),
                 fixed:
+                    canApply &&
                     !spans.any((s) => s.issue == i) &&
                     issue.fix.isNotEmpty &&
                     text.toLowerCase().contains(issue.fix.toLowerCase()),
@@ -170,44 +178,6 @@ class _ReviewView extends StatelessWidget {
       ],
     );
   }
-}
-
-class _ScoreBar extends StatelessWidget {
-  final String label;
-  final int score;
-  const _ScoreBar({required this.label, required this.score});
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 5),
-    child: Row(
-      children: [
-        SizedBox(
-          width: 104,
-          child: Text(label, style: D.text(13, color: D.secondary)),
-        ),
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: score / 100,
-              minHeight: 7,
-              backgroundColor: D.line,
-              color: journalScoreColor(score),
-            ),
-          ),
-        ),
-        SizedBox(
-          width: 38,
-          child: Text(
-            '$score',
-            textAlign: TextAlign.right,
-            style: D.text(13, weight: FontWeight.w700),
-          ),
-        ),
-      ],
-    ),
-  );
 }
 
 /// One mistake: what was written, struck out, the fix, and why.
@@ -332,6 +302,164 @@ class _IssueCard extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Every check of the day, oldest first: when, how many mistakes, the
+/// score. An earlier one opens to read what was written then and how it
+/// was marked.
+class _Attempts extends StatelessWidget {
+  final List<JournalAttempt> attempts;
+  const _Attempts({required this.attempts});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final time = MaterialLocalizations.of(context);
+    return Column(
+      key: const ValueKey('journal-attempts'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CapsLabel(t.journalAttemptsCaps),
+        const SizedBox(height: 10),
+        Surface(
+          radius: 20,
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(
+            children: [
+              for (final (i, a) in attempts.indexed) ...[
+                if (i > 0) const Divider(height: 1, indent: 16, color: D.line),
+                PressFade(
+                  key: ValueKey('journal-attempt-$i'),
+                  onTap: i == attempts.length - 1
+                      ? null
+                      : () => _open(context, a, i + 1),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                i == attempts.length - 1
+                                    ? '${t.journalAttempt(i + 1)} · '
+                                          '${t.journalAttemptLatest}'
+                                    : t.journalAttempt(i + 1),
+                                style: D.text(14, weight: FontWeight.w700),
+                              ),
+                              Text(
+                                '${time.formatTimeOfDay(TimeOfDay.fromDateTime(a.review.at.toLocal()))}'
+                                ' · ${t.journalIssueCount(a.review.issues.length)}',
+                                style: D.text(12.5, color: D.secondary),
+                              ),
+                            ],
+                          ),
+                        ),
+                        JournalScoreBadge(score: a.review.overall),
+                        SizedBox(
+                          width: 22,
+                          child: i == attempts.length - 1
+                              ? null
+                              : const Icon(
+                                  CupertinoIcons.chevron_right,
+                                  size: 15,
+                                  color: D.muted,
+                                ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  static Future<void> _open(BuildContext context, JournalAttempt a, int n) =>
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        backgroundColor: Colors.transparent,
+        builder: (_) => _AttemptSheet(attempt: a, number: n),
+      );
+}
+
+/// An earlier check read again: the entry as it was then, its mistakes
+/// marked, and the feedback it got.
+class _AttemptSheet extends StatelessWidget {
+  final JournalAttempt attempt;
+  final int number;
+  const _AttemptSheet({required this.attempt, required this.number});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final text = attempt.text;
+    final spans = issueSpans(text, attempt.review.issues);
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: .9,
+      maxChildSize: .95,
+      builder: (context, scroll) => Container(
+        key: const ValueKey('journal-attempt-sheet'),
+        decoration: const BoxDecoration(
+          color: Palette.settingsPage,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: ListView(
+          controller: scroll,
+          padding: EdgeInsets.fromLTRB(
+            20,
+            10,
+            20,
+            MediaQuery.paddingOf(context).bottom + 24,
+          ),
+          children: [
+            Center(
+              child: Container(
+                width: 36,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: D.line,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              '${t.journalAttempt(number)} · '
+              '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(attempt.review.at.toLocal()))}',
+              style: D.text(20, weight: FontWeight.w800, spacing: -.4),
+            ),
+            const SizedBox(height: 14),
+            CapsLabel(t.journalAttemptText),
+            const SizedBox(height: 8),
+            Surface(
+              radius: 20,
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              child: Text.rich(
+                TextSpan(children: _markedSpans(text, spans)),
+                style: D.system(15.5, height: 1.45),
+              ),
+            ),
+            const SizedBox(height: 20),
+            _ReviewView(
+              review: attempt.review,
+              spans: spans,
+              text: text,
+              onApply: (_) {},
+              canApply: false,
+            ),
+          ],
+        ),
       ),
     );
   }

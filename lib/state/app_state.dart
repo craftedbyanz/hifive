@@ -1310,6 +1310,10 @@ class AppState extends ChangeNotifier {
       journal.values.where((e) => e.language == language.code).toList()
         ..sort((a, b) => b.day.compareTo(a.day));
 
+  /// How the journal in the studied language went over the last 30 days.
+  JournalProgress get journalProgressNow =>
+      journalProgress(journalEntries, today: now());
+
   /// The entry for [day] (`yyyy-mm-dd`, today by default) in the studied
   /// language, or null before anything is written.
   JournalEntry? journalFor([String? day]) =>
@@ -1376,7 +1380,7 @@ class AppState extends ChangeNotifier {
     );
     // The learner may have typed on while waiting: the review is of [text].
     final current = journal[entry.id] ?? entry;
-    final kept = current.copyWith(review: review, reviewedText: text);
+    final kept = current.reviewed(review, text);
     journal[entry.id] = kept;
     _put(RecordKind.journal, entry.id, kept.toJson());
     commit();
