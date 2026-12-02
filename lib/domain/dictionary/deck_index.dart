@@ -91,6 +91,14 @@ class DeckDictionaryIndex implements DictionaryIndex {
         if (e.partOfSpeech == partOfSpeech && !e.word.contains(' ')) e,
   ].take(limit).toList();
 
+  /// hifive's own words have no translated examples.
+  @override
+  Future<List<DictEntry>> withExamples({
+    String? level,
+    String? topic,
+    int limit = 40,
+  }) async => const [];
+
   @override
   void close() {}
 }

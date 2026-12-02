@@ -8310,6 +8310,198 @@ abstract class AppLocalizations {
   /// **'Từ cần ôn hôm nay'**
   String get gameDueWords;
 
+  /// No description provided for @dictationTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe – Chép'**
+  String get dictationTitle;
+
+  /// No description provided for @dictationTagline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe một câu, gõ lại những gì bạn nghe, rồi so với câu gốc.'**
+  String get dictationTagline;
+
+  /// No description provided for @dictationStepListen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe'**
+  String get dictationStepListen;
+
+  /// No description provided for @dictationStepType.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chép'**
+  String get dictationStepType;
+
+  /// No description provided for @dictationStepCheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa'**
+  String get dictationStepCheck;
+
+  /// No description provided for @dictationStepSpeak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc to'**
+  String get dictationStepSpeak;
+
+  /// No description provided for @dictationLevelsCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'THEO CẤP ĐỘ'**
+  String get dictationLevelsCaps;
+
+  /// No description provided for @dictationTopicsCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'THEO CHỦ ĐỀ'**
+  String get dictationTopicsCaps;
+
+  /// No description provided for @dictationMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu của từ bạn đang học'**
+  String get dictationMine;
+
+  /// No description provided for @dictationMineHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ trong các bộ thẻ của bạn'**
+  String get dictationMineHint;
+
+  /// No description provided for @dictationYourLevel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cấp độ của bạn'**
+  String get dictationYourLevel;
+
+  /// No description provided for @dictationSentences.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} câu'**
+  String dictationSentences(int n);
+
+  /// No description provided for @dictationPlay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe'**
+  String get dictationPlay;
+
+  /// No description provided for @dictationSlow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chậm'**
+  String get dictationSlow;
+
+  /// No description provided for @dictationHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý'**
+  String get dictationHint;
+
+  /// No description provided for @dictationTypeHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ những gì bạn nghe được…'**
+  String get dictationTypeHint;
+
+  /// No description provided for @dictationCheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra'**
+  String get dictationCheck;
+
+  /// No description provided for @dictationRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa lại'**
+  String get dictationRetry;
+
+  /// No description provided for @dictationNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu tiếp'**
+  String get dictationNext;
+
+  /// No description provided for @dictationFinish.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem kết quả'**
+  String get dictationFinish;
+
+  /// No description provided for @dictationSpeak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc to câu này để luyện phát âm'**
+  String get dictationSpeak;
+
+  /// No description provided for @dictationAccuracy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính xác {n}%'**
+  String dictationAccuracy(int n);
+
+  /// No description provided for @dictationPerfect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính xác hoàn toàn!'**
+  String get dictationPerfect;
+
+  /// No description provided for @dictationMissing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn thiếu'**
+  String get dictationMissing;
+
+  /// No description provided for @dictationExtra.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thừa: {words}'**
+  String dictationExtra(String words);
+
+  /// No description provided for @dictationResultTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn thành bài nghe'**
+  String get dictationResultTitle;
+
+  /// No description provided for @dictationResultPerfect.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n}/{total} câu đúng hoàn toàn'**
+  String dictationResultPerfect(int n, int total);
+
+  /// No description provided for @dictationMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} phút luyện nghe'**
+  String dictationMinutes(int n);
+
+  /// No description provided for @dictationMissedCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'TỪ HAY NGHE SAI'**
+  String get dictationMissedCaps;
+
+  /// No description provided for @dictationAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài mới'**
+  String get dictationAgain;
+
+  /// No description provided for @dictationEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có câu nào cho bài này. Hãy chọn cấp độ hoặc chủ đề khác.'**
+  String get dictationEmpty;
+
+  /// No description provided for @dictationNeedPack.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ điển đang tải về, bài nghe theo cấp độ và chủ đề sẽ có ngay sau đó.'**
+  String get dictationNeedPack;
+
   /// No description provided for @choiceTitle.
   ///
   /// In vi, this message translates to:

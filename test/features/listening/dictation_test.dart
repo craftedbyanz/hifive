@@ -1,0 +1,96 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hifive/domain/models/models.dart';
+import 'package:hifive/features/listening/listening.dart';
+
+import '../../helpers.dart';
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  const sentence = 'I want to book a room for two nights.';
+
+  testWidgets('a sentence is heard, typed, checked, fixed and moved on', (
+    tester,
+  ) async {
+    final feedback = RecordingFeedback();
+    final state = fresh(feedback: feedback);
+    state.addDeck(
+      Deck(
+        id: 'd1',
+        title: 'Travel',
+        description: '',
+        words: [
+          FlashWord(id: 'w1', word: 'book', meaning: 'đặt', example: sentence),
+        ],
+      ),
+    );
+    await mount(
+      tester,
+      state,
+      const DictationScreen(title: 'Câu của từ bạn đang học'),
+      size: const Size(393, 1200),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    // Heard on arrival.
+    expect(feedback.spoken.last.$1, sentence);
+    expect(find.text('1/1'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const ValueKey('dictation-text')),
+      'I want to book a rom for nights',
+    );
+    await tester.tap(find.byKey(const ValueKey('dictation-hint')));
+    await tester.pump();
+    expect(find.text('r___'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('dictation-check')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Chính xác 78%'), findsOneWidget);
+    expect(find.byKey(const ValueKey('dictation-speak-soon')), findsOneWidget);
+
+    // Fixed and checked again: perfect.
+    await tester.tap(find.byKey(const ValueKey('dictation-retry')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('dictation-text')),
+      'i want to book a room for two nights',
+    );
+    await tester.tap(find.byKey(const ValueKey('dictation-check')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Chính xác hoàn toàn!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('dictation-retry')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('dictation-next')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('dictation-result')), findsOneWidget);
+    // The first check is what the lesson counts.
+    expect(find.text('78%'), findsOneWidget);
+    expect(find.text('room'), findsOneWidget);
+    expect(find.text('two'), findsOneWidget);
+  });
+
+  testWidgets('the listening page opens Nghe – Chép, with reading aloud to '
+      'come', (tester) async {
+    final state = fresh();
+    await mount(
+      tester,
+      state,
+      const ListeningScreen(),
+      size: const Size(393, 1400),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey('listen-dictation')));
+    await tester.pumpAndSettle();
+    expect(find.byType(DictationHomeScreen), findsOneWidget);
+    expect(find.text('Sắp ra mắt'), findsOneWidget);
+    // Without a pack, the levels wait for it; the learner's words don't.
+    expect(find.byKey(const ValueKey('dictation-need-pack')), findsOneWidget);
+    expect(find.byKey(const ValueKey('dictation-level-A1')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('dictation-mine')));
+    await tester.pumpAndSettle();
+    expect(find.byType(DictationScreen), findsOneWidget);
+  });
+}

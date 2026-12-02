@@ -2573,6 +2573,76 @@
   "journalEdit": "Sửa bài",
   "journalStepReading": "Đang đọc bài của bạn…",
   "gameDueWords": "Từ cần ôn hôm nay",
+  "dictationTitle": "Nghe – Chép",
+  "dictationTagline": "Nghe một câu, gõ lại những gì bạn nghe, rồi so với câu gốc.",
+  "dictationStepListen": "Nghe",
+  "dictationStepType": "Chép",
+  "dictationStepCheck": "Sửa",
+  "dictationStepSpeak": "Đọc to",
+  "dictationLevelsCaps": "THEO CẤP ĐỘ",
+  "dictationTopicsCaps": "THEO CHỦ ĐỀ",
+  "dictationMine": "Câu của từ bạn đang học",
+  "dictationMineHint": "Ví dụ trong các bộ thẻ của bạn",
+  "dictationYourLevel": "Cấp độ của bạn",
+  "dictationSentences": "{n} câu",
+  "@dictationSentences": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dictationPlay": "Nghe",
+  "dictationSlow": "Chậm",
+  "dictationHint": "Gợi ý",
+  "dictationTypeHint": "Gõ những gì bạn nghe được…",
+  "dictationCheck": "Kiểm tra",
+  "dictationRetry": "Sửa lại",
+  "dictationNext": "Câu tiếp",
+  "dictationFinish": "Xem kết quả",
+  "dictationSpeak": "Đọc to câu này để luyện phát âm",
+  "dictationAccuracy": "Chính xác {n}%",
+  "@dictationAccuracy": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dictationPerfect": "Chính xác hoàn toàn!",
+  "dictationMissing": "Còn thiếu",
+  "dictationExtra": "Thừa: {words}",
+  "@dictationExtra": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "dictationResultTitle": "Hoàn thành bài nghe",
+  "dictationResultPerfect": "{n}/{total} câu đúng hoàn toàn",
+  "@dictationResultPerfect": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dictationMinutes": "{n} phút luyện nghe",
+  "@dictationMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dictationMissedCaps": "TỪ HAY NGHE SAI",
+  "dictationAgain": "Bài mới",
+  "dictationEmpty": "Chưa có câu nào cho bài này. Hãy chọn cấp độ hoặc chủ đề khác.",
+  "dictationNeedPack": "Từ điển đang tải về, bài nghe theo cấp độ và chủ đề sẽ có ngay sau đó.",
   "choiceTitle": "Chọn từ",
   "choiceTagline": "Nhìn nghĩa tiếng Việt, chọn đúng từ.",
   "choicePlayHint": "10 câu · chọn nhanh để được thêm điểm",

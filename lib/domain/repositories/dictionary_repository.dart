@@ -72,6 +72,15 @@ abstract interface class DictionaryIndex {
     int limit = 30,
   });
 
+  /// Entries whose example has a Vietnamese translation, at [level] and
+  /// on [topic] when given, in random order: the sentences of a "Nghe –
+  /// Chép" lesson.
+  Future<List<DictEntry>> withExamples({
+    String? level,
+    String? topic,
+    int limit = 40,
+  });
+
   /// Releases the index; it is not used afterwards.
   void close();
 }

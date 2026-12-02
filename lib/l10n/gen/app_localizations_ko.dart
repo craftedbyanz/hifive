@@ -4471,6 +4471,112 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameDueWords => '오늘 복습할 단어';
 
   @override
+  String get dictationTitle => '받아쓰기';
+
+  @override
+  String get dictationTagline => '문장을 듣고 들은 대로 입력한 뒤 원문과 비교해요.';
+
+  @override
+  String get dictationStepListen => '듣기';
+
+  @override
+  String get dictationStepType => '받아쓰기';
+
+  @override
+  String get dictationStepCheck => '확인';
+
+  @override
+  String get dictationStepSpeak => '소리 내어 읽기';
+
+  @override
+  String get dictationLevelsCaps => '레벨별';
+
+  @override
+  String get dictationTopicsCaps => '주제별';
+
+  @override
+  String get dictationMine => '내가 배우는 단어의 문장';
+
+  @override
+  String get dictationMineHint => '내 단어장의 예문';
+
+  @override
+  String get dictationYourLevel => '내 레벨';
+
+  @override
+  String dictationSentences(int n) {
+    return '$n문장';
+  }
+
+  @override
+  String get dictationPlay => '듣기';
+
+  @override
+  String get dictationSlow => '느리게';
+
+  @override
+  String get dictationHint => '힌트';
+
+  @override
+  String get dictationTypeHint => '들은 내용을 입력하세요…';
+
+  @override
+  String get dictationCheck => '확인';
+
+  @override
+  String get dictationRetry => '다시 고치기';
+
+  @override
+  String get dictationNext => '다음 문장';
+
+  @override
+  String get dictationFinish => '결과 보기';
+
+  @override
+  String get dictationSpeak => '소리 내어 읽으며 발음을 연습해요';
+
+  @override
+  String dictationAccuracy(int n) {
+    return '정확도 $n%';
+  }
+
+  @override
+  String get dictationPerfect => '완벽해요!';
+
+  @override
+  String get dictationMissing => '빠진 단어';
+
+  @override
+  String dictationExtra(String words) {
+    return '불필요: $words';
+  }
+
+  @override
+  String get dictationResultTitle => '받아쓰기 완료';
+
+  @override
+  String dictationResultPerfect(int n, int total) {
+    return '$total문장 중 $n문장 완벽';
+  }
+
+  @override
+  String dictationMinutes(int n) {
+    return '듣기 $n분';
+  }
+
+  @override
+  String get dictationMissedCaps => '잘못 들은 단어';
+
+  @override
+  String get dictationAgain => '새 연습';
+
+  @override
+  String get dictationEmpty => '이 연습에는 문장이 없어요. 다른 레벨이나 주제를 골라 주세요.';
+
+  @override
+  String get dictationNeedPack => '사전을 내려받는 중이에요. 곧 레벨·주제별 연습이 열려요.';
+
+  @override
   String get choiceTitle => '단어 고르기';
 
   @override

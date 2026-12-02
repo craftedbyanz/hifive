@@ -4648,6 +4648,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameDueWords => 'Words due today';
 
   @override
+  String get dictationTitle => 'Listen & Type';
+
+  @override
+  String get dictationTagline =>
+      'Hear a sentence, type what you hear, then check it.';
+
+  @override
+  String get dictationStepListen => 'Listen';
+
+  @override
+  String get dictationStepType => 'Type';
+
+  @override
+  String get dictationStepCheck => 'Check';
+
+  @override
+  String get dictationStepSpeak => 'Read aloud';
+
+  @override
+  String get dictationLevelsCaps => 'BY LEVEL';
+
+  @override
+  String get dictationTopicsCaps => 'BY TOPIC';
+
+  @override
+  String get dictationMine => 'Sentences of your words';
+
+  @override
+  String get dictationMineHint => 'Examples from your decks';
+
+  @override
+  String get dictationYourLevel => 'Your level';
+
+  @override
+  String dictationSentences(int n) {
+    return '$n sentences';
+  }
+
+  @override
+  String get dictationPlay => 'Play';
+
+  @override
+  String get dictationSlow => 'Slow';
+
+  @override
+  String get dictationHint => 'Hint';
+
+  @override
+  String get dictationTypeHint => 'Type what you hear…';
+
+  @override
+  String get dictationCheck => 'Check';
+
+  @override
+  String get dictationRetry => 'Try again';
+
+  @override
+  String get dictationNext => 'Next sentence';
+
+  @override
+  String get dictationFinish => 'See results';
+
+  @override
+  String get dictationSpeak => 'Read it aloud to practise speaking';
+
+  @override
+  String dictationAccuracy(int n) {
+    return '$n% right';
+  }
+
+  @override
+  String get dictationPerfect => 'Perfect!';
+
+  @override
+  String get dictationMissing => 'Missing';
+
+  @override
+  String dictationExtra(String words) {
+    return 'Extra: $words';
+  }
+
+  @override
+  String get dictationResultTitle => 'Lesson done';
+
+  @override
+  String dictationResultPerfect(int n, int total) {
+    return '$n/$total sentences perfect';
+  }
+
+  @override
+  String dictationMinutes(int n) {
+    return '$n min of listening';
+  }
+
+  @override
+  String get dictationMissedCaps => 'WORDS YOU MISHEARD';
+
+  @override
+  String get dictationAgain => 'New lesson';
+
+  @override
+  String get dictationEmpty =>
+      'No sentences for this lesson. Pick another level or topic.';
+
+  @override
+  String get dictationNeedPack =>
+      'The dictionary is downloading; lessons by level and topic come right after.';
+
+  @override
   String get choiceTitle => 'Pick the word';
 
   @override

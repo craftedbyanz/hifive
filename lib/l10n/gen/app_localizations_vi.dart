@@ -4583,6 +4583,115 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gameDueWords => 'Từ cần ôn hôm nay';
 
   @override
+  String get dictationTitle => 'Nghe – Chép';
+
+  @override
+  String get dictationTagline =>
+      'Nghe một câu, gõ lại những gì bạn nghe, rồi so với câu gốc.';
+
+  @override
+  String get dictationStepListen => 'Nghe';
+
+  @override
+  String get dictationStepType => 'Chép';
+
+  @override
+  String get dictationStepCheck => 'Sửa';
+
+  @override
+  String get dictationStepSpeak => 'Đọc to';
+
+  @override
+  String get dictationLevelsCaps => 'THEO CẤP ĐỘ';
+
+  @override
+  String get dictationTopicsCaps => 'THEO CHỦ ĐỀ';
+
+  @override
+  String get dictationMine => 'Câu của từ bạn đang học';
+
+  @override
+  String get dictationMineHint => 'Ví dụ trong các bộ thẻ của bạn';
+
+  @override
+  String get dictationYourLevel => 'Cấp độ của bạn';
+
+  @override
+  String dictationSentences(int n) {
+    return '$n câu';
+  }
+
+  @override
+  String get dictationPlay => 'Nghe';
+
+  @override
+  String get dictationSlow => 'Chậm';
+
+  @override
+  String get dictationHint => 'Gợi ý';
+
+  @override
+  String get dictationTypeHint => 'Gõ những gì bạn nghe được…';
+
+  @override
+  String get dictationCheck => 'Kiểm tra';
+
+  @override
+  String get dictationRetry => 'Sửa lại';
+
+  @override
+  String get dictationNext => 'Câu tiếp';
+
+  @override
+  String get dictationFinish => 'Xem kết quả';
+
+  @override
+  String get dictationSpeak => 'Đọc to câu này để luyện phát âm';
+
+  @override
+  String dictationAccuracy(int n) {
+    return 'Chính xác $n%';
+  }
+
+  @override
+  String get dictationPerfect => 'Chính xác hoàn toàn!';
+
+  @override
+  String get dictationMissing => 'Còn thiếu';
+
+  @override
+  String dictationExtra(String words) {
+    return 'Thừa: $words';
+  }
+
+  @override
+  String get dictationResultTitle => 'Hoàn thành bài nghe';
+
+  @override
+  String dictationResultPerfect(int n, int total) {
+    return '$n/$total câu đúng hoàn toàn';
+  }
+
+  @override
+  String dictationMinutes(int n) {
+    return '$n phút luyện nghe';
+  }
+
+  @override
+  String get dictationMissedCaps => 'TỪ HAY NGHE SAI';
+
+  @override
+  String get dictationAgain => 'Bài mới';
+
+  @override
+  String get dictationEmpty =>
+      'Chưa có câu nào cho bài này. Hãy chọn cấp độ hoặc chủ đề khác.';
+
+  @override
+  String get dictationNeedPack =>
+      'Từ điển đang tải về, bài nghe theo cấp độ và chủ đề sẽ có ngay sau đó.';
+
+  @override
   String get choiceTitle => 'Chọn từ';
 
   @override

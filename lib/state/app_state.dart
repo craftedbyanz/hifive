@@ -9,6 +9,7 @@ import '../core/services/system_actions.dart';
 import '../domain/activity/activity.dart';
 import '../domain/coach/coach.dart';
 import '../domain/community/community.dart';
+import '../domain/dictation/dictation.dart';
 import '../domain/dictionary/dictionary.dart';
 import '../domain/game/game.dart';
 import '../domain/garden/garden.dart';
@@ -1638,6 +1639,85 @@ class AppState extends ChangeNotifier {
       .where((g) => g.game == 'choice')
       .fold(0, (b, g) => max(b, g.score));
 
+  /// The levels "Nghe – Chép" offers lessons at: the studied language's
+  /// word-list levels.
+  List<String> get dictationLevels => language == Language.korean
+      ? const ['beginner', 'intermediate', 'advanced']
+      : const ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+  /// The learner's level among [dictationLevels] (CEFR A1–A2 is Korean's
+  /// beginner, B1–B2 intermediate, C1–C2 advanced).
+  String get dictationLevel {
+    const cefr = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    final at = cefr.indexOf(level).clamp(0, 5);
+    return language == Language.korean ? dictationLevels[at ~/ 2] : cefr[at];
+  }
+
+  /// A "Nghe – Chép" lesson of up to [count] sentences: dictionary examples
+  /// with their Vietnamese meaning at [level] or on [topic], of 4 to 16
+  /// words; with neither, the examples of the learner's own words (in
+  /// their own decks, or started anywhere).
+  Future<List<DictationSentence>> dictationLesson({
+    String? level,
+    String? topic,
+    int count = 10,
+  }) async {
+    bool fits(String text) {
+      final n = dictationWords(text).length;
+      return n >= 4 && n <= 16;
+    }
+
+    final out = <DictationSentence>[];
+    final seen = <String>{};
+    if (level == null && topic == null) {
+      // The learner's words: those in their own decks, and any started.
+      final own = {
+        for (final d in ownDecks)
+          for (final w in d.words) wordKey(w.word),
+      };
+      final cards = [
+        for (final w in uniqueWords.values)
+          if (own.contains(wordKey(w.word)) || w.status != 'new') w,
+      ]..shuffle();
+      for (final w in cards) {
+        if (fits(w.example) && seen.add(w.example)) {
+          out.add(DictationSentence(w.example, word: w.word));
+          if (out.length == count) break;
+        }
+      }
+      return out;
+    }
+    try {
+      final found = await _pack?.withExamples(
+        level: level,
+        topic: topic,
+        limit: count * 6,
+      );
+      for (final e in found ?? const <DictEntry>[]) {
+        if (fits(e.example) && seen.add(e.example)) {
+          out.add(
+            DictationSentence(
+              e.example,
+              meaning: e.exampleMeaning,
+              word: e.word,
+            ),
+          );
+          if (out.length == count) break;
+        }
+      }
+    } on Object {
+      // An unreadable pack: no lesson.
+    }
+    return out;
+  }
+
+  /// [seconds] spent on a "Nghe – Chép" sentence: listening time for the
+  /// day's goal, the streak and the study buddy.
+  void dictated(int seconds) {
+    if (seconds <= 0) return;
+    listened(dictationVideo, position: 0, heard: seconds);
+  }
+
   /// The study buddy's view of today (`coachDay`): what is done and what
   /// to suggest next.
   CoachDay get coach {
@@ -1935,8 +2015,8 @@ class AppState extends ChangeNotifier {
   }
 
   /// Speaks [text] in the study language's voice.
-  Future<void> speak(String text) =>
-      feedback.speak(text, locale: language.speechLocale);
+  Future<void> speak(String text, {double rate = FeedbackService.normalRate}) =>
+      feedback.speak(text, locale: language.speechLocale, rate: rate);
 
   void setLevel(String value) {
     level = value;

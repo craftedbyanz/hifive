@@ -263,6 +263,29 @@ class SqliteDictionaryIndex implements DictionaryIndex {
   );
 
   @override
+  Future<List<DictEntry>> withExamples({
+    String? level,
+    String? topic,
+    int limit = 40,
+  }) async {
+    final hasTopic =
+        topic != null &&
+        _db
+            .select(
+              "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'topic'",
+            )
+            .isNotEmpty;
+    if (topic != null && !hasTopic) return const [];
+    return _entries(
+      "ex <> '' AND ex_vi <> ''"
+      '${level != null ? ' AND level = ?' : ''}'
+      '${topic != null ? ' AND id IN (SELECT entry FROM topic WHERE topic = ?)' : ''}'
+      ' ORDER BY random() LIMIT ?',
+      [?level, ?topic, limit],
+    );
+  }
+
+  @override
   void close() => _db.close();
 }
 

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../dictation/dictation.dart' show dictationVideo;
 import '../garden/focus_session.dart';
 import '../listening/listening.dart';
 import '../models/study_session.dart';
@@ -108,7 +109,8 @@ List<ListenSession> listenSessions(
 ) {
   final out = <ListenSession>[];
   for (final d in log.days) {
-    if (d.heard < 10) continue;
+    // Dictation time counts as listening, but isn't an episode.
+    if (d.heard < 10 || d.video == dictationVideo) continue;
     ListeningSource? source;
     var index = -1;
     for (final s in sources) {

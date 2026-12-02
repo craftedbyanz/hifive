@@ -180,8 +180,11 @@ class RecordingFeedback extends SilentFeedback {
   @override
   void impact({bool heavy = false}) => impacts.add(heavy);
   @override
-  Future<void> speak(String text, {required String locale}) async =>
-      spoken.add((text, locale));
+  Future<void> speak(
+    String text, {
+    required String locale,
+    double rate = FeedbackService.normalRate,
+  }) async => spoken.add((text, locale));
 }
 
 /// The mock catalog with [generator] answering from [catalog], to prove a

@@ -4448,6 +4448,112 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gameDueWords => '今天要复习的词';
 
   @override
+  String get dictationTitle => '听写';
+
+  @override
+  String get dictationTagline => '听一句话，把听到的打出来，再和原句对照。';
+
+  @override
+  String get dictationStepListen => '听';
+
+  @override
+  String get dictationStepType => '写';
+
+  @override
+  String get dictationStepCheck => '改';
+
+  @override
+  String get dictationStepSpeak => '朗读';
+
+  @override
+  String get dictationLevelsCaps => '按级别';
+
+  @override
+  String get dictationTopicsCaps => '按主题';
+
+  @override
+  String get dictationMine => '你在学的词的句子';
+
+  @override
+  String get dictationMineHint => '来自你的卡组的例句';
+
+  @override
+  String get dictationYourLevel => '你的级别';
+
+  @override
+  String dictationSentences(int n) {
+    return '$n 句';
+  }
+
+  @override
+  String get dictationPlay => '播放';
+
+  @override
+  String get dictationSlow => '慢速';
+
+  @override
+  String get dictationHint => '提示';
+
+  @override
+  String get dictationTypeHint => '输入你听到的内容…';
+
+  @override
+  String get dictationCheck => '检查';
+
+  @override
+  String get dictationRetry => '再改改';
+
+  @override
+  String get dictationNext => '下一句';
+
+  @override
+  String get dictationFinish => '查看结果';
+
+  @override
+  String get dictationSpeak => '大声读出来练习发音';
+
+  @override
+  String dictationAccuracy(int n) {
+    return '正确率 $n%';
+  }
+
+  @override
+  String get dictationPerfect => '完全正确！';
+
+  @override
+  String get dictationMissing => '缺少';
+
+  @override
+  String dictationExtra(String words) {
+    return '多余：$words';
+  }
+
+  @override
+  String get dictationResultTitle => '听写完成';
+
+  @override
+  String dictationResultPerfect(int n, int total) {
+    return '$n/$total 句完全正确';
+  }
+
+  @override
+  String dictationMinutes(int n) {
+    return '听力练习 $n 分钟';
+  }
+
+  @override
+  String get dictationMissedCaps => '常听错的词';
+
+  @override
+  String get dictationAgain => '新练习';
+
+  @override
+  String get dictationEmpty => '这个练习还没有句子，换个级别或主题吧。';
+
+  @override
+  String get dictationNeedPack => '词典下载中，按级别和主题的练习随后就有。';
+
+  @override
   String get choiceTitle => '选词';
 
   @override

@@ -30,3 +30,12 @@ String topicName(AppLocalizations t, String id) => switch (id) {
   'numbers' => t.topicNumbers,
   _ => id,
 };
+
+/// A word list level's name: CEFR levels as they are, krdict's
+/// (`beginner`…) by name ("Sơ cấp").
+String dictLevel(AppLocalizations t, String level) => switch (level) {
+  'beginner' => t.dictLevelBeginner,
+  'intermediate' => t.dictLevelIntermediate,
+  'advanced' => t.dictLevelAdvanced,
+  _ => level,
+};

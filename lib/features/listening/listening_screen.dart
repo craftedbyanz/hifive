@@ -8,6 +8,7 @@ import '../../domain/vocab/vocab.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
+import 'dictation_home_screen.dart';
 import 'listen_screen.dart';
 
 /// Minutes of listening a day that hifive suggests.
@@ -58,6 +59,8 @@ class _ListeningScreenState extends State<ListeningScreen> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           _TodayCard(minutes: state.listenedToday ~/ 60),
+          const SizedBox(height: 12),
+          const _DictationCard(),
           if (next != null) ...[
             _Heading(t.listenResume),
             _ResumeCard(
@@ -146,6 +149,57 @@ class _Heading extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(2, 22, 2, 10),
     child: Text(text, style: D.text(18, weight: FontWeight.w800)),
   );
+}
+
+/// The way into "Nghe – Chép": listen to a sentence, type it, check it.
+class _DictationCard extends StatelessWidget {
+  const _DictationCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return Surface(
+      key: const ValueKey('listen-dictation'),
+      onTap: () => go<void>(context, const DictationHomeScreen()),
+      radius: 24,
+      padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: Palette.listenSoft,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              CupertinoIcons.keyboard,
+              color: Palette.listenInk,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.dictationTitle,
+                  style: D.text(16, weight: FontWeight.w800),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  t.dictationTagline,
+                  style: D.text(12.5, color: D.secondary, height: 1.35),
+                ),
+              ],
+            ),
+          ),
+          const Icon(CupertinoIcons.chevron_right, size: 16, color: D.muted),
+        ],
+      ),
+    );
+  }
 }
 
 /// Today's minutes in a ring that fills towards [listenGoalMinutes].

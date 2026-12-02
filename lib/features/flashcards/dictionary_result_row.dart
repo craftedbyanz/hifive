@@ -44,15 +44,6 @@ String dictLabel(AppLocalizations t, String code) => switch (code) {
   _ => code,
 };
 
-/// A word list level's name: CEFR levels as they are, krdict's
-/// (`beginner`…) by name ("Sơ cấp").
-String dictLevel(AppLocalizations t, String level) => switch (level) {
-  'beginner' => t.dictLevelBeginner,
-  'intermediate' => t.dictLevelIntermediate,
-  'advanced' => t.dictLevelAdvanced,
-  _ => level,
-};
-
 /// The tag and title of a definition in the studied language's own words:
 /// English's (EN) or Korean's (KO).
 (String, String) dictDefinitionTag(AppLocalizations t, Language language) =>

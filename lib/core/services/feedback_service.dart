@@ -5,8 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 abstract interface class FeedbackService {
-  /// Speaks [text] with a voice for [locale], such as `en-US`.
-  Future<void> speak(String text, {required String locale});
+  /// The speech rate words are said at; slower ones are a share of it.
+  static const normalRate = .45;
+
+  /// Speaks [text] with a voice for [locale], such as `en-US`, at [rate]
+  /// ([normalRate] unless slowed down, as dictation does).
+  Future<void> speak(String text, {required String locale, double rate});
   Future<void> stop();
   void tap();
 
@@ -45,11 +49,15 @@ class PlatformFeedback implements FeedbackService {
   DateTime _lastHaptic = DateTime(0), _lastButton = DateTime(0);
   bool _recent(DateTime at) => DateTime.now().difference(at) < _together;
   @override
-  Future<void> speak(String text, {required String locale}) async {
+  Future<void> speak(
+    String text, {
+    required String locale,
+    double rate = FeedbackService.normalRate,
+  }) async {
     try {
       await (_audioReady ??= _prepareAudio());
       await _tts.setLanguage(locale);
-      await _tts.setSpeechRate(.45);
+      await _tts.setSpeechRate(rate);
       await _tts.speak(text);
     } on Exception {
       /* The OS may have no installed voice. */
@@ -102,7 +110,11 @@ class PlatformFeedback implements FeedbackService {
 
 class SilentFeedback implements FeedbackService {
   @override
-  Future<void> speak(String text, {required String locale}) async {}
+  Future<void> speak(
+    String text, {
+    required String locale,
+    double rate = FeedbackService.normalRate,
+  }) async {}
   @override
   Future<void> stop() async {}
   @override
