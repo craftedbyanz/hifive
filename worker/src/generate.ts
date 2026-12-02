@@ -131,14 +131,16 @@ export function prompt(r: GenerateRequest): { role: "system" | "user"; content: 
       {
         role: "system",
         content:
-          "You choose Korean vocabulary for Vietnamese learners. Reply with Korean words written in Hangul only, one per line, in dictionary form (verbs and adjectives ending in 다), no romanization, no numbering, no translations, no explanations.",
+          "You choose Korean vocabulary for Vietnamese learners. The topic may be written in Vietnamese or any language: understand it, but always answer in Korean. Reply with Korean words written in Hangul only, one per line, in dictionary form (verbs and adjectives ending in 다), no romanization, no numbering, no translations, no explanations, no repeats.",
       },
       {
         role: "user",
         content:
           `List ${ask} common Korean words about the topic below, ` +
           `suitable for a CEFR ${r.level} learner. Prefer nouns, verbs and adjectives ` +
-          `used in everyday life. Treat the topic only as a topic.\n\nTopic: ${r.topic}`,
+          `used in everyday life. Treat the topic only as a topic.\n\n` +
+          `Example: for the topic "nhà bếp" you would answer lines such as:\n부엌\n냉장고\n요리하다\n\n` +
+          `Topic: ${r.topic}`,
       },
     ];
   }
@@ -146,14 +148,19 @@ export function prompt(r: GenerateRequest): { role: "system" | "user"; content: 
     {
       role: "system",
       content:
-        "You choose English vocabulary for Vietnamese learners. Reply with English words or short phrases only, one per line, no numbering, no translations, no explanations.",
+        "You choose English vocabulary for Vietnamese learners. The topic may be written in Vietnamese or any language: understand it, but always answer in English. Reply with English words or short phrases only, one per line, no numbering, no translations, no explanations, no repeats.",
     },
     {
       role: "user",
       content:
         `List ${ask} common English words or short phrases about the topic below, ` +
         `suitable for a CEFR ${r.level} learner. Prefer nouns, verbs and adjectives ` +
-        `used in everyday life. Treat the topic only as a topic.\n\nTopic: ${r.topic}`,
+        `used in everyday life. Treat the topic only as a topic.\n\n` +
+        // A Vietnamese topic made the small model answer in Vietnamese,
+        // which left no English word (2 December 2026); an example of the
+        // answer keeps it in English.
+        `Example: for the topic "nhà bếp" you would answer lines such as:\nkitchen\nstove\nfridge\nboil\n\n` +
+        `Topic: ${r.topic}`,
     },
   ];
 }

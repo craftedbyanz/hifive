@@ -1,7 +1,7 @@
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { generateLimits, parseWords } from "../src/generate";
+import { generateLimits, parseWords, prompt } from "../src/generate";
 import { createHandler } from "../src/index";
 import { keys, token } from "./helpers";
 
@@ -42,6 +42,16 @@ async function generate(uid: string | null, body: unknown, method = "POST") {
 const travel = { language: "en", topic: "Du lịch", level: "A2", count: 10 };
 
 describe("decks made with AI", () => {
+  it("asks for words in the studied language whatever language the topic is in", () => {
+    for (const language of ["en", "ko"] as const) {
+      const [system, user] = prompt({ language, topic: "văn phòng", level: "A1", count: 10, exclude: [] });
+      expect(system.content).toContain("may be written in Vietnamese");
+      expect(system.content).toContain(`always answer in ${language === "en" ? "English" : "Korean"}`);
+      expect(user.content).toContain('Example: for the topic "nhà bếp"');
+      expect(user.content.endsWith("Topic: văn phòng")).toBe(true);
+    }
+  });
+
   it("needs a signed-in caller, POST and a valid request", async () => {
     expect((await generate(null, travel)).status).toBe(401);
     expect((await generate("u1", travel, "GET")).status).toBe(405);
