@@ -54,6 +54,7 @@ import {
   returnReview,
   takeReview,
 } from "./journal";
+import { afterSync, board, circleBoard, parsePlayer, setPlayer, type Board } from "./leaderboard";
 import { parseSyncRequest, sync } from "./sync";
 
 /** Larger bodies are refused before parsing: 500 records of 64 KiB, roughly. */
@@ -176,6 +177,25 @@ export function createHandler(
     return json({ error: "method_not_allowed" }, 405);
   }
 
+  /** The app-wide leaderboards, and joining them; signed in. */
+  async function leaderboard(request: Request, env: Env, url: URL): Promise<Response> {
+    const caller = await signedIn(request, env);
+    if (caller instanceof Response) return caller;
+    if (url.pathname === "/v1/leaderboard/me") {
+      if (request.method !== "PUT") return json({ error: "method_not_allowed" }, 405);
+      const b = await body(request, 4096);
+      if (b instanceof Response) return b;
+      const parsed = parsePlayer(b.value);
+      if (typeof parsed === "string") return json({ error: "invalid_request", detail: parsed }, 400);
+      await setPlayer(env.DB, caller.uid, parsed.on, parsed.periods, now());
+      return json({ ok: true });
+    }
+    if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+    const kind: Board = url.searchParams.get("board") === "focus" ? "focus" : "study";
+    const b = await board(env.DB, caller.uid, kind, url.searchParams.get("period") ?? "");
+    return b ? json(b) : json({ error: "invalid_request", detail: "period" }, 400);
+  }
+
   /** Study groups and classes; every call needs a signed-in account. */
   async function circles(request: Request, env: Env, url: URL): Promise<Response> {
     const caller = await signedIn(request, env);
@@ -209,6 +229,11 @@ export function createHandler(
       return json({ circle: joined });
     }
     const id = parts[0];
+    if (parts.length === 2 && parts[1] === "leaderboard" && m === "GET") {
+      const kind: Board = url.searchParams.get("board") === "focus" ? "focus" : "study";
+      const b = await circleBoard(env.DB, caller.uid, id, kind, url.searchParams.get("period") ?? "");
+      return b ? json(b) : json({ error: "not_found" }, 404);
+    }
     if (parts.length === 1) {
       if (m === "GET") {
         const d = await detail(env.DB, caller.uid, id, url.searchParams.get("from") ?? "");
@@ -356,6 +381,9 @@ export function createHandler(
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
       if (url.pathname.startsWith("/v1/dictionary/")) return dictionary(request, env, url);
+      if (url.pathname === "/v1/leaderboard" || url.pathname === "/v1/leaderboard/me") {
+        return leaderboard(request, env, url);
+      }
       if (url.pathname === "/v1/decks/generate") return generate(request, env);
       if (url.pathname === "/v1/journal/review") return journalReview(request, env);
       if (url.pathname === "/v1/account") {
@@ -429,7 +457,9 @@ export function createHandler(
       if (typeof parsed === "string") {
         return json({ error: "invalid_request", detail: parsed }, 400);
       }
-      return json(await sync(env.DB, caller.uid, caller.email, parsed, now()));
+      const synced = await sync(env.DB, caller.uid, caller.email, parsed, now());
+      await afterSync(env.DB, caller.uid, parsed.records);
+      return json(synced);
     },
   };
 }

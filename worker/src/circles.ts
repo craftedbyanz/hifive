@@ -44,7 +44,7 @@ const code = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => alphabet[b % alphabet.length]).join("");
 
 /** An opaque id for [uid] within [circleId], so uids never leave the server. */
-async function memberId(circleId: string, uid: string): Promise<string> {
+export async function memberId(circleId: string, uid: string): Promise<string> {
   const bytes = new Uint8Array(
     await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${circleId}:${uid}`)),
   );
@@ -144,7 +144,7 @@ export async function mine(db: D1Database, uid: string): Promise<CircleSummary[]
   return rows.results.map((r) => ({ ...r, owner: r.owner === 1 }));
 }
 
-async function membership(db: D1Database, uid: string, id: string): Promise<CircleRow | null> {
+export async function membership(db: D1Database, uid: string, id: string): Promise<CircleRow | null> {
   return db
     .prepare(
       `SELECT c.* FROM circles c JOIN circle_members m ON m.circle_id = c.id
@@ -192,7 +192,7 @@ async function learned(db: D1Database, uid: string, words: string[]): Promise<nu
   return row?.n ?? 0;
 }
 
-async function nameOf(db: D1Database, uid: string): Promise<string> {
+export async function nameOf(db: D1Database, uid: string): Promise<string> {
   const row = await db
     .prepare("SELECT json_extract(data, '$.v') AS v FROM records WHERE uid = ?1 AND kind = 'setting' AND id = 'name'")
     .bind(uid)
@@ -200,7 +200,7 @@ async function nameOf(db: D1Database, uid: string): Promise<string> {
   return typeof row?.v === "string" ? row.v.slice(0, 40) : "";
 }
 
-function addDays(date: string, n: number): string {
+export function addDays(date: string, n: number): string {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);

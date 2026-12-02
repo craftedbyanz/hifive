@@ -4,7 +4,7 @@ import { leave } from "./circles";
  * Deletes everything the server keeps about [uid] (App Store guideline
  * 5.1.1(v)): synced records, devices, the decks they shared with what others
  * did to them (adds, reports, class assignments), their own adds, reports and
- * blocks, blocks of them, their AI deck counts, and their place in study
+ * blocks, blocks of them, their AI deck counts, their place on the leaderboards, and their place in study
  * groups and classes. A
  * circle they own passes to the next member, or goes when they were the last,
  * as when leaving. Counters others see (a deck's adds) are kept. The Firebase
@@ -33,5 +33,7 @@ export async function deleteAccount(db: D1Database, uid: string): Promise<void> 
     db.prepare("DELETE FROM dictionary_usage WHERE uid = ?1").bind(uid),
     db.prepare("DELETE FROM dictionary_miss WHERE uid = ?1").bind(uid),
     db.prepare("DELETE FROM journal_usage WHERE uid = ?1").bind(uid),
+    db.prepare("DELETE FROM leaderboard_players WHERE uid = ?1").bind(uid),
+    db.prepare("DELETE FROM leaderboard_totals WHERE uid = ?1").bind(uid),
   ]);
 }
