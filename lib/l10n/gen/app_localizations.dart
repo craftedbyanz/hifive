@@ -2775,7 +2775,7 @@ abstract class AppLocalizations {
   /// No description provided for @gameMoveBody.
   ///
   /// In vi, this message translates to:
-  /// **'Giữ và kéo một chữ cái để đổi vị trí.'**
+  /// **'Chạm vào một chữ, kéo tới chỗ đúng rồi thả tay.'**
   String get gameMoveBody;
 
   /// No description provided for @gameDone.
@@ -9299,6 +9299,90 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Hoặc tạo bộ trống để tự thêm từ'**
   String get deckCreateEmpty;
+
+  /// No description provided for @helpTips.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẹo hay'**
+  String get helpTips;
+
+  /// No description provided for @flowTipRotate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoay ngang màn hình để chữ to và dễ kéo hơn'**
+  String get flowTipRotate;
+
+  /// No description provided for @flowTipZoom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo thanh vạch dưới hàng chữ để phóng to, thu nhỏ'**
+  String get flowTipZoom;
+
+  /// No description provided for @flowTipHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bấm Gợi ý để thấy chữ cái đầu'**
+  String get flowTipHint;
+
+  /// No description provided for @choiceHowToTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách chơi Chọn từ'**
+  String get choiceHowToTitle;
+
+  /// No description provided for @choiceGoalBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhìn nghĩa tiếng Việt, chọn đúng từ trong bốn đáp án.'**
+  String get choiceGoalBody;
+
+  /// No description provided for @choicePointsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính điểm'**
+  String get choicePointsTitle;
+
+  /// No description provided for @choicePointsBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đúng được 10 điểm, trả lời nhanh được thêm. Đúng liền 3 câu nhân 1,5; liền 5 câu nhân 2.'**
+  String get choicePointsBody;
+
+  /// No description provided for @choiceReviewTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn tập'**
+  String get choiceReviewTitle;
+
+  /// No description provided for @choiceReviewBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ đến hạn ôn mà bạn chọn đúng được tính là một lần ôn.'**
+  String get choiceReviewBody;
+
+  /// No description provided for @choiceTipTimer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật tính giờ: 10 giây mỗi câu'**
+  String get choiceTipTimer;
+
+  /// No description provided for @choiceTipHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý (−5) hiện câu ví dụ có chỗ trống'**
+  String get choiceTipHint;
+
+  /// No description provided for @choiceTipMissed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết ván, chơi lại các từ bạn chọn sai'**
+  String get choiceTipMissed;
+
+  /// No description provided for @helpTryIt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào một đáp án'**
+  String get helpTryIt;
 }
 
 class _AppLocalizationsDelegate

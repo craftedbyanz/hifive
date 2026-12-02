@@ -614,7 +614,7 @@
   "gameGoal": "Mục tiêu",
   "gameGoalBody": "Sắp xếp các chữ cái thành từ vựng đúng.",
   "gameMove": "Cách di chuyển",
-  "gameMoveBody": "Giữ và kéo một chữ cái để đổi vị trí.",
+  "gameMoveBody": "Chạm vào một chữ, kéo tới chỗ đúng rồi thả tay.",
   "gameDone": "Hoàn thành",
   "gameDoneBody": "Đúng từ sẽ tự động chuyển sang từ tiếp theo.",
   "tapToSee": "Nhấn để xem",
@@ -2979,5 +2979,19 @@
       }
     }
   },
-  "deckCreateEmpty": "Hoặc tạo bộ trống để tự thêm từ"
+  "deckCreateEmpty": "Hoặc tạo bộ trống để tự thêm từ",
+  "helpTips": "Mẹo hay",
+  "flowTipRotate": "Xoay ngang màn hình để chữ to và dễ kéo hơn",
+  "flowTipZoom": "Kéo thanh vạch dưới hàng chữ để phóng to, thu nhỏ",
+  "flowTipHint": "Bấm Gợi ý để thấy chữ cái đầu",
+  "choiceHowToTitle": "Cách chơi Chọn từ",
+  "choiceGoalBody": "Nhìn nghĩa tiếng Việt, chọn đúng từ trong bốn đáp án.",
+  "choicePointsTitle": "Tính điểm",
+  "choicePointsBody": "Đúng được 10 điểm, trả lời nhanh được thêm. Đúng liền 3 câu nhân 1,5; liền 5 câu nhân 2.",
+  "choiceReviewTitle": "Ôn tập",
+  "choiceReviewBody": "Từ đến hạn ôn mà bạn chọn đúng được tính là một lần ôn.",
+  "choiceTipTimer": "Bật tính giờ: 10 giây mỗi câu",
+  "choiceTipHint": "Gợi ý (−5) hiện câu ví dụ có chỗ trống",
+  "choiceTipMissed": "Hết ván, chơi lại các từ bạn chọn sai",
+  "helpTryIt": "Chạm vào một đáp án"
 }

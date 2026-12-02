@@ -99,6 +99,7 @@ void main() {
     'game_settings': (s) => const GameSettingsScreen(),
     'game_difficulty': (s) => const GameDifficultyScreen(),
     'game_help': (s) => const GameHelpScreen(),
+    'game_help_choice': (s) => const GameHelpScreen(tab: 1),
     'game': (s) => GameScreen(words: s.decks.first.words, title: 'T'),
     'history': (s) => const HistoryScreen(),
     'insight': (s) => const InsightScreen(),

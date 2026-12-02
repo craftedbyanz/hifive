@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hifive/core/design/design.dart';
 import 'package:hifive/features/game/game.dart';
 import 'package:hifive/features/information/information.dart';
 import 'package:hifive/l10n/l10n.dart';
@@ -39,8 +40,38 @@ void main() {
     expect(find.text('Nội dung'), findsOneWidget);
   });
 
-  testWidgets('game help explains the rules', (tester) async {
+  testWidgets('game help explains both games, with live examples', (
+    tester,
+  ) async {
     await mount(tester, fresh(), const GameHelpScreen(), size: tall);
     expect(find.text('Cách chơi Flow Letter'), findsOneWidget);
+    // The move example carries C to the front: A T C becomes C A T.
+    double x(String l) => tester.getTopLeft(find.byKey(ValueKey('demo-$l'))).dx;
+    expect(x('C'), greaterThan(x('T')));
+    await tester.tap(find.byKey(const ValueKey('game-help-demo-move')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(x('C'), lessThan(x('A')));
+
+    await tester.tap(find.byKey(const ValueKey('game-help-tab-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('Cách chơi Chọn từ'), findsOneWidget);
+    expect(find.text('Cách chơi Flow Letter'), findsNothing);
+    // A wrong pick turns red and the right one green.
+    await tester.tap(find.byKey(const ValueKey('game-help-answer-cap')));
+    await tester.pumpAndSettle();
+    Color fill(String a) =>
+        (tester
+                    .widget<AnimatedContainer>(
+                      find.descendant(
+                        of: find.byKey(ValueKey('game-help-answer-$a')),
+                        matching: find.byType(AnimatedContainer),
+                      ),
+                    )
+                    .decoration!
+                as BoxDecoration)
+            .color!;
+    expect(fill('cat'), D.green);
+    expect(fill('cap'), Palette.wrong);
   });
 }

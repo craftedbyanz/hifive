@@ -1456,7 +1456,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameMove => 'How to move';
 
   @override
-  String get gameMoveBody => 'Hold and drag a letter to swap places.';
+  String get gameMoveBody => 'Touch a letter, drag it to its place and let go.';
 
   @override
   String get gameDone => 'Finish';
@@ -5220,4 +5220,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deckCreateEmpty => 'Or start an empty deck and add words yourself';
+
+  @override
+  String get helpTips => 'Good to know';
+
+  @override
+  String get flowTipRotate => 'Turn the phone sideways for larger letters';
+
+  @override
+  String get flowTipZoom =>
+      'Drag the ruler under the letters to make them larger or smaller';
+
+  @override
+  String get flowTipHint => 'Tap Hint to see the first letter';
+
+  @override
+  String get choiceHowToTitle => 'How to play Choose the word';
+
+  @override
+  String get choiceGoalBody =>
+      'See the Vietnamese meaning and pick its word among four.';
+
+  @override
+  String get choicePointsTitle => 'Points';
+
+  @override
+  String get choicePointsBody =>
+      '10 points a right answer, more when quick. Three in a row ×1.5, five ×2.';
+
+  @override
+  String get choiceReviewTitle => 'Review';
+
+  @override
+  String get choiceReviewBody =>
+      'A due word you pick right counts as its review.';
+
+  @override
+  String get choiceTipTimer => 'Turn on the timer: 10 seconds a question';
+
+  @override
+  String get choiceTipHint => 'Hint (−5) shows an example with a gap';
+
+  @override
+  String get choiceTipMissed => 'After a round, replay the words you missed';
+
+  @override
+  String get helpTryIt => 'Tap an answer';
 }

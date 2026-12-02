@@ -1392,7 +1392,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gameMove => '移动方式';
 
   @override
-  String get gameMoveBody => '按住并拖动字母来交换位置。';
+  String get gameMoveBody => '按住一个字母，拖到正确位置后松手。';
 
   @override
   String get gameDone => '完成';
@@ -5005,4 +5005,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deckCreateEmpty => '或创建空卡组，自己添加单词';
+
+  @override
+  String get helpTips => '小贴士';
+
+  @override
+  String get flowTipRotate => '横屏时字母更大，更好拖动';
+
+  @override
+  String get flowTipZoom => '拖动字母下方的刻度尺来放大或缩小';
+
+  @override
+  String get flowTipHint => '点“提示”查看首字母';
+
+  @override
+  String get choiceHowToTitle => '选词怎么玩';
+
+  @override
+  String get choiceGoalBody => '看越南语意思，从四个选项中选出正确的单词。';
+
+  @override
+  String get choicePointsTitle => '计分';
+
+  @override
+  String get choicePointsBody => '答对得 10 分，答得快加分。连对 3 题 ×1.5，连对 5 题 ×2。';
+
+  @override
+  String get choiceReviewTitle => '复习';
+
+  @override
+  String get choiceReviewBody => '到期的单词答对后算作一次复习。';
+
+  @override
+  String get choiceTipTimer => '开启计时：每题 10 秒';
+
+  @override
+  String get choiceTipHint => '提示（−5）会显示带空格的例句';
+
+  @override
+  String get choiceTipMissed => '一局结束后重玩答错的单词';
+
+  @override
+  String get helpTryIt => '点一个选项';
 }

@@ -1432,7 +1432,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gameMove => 'Cách di chuyển';
 
   @override
-  String get gameMoveBody => 'Giữ và kéo một chữ cái để đổi vị trí.';
+  String get gameMoveBody => 'Chạm vào một chữ, kéo tới chỗ đúng rồi thả tay.';
 
   @override
   String get gameDone => 'Hoàn thành';
@@ -5153,4 +5153,49 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deckCreateEmpty => 'Hoặc tạo bộ trống để tự thêm từ';
+
+  @override
+  String get helpTips => 'Mẹo hay';
+
+  @override
+  String get flowTipRotate => 'Xoay ngang màn hình để chữ to và dễ kéo hơn';
+
+  @override
+  String get flowTipZoom => 'Kéo thanh vạch dưới hàng chữ để phóng to, thu nhỏ';
+
+  @override
+  String get flowTipHint => 'Bấm Gợi ý để thấy chữ cái đầu';
+
+  @override
+  String get choiceHowToTitle => 'Cách chơi Chọn từ';
+
+  @override
+  String get choiceGoalBody =>
+      'Nhìn nghĩa tiếng Việt, chọn đúng từ trong bốn đáp án.';
+
+  @override
+  String get choicePointsTitle => 'Tính điểm';
+
+  @override
+  String get choicePointsBody =>
+      'Đúng được 10 điểm, trả lời nhanh được thêm. Đúng liền 3 câu nhân 1,5; liền 5 câu nhân 2.';
+
+  @override
+  String get choiceReviewTitle => 'Ôn tập';
+
+  @override
+  String get choiceReviewBody =>
+      'Từ đến hạn ôn mà bạn chọn đúng được tính là một lần ôn.';
+
+  @override
+  String get choiceTipTimer => 'Bật tính giờ: 10 giây mỗi câu';
+
+  @override
+  String get choiceTipHint => 'Gợi ý (−5) hiện câu ví dụ có chỗ trống';
+
+  @override
+  String get choiceTipMissed => 'Hết ván, chơi lại các từ bạn chọn sai';
+
+  @override
+  String get helpTryIt => 'Chạm vào một đáp án';
 }

@@ -1400,7 +1400,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameMove => '움직이는 방법';
 
   @override
-  String get gameMoveBody => '글자를 길게 눌러 끌면 자리를 바꿔요.';
+  String get gameMoveBody => '글자를 눌러 알맞은 자리로 끌고 놓아요.';
 
   @override
   String get gameDone => '완성';
@@ -5030,4 +5030,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deckCreateEmpty => '또는 빈 묶음을 만들어 직접 단어 추가';
+
+  @override
+  String get helpTips => '알아 두면 좋아요';
+
+  @override
+  String get flowTipRotate => '가로로 돌리면 글자가 커져요';
+
+  @override
+  String get flowTipZoom => '글자 아래 눈금자를 끌어 크기를 바꿔요';
+
+  @override
+  String get flowTipHint => '힌트를 누르면 첫 글자가 보여요';
+
+  @override
+  String get choiceHowToTitle => '단어 고르기 방법';
+
+  @override
+  String get choiceGoalBody => '베트남어 뜻을 보고 네 개 중 알맞은 단어를 골라요.';
+
+  @override
+  String get choicePointsTitle => '점수';
+
+  @override
+  String get choicePointsBody => '정답 10점, 빨리 맞히면 더 받아요. 3연속 ×1.5, 5연속 ×2.';
+
+  @override
+  String get choiceReviewTitle => '복습';
+
+  @override
+  String get choiceReviewBody => '복습할 단어를 맞히면 복습한 것으로 쳐요.';
+
+  @override
+  String get choiceTipTimer => '타이머: 문제당 10초';
+
+  @override
+  String get choiceTipHint => '힌트(−5)는 빈칸 예문을 보여 줘요';
+
+  @override
+  String get choiceTipMissed => '판이 끝나면 틀린 단어를 다시 풀어요';
+
+  @override
+  String get helpTryIt => '답을 눌러 보세요';
 }
