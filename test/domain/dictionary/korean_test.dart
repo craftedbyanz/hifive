@@ -44,61 +44,66 @@ void main() {
     expect(koreanPredicateBases('마땅치'), contains('마땅하다'));
   });
 
-  group('the Korean pack', () {
-    late Directory dir;
-    late DictionaryIndex pack;
-    late DictionaryLookup lookup;
+  for (final background in [false, true]) {
+    group('the Korean pack${background ? " on its own isolate" : ""}', () {
+      late Directory dir;
+      late DictionaryIndex pack;
+      late DictionaryLookup lookup;
 
-    setUpAll(() async {
-      dir = Directory.systemTemp.createTempSync('hifive-dict-ko');
-      final store = SqliteDictionaryStore(dir.path);
-      await store.install(koreanPackInfo(), koreanPackBytes());
-      pack = (await store.open('ko-vi'))!;
-      lookup = DictionaryLookup([pack]);
-    });
-    tearDownAll(() {
-      pack.close();
-      dir.deleteSync(recursive: true);
-    });
+      setUpAll(() async {
+        dir = Directory.systemTemp.createTempSync('hifive-dict-ko');
+        final store = SqliteDictionaryStore(dir.path, background: background);
+        await store.install(koreanPackInfo(), koreanPackBytes());
+        pack = (await store.open('ko-vi'))!;
+        lookup = DictionaryLookup([pack]);
+      });
+      tearDownAll(() {
+        pack.close();
+        dir.deleteSync(recursive: true);
+      });
 
-    test('gives pronunciation, hanja, Hán-Việt and the krdict level', () async {
-      final school = (await pack.entries('학교')).first;
-      expect(school.uk, '[학꾜] hakgyo');
-      expect(school.us, school.uk);
-      expect(school.hanja, '學校');
-      expect(school.hanviet, 'học hiệu');
-      expect(school.level, 'beginner');
-      expect(school.senses.first.meaning, contains('trường'));
-      expect(school.rank, isNotNull);
-    });
-
-    test('finds a word as a sentence writes it', () async {
-      final school = await lookup.lookup('학교에서');
-      expect(school.outcome, DictOutcome.found);
-      expect(school.hits.first.entry.word, '학교');
-      expect(school.hits.first.match, DictMatch.form);
-      final went = await lookup.lookup('갔어요');
-      expect(went.hits.map((h) => h.entry.word), contains('가다'));
-      expect(
-        went.hits.every(
-          (h) => {'VERB', 'ADJECTIVE'}.contains(h.entry.partOfSpeech),
-        ),
-        isTrue,
+      test(
+        'gives pronunciation, hanja, Hán-Việt and the krdict level',
+        () async {
+          final school = (await pack.entries('학교')).first;
+          expect(school.uk, '[학꾜] hakgyo');
+          expect(school.us, school.uk);
+          expect(school.hanja, '學校');
+          expect(school.hanviet, 'học hiệu');
+          expect(school.level, 'beginner');
+          expect(school.senses.first.meaning, contains('trường'));
+          expect(school.rank, isNotNull);
+        },
       );
-    });
 
-    test('finds Korean words from their Vietnamese meaning', () async {
-      final r = await lookup.lookup('trường học');
-      expect(r.outcome, DictOutcome.meaning);
-      expect(r.hits.map((h) => h.entry.word), contains('학교'));
-    });
+      test('finds a word as a sentence writes it', () async {
+        final school = await lookup.lookup('학교에서');
+        expect(school.outcome, DictOutcome.found);
+        expect(school.hits.first.entry.word, '학교');
+        expect(school.hits.first.match, DictMatch.form);
+        final went = await lookup.lookup('갔어요');
+        expect(went.hits.map((h) => h.entry.word), contains('가다'));
+        expect(
+          went.hits.every(
+            (h) => {'VERB', 'ADJECTIVE'}.contains(h.entry.partOfSpeech),
+          ),
+          isTrue,
+        );
+      });
 
-    test('a topic deck can be made from the pack', () async {
-      final food = await pack.onTopic('food');
-      expect(food, isNotEmpty);
-      final picked = pickTopicWords(food, level: 'A1', count: 10);
-      expect(picked, hasLength(10));
-      expect(picked.take(5).every((p) => p.$1.level == 'beginner'), isTrue);
+      test('finds Korean words from their Vietnamese meaning', () async {
+        final r = await lookup.lookup('trường học');
+        expect(r.outcome, DictOutcome.meaning);
+        expect(r.hits.map((h) => h.entry.word), contains('학교'));
+      });
+
+      test('a topic deck can be made from the pack', () async {
+        final food = await pack.onTopic('food');
+        expect(food, isNotEmpty);
+        final picked = pickTopicWords(food, level: 'A1', count: 10);
+        expect(picked, hasLength(10));
+        expect(picked.take(5).every((p) => p.$1.level == 'beginner'), isTrue);
+      });
     });
-  });
+  }
 }

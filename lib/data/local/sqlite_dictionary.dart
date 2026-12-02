@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -11,33 +13,50 @@ import '../../domain/repositories/dictionary_repository.dart';
 /// Dictionary packs installed as SQLite files in [directory], one per pair
 /// (`dictionary-en-vi.db`). A pack is reference data, not the learner's: it
 /// is never synced and losing it only means downloading it again.
+///
+/// With [background] (the app), an open pack answers on an isolate of its
+/// own and a pack is checked and inflated on another, so a lookup or a
+/// download never holds up a frame. Without it everything runs here, as
+/// widget tests need.
 class SqliteDictionaryStore implements DictionaryStore {
   final String directory;
-  SqliteDictionaryStore(this.directory);
+  final bool background;
+  SqliteDictionaryStore(this.directory, {this.background = false});
 
   String _path(String pair) => '$directory/dictionary-$pair.db';
 
-  @override
-  Future<int?> version(String pair) async {
-    final index = await open(pair);
-    final v = index?.version;
-    index?.close();
-    return v;
+  /// Reads the pack's `meta` here: one small row, no need for an isolate.
+  T? _meta<T>(String pair, T? Function(Database db) read) {
+    final file = File(_path(pair));
+    if (!file.existsSync()) return null;
+    try {
+      final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+      try {
+        return read(db);
+      } finally {
+        db.close();
+      }
+    } on Object {
+      return null;
+    }
   }
 
   @override
-  Future<int?> detailsVersion(String pair) async {
-    final index = await open(pair);
-    final v = index?.detailsVersion;
-    index?.close();
-    return v;
-  }
+  Future<int?> version(String pair) async =>
+      _meta(pair, SqliteDictionaryIndex.versionOf);
+
+  @override
+  Future<int?> detailsVersion(String pair) async =>
+      _meta(pair, SqliteDictionaryIndex.detailsVersionOf);
 
   @override
   Future<SqliteDictionaryIndex?> open(String pair) async {
     final file = File(_path(pair));
     if (!file.existsSync()) return null;
     try {
+      if (background) {
+        return SqliteDictionaryIndex._(await _PackWorker.spawn(file.path));
+      }
       return SqliteDictionaryIndex(
         sqlite3.open(file.path, mode: OpenMode.readOnly),
       );
@@ -48,6 +67,29 @@ class SqliteDictionaryStore implements DictionaryStore {
 
   @override
   Future<void> install(DictionaryPackInfo pack, List<int> bytes) async {
+    final part = '${_path(pack.pair)}.part';
+    Directory(directory).createSync(recursive: true);
+    try {
+      if (background) {
+        await Isolate.run(() => _writeChecked(pack, bytes, part));
+      } else {
+        _writeChecked(pack, bytes, part);
+      }
+      await File(part).rename(_path(pack.pair));
+    } catch (_) {
+      final file = File(part);
+      if (file.existsSync()) file.deleteSync();
+      rethrow;
+    }
+  }
+
+  /// Checks [bytes] against [pack], inflates them to [part] and checks the
+  /// SQLite file there. The slow part of an install: tens of megabytes.
+  static void _writeChecked(
+    DictionaryPackInfo pack,
+    List<int> bytes,
+    String part,
+  ) {
     if (bytes.length != pack.bytes ||
         sha256.convert(bytes).toString() != pack.sha256) {
       throw const FormatException('The dictionary pack does not match.');
@@ -57,25 +99,135 @@ class SqliteDictionaryStore implements DictionaryStore {
     final raw = bytes.length > 2 && bytes[0] == 0x1f && bytes[1] == 0x8b
         ? gzip.decode(bytes)
         : bytes;
-    Directory(directory).createSync(recursive: true);
-    final part = File('${_path(pack.pair)}.part');
-    await part.writeAsBytes(raw, flush: true);
+    File(part).writeAsBytesSync(raw, flush: true);
+    final db = sqlite3.open(part, mode: OpenMode.readOnly);
     try {
-      final db = sqlite3.open(part.path, mode: OpenMode.readOnly);
-      try {
-        final check = db.select('PRAGMA quick_check').first.values.first;
-        final version = SqliteDictionaryIndex(db).version;
-        if (check != 'ok' || version != pack.version) {
-          throw const FormatException('The dictionary pack is damaged.');
-        }
-      } finally {
-        db.close();
+      final check = db.select('PRAGMA quick_check').first.values.first;
+      if (check != 'ok' ||
+          SqliteDictionaryIndex.versionOf(db) != pack.version) {
+        throw const FormatException('The dictionary pack is damaged.');
       }
-      await part.rename(_path(pack.pair));
-    } catch (_) {
-      if (part.existsSync()) part.deleteSync();
-      rethrow;
+    } finally {
+      db.close();
     }
+  }
+}
+
+/// A query on an open pack: a static function, so it can be sent to the
+/// pack's isolate, and its arguments.
+typedef _Query<T> = T Function(Database db, List<Object?> args);
+
+/// Where a pack's queries run.
+abstract interface class _PackRunner {
+  Future<T> run<T>(_Query<T> query, List<Object?> args);
+  void close();
+}
+
+/// Runs queries on this isolate.
+class _Here implements _PackRunner {
+  final Database _db;
+  _Here(this._db);
+
+  @override
+  Future<T> run<T>(_Query<T> query, List<Object?> args) =>
+      Future.sync(() => query(_db, args));
+
+  @override
+  void close() => _db.close();
+}
+
+/// Runs queries on an isolate that keeps the pack open: a lookup over tens
+/// of thousands of rows (phrases, similar words, random examples) takes
+/// milliseconds that a frame doesn't have.
+class _PackWorker implements _PackRunner {
+  final SendPort _commands;
+  final ReceivePort _replies;
+  final _waiting = <int, Completer<Object?>>{};
+  var _next = 0;
+  var _closed = false;
+
+  _PackWorker._(this._commands, this._replies) {
+    _replies.listen(_reply);
+  }
+
+  static Future<_PackWorker> spawn(String path) async {
+    final first = ReceivePort();
+    final started = Completer<SendPort>();
+    late final StreamSubscription<Object?> sub;
+    final replies = ReceivePort();
+    sub = first.listen((m) {
+      if (m is SendPort) {
+        started.complete(m);
+      } else {
+        started.completeError(StateError('$m'));
+      }
+    });
+    try {
+      await Isolate.spawn(_main, (path, first.sendPort, replies.sendPort));
+      return _PackWorker._(await started.future, replies);
+    } catch (_) {
+      replies.close();
+      rethrow;
+    } finally {
+      await sub.cancel();
+      first.close();
+    }
+  }
+
+  static void _main((String, SendPort, SendPort) start) {
+    final (path, started, replies) = start;
+    final Database db;
+    try {
+      db = sqlite3.open(path, mode: OpenMode.readOnly);
+    } on Object catch (e) {
+      started.send('$e');
+      return;
+    }
+    final commands = ReceivePort();
+    started.send(commands.sendPort);
+    commands.listen((m) {
+      if (m == null) {
+        db.close();
+        commands.close();
+        return;
+      }
+      final (id, query, args) = m as (int, _Query<Object?>, List<Object?>);
+      try {
+        replies.send((id, query(db, args), null));
+      } on Object catch (e) {
+        replies.send((id, null, '$e'));
+      }
+    });
+  }
+
+  void _reply(Object? m) {
+    final (id, result, error) = m! as (int, Object?, String?);
+    final done = _waiting.remove(id);
+    if (done == null) return;
+    error == null
+        ? done.complete(result)
+        : done.completeError(StateError(error));
+  }
+
+  @override
+  Future<T> run<T>(_Query<T> query, List<Object?> args) async {
+    if (_closed) throw StateError('The dictionary pack is closed.');
+    final id = _next++;
+    final done = _waiting[id] = Completer<Object?>();
+    _commands.send((id, query, args));
+    return await done.future as T;
+  }
+
+  @override
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    _commands.send(null);
+    _replies.close();
+    for (final w in _waiting.values) {
+      w.completeError(StateError('The dictionary pack is closed.'));
+    }
+    _waiting.clear();
   }
 }
 
@@ -83,45 +235,56 @@ class SqliteDictionaryStore implements DictionaryStore {
 /// tables `entry`, `form`, `alt`, `meta` and the full-text table `vi_index`
 /// over the meanings.
 class SqliteDictionaryIndex implements DictionaryIndex {
-  final Database _db;
-  SqliteDictionaryIndex(this._db);
+  final _PackRunner _runner;
+  SqliteDictionaryIndex(Database db) : _runner = _Here(db);
+  SqliteDictionaryIndex._(this._runner);
 
   /// The pack's version, from its `meta` table.
-  int? get version {
-    final rows = _db.select("SELECT value FROM meta WHERE key = 'version'");
+  static int? versionOf(Database db) {
+    final rows = db.select("SELECT value FROM meta WHERE key = 'version'");
     return rows.isEmpty ? null : int.tryParse(rows.first['value'] as String);
   }
 
   /// The export whose full entries the server holds: `meta.details_version`
   /// from pack 4 on, else the pack's own version.
-  int? get detailsVersion {
-    final rows = _db.select(
+  static int? detailsVersionOf(Database db) {
+    final rows = db.select(
       "SELECT value FROM meta WHERE key = 'details_version'",
     );
-    return rows.isEmpty ? version : int.tryParse(rows.first['value'] as String);
+    return rows.isEmpty
+        ? versionOf(db)
+        : int.tryParse(rows.first['value'] as String);
   }
 
   /// Whether the pack is Korean's, which pronounces words in Hangul and
   /// Revised Romanization (`hangul`, `rr`) and gives the hanja of
-  /// Sino-Korean words with their Hán-Việt reading, instead of IPA.
-  late final bool _korean = _db
+  /// Sino-Korean words with their Hán-Việt reading, instead of IPA. Kept
+  /// per open pack, on the isolate that reads it.
+  static final _korean = Expando<bool>();
+  static bool _isKorean(Database db) => _korean[db] ??= db
       .select("SELECT 1 FROM pragma_table_info('entry') WHERE name = 'hangul'")
       .isNotEmpty;
 
   static const _common =
       'id, word, pos, pos_rank, level, rank, senses, en, ex, ex_vi, ex_src, needs';
-  String get _columns =>
-      _korean ? '$_common, hangul, rr, hanja, hanviet' : '$_common, uk, us';
+  static String _columns(Database db) => _isKorean(db)
+      ? '$_common, hangul, rr, hanja, hanviet'
+      : '$_common, uk, us';
 
-  List<DictEntry> _entries(String where, List<Object?> args) => [
-    for (final r in _db.select(
-      'SELECT $_columns FROM entry WHERE $where',
+  static List<DictEntry> _entries(
+    Database db,
+    String where,
+    List<Object?> args,
+  ) => [
+    for (final r in db.select(
+      'SELECT ${_columns(db)} FROM entry WHERE $where',
       args,
     ))
-      _entry(r),
+      _entry(db, r),
   ];
 
-  DictEntry _entry(Row r) {
+  static DictEntry _entry(Database db, Row r) {
+    final korean = _isKorean(db);
     final senses = (jsonDecode(r['senses'] as String) as List)
         .cast<List<dynamic>>()
         .where((s) => (s.first as String).isNotEmpty)
@@ -131,7 +294,7 @@ class SqliteDictionaryIndex implements DictionaryIndex {
         )
         .toList();
     final word = r['word'] as String;
-    final pron = _korean
+    final pron = korean
         ? koreanPronunciation(word, r['hangul'] as String, r['rr'] as String)
         : null;
     return DictEntry(
@@ -143,8 +306,8 @@ class SqliteDictionaryIndex implements DictionaryIndex {
       rank: r['rank'] as int?,
       uk: pron ?? r['uk'] as String,
       us: pron ?? r['us'] as String,
-      hanja: _korean ? r['hanja'] as String : '',
-      hanviet: _korean ? r['hanviet'] as String : '',
+      hanja: korean ? r['hanja'] as String : '',
+      hanviet: korean ? r['hanviet'] as String : '',
       senses: senses,
       definition: r['en'] as String,
       example: r['ex'] as String,
@@ -155,32 +318,36 @@ class SqliteDictionaryIndex implements DictionaryIndex {
   }
 
   @override
-  Future<List<DictEntry>> entries(String key) async =>
-      _entries('norm = ? ORDER BY id', [key]);
+  Future<List<DictEntry>> entries(String key) => _runner.run(_entriesOf, [key]);
+  static List<DictEntry> _entriesOf(Database db, List<Object?> a) =>
+      _entries(db, 'norm = ? ORDER BY id', a);
 
   @override
-  Future<List<DictForm>> forms(String key) async => [
-    for (final r in _db.select(
+  Future<List<DictForm>> forms(String key) => _runner.run(_formsOf, [key]);
+  static List<DictForm> _formsOf(Database db, List<Object?> a) => [
+    for (final r in db.select(
       'SELECT lemma, label, pos FROM form WHERE form = ?',
-      [key],
+      a,
     ))
       DictForm(r['lemma'] as String, r['label'] as String, r['pos'] as String),
   ];
 
   @override
-  Future<List<String>> variants(String key) async => [
-    for (final r in _db.select('SELECT canonical FROM alt WHERE variant = ?', [
-      key,
-    ]))
+  Future<List<String>> variants(String key) => _runner.run(_variantsOf, [key]);
+  static List<String> _variantsOf(Database db, List<Object?> a) => [
+    for (final r in db.select('SELECT canonical FROM alt WHERE variant = ?', a))
       r['canonical'] as String,
   ];
 
   @override
-  Future<List<DictEntry>> startingWith(String key, {int limit = 8}) async =>
+  Future<List<DictEntry>> startingWith(String key, {int limit = 8}) =>
+      _runner.run(_startingWith, [key, '$key\u{FFFF}', limit]);
+  static List<DictEntry> _startingWith(Database db, List<Object?> a) =>
       _entries(
+        db,
         'norm > ? AND norm < ? ORDER BY needs, coalesce(rank, 1000000000), '
         'length(norm) LIMIT ?',
-        [key, '$key\u{FFFF}', limit],
+        a,
       );
 
   @override
@@ -188,43 +355,48 @@ class SqliteDictionaryIndex implements DictionaryIndex {
     String first, {
     required int minLength,
     required int maxLength,
-  }) async => [
-    for (final r in _db.select(
+  }) =>
+      _runner.run(_commonKeys, [first, '$first\u{FFFF}', minLength, maxLength]);
+  static List<(String, int?)> _commonKeys(Database db, List<Object?> a) => [
+    for (final r in db.select(
       'SELECT norm, min(rank) AS rank FROM entry WHERE norm >= ? AND norm < ? '
       'AND length(norm) BETWEEN ? AND ? AND instr(norm, \' \') = 0 '
       'AND (level IS NOT NULL OR rank <= 30000) GROUP BY norm',
-      [first, '$first\u{FFFF}', minLength, maxLength],
+      a,
     ))
       (r['norm'] as String, r['rank'] as int?),
   ];
 
   @override
-  Future<List<DictEntry>> withMeaning(String text, {int limit = 60}) async {
-    final phrase = '"${text.replaceAll('"', ' ').trim()}"';
+  Future<List<DictEntry>> withMeaning(String text, {int limit = 60}) => _runner
+      .run(_withMeaning, ['"${text.replaceAll('"', ' ').trim()}"', limit]);
+  static List<DictEntry> _withMeaning(Database db, List<Object?> a) {
     final ids = [
-      for (final r in _db.select(
+      for (final r in db.select(
         'SELECT rowid FROM vi_index WHERE vi_index MATCH ? LIMIT 400',
-        [phrase],
+        [a[0]],
       ))
         r['rowid'] as int,
     ];
     if (ids.isEmpty) return const [];
     return _entries(
+      db,
       'id IN (${ids.join(',')}) ORDER BY level IS NULL, '
       'coalesce(rank, 1000000000) LIMIT ?',
-      [limit],
+      [a[1]],
     );
   }
 
   @override
   Future<List<DictEntry>> phrasesWith(String key, {int limit = 12}) async {
     if (key.isEmpty || key.contains(' ')) return const [];
-    final found = _entries(
-      '(norm LIKE ? OR norm LIKE ? OR norm LIKE ?) AND needs = 0 '
-      'ORDER BY norm NOT LIKE ?, coalesce(rank, 1000000000), length(norm) '
-      'LIMIT ?',
-      ['$key %', '% $key', '% $key %', '$key %', limit * 3],
-    );
+    final found = await _runner.run(_phrasesWith, [
+      '$key %',
+      '% $key',
+      '% $key %',
+      '$key %',
+      limit * 3,
+    ]);
     // One entry a phrase: *look-out* and *look out* share a key, and a
     // phrase may be listed under several parts of speech.
     final seen = <String>{};
@@ -234,32 +406,47 @@ class SqliteDictionaryIndex implements DictionaryIndex {
     ].take(limit).toList();
   }
 
+  static List<DictEntry> _phrasesWith(Database db, List<Object?> a) => _entries(
+    db,
+    '(norm LIKE ? OR norm LIKE ? OR norm LIKE ?) AND needs = 0 '
+    'ORDER BY norm NOT LIKE ?, coalesce(rank, 1000000000), length(norm) '
+    'LIMIT ?',
+    a,
+  );
+
   @override
-  Future<List<(DictEntry, int)>> onTopic(String topic) async {
-    final has = _db.select(
-      "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'topic'",
-    );
-    if (has.isEmpty) return const [];
+  Future<List<(DictEntry, int)>> onTopic(String topic) =>
+      _runner.run(_onTopic, [topic]);
+  static List<(DictEntry, int)> _onTopic(Database db, List<Object?> a) {
+    if (!_hasTopics(db)) return const [];
     return [
-      for (final r in _db.select(
-        'SELECT ${_columns.split(', ').map((c) => 'e.$c').join(', ')}, t.sense '
-        'FROM topic t JOIN entry e ON e.id = t.entry WHERE t.topic = ? '
-        'ORDER BY e.id, t.sense',
-        [topic],
+      for (final r in db.select(
+        'SELECT ${_columns(db).split(', ').map((c) => 'e.$c').join(', ')}, '
+        't.sense FROM topic t JOIN entry e ON e.id = t.entry '
+        'WHERE t.topic = ? ORDER BY e.id, t.sense',
+        a,
       ))
-        (_entry(r), r['sense'] as int),
+        (_entry(db, r), r['sense'] as int),
     ];
   }
+
+  static bool _hasTopics(Database db) => db
+      .select(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'topic'",
+      )
+      .isNotEmpty;
 
   @override
   Future<List<DictEntry>> similar(
     String partOfSpeech, {
     int? rank,
     int limit = 30,
-  }) async => _entries(
+  }) => _runner.run(_similar, [partOfSpeech, rank ?? 0, limit]);
+  static List<DictEntry> _similar(Database db, List<Object?> a) => _entries(
+    db,
     "pos = ? AND needs = 0 AND instr(norm, ' ') = 0 AND rank IS NOT NULL "
     'ORDER BY abs(rank - ?) LIMIT ?',
-    [partOfSpeech, rank ?? 0, limit],
+    a,
   );
 
   @override
@@ -267,16 +454,12 @@ class SqliteDictionaryIndex implements DictionaryIndex {
     String? level,
     String? topic,
     int limit = 40,
-  }) async {
-    final hasTopic =
-        topic != null &&
-        _db
-            .select(
-              "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'topic'",
-            )
-            .isNotEmpty;
-    if (topic != null && !hasTopic) return const [];
+  }) => _runner.run(_withExamples, [level, topic, limit]);
+  static List<DictEntry> _withExamples(Database db, List<Object?> a) {
+    final [level as String?, topic as String?, limit as int] = a;
+    if (topic != null && !_hasTopics(db)) return const [];
     return _entries(
+      db,
       "ex <> '' AND ex_vi <> ''"
       '${level != null ? ' AND level = ?' : ''}'
       '${topic != null ? ' AND id IN (SELECT entry FROM topic WHERE topic = ?)' : ''}'
@@ -286,7 +469,7 @@ class SqliteDictionaryIndex implements DictionaryIndex {
   }
 
   @override
-  void close() => _db.close();
+  void close() => _runner.close();
 }
 
 /// How a Korean word is said, for a card: krdict's standard pronunciation

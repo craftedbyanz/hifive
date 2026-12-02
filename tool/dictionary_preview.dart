@@ -22,7 +22,7 @@ Future<void> main() async {
   final dir = await getApplicationSupportDirectory();
   final state = createAppState(
     store: MemoryRecordStore(),
-    dictionaryStore: SqliteDictionaryStore(dir.path),
+    dictionaryStore: SqliteDictionaryStore(dir.path, background: true),
     dictionaryPacks: _api.isEmpty ? null : HttpDictionaryPacks(Uri.parse(_api)),
   );
   await state.load();

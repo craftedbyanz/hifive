@@ -32,7 +32,7 @@ Future<void> main() async {
     ),
     sync: _api.isEmpty ? null : HttpSyncService(Uri.parse(_api)),
     catalog: _api.isEmpty ? null : HttpCatalogRepository(Uri.parse(_api)),
-    dictionaryStore: SqliteDictionaryStore(dir.path),
+    dictionaryStore: SqliteDictionaryStore(dir.path, background: true),
     dictionaryPacks: _api.isEmpty ? null : HttpDictionaryPacks(Uri.parse(_api)),
     dictionaryDetails: _api.isEmpty
         ? null

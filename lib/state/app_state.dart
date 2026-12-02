@@ -485,8 +485,15 @@ class AppState extends ChangeNotifier {
       if (raw != null) {
         recentLookups = (jsonDecode(raw) as List).cast<String>();
       }
+      // Lookups meanwhile find hifive's own words, never a closed pack.
+      final old = _pack;
+      _pack = null;
+      old?.close();
+      final opened = await dictionaryStore?.open(dictionaryPair);
+      if (_disposed) return opened?.close();
+      // Another open finished first: this one is newer.
       _pack?.close();
-      _pack = await dictionaryStore?.open(dictionaryPair);
+      _pack = opened;
       _packVersion = _pack == null
           ? null
           : await dictionaryStore?.version(dictionaryPair);
@@ -495,7 +502,13 @@ class AppState extends ChangeNotifier {
           : await dictionaryStore?.detailsVersion(dictionaryPair);
     } on Object {
       // The pack is reference data: unreadable, it is downloaded again.
+      final open = _pack;
       _pack = null;
+      try {
+        open?.close();
+      } on Object {
+        // Already unusable.
+      }
     }
   }
 
@@ -1263,6 +1276,8 @@ class AppState extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _recorded?.close();
+    _pack?.close();
+    _pack = null;
     unawaited(clips.stop());
     _stopSyncing();
     _authChanges.cancel();
