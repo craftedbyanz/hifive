@@ -113,10 +113,25 @@ class _ReviewScreenState extends State<ReviewScreen>
   double dragBadge = 0;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _sayWord());
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _wateredBefore;
     activeFeedback = AppScope.read(context).feedback;
+  }
+
+  /// Says the top card's word when its word side comes up: a new card, or
+  /// one turned back from its meaning. Only with sounds on; autoplay says
+  /// it on its own.
+  void _sayWord() {
+    if (!mounted || queue.isEmpty || autoplay) return;
+    final state = AppScope.read(context);
+    if (state.sound) unawaited(state.speak(queue.first.word));
   }
 
   @override
@@ -146,7 +161,12 @@ class _ReviewScreenState extends State<ReviewScreen>
 
   void toggleFlip() {
     AppScope.read(context).feedback.tap();
-    flip.value < .5 ? flip.forward() : flip.reverse();
+    if (flip.value < .5) {
+      flip.forward();
+    } else {
+      flip.reverse();
+      _sayWord();
+    }
   }
 
   double _tiltFor(Offset o) => o.dx / 110 * (3.5 * pi / 180);
@@ -238,7 +258,11 @@ class _ReviewScreenState extends State<ReviewScreen>
         flying = null;
         if (queue.isEmpty) done = true;
       });
-      if (autoplay && queue.isNotEmpty) playWord(context, queue.first.word);
+      if (autoplay && queue.isNotEmpty) {
+        playWord(context, queue.first.word);
+      } else {
+        _sayWord();
+      }
     });
   }
 
