@@ -223,6 +223,27 @@ void main() {
     expect(find.text('100%'), findsOneWidget);
     expect(find.text('x1'), findsOneWidget);
   });
+  testWidgets('Flow Letter spells Korean from syllables', (tester) async {
+    await mount(
+      tester,
+      fresh(),
+      GameScreen(
+        words: [
+          // One syllable has nothing to put in order and is left out.
+          FlashWord(id: 'water', word: '물', meaning: 'Nước'),
+          FlashWord(id: 'apple', word: '사과', meaning: 'Quả táo'),
+        ],
+        title: 'Hàn',
+      ),
+    );
+    expect(find.byKey(const ValueKey('letter-0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('letter-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('letter-2')), findsNothing);
+    expect(find.text('사'), findsWidgets);
+    expect(find.text('과'), findsWidgets);
+    expect(find.text('1/1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('Flow Letter remains usable in landscape', (tester) async {
     await mount(
       tester,

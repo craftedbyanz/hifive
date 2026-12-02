@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/design/design.dart';
+import '../../domain/game/game.dart';
 import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
@@ -58,11 +59,18 @@ class _GameScreenState extends State<GameScreen>
   /// The cue reads "Sắp xếp các chữ cái" until the first drag (survey 35/36).
   bool moved = false;
   late bool landscape = widget.landscape;
-  FlashWord get word => widget.words[index];
+
+  /// The words that can be played: a word of one tile (*I*, 물) has
+  /// nothing to put in order.
+  late final List<FlashWord> words = [
+    for (final w in widget.words)
+      if (flowTiles(w.word).length > 1) w,
+  ];
+  FlashWord get word => words[index];
   @override
   void initState() {
     super.initState();
-    if (widget.words.isEmpty) {
+    if (words.isEmpty) {
       done = true;
       letters = [];
     } else {
@@ -71,10 +79,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void prepare() {
-    final chars = word.word
-        .toUpperCase()
-        .replaceAll(RegExp('[^A-Z]'), '')
-        .split('');
+    final chars = flowTiles(word.word);
     letters = List.generate(chars.length, (i) => (i, chars[i]));
     if (letters.length > 1) {
       final first = letters.removeAt(0);
@@ -116,7 +121,7 @@ class _GameScreenState extends State<GameScreen>
     if (!widget.resume) return;
     final s = AppScope.read(context);
     s.saveGameProgress({
-      'words': widget.words.map((w) => w.toJson()).toList(),
+      'words': words.map((w) => w.toJson()).toList(),
       'title': widget.title,
       'index': index,
       'score': score,
@@ -127,7 +132,7 @@ class _GameScreenState extends State<GameScreen>
     if (done) return;
     attempted++;
     if (skipped) combo = 0;
-    if (index + 1 >= widget.words.length) {
+    if (index + 1 >= words.length) {
       final s = AppScope.read(context);
       s.finishGame(score, clearResume: widget.resume);
       setState(() => done = true);
@@ -148,8 +153,7 @@ class _GameScreenState extends State<GameScreen>
       letters.insert(newIndex, item);
     });
     AppScope.read(context).feedback.tap();
-    if (letters.map((e) => e.$2).join() ==
-        word.word.toUpperCase().replaceAll(RegExp('[^A-Z]'), '')) {
+    if (letters.map((e) => e.$2).join() == flowTiles(word.word).join()) {
       setState(() {
         solved = true;
         score += 10;
@@ -286,7 +290,7 @@ class _GameScreenState extends State<GameScreen>
                             ),
                           ),
                           child: Text(
-                            '${index + 1}/${widget.words.length}',
+                            '${index + 1}/${words.length}',
                             style: D.text(
                               11,
                               weight: FontWeight.w700,
@@ -403,7 +407,7 @@ class _GameScreenState extends State<GameScreen>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      for (var i = 0; i < widget.words.length; i++)
+                      for (var i = 0; i < words.length; i++)
                         Container(
                           width: i == index ? 3 : 2,
                           height: i == index ? 15 : 9,
@@ -662,7 +666,7 @@ class _GameScreenState extends State<GameScreen>
                             ),
                           ),
                           child: Text(
-                            '${widget.words.length + 1}/${widget.words.length}',
+                            '${words.length + 1}/${words.length}',
                             style: D.text(
                               11,
                               weight: FontWeight.w700,
