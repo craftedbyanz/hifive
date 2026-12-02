@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -34,6 +35,24 @@ class SqliteRecordedStore implements RecordedStore {
 
   @override
   Future<void> install(DictionaryPackInfo pack, List<int> bytes) async {
+    Directory(directory).createSync(recursive: true);
+    final part = '${_path(pack.pair)}.part';
+    try {
+      // Checking and inflating megabytes would hold up frames here.
+      await Isolate.run(() => _writeChecked(pack, bytes, part));
+      await File(part).rename(_path(pack.pair));
+    } catch (_) {
+      final file = File(part);
+      if (file.existsSync()) file.deleteSync();
+      rethrow;
+    }
+  }
+
+  static void _writeChecked(
+    DictionaryPackInfo pack,
+    List<int> bytes,
+    String part,
+  ) {
     if (bytes.length != pack.bytes ||
         sha256.convert(bytes).toString() != pack.sha256) {
       throw const FormatException('The dictation pack does not match.');
@@ -41,23 +60,15 @@ class SqliteRecordedStore implements RecordedStore {
     final raw = bytes.length > 2 && bytes[0] == 0x1f && bytes[1] == 0x8b
         ? gzip.decode(bytes)
         : bytes;
-    Directory(directory).createSync(recursive: true);
-    final part = File('${_path(pack.pair)}.part');
-    await part.writeAsBytes(raw, flush: true);
+    File(part).writeAsBytesSync(raw, flush: true);
+    final db = sqlite3.open(part, mode: OpenMode.readOnly);
     try {
-      final db = sqlite3.open(part.path, mode: OpenMode.readOnly);
-      try {
-        final check = db.select('PRAGMA quick_check').first.values.first;
-        if (check != 'ok' || SqliteRecordedIndex(db).version != pack.version) {
-          throw const FormatException('The dictation pack is damaged.');
-        }
-      } finally {
-        db.close();
+      final check = db.select('PRAGMA quick_check').first.values.first;
+      if (check != 'ok' || SqliteRecordedIndex(db).version != pack.version) {
+        throw const FormatException('The dictation pack is damaged.');
       }
-      await part.rename(_path(pack.pair));
-    } catch (_) {
-      if (part.existsSync()) part.deleteSync();
-      rethrow;
+    } finally {
+      db.close();
     }
   }
 
@@ -76,8 +87,9 @@ class SqliteRecordedStore implements RecordedStore {
 
   @override
   Future<String> saveAudio(RecordedLesson lesson, List<int> bytes) async {
+    final expected = lesson.sha256;
     if (bytes.length != lesson.bytes ||
-        sha256.convert(bytes).toString() != lesson.sha256) {
+        await Isolate.run(() => sha256.convert(bytes).toString()) != expected) {
       throw const FormatException('The lesson audio does not match.');
     }
     _audio.createSync(recursive: true);
