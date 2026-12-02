@@ -108,7 +108,7 @@ void main() {
   ) async {
     final state = fresh();
     await mount(tester, state, const LanguageScreen(), size: tall);
-    await tester.tap(find.text('Korean'));
+    await tester.tap(find.text('Japanese'));
     await tester.pump();
     expect(find.text('Coming soon'), findsWidgets);
     expect(find.text('Sắp ra mắt'), findsOneWidget);

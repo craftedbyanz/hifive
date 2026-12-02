@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hifive/domain/dictionary/dictionary.dart';
 import 'package:hifive/domain/journal/journal.dart';
 
 void main() {
@@ -48,5 +49,7 @@ void main() {
     expect(promptFor('en', '2026-11-30'), promptFor('en', '2026-11-30'));
     expect(promptFor('en', '2026-11-30'), isNot(promptFor('en', '2026-12-01')));
     expect(promptFor('xx', '2026-11-30'), isNotEmpty);
+    // A Korean learner gets ideas in Korean.
+    expect(hasHangul(promptFor('ko', '2026-11-30')), isTrue);
   });
 }

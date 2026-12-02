@@ -382,7 +382,12 @@ class AppState extends ChangeNotifier {
   List<String> recentLookups = const [];
 
   static const dictionaryCheckEvery = Duration(hours: 20);
-  static const _recentKey = 'dictionaryRecent';
+
+  /// Where recent lookups are kept: one list a pack, English's under its
+  /// first name.
+  String get _recentKey => language == Language.english
+      ? 'dictionaryRecent'
+      : 'dictionaryRecent:$dictionaryPair';
 
   /// The pack pair for the studied language: hifive explains words in
   /// Vietnamese.
@@ -399,7 +404,12 @@ class AppState extends ChangeNotifier {
   /// own words are found.
   bool get dictionaryReady => _pack != null;
 
+  /// The pair of the pack [_openDictionary] last opened.
+  String? _openPair;
+
   Future<void> _openDictionary() async {
+    _openPair = dictionaryPair;
+    recentLookups = const [];
     try {
       final raw = await store.meta(_recentKey);
       if (raw != null) {
@@ -417,6 +427,25 @@ class AppState extends ChangeNotifier {
       // The pack is reference data: unreadable, it is downloaded again.
       _pack = null;
     }
+  }
+
+  /// The studied language changed, here or on another device: open its
+  /// dictionary, and download it when the device has none.
+  void _followLanguage() {
+    if (_loaded && _openPair != null && _openPair != dictionaryPair) {
+      unawaited(_switchDictionary());
+    }
+  }
+
+  Future<void> _switchDictionary() async {
+    _openPair = dictionaryPair;
+    // A download for the language left behind finishes first.
+    await _dictionaryRefresh;
+    if (_disposed) return;
+    await _openDictionary();
+    if (_disposed) return;
+    notifyListeners();
+    await refreshDictionary();
   }
 
   /// Downloads a newer dictionary pack about once a day, or when none is
@@ -819,6 +848,7 @@ class AppState extends ChangeNotifier {
     onboarded = s['onboarded'] as bool? ?? onboarded;
     goals = s['goals'] as List<String>? ?? goals;
     language = r.language ?? language;
+    _followLanguage();
     modeOrder = r.modeOrder ?? modeOrder;
     sound = r.sound ?? sound;
     haptic = r.haptic ?? haptic;
@@ -1141,8 +1171,12 @@ class AppState extends ChangeNotifier {
     _syncFeedback();
   }
 
+  /// Set by [dispose]: work still running afterwards must not notify.
+  bool _disposed = false;
+
   @override
   void dispose() {
+    _disposed = true;
     _stopSyncing();
     _authChanges.cancel();
     super.dispose();
@@ -1765,6 +1799,7 @@ class AppState extends ChangeNotifier {
     language = value;
     _setting('language', value.code);
     commit();
+    _followLanguage();
   }
 
   /// Speaks [text] in the study language's voice.

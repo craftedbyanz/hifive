@@ -153,7 +153,7 @@ void main() {
     final state = fresh();
     await mount(tester, state, const LanguageScreen(), size: _tall);
     expect(find.text('A1 - Beginner'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('language-Korean')));
+    await tester.tap(find.byKey(const ValueKey('language-Japanese')));
     await tester.pumpAndSettle();
     expect(find.text('Sắp ra mắt'), findsOneWidget);
     expect(find.text('Xác nhận'), findsNothing);

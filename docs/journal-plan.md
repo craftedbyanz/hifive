@@ -2,7 +2,7 @@
 
 Goal: a learner writes a few sentences a day about their own life in the language they study, and gets feedback on grammar, spelling and naturalness. Writing about oneself is the practice that sticks; the feedback shows what to fix and how a native speaker would say it.
 
-Status: **built on 30 November 2026** (build 17). English only, like the courses.
+Status: **built on 30 November 2026** (build 17), English; **Korean since 2 December 2026**: an entry belongs to the study language (`<language>@<day>`), Korean learners get the ideas in Korean, and the Worker reviews `ko` entries with the same model and a Korean teacher's prompt.
 
 ## Flow
 
@@ -30,5 +30,5 @@ Built on 30 November 2026.
 - Every word of the rewrite is tappable: it opens the scan's lookup panel (`ScanLookupPanel`) in a sheet, and a card added there takes the sentence of the rewrite as its example and goes to saved words.
 
 ## Later
-- Korean and Chinese when their courses come.
+- Chinese when its course comes.
 - Android notifications (the native side doesn't exist yet).

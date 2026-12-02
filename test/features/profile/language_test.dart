@@ -17,7 +17,7 @@ void main() {
   testWidgets('confirming English saves it as the study language', (
     tester,
   ) async {
-    final state = fresh()..language = Language.korean;
+    final state = fresh()..language = Language.japanese;
     await mount(tester, state, const LanguageScreen(), size: _tall);
     // The saved language has no course, so the footer can't confirm it.
     expect(find.text('Sắp ra mắt'), findsOneWidget);
@@ -27,6 +27,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.language, Language.english);
     expect(find.byType(LanguageScreen), findsNothing);
+  });
+
+  testWidgets('Korean can be chosen as the study language', (tester) async {
+    final state = fresh();
+    await mount(tester, state, const LanguageScreen(), size: _tall);
+    await tester.tap(find.byKey(const ValueKey('language-Korean')));
+    await tester.pumpAndSettle();
+    expect(find.text('Sắp ra mắt'), findsNothing);
+    await tester.tap(find.text('Xác nhận'));
+    await tester.pumpAndSettle();
+    expect(state.language, Language.korean);
+    expect(state.dictionaryPair, 'ko-vi');
   });
 
   testWidgets('a coming-soon language is never saved', (tester) async {
@@ -72,7 +84,7 @@ void main() {
     expect(feedback.spoken, [('hello', 'en-US'), ('annyeong', 'ko-KR')]);
   });
 
-  test('only English has a course; other catalogs are empty', () async {
+  test('English and Korean can be studied; only English has lessons', () async {
     final repo = MockLessonRepository(latency: Duration.zero);
     final courses = await repo.courses();
     expect(courses.map((c) => c.language), Language.values);
@@ -81,7 +93,7 @@ void main() {
         for (final c in courses)
           if (c.available) c.language,
       ],
-      [Language.english],
+      [Language.english, Language.korean],
     );
     expect(await repo.categories(Language.korean, StudyMode.grammar), isEmpty);
     expect(

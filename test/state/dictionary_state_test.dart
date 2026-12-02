@@ -4,9 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/app/app.dart';
 import 'package:hifive/data/data.dart';
 import 'package:hifive/domain/dictionary/dictionary.dart';
+import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/state/state.dart';
 
+import '../domain/dictionary/korean_test.dart'
+    show koreanPackBytes, koreanPackInfo;
 import '../domain/dictionary/lookup_test.dart'
     show addUntranslated, packBytes, packInfo;
 
@@ -35,14 +38,27 @@ class _Packs implements DictionaryPacks {
   @override
   Future<DictionaryPackInfo?> latest(String pair) async {
     if (fail) throw const SocketException('offline');
-    return pair == 'en-vi' ? info : null;
+    return switch (pair) {
+      'en-vi' => info,
+      'ko-vi' => koreanPackInfo(),
+      _ => null,
+    };
   }
 
   @override
   Future<List<int>> download(DictionaryPackInfo pack) async {
     downloads++;
-    return packBytes();
+    return pack.pair == 'ko-vi' ? koreanPackBytes() : packBytes();
   }
+}
+
+/// Waits, real time, until [done] holds: installing a pack reads and writes
+/// files.
+Future<void> until(bool Function() done) async {
+  for (var i = 0; i < 500 && !done(); i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+  }
+  expect(done(), isTrue);
 }
 
 void main() {
@@ -83,6 +99,35 @@ void main() {
     await again.refreshDictionary();
     expect(again.dictionaryReady, isTrue);
     expect(packs.downloads, 1);
+  });
+
+  test('the dictionary follows the study language', () async {
+    final state = make();
+    await state.load();
+    await state.refreshDictionary();
+    await state.lookupWord('bank');
+    expect(state.recentLookups, isEmpty);
+    state.rememberLookup('bank');
+    state.setLanguage(Language.korean);
+    expect(state.dictionaryPair, 'ko-vi');
+    await until(
+      () =>
+          state.dictionaryReady &&
+          state.dictionaryPair == 'ko-vi' &&
+          packs.downloads == 2 &&
+          !state.dictionaryDownloading,
+    );
+    expect(packs.downloads, 2);
+    // Recent lookups are kept a language apart.
+    expect(state.recentLookups, isEmpty);
+    final school = await state.lookupWord('학교');
+    expect(school.hits.first.entry.hanviet, 'học hiệu');
+
+    state.setLanguage(Language.english);
+    await until(() => state.recentLookups.isNotEmpty);
+    expect((await state.lookupWord('bank')).outcome, DictOutcome.found);
+    expect(state.recentLookups, ['bank']);
+    expect(packs.downloads, 2);
   });
 
   test('the same version is not downloaded again, a newer one is', () async {
@@ -173,6 +218,9 @@ void main() {
       final again = make();
       await again.load();
       expect(again.recentLookups, ['Bank', 'cat']);
+      // The downloads load starts finish before the folder goes.
+      await state.refreshDictionary();
+      await again.refreshDictionary();
     },
   );
 

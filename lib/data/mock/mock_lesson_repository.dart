@@ -3,8 +3,9 @@ import '../../domain/repositories/lesson_repository.dart';
 import '../content/en/lessons.dart';
 
 /// Serves the English content in `data/content/en/lessons.dart` after a short
-/// wait, standing in for the network. Other languages have no course yet, so
-/// their catalog is empty.
+/// wait, standing in for the network. Korean can be studied with its
+/// dictionary, flashcards and journal but has no lessons yet; the other
+/// languages have no course yet.
 class MockLessonRepository implements LessonRepository {
   final Duration latency;
   MockLessonRepository({this.latency = const Duration(milliseconds: 350)});
@@ -21,14 +22,18 @@ class MockLessonRepository implements LessonRepository {
     return value();
   }
 
-  /// Languages whose course has content.
+  /// Languages whose course has lessons.
   static const withContent = {Language.english};
+
+  /// Languages a learner can choose: those with lessons, and those with a
+  /// dictionary pack (`<code>-vi`) to make flashcards from.
+  static const studied = {Language.english, Language.korean};
 
   @override
   Future<List<Course>> courses() => _serve(
     () => [
       for (final l in Language.values)
-        Course(l, available: withContent.contains(l)),
+        Course(l, available: studied.contains(l)),
     ],
   );
 
