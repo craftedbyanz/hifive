@@ -2789,5 +2789,25 @@
         "type": "String"
       }
     }
-  }
+  },
+  "listenSoon": "Video để nghe bằng {language} sắp ra mắt. Trong lúc chờ, hãy luyện Nghe – Chép ở trên.",
+  "@listenSoon": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "topikLevel": "TOPIK {n} - {name}",
+  "@topikLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "topikBody": "Kỳ thi năng lực tiếng Hàn (TOPIK) chia trình độ thành 6 cấp: cấp 1–2 là sơ cấp, 3–4 trung cấp, 5–6 cao cấp."
 }

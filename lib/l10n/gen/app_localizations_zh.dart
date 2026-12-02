@@ -4700,4 +4700,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String importOtherLanguage(String language) {
     return '这个卡组属于$language。切换到学习$language时，它会出现在你的卡组中。';
   }
+
+  @override
+  String listenSoon(String language) {
+    return '$language听力视频即将推出。在此之前，可以先练习上面的「听写」。';
+  }
+
+  @override
+  String topikLevel(int n, String name) {
+    return 'TOPIK $n - $name';
+  }
+
+  @override
+  String get topikBody => '韩国语能力考试（TOPIK）分为 6 级：1–2 级为初级，3–4 级为中级，5–6 级为高级。';
 }

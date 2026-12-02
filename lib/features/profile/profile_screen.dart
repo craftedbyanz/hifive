@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
 import '../information/information.dart';
+import '../learning/learning.dart';
 import 'account_forms.dart';
 import 'app_language_screen.dart';
 import 'appearance_screen.dart';
@@ -563,7 +564,7 @@ class _LanguageRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                level,
+                levelBadge(level, language),
                 style: D.text(
                   12,
                   weight: FontWeight.w700,

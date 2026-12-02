@@ -137,7 +137,7 @@ class _LevelStep extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        levelTitle(context.t, i),
+                        levelTitle(context.t, i, AppScope.of(context).language),
                         style: D.text(
                           15,
                           weight: FontWeight.w800,

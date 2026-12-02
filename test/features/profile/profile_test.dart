@@ -5,6 +5,7 @@ import 'package:hifive/data/data.dart';
 import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/domain/sync/sync.dart';
+import 'package:hifive/features/learning/learning.dart';
 import 'package:hifive/features/profile/profile.dart';
 import 'package:hifive/state/state.dart';
 
@@ -48,6 +49,21 @@ void main() {
     await tester.tap(find.text('Xác nhận'));
     await tester.pump();
     expect(state.level, 'B1');
+  });
+
+  testWidgets('Korean levels are named on the TOPIK scale', (tester) async {
+    final state = fresh()..language = Language.korean;
+    await mount(tester, state, const LevelPickerScreen(), size: tall);
+    expect(find.text('TOPIK 1 - Sơ cấp'), findsOneWidget);
+    expect(find.text('TOPIK 6 - Cao cấp'), findsOneWidget);
+    expect(find.text('A1 - Beginner'), findsNothing);
+    await tester.tap(find.text('TOPIK 3 - Trung cấp'));
+    await tester.tap(find.text('Xác nhận'));
+    await tester.pump();
+    // The stored id stays the CEFR one the rest of the app reads.
+    expect(state.level, 'B1');
+    expect(levelBadge('B1', Language.korean), '3급');
+    expect(levelBadge('B1', Language.english), 'B1');
   });
 
   testWidgets('lesson settings change hints and input color', (tester) async {

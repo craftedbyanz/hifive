@@ -86,6 +86,22 @@ class _ListeningScreenState extends State<ListeningScreen> {
                 ],
               ),
             )
+          else if (sources.isEmpty && state.catalogSoon)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: Column(
+                key: const ValueKey('listen-soon'),
+                children: [
+                  const SoonBadge(),
+                  const SizedBox(height: 10),
+                  Text(
+                    t.listenSoon(state.language.nativeTitle),
+                    textAlign: TextAlign.center,
+                    style: D.text(14, color: D.secondary, height: 1.5),
+                  ),
+                ],
+              ),
+            )
           else if (sources.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 24),

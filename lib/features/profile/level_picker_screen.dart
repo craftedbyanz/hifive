@@ -48,7 +48,7 @@ class _LevelPickerScreenState extends State<LevelPickerScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.t.cefrBody,
+            levelScaleBody(context.t, s.language),
             style: D.text(14.7, color: Palette.iconGrey, height: 21.5 / 14.7),
           ),
           const SizedBox(height: 11),
@@ -65,7 +65,7 @@ class _LevelPickerScreenState extends State<LevelPickerScreen> {
           for (var i = 0; i < levels.length; i++) ...[
             _LevelRow(
               key: ValueKey('level-${levels[i].substring(0, 2)}'),
-              title: levelTitle(context.t, i),
+              title: levelTitle(context.t, i, s.language),
               description: levelDescription(context.t, i),
               color: _colors[i],
               selected: selected == levels[i].substring(0, 2),

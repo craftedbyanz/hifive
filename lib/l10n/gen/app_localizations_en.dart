@@ -4907,4 +4907,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String importOtherLanguage(String language) {
     return 'This deck is for $language. It shows in your decks when you switch to studying $language.';
   }
+
+  @override
+  String listenSoon(String language) {
+    return 'Videos to listen to in $language are coming soon. Meanwhile, practise Listen & Type above.';
+  }
+
+  @override
+  String topikLevel(int n, String name) {
+    return 'TOPIK $n - $name';
+  }
+
+  @override
+  String get topikBody =>
+      'The Test of Proficiency in Korean (TOPIK) has 6 levels: 1–2 are beginner, 3–4 intermediate, 5–6 advanced.';
 }

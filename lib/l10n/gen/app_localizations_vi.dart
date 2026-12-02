@@ -4841,4 +4841,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String importOtherLanguage(String language) {
     return 'Bộ thẻ này dành cho $language. Nó sẽ hiện trong danh sách bộ thẻ khi bạn chuyển sang học $language.';
   }
+
+  @override
+  String listenSoon(String language) {
+    return 'Video để nghe bằng $language sắp ra mắt. Trong lúc chờ, hãy luyện Nghe – Chép ở trên.';
+  }
+
+  @override
+  String topikLevel(int n, String name) {
+    return 'TOPIK $n - $name';
+  }
+
+  @override
+  String get topikBody =>
+      'Kỳ thi năng lực tiếng Hàn (TOPIK) chia trình độ thành 6 cấp: cấp 1–2 là sơ cấp, 3–4 trung cấp, 5–6 cao cấp.';
 }

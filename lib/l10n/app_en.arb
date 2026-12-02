@@ -1439,5 +1439,8 @@
   "widgetNew": "+{n} new",
   "widgetTree": "Study tree · {n}/{total} waterings",
   "widgetStreak": "{n} days",
-  "importOtherLanguage": "This deck is for {language}. It shows in your decks when you switch to studying {language}."
+  "importOtherLanguage": "This deck is for {language}. It shows in your decks when you switch to studying {language}.",
+  "listenSoon": "Videos to listen to in {language} are coming soon. Meanwhile, practise Listen & Type above.",
+  "topikLevel": "TOPIK {n} - {name}",
+  "topikBody": "The Test of Proficiency in Korean (TOPIK) has 6 levels: 1–2 are beginner, 3–4 intermediate, 5–6 advanced."
 }

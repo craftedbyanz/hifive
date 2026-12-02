@@ -118,10 +118,13 @@ void main() {
     expect(catalog.asked, contains('ko'));
     expect(state.decks, isEmpty);
     expect(state.listening, isEmpty);
+    // No Korean catalog on the server yet: coming soon, not a failure.
+    expect(state.catalogSoon, isTrue);
 
     state.setLanguage(Language.english);
     expect(state.decks.any((d) => d.id.startsWith('cat-en-')), isTrue);
     expect(state.listening, sources);
+    expect(state.catalogSoon, isFalse);
     state.dispose();
   });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
+import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 
@@ -14,15 +15,50 @@ const levels = [
   'C2 - Proficient',
 ];
 
-/// A level's name in the interface language; [levels] keeps the ids.
-String levelTitle(AppLocalizations t, int index) => [
-  t.levelA1Title,
-  t.levelA2Title,
-  t.levelB1Title,
-  t.levelB2Title,
-  t.levelC1Title,
-  t.levelC2Title,
-][index];
+/// A level's name in the interface language; [levels] keeps the ids. For
+/// Korean the six levels are TOPIK's (A1 is TOPIK 1, C2 TOPIK 6).
+String levelTitle(
+  AppLocalizations t,
+  int index, [
+  Language language = Language.english,
+]) => language == Language.korean
+    ? t.topikLevel(index + 1, dictLevel(t, _topikGroups[index]))
+    : [
+        t.levelA1Title,
+        t.levelA2Title,
+        t.levelB1Title,
+        t.levelB2Title,
+        t.levelC1Title,
+        t.levelC2Title,
+      ][index];
+
+/// The krdict level each TOPIK level falls in.
+const _topikGroups = [
+  'beginner',
+  'beginner',
+  'intermediate',
+  'intermediate',
+  'advanced',
+  'advanced',
+];
+
+/// [level]'s (a stored id, `A1`…`C2`) name in [language]'s scale.
+String levelName(AppLocalizations t, String level, Language language) {
+  final i = levels.indexWhere((l) => l.startsWith(level));
+  return levelTitle(t, i < 0 ? 0 : i, language);
+}
+
+/// [level]'s short form on a badge: `A1`, or for Korean the TOPIK grade
+/// (`1급`).
+String levelBadge(String level, Language language) {
+  if (language != Language.korean) return level;
+  final i = levels.indexWhere((l) => l.startsWith(level));
+  return '${i < 0 ? 1 : i + 1}급';
+}
+
+/// What the level scale is, for [language].
+String levelScaleBody(AppLocalizations t, Language language) =>
+    language == Language.korean ? t.topikBody : t.cefrBody;
 
 String levelDescription(AppLocalizations t, int index) => [
   t.levelA1Body,
@@ -106,7 +142,7 @@ class LevelInformation extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          context.t.cefrBody,
+          levelScaleBody(context.t, AppScope.of(context).language),
           textAlign: TextAlign.center,
           style: D.text(14, color: D.secondary, height: 1.38),
         ),
@@ -124,7 +160,7 @@ class LevelInformation extends StatelessWidget {
               child: Divider(height: 1, thickness: .5, color: D.line),
             ),
           _LevelRow(
-            title: levelTitle(context.t, i),
+            title: levelTitle(context.t, i, AppScope.of(context).language),
             description: levelDescription(context.t, i),
             color: levelColors[i],
             current: levels[i].startsWith(current),

@@ -359,6 +359,13 @@ class AppState extends ChangeNotifier {
           .whenComplete(() => _catalogRefresh = null);
   Future<void>? _catalogRefresh;
 
+  /// Languages the server has no catalog for yet.
+  final _noCatalog = <String>{};
+
+  /// Whether the studied language has no catalog yet, so no listening
+  /// sources: "Sắp ra mắt" rather than a failed download.
+  bool get catalogSoon => _noCatalog.contains(language.code);
+
   Future<void> _refreshCatalog({required bool force}) async {
     final repo = catalog;
     if (repo == null || storageError != null) return;
@@ -374,7 +381,11 @@ class AppState extends ChangeNotifier {
       }
       final latest = await repo.latestVersion(lang);
       // A server without a catalog yet is asked again next launch.
-      if (latest == null) return;
+      if (latest == null) {
+        if (_noCatalog.add(lang) && !_disposed) notifyListeners();
+        return;
+      }
+      _noCatalog.remove(lang);
       await store.setMeta('catalogChecked:$lang', now().toIso8601String());
       final have = int.tryParse(await store.meta('catalogVersion:$lang') ?? '');
       if (latest == have) return;

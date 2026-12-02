@@ -1439,5 +1439,8 @@
   "widgetNew": "+{n} 个新词",
   "widgetTree": "学习树 · 浇水 {n}/{total}",
   "widgetStreak": "{n} 天",
-  "importOtherLanguage": "这个卡组属于{language}。切换到学习{language}时，它会出现在你的卡组中。"
+  "importOtherLanguage": "这个卡组属于{language}。切换到学习{language}时，它会出现在你的卡组中。",
+  "listenSoon": "{language}听力视频即将推出。在此之前，可以先练习上面的「听写」。",
+  "topikLevel": "TOPIK {n} - {name}",
+  "topikBody": "韩国语能力考试（TOPIK）分为 6 级：1–2 级为初级，3–4 级为中级，5–6 级为高级。"
 }

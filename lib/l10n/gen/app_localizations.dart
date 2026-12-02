@@ -8741,6 +8741,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bộ thẻ này dành cho {language}. Nó sẽ hiện trong danh sách bộ thẻ khi bạn chuyển sang học {language}.'**
   String importOtherLanguage(String language);
+
+  /// No description provided for @listenSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Video để nghe bằng {language} sắp ra mắt. Trong lúc chờ, hãy luyện Nghe – Chép ở trên.'**
+  String listenSoon(String language);
+
+  /// No description provided for @topikLevel.
+  ///
+  /// In vi, this message translates to:
+  /// **'TOPIK {n} - {name}'**
+  String topikLevel(int n, String name);
+
+  /// No description provided for @topikBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỳ thi năng lực tiếng Hàn (TOPIK) chia trình độ thành 6 cấp: cấp 1–2 là sơ cấp, 3–4 trung cấp, 5–6 cao cấp.'**
+  String get topikBody;
 }
 
 class _AppLocalizationsDelegate

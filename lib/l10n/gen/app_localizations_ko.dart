@@ -4723,4 +4723,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String importOtherLanguage(String language) {
     return '이 묶음은 $language 묶음이에요. $language 학습으로 바꾸면 묶음 목록에 보여요.';
   }
+
+  @override
+  String listenSoon(String language) {
+    return '$language 듣기 영상은 곧 나와요. 그동안 위의 받아쓰기를 연습해 보세요.';
+  }
+
+  @override
+  String topikLevel(int n, String name) {
+    return 'TOPIK $n급 - $name';
+  }
+
+  @override
+  String get topikBody =>
+      '한국어능력시험(TOPIK)은 6등급이에요. 1–2급은 초급, 3–4급은 중급, 5–6급은 고급이에요.';
 }

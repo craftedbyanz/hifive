@@ -266,7 +266,7 @@ class _LevelBox extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  levels.firstWhere((l) => l.startsWith(level)),
+                  levelName(context.t, level, AppScope.of(context).language),
                   style: D.text(14, weight: FontWeight.w600, height: 19 / 14),
                 ),
               ],
