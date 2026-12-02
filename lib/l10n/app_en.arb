@@ -1510,5 +1510,6 @@
   "listenTabIntro": "Listen to whole podcast episodes and videos for the gist.",
   "dictationContinueCaps": "CONTINUE",
   "dictationSentencesCaps": "SHORT SENTENCES · DEVICE VOICE",
-  "dictationSentencesHint": "Dictionary example sentences read by the device, by level or topic."
+  "dictationSentencesHint": "Dictionary example sentences read by the device, by level or topic.",
+  "zoomLetters": "Letter size"
 }

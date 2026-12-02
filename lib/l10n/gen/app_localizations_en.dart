@@ -5148,4 +5148,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dictationSentencesHint =>
       'Dictionary example sentences read by the device, by level or topic.';
+
+  @override
+  String get zoomLetters => 'Letter size';
 }

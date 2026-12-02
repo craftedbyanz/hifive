@@ -222,6 +222,29 @@ void main() {
     await settle(t);
     await shot(t, 'review_back');
   });
+  testWidgets('game_drag', (t) async {
+    await mount(t, scenes['game']!);
+    final letter = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('letter-'),
+    );
+    final g = await t.startGesture(t.getCenter(letter.last));
+    for (var i = 0; i < 8; i++) {
+      await g.moveBy(const Offset(-12, 3));
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    await t.pump(const Duration(milliseconds: 300));
+    await shot(t, 'game_drag');
+    await g.up();
+  });
+  testWidgets('game_zoom', (t) async {
+    await mount(t, scenes['game']!);
+    final ruler = find.byKey(const ValueKey('flow-zoom'));
+    await t.tapAt(t.getRect(ruler).centerRight - const Offset(2, 0));
+    await settle(t);
+    await shot(t, 'game_zoom');
+  });
   testWidgets('home_menu', (t) async {
     await mount(t, scenes['home']!);
     await t.tap(find.text(lookupAppLocalizations(const Locale(lang)).menu));

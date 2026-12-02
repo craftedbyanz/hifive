@@ -4958,4 +4958,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dictationSentencesHint => '사전 예문을 기기가 읽어 줘요. 수준이나 주제로 골라요.';
+
+  @override
+  String get zoomLetters => '글자 크기';
 }

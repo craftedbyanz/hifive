@@ -1510,5 +1510,6 @@
   "listenTabIntro": "팟캐스트와 영상을 끝까지 듣고 요점을 파악해요.",
   "dictationContinueCaps": "이어서 학습",
   "dictationSentencesCaps": "짧은 문장 · 기기 음성",
-  "dictationSentencesHint": "사전 예문을 기기가 읽어 줘요. 수준이나 주제로 골라요."
+  "dictationSentencesHint": "사전 예문을 기기가 읽어 줘요. 수준이나 주제로 골라요.",
+  "zoomLetters": "글자 크기"
 }

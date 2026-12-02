@@ -5081,4 +5081,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get dictationSentencesHint =>
       'Câu ví dụ trong từ điển, máy đọc, chọn theo cấp độ hoặc chủ đề.';
+
+  @override
+  String get zoomLetters => 'Cỡ chữ cái';
 }

@@ -4933,4 +4933,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dictationSentencesHint => '词典例句，由设备朗读，按级别或主题选择。';
+
+  @override
+  String get zoomLetters => '字母大小';
 }

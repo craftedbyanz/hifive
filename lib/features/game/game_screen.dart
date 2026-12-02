@@ -13,6 +13,8 @@ import '../../state/state.dart';
 import '../../widgets/common.dart';
 import 'game_glass_button.dart';
 
+part 'game_letters.dart';
+
 class GameScreen extends StatefulWidget {
   final List<FlashWord> words;
   final String title;
@@ -58,6 +60,9 @@ class _GameScreenState extends State<GameScreen>
 
   /// The cue reads "Sắp xếp các chữ cái" until the first drag (survey 35/36).
   bool moved = false;
+
+  /// The letters' size, set on the ruler below them; 1 fits the width.
+  double zoom = 1;
   late bool landscape = widget.landscape;
 
   /// The words that can be played: a word of one tile (*I*, 물) has
@@ -187,6 +192,9 @@ class _GameScreenState extends State<GameScreen>
     final tile = isLandscape
         ? min(58.0, (width - 140) / letters.length - 14)
         : min(44.0, (width - 40) / letters.length - 9);
+    final gap = isLandscape ? 14.0 : 9.0;
+    final overflows =
+        letters.length * (tile + gap) * zoom > width - (isLandscape ? 80 : 40);
     // Buttons share the width in portrait and are 100 pt each in landscape.
     Widget gameButton(String label, IconData icon, VoidCallback? onTap) =>
         Flexible(
@@ -350,67 +358,18 @@ class _GameScreenState extends State<GameScreen>
                 ),
                 const Spacer(flex: 3),
                 SizedBox(
-                  height: isLandscape ? 58 : 46,
-                  child: Center(
-                    // The tiles always fit the width, so the row never
-                    // scrolls: a scroll would take a finger that slips
-                    // while it holds a letter. A letter moves as soon as
-                    // it is dragged, held first or not, and grows while it
-                    // is carried.
-                    child: ReorderableListView(
-                      scrollDirection: Axis.horizontal,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      buildDefaultDragHandles: false,
-                      onReorderItem: reorder,
-                      proxyDecorator: (child, _, animation) => AnimatedBuilder(
-                        animation: animation,
-                        builder: (_, child) => Transform.scale(
-                          scale:
-                              1 +
-                              .25 *
-                                  Curves.easeOutBack.transform(animation.value),
-                          child: child,
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: child,
-                        ),
-                      ),
-                      children: [
-                        for (var i = 0; i < letters.length; i++)
-                          ReorderableDragStartListener(
-                            key: ValueKey('letter-${letters[i].$1}'),
-                            index: i,
-                            child: Container(
-                              width: tile,
-                              margin: EdgeInsets.symmetric(
-                                horizontal: isLandscape ? 7 : 4.5,
-                              ),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: hint && i == 0
-                                    ? D.lime.withValues(alpha: .6)
-                                    : Colors.white.withValues(alpha: .12),
-                                borderRadius: BorderRadius.circular(
-                                  isLandscape ? 13 : tile / 2,
-                                ),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: .35),
-                                ),
-                              ),
-                              child: Text(
-                                letters[i].$2,
-                                style: D.text(
-                                  isLandscape ? 27 : 21,
-                                  weight: FontWeight.w800,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
+                  // Room for the letters at their size and for the carried
+                  // one, larger, to move up and down a little.
+                  height: tile * zoom * 1.5,
+                  child: _LetterRow(
+                    letters: letters,
+                    tile: tile,
+                    gap: gap,
+                    zoom: zoom,
+                    landscape: isLandscape,
+                    hintFirst: hint,
+                    onMove: reorder,
+                    onPick: () => AppScope.read(context).feedback.impact(),
                   ),
                 ),
                 // The letters sit below the middle (survey 35).
@@ -418,30 +377,19 @@ class _GameScreenState extends State<GameScreen>
                   const SizedBox(height: 46)
                 else
                   const Spacer(flex: 2),
-                // One tick per word; the current one is taller and brighter. The
-                // ruler and the cue are not shown in landscape (survey 41).
+                // The ruler sets the letters' size. It and the cue are not
+                // shown in landscape (survey 41).
                 if (!isLandscape)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < words.length; i++)
-                        Container(
-                          width: i == index ? 3 : 2,
-                          height: i == index ? 15 : 9,
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(
-                              alpha: i == index ? 1 : .45,
-                            ),
-                            borderRadius: BorderRadius.circular(1.5),
-                          ),
-                        ),
-                    ],
+                  _ZoomRuler(
+                    zoom: zoom,
+                    onZoom: (z) => setState(() => zoom = z),
                   ),
                 if (!isLandscape) ...[
                   const SizedBox(height: 22),
                   Text(
-                    moved
+                    // Swiping shows the letters only when they're wider
+                    // than the screen.
+                    moved && overflows
                         ? context.t.swipeToSeeLetters
                         : context.t.arrangeLetters,
                     style: D.text(

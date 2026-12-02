@@ -9167,6 +9167,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Câu ví dụ trong từ điển, máy đọc, chọn theo cấp độ hoặc chủ đề.'**
   String get dictationSentencesHint;
+
+  /// No description provided for @zoomLetters.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ cái'**
+  String get zoomLetters;
 }
 
 class _AppLocalizationsDelegate
