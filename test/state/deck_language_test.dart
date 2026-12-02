@@ -73,6 +73,32 @@ void main() {
     again.dispose();
   });
 
+  test('saved words start empty and are kept per language', () async {
+    // As the app starts (main.dart): no sample decks.
+    final state = createAppState(
+      store: store,
+      feedback: SilentFeedback(),
+      sampleDecks: false,
+      now: () => now,
+    );
+    await state.load();
+    expect(state.allDecks, isEmpty);
+    state.setLanguage(Language.korean);
+    expect(state.decks, isEmpty);
+
+    state.saveWord('사과', 'quả táo');
+    expect(state.decks.map((d) => d.id), ['saved-ko']);
+    state.setLanguage(Language.english);
+    expect(state.decks, isEmpty);
+
+    state.saveWord('apple', 'quả táo');
+    expect(state.decks.single.id, 'saved');
+    expect(state.decks.single.words.map((w) => w.word), ['apple']);
+    state.setLanguage(Language.korean);
+    expect(state.decks.single.words.map((w) => w.word), ['사과']);
+    state.dispose();
+  });
+
   test('a deck saved before decks had a language is English', () async {
     await store.write([
       SyncRecord(RecordKind.deck, 'old', {
