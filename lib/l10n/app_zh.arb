@@ -1465,5 +1465,18 @@
   "leaderOpenFocus": "专注排行榜",
   "leaderOpenStudy": "学习排行榜",
   "leaderOpenHint": "看看本周谁最努力",
-  "leaderCircle": "排行榜"
+  "leaderCircle": "排行榜",
+  "homeWhatToLearn": "不知道今天学什么？",
+  "homeAskAi": "让 AI 为你推荐",
+  "coachScanTitle": "AI 正在分析你今天的学习",
+  "coachScanReady": "这是给你的建议",
+  "coachScanDue": "{n} 个单词等待复习",
+  "coachScanNoDue": "没有需要复习的单词",
+  "coachScanReviewed": "今天已经复习过单词",
+  "coachScanListened": "今天已经练过听力",
+  "coachScanNotListened": "今天还没练听力",
+  "coachScanJournal": "今天的日记已写",
+  "coachScanNoJournal": "今天的日记还没写",
+  "coachScanStreak": "连续学习 {n} 天",
+  "coachScanNoStreak": "还没有连续学习"
 }

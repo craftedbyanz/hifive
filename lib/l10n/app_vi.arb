@@ -2839,5 +2839,32 @@
   "leaderOpenFocus": "Bảng xếp hạng tập trung",
   "leaderOpenStudy": "Bảng xếp hạng học tập",
   "leaderOpenHint": "Xem ai chăm nhất tuần này",
-  "leaderCircle": "Bảng xếp hạng"
+  "leaderCircle": "Bảng xếp hạng",
+  "homeWhatToLearn": "Bạn chưa biết học gì hôm nay?",
+  "homeAskAi": "Để AI gợi ý cho bạn",
+  "coachScanTitle": "AI đang phân tích ngày học của bạn",
+  "coachScanReady": "Đây là gợi ý cho bạn",
+  "coachScanDue": "{n} từ đang chờ ôn",
+  "@coachScanDue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coachScanNoDue": "Không có từ nào đến hạn ôn",
+  "coachScanReviewed": "Hôm nay bạn đã ôn từ",
+  "coachScanListened": "Hôm nay bạn đã luyện nghe",
+  "coachScanNotListened": "Hôm nay bạn chưa luyện nghe",
+  "coachScanJournal": "Nhật ký hôm nay đã viết",
+  "coachScanNoJournal": "Nhật ký hôm nay chưa viết",
+  "coachScanStreak": "Chuỗi {n} ngày học liên tiếp",
+  "@coachScanStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coachScanNoStreak": "Chưa có chuỗi ngày học"
 }

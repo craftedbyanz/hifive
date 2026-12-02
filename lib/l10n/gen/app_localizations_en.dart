@@ -4994,4 +4994,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaderCircle => 'Leaderboard';
+
+  @override
+  String get homeWhatToLearn => 'Not sure what to learn today?';
+
+  @override
+  String get homeAskAi => 'Let AI suggest for you';
+
+  @override
+  String get coachScanTitle => 'AI is looking at your day of study';
+
+  @override
+  String get coachScanReady => 'Here\'s what I suggest';
+
+  @override
+  String coachScanDue(int n) {
+    return '$n words waiting for review';
+  }
+
+  @override
+  String get coachScanNoDue => 'No words due for review';
+
+  @override
+  String get coachScanReviewed => 'You\'ve reviewed words today';
+
+  @override
+  String get coachScanListened => 'You\'ve listened today';
+
+  @override
+  String get coachScanNotListened => 'No listening yet today';
+
+  @override
+  String get coachScanJournal => 'Today\'s journal is written';
+
+  @override
+  String get coachScanNoJournal => 'Today\'s journal isn\'t written yet';
+
+  @override
+  String coachScanStreak(int n) {
+    return 'A $n-day streak';
+  }
+
+  @override
+  String get coachScanNoStreak => 'No streak yet';
 }

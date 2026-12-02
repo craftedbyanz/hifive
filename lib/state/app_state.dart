@@ -1778,22 +1778,23 @@ class AppState extends ChangeNotifier {
 
   /// The study buddy's view of today (`coachDay`): what is done and what
   /// to suggest next.
-  CoachDay get coach {
+  CoachDay get coach => coachDay(coachInput);
+
+  /// What the buddy knows of today, also shown as it "analyses" the day.
+  CoachInput get coachInput {
     final n = now(), day = dayKey(n);
     final plan = today;
     final entry = journalFor(day);
-    return coachDay(
-      CoachInput(
-        now: n,
-        due: plan.due.length,
-        fresh: plan.fresh.length,
-        reviewed: rated.any((r) => dayKey(r.event.at) == day),
-        listened: listenLog.studyDays.contains(day),
-        journalWritten: entry != null && entry.text.trim().isNotEmpty,
-        journalChecked: entry?.review != null,
-        streak: streak,
-        studiedToday: studyDays.contains(day),
-      ),
+    return CoachInput(
+      now: n,
+      due: plan.due.length,
+      fresh: plan.fresh.length,
+      reviewed: rated.any((r) => dayKey(r.event.at) == day),
+      listened: listenLog.studyDays.contains(day),
+      journalWritten: entry != null && entry.text.trim().isNotEmpty,
+      journalChecked: entry?.review != null,
+      streak: streak,
+      studiedToday: studyDays.contains(day),
     );
   }
 

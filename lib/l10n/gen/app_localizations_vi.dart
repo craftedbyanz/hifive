@@ -4928,4 +4928,47 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get leaderCircle => 'Bảng xếp hạng';
+
+  @override
+  String get homeWhatToLearn => 'Bạn chưa biết học gì hôm nay?';
+
+  @override
+  String get homeAskAi => 'Để AI gợi ý cho bạn';
+
+  @override
+  String get coachScanTitle => 'AI đang phân tích ngày học của bạn';
+
+  @override
+  String get coachScanReady => 'Đây là gợi ý cho bạn';
+
+  @override
+  String coachScanDue(int n) {
+    return '$n từ đang chờ ôn';
+  }
+
+  @override
+  String get coachScanNoDue => 'Không có từ nào đến hạn ôn';
+
+  @override
+  String get coachScanReviewed => 'Hôm nay bạn đã ôn từ';
+
+  @override
+  String get coachScanListened => 'Hôm nay bạn đã luyện nghe';
+
+  @override
+  String get coachScanNotListened => 'Hôm nay bạn chưa luyện nghe';
+
+  @override
+  String get coachScanJournal => 'Nhật ký hôm nay đã viết';
+
+  @override
+  String get coachScanNoJournal => 'Nhật ký hôm nay chưa viết';
+
+  @override
+  String coachScanStreak(int n) {
+    return 'Chuỗi $n ngày học liên tiếp';
+  }
+
+  @override
+  String get coachScanNoStreak => 'Chưa có chuỗi ngày học';
 }

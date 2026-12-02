@@ -1465,5 +1465,18 @@
   "leaderOpenFocus": "Focus leaderboard",
   "leaderOpenStudy": "Study leaderboard",
   "leaderOpenHint": "See who worked hardest this week",
-  "leaderCircle": "Leaderboard"
+  "leaderCircle": "Leaderboard",
+  "homeWhatToLearn": "Not sure what to learn today?",
+  "homeAskAi": "Let AI suggest for you",
+  "coachScanTitle": "AI is looking at your day of study",
+  "coachScanReady": "Here's what I suggest",
+  "coachScanDue": "{n} words waiting for review",
+  "coachScanNoDue": "No words due for review",
+  "coachScanReviewed": "You've reviewed words today",
+  "coachScanListened": "You've listened today",
+  "coachScanNotListened": "No listening yet today",
+  "coachScanJournal": "Today's journal is written",
+  "coachScanNoJournal": "Today's journal isn't written yet",
+  "coachScanStreak": "A {n}-day streak",
+  "coachScanNoStreak": "No streak yet"
 }

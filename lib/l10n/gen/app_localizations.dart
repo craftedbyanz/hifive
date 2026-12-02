@@ -8897,6 +8897,84 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bảng xếp hạng'**
   String get leaderCircle;
+
+  /// No description provided for @homeWhatToLearn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa biết học gì hôm nay?'**
+  String get homeWhatToLearn;
+
+  /// No description provided for @homeAskAi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để AI gợi ý cho bạn'**
+  String get homeAskAi;
+
+  /// No description provided for @coachScanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'AI đang phân tích ngày học của bạn'**
+  String get coachScanTitle;
+
+  /// No description provided for @coachScanReady.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là gợi ý cho bạn'**
+  String get coachScanReady;
+
+  /// No description provided for @coachScanDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} từ đang chờ ôn'**
+  String coachScanDue(int n);
+
+  /// No description provided for @coachScanNoDue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có từ nào đến hạn ôn'**
+  String get coachScanNoDue;
+
+  /// No description provided for @coachScanReviewed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn đã ôn từ'**
+  String get coachScanReviewed;
+
+  /// No description provided for @coachScanListened.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn đã luyện nghe'**
+  String get coachScanListened;
+
+  /// No description provided for @coachScanNotListened.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn chưa luyện nghe'**
+  String get coachScanNotListened;
+
+  /// No description provided for @coachScanJournal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhật ký hôm nay đã viết'**
+  String get coachScanJournal;
+
+  /// No description provided for @coachScanNoJournal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhật ký hôm nay chưa viết'**
+  String get coachScanNoJournal;
+
+  /// No description provided for @coachScanStreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuỗi {n} ngày học liên tiếp'**
+  String coachScanStreak(int n);
+
+  /// No description provided for @coachScanNoStreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có chuỗi ngày học'**
+  String get coachScanNoStreak;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 export 'home_assignment_card.dart';
 export 'home_buddy.dart';
+export 'home_coach_sheet.dart';
 export 'home_footer.dart';
 export 'home_intro.dart';
 export 'home_lower.dart';

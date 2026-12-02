@@ -8,9 +8,10 @@ import '../../widgets/common.dart';
 import '../flashcards/flashcards.dart';
 import '../garden/garden.dart';
 import 'home_assignment_card.dart';
-import 'home_buddy.dart';
+import 'home_coach_sheet.dart';
 import 'home_design.dart';
 import 'home_lower.dart';
+import 'home_painters.dart';
 
 class HomeIntro extends StatelessWidget {
   final Animation<double> ambient;
@@ -40,9 +41,45 @@ class HomeIntro extends StatelessWidget {
             hint: t.homeDictSearch,
           ),
           const SizedBox(height: 20),
-          // The study buddy: what to do next today, and the day's tasks.
-          HomeBuddyCard(ambient: ambient),
-          const SizedBox(height: 16),
+          Text(t.homeWhatToLearn, style: HomeDesign.body),
+          const SizedBox(height: 4),
+          // The AI looks at the day and the study buddy suggests what next.
+          PressFade(
+            key: const ValueKey('home-ask-ai'),
+            onTap: () {
+              AppScope.read(context).feedback.tap();
+              sheet<void>(context, CoachSheet(ambient: ambient));
+            },
+            child: Semantics(
+              button: true,
+              label: t.homeAskAi,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Stack(
+                    children: [
+                      Positioned(
+                        left: 0,
+                        bottom: 0,
+                        width: 70,
+                        height: 6,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Palette.aiUnderline,
+                            borderRadius: BorderRadius.circular(1),
+                          ),
+                        ),
+                      ),
+                      Text(t.homeAskAi, style: HomeDesign.aiLink),
+                    ],
+                  ),
+                  const SizedBox(width: 12),
+                  AiOrb(size: 30, animation: ambient),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 39),
           const HomeTodayCard(),
           const SizedBox(height: 12),
           const HomeAssignmentCard(),

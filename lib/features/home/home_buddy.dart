@@ -106,7 +106,7 @@ class _HomeBuddyCardState extends State<HomeBuddyCard>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox.square(
-                dimension: 68,
+                dimension: 84,
                 child: AnimatedBuilder(
                   animation: Listenable.merge([widget.ambient, _enter, _burst]),
                   builder: (_, _) => CustomPaint(
@@ -430,11 +430,18 @@ class _TaskChip extends StatelessWidget {
   }
 }
 
-/// The buddy: a round blue-violet friend with big eyes and rosy cheeks.
-/// [phase] (0–1, Home's ambient loop) bobs it, blinks it once a loop and
-/// moves its eyes; [hop] (0–1) is the jump of a new suggestion; [burst]
-/// (0–1) the sparkles of a finished day. Its [mood] sets the face: a smile,
-/// an encouraging "o", a beam, or sleepy shut eyes with a floating "z".
+/// Mầm, the buddy: a seed just sprouting. A plump mint mochi bean with a
+/// sticker outline and seed speckles, wearing half its seed hull (cracked
+/// rim) as a cap, a sprout of two veined leaves, a curl and a pink bud
+/// growing through it; shiny teal eyes with lashes, blushing cheeks,
+/// little arms and feet.
+///
+/// [phase] (0–1, Home's ambient loop) bobs it, sways the leaves and the
+/// hull, and blinks it once a loop; [hop] (0–1) is the jump of a new
+/// suggestion, which springs its leaves up; [burst] (0–1) the sparkles of a
+/// finished day. Its [mood]: smiling; waving with a small "o" to nudge; star
+/// eyes, both arms up, the bud in bloom and confetti in a party; or shut
+/// eyes, folded leaves, a moon and drifting "z"s when sleepy.
 class BuddyPainter extends CustomPainter {
   final double phase, hop, burst;
   final CoachMood mood;
@@ -451,173 +458,189 @@ class BuddyPainter extends CustomPainter {
     final loop = phase * 2 * math.pi;
     // The hop: up and back with a squash on landing.
     final h = Curves.easeOut.transform(hop.clamp(0, 1));
-    final jump = hop <= 0 || hop >= 1 ? 0.0 : math.sin(h * math.pi) * w * .14;
-    final squash = hop <= 0 || hop >= 1
-        ? 0.0
-        : math.max(0, math.sin((h - .7) / .3 * math.pi)) * .08;
-    final bob = math.sin(loop) * w * .03;
-    final r = w * .4;
-    final center = Offset(w / 2, w * .52 - jump + bob);
+    final hopping = hop > 0 && hop < 1;
+    final rise = hopping ? math.sin(h * math.pi) : 0.0;
+    final jump = rise * w * .1;
+    final squash = hopping
+        ? math.max(0, math.sin((h - .7) / .3 * math.pi)) * .08
+        : 0.0;
+    final bob = math.sin(loop) * w * .015;
+    final r = w * .3;
+    final c = Offset(w / 2, w * .6 + bob - jump);
+    final stroke = w * .018;
+    final outline = Paint()
+      ..color = Palette.buddyLine
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    Paint fill(Color color) => Paint()..color = color;
+    void both(Path p, Paint f, [Paint? edge]) {
+      canvas.drawPath(p, edge ?? outline);
+      canvas.drawPath(p, f);
+    }
 
     // Shadow on the ground, smaller as it rises.
-    final ground = 1 - jump / (w * .2);
+    final ground = 1 - rise * .4;
     canvas.drawOval(
       Rect.fromCenter(
-        center: Offset(w / 2, w * .96),
-        width: r * 1.4 * ground,
-        height: r * .22 * ground,
+        center: Offset(w / 2, w * .955),
+        width: w * .56 * ground,
+        height: w * .07 * ground,
       ),
-      Paint()..color = D.ink.withValues(alpha: .08),
+      fill(D.ink.withValues(alpha: .07)),
     );
 
     canvas.save();
-    canvas.translate(center.dx, center.dy + r);
+    canvas.translate(c.dx, c.dy + r);
     canvas.scale(1 + squash, 1 - squash);
-    canvas.translate(-center.dx, -center.dy - r);
+    canvas.translate(-c.dx, -c.dy - r);
 
-    final body = Rect.fromCircle(center: center, radius: r);
-    canvas.drawOval(
-      body,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Palette.buddyTop, D.violet],
-        ).createShader(body),
-    );
-    // A soft shine on the top left.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: center + Offset(-r * .42, -r * .5),
-        width: r * .5,
-        height: r * .3,
-      ),
-      Paint()..color = Colors.white.withValues(alpha: .35),
-    );
-
-    // Cheeks.
-    final cheek = Paint()..color = Palette.buddyCheek.withValues(alpha: .55);
-    canvas.drawCircle(center + Offset(-r * .55, r * .2), r * .13, cheek);
-    canvas.drawCircle(center + Offset(r * .55, r * .2), r * .13, cheek);
-
-    final eyeY = center.dy - r * .08;
-    final ink = Paint()..color = D.ink;
-    if (mood == CoachMood.sleepy) {
-      final lid = Paint()
-        ..color = D.ink
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * .035
-        ..strokeCap = StrokeCap.round;
-      for (final dx in [-r * .36, r * .36]) {
-        canvas.drawArc(
+    // Feet.
+    for (final side in [-1.0, 1.0]) {
+      both(
+        Path()..addOval(
           Rect.fromCenter(
-            center: Offset(center.dx + dx, eyeY),
-            width: r * .34,
-            height: r * .22,
-          ),
-          .2,
-          math.pi - .4,
-          false,
-          lid,
-        );
-      }
-      // A "z" drifting up and fading.
-      final z = phase;
-      final tp = TextPainter(
-        text: TextSpan(
-          text: 'z',
-          style: D.text(
-            w * .2,
-            weight: FontWeight.w800,
-            color: D.violet.withValues(alpha: 1 - z),
+            center: c + Offset(side * r * .45, r * .9),
+            width: r * .46,
+            height: r * .28,
           ),
         ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(
-        canvas,
-        center + Offset(r * .7 + z * r * .2, -r * 1.05 - z * r * .5),
+        fill(Palette.buddyBodyDeep),
       );
-    } else {
-      // Blink once a loop; the eyes wander slowly.
-      final b = ((phase - .72) / .06).clamp(0.0, 2.0);
-      final blink = b <= 0 || b >= 2 ? 0.0 : 1 - (b - 1).abs();
-      final look = Offset(math.sin(loop) * r * .06, math.cos(loop) * r * .03);
-      final big = mood == CoachMood.party ? 1.08 : 1.0;
-      for (final dx in [-r * .36, r * .36]) {
-        final eye = Offset(center.dx + dx, eyeY);
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: eye,
-            width: r * .36 * big,
-            height: r * .44 * big * (1 - .9 * blink),
+    }
+
+    // Arms, behind the body: resting, one waving, or both up.
+    final waving = mood == CoachMood.nudge;
+    final cheer = mood == CoachMood.party;
+    for (final side in [-1.0, 1.0]) {
+      final raised = cheer || (waving && side < 0);
+      final wave = waving && side < 0 ? math.sin(loop * 4) * .3 : 0.0;
+      canvas.save();
+      canvas.translate(
+        c.dx + side * r * (raised ? .98 : .95),
+        c.dy + r * (raised ? 0 : .3),
+      );
+      canvas.rotate(
+        raised ? (side < 0 ? 2.5 + wave : -2.5 - wave) : side * .45,
+      );
+      both(
+        Path()..addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(
+              center: Offset(0, r * .18),
+              width: r * .28,
+              height: r * .48,
+            ),
+            Radius.circular(r * .14),
           ),
-          Paint()..color = Colors.white,
+        ),
+        fill(Palette.buddyBody),
+      );
+      canvas.restore();
+    }
+
+    _sprout(canvas, c, r, loop, rise, stroke, outline);
+
+    // The body: a plump mochi bean, flatter below.
+    final bodyRect = Rect.fromCenter(
+      center: c,
+      width: r * 2.15,
+      height: r * 1.95,
+    );
+    final body = Path()
+      ..addRRect(
+        RRect.fromRectAndCorners(
+          bodyRect,
+          topLeft: Radius.elliptical(r * 1.07, r * 1.05),
+          topRight: Radius.elliptical(r * 1.07, r * 1.05),
+          bottomLeft: Radius.elliptical(r * 1.07, r * .85),
+          bottomRight: Radius.elliptical(r * 1.07, r * .85),
+        ),
+      );
+    canvas.drawPath(body, outline..strokeWidth = stroke * 1.15);
+    outline.strokeWidth = stroke;
+    canvas.drawPath(
+      body,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(-.35, -.45),
+          radius: 1.05,
+          colors: [
+            Palette.buddyBodyLight,
+            Palette.buddyBody,
+            Palette.buddyBodyDeep,
+          ],
+          stops: [0, .55, 1],
+        ).createShader(bodyRect),
+    );
+    canvas.save();
+    canvas.clipPath(body);
+    // A pale belly and seed speckles, kept off the face.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: c + Offset(0, r * .92),
+        width: r * 1.1,
+        height: r * .55,
+      ),
+      fill(Palette.buddyBelly.withValues(alpha: .5)),
+    );
+    final speckles = math.Random(7);
+    for (var i = 0; i < 9; i++) {
+      final a = speckles.nextDouble() * 2 * math.pi;
+      final d = r * (.55 + speckles.nextDouble() * .35);
+      final p = c + Offset(math.cos(a) * d, math.sin(a) * d * .9);
+      if ((p - (c + Offset(0, r * .1))).distance < r * .6) continue;
+      canvas.drawOval(
+        Rect.fromCenter(center: p, width: r * .07, height: r * .05),
+        fill(Palette.buddyBodyDeep.withValues(alpha: .55)),
+      );
+    }
+    canvas.restore();
+    // Gloss.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: c + Offset(-r * .55, -r * .45),
+        width: r * .4,
+        height: r * .22,
+      ),
+      fill(Colors.white.withValues(alpha: .75)),
+    );
+    canvas.drawCircle(
+      c + Offset(-r * .28, -r * .58),
+      r * .05,
+      fill(Colors.white.withValues(alpha: .75)),
+    );
+
+    _hull(canvas, c, r, loop, stroke);
+
+    // Blush with little hatch lines.
+    final eyeY = c.dy + r * .08;
+    final hatch = Paint()
+      ..color = Colors.white.withValues(alpha: .85)
+      ..strokeWidth = stroke * .6
+      ..strokeCap = StrokeCap.round;
+    for (final side in [-1.0, 1.0]) {
+      final b = Offset(c.dx + side * r * .62, eyeY + r * .26);
+      canvas.drawOval(
+        Rect.fromCenter(center: b, width: r * .32, height: r * .17),
+        fill(Palette.buddyBlush.withValues(alpha: .8)),
+      );
+      for (final d in [-.08, 0.0, .08]) {
+        canvas.drawLine(
+          b + Offset(r * d - r * .03, r * .04),
+          b + Offset(r * d + r * .03, -r * .04),
+          hatch,
         );
-        if (blink < .6) {
-          canvas.drawCircle(eye + look, r * .12 * big, ink);
-          canvas.drawCircle(
-            eye + look + Offset(-r * .04, -r * .05),
-            r * .04,
-            Paint()..color = Colors.white,
-          );
-        }
       }
     }
 
-    // The mouth.
-    final mouthY = center.dy + r * .34;
-    final stroke = Paint()
-      ..color = D.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * .035
-      ..strokeCap = StrokeCap.round;
-    switch (mood) {
-      case CoachMood.happy:
-        canvas.drawArc(
-          Rect.fromCenter(
-            center: Offset(center.dx, mouthY - r * .08),
-            width: r * .42,
-            height: r * .3,
-          ),
-          .25,
-          math.pi - .5,
-          false,
-          stroke,
-        );
-      case CoachMood.nudge:
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: Offset(center.dx, mouthY),
-            width: r * .2,
-            height: r * .22,
-          ),
-          ink,
-        );
-      case CoachMood.party:
-        final mouth = Path()
-          ..moveTo(center.dx - r * .26, mouthY - r * .08)
-          ..quadraticBezierTo(
-            center.dx,
-            mouthY + r * .42,
-            center.dx + r * .26,
-            mouthY - r * .08,
-          )
-          ..close();
-        canvas.drawPath(mouth, ink);
-        canvas.drawCircle(
-          Offset(center.dx, mouthY + r * .1),
-          r * .08,
-          Paint()..color = Palette.buddyTongue,
-        );
-      case CoachMood.sleepy:
-        canvas.drawLine(
-          Offset(center.dx - r * .1, mouthY),
-          Offset(center.dx + r * .1, mouthY),
-          stroke,
-        );
-    }
+    _eyes(canvas, c, r, eyeY, stroke);
+    _mouth(canvas, c, r, eyeY, stroke);
     canvas.restore();
+
+    if (mood == CoachMood.sleepy) _night(canvas, c, r, w);
+    if (mood == CoachMood.party) _confetti(canvas, w, r);
 
     // Sparkles flying out of a finished day.
     if (burst > 0 && burst < 1) {
@@ -625,7 +648,7 @@ class BuddyPainter extends CustomPainter {
       const colors = [D.orange, D.green, Palette.buddySpark, D.blue];
       for (var i = 0; i < 8; i++) {
         final a = i * math.pi / 4 + .3;
-        final at = center + Offset(math.cos(a), math.sin(a)) * r * (1 + .9 * e);
+        final at = c + Offset(math.cos(a), math.sin(a)) * r * (1.2 + .9 * e);
         _star(
           canvas,
           at,
@@ -636,15 +659,477 @@ class BuddyPainter extends CustomPainter {
     }
   }
 
-  void _star(Canvas canvas, Offset c, double size, Color color) {
+  /// The stem, a curl, two veined leaves and the bud (in bloom in a
+  /// party), coming out of the hull. The leaves sway with the loop, spring
+  /// up by [spring] in a hop, stand tall in a party and fold when sleepy.
+  void _sprout(
+    Canvas canvas,
+    Offset c,
+    double r,
+    double loop,
+    double spring,
+    double stroke,
+    Paint outline,
+  ) {
+    final top = c + Offset(r * .12, -r * 1.02);
+    final sway = math.sin(loop) * .1;
+    final tip = top + Offset(math.sin(sway) * r * .25 + r * .02, -r * .42);
+    final stem = Path()
+      ..moveTo(top.dx, top.dy)
+      ..quadraticBezierTo(top.dx - r * .08, top.dy - r * .25, tip.dx, tip.dy);
+    Paint line(Color color, double width) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round;
+    canvas.drawPath(stem, line(Palette.buddyLine, r * .11 + stroke));
+    canvas.drawPath(stem, line(Palette.buddyLeaf, r * .11));
+    canvas.drawPath(
+      Path()
+        ..moveTo(tip.dx - r * .03, tip.dy + r * .18)
+        ..cubicTo(
+          tip.dx - r * .3,
+          tip.dy + r * .1,
+          tip.dx - r * .32,
+          tip.dy + r * .34,
+          tip.dx - r * .18,
+          tip.dy + r * .32,
+        ),
+      line(Palette.buddyLeaf, stroke),
+    );
+    final lift = switch (mood) {
+      CoachMood.sleepy => -.75,
+      CoachMood.party => .35,
+      _ => 0.0,
+    };
+    for (final side in [-1.0, 1.0]) {
+      final angle =
+          side * (1.0 - lift - spring * .35) +
+          sway +
+          side * math.sin(loop * 2) * .05;
+      _leaf(
+        canvas,
+        tip,
+        r * .78 * (side < 0 ? 1 : .92),
+        angle,
+        stroke,
+        outline,
+      );
+    }
+    if (mood == CoachMood.party) {
+      _flower(canvas, tip + Offset(0, -r * .06), r * .2, stroke);
+    } else {
+      final bud = Path()
+        ..moveTo(tip.dx - r * .07, tip.dy)
+        ..quadraticBezierTo(tip.dx, tip.dy - r * .24, tip.dx + r * .07, tip.dy)
+        ..close();
+      canvas.drawPath(bud, outline);
+      canvas.drawPath(bud, Paint()..color = Palette.buddyPetal);
+    }
+  }
+
+  /// A leaf from [at], [length] long, [angle] from straight up, with veins.
+  void _leaf(
+    Canvas canvas,
+    Offset at,
+    double length,
+    double angle,
+    double stroke,
+    Paint outline,
+  ) {
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.rotate(angle);
+    final half = length * .36;
+    final leaf = Path()
+      ..moveTo(0, 0)
+      ..cubicTo(
+        -half * 1.2,
+        -length * .3,
+        -half * .6,
+        -length * .85,
+        0,
+        -length,
+      )
+      ..cubicTo(half * .6, -length * .85, half * 1.2, -length * .3, 0, 0)
+      ..close();
+    canvas.drawPath(leaf, outline);
+    canvas.drawPath(
+      leaf,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+          colors: [Palette.buddyLeaf, Palette.buddyLeafLight],
+        ).createShader(Rect.fromLTWH(-half, -length, half * 2, length)),
+    );
+    final vein = Paint()
+      ..color = Colors.white.withValues(alpha: .6)
+      ..strokeWidth = stroke * .7
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(0, -length * .08), Offset(0, -length * .82), vein);
+    for (final f in [.3, .5, .68]) {
+      for (final s in [-1.0, 1.0]) {
+        canvas.drawLine(
+          Offset(0, -length * f),
+          Offset(s * half * .55, -length * (f + .12)),
+          vein,
+        );
+      }
+    }
+    canvas.restore();
+  }
+
+  /// Five pink petals round a gold heart.
+  void _flower(Canvas canvas, Offset c, double s, double stroke) {
+    for (var i = 0; i < 5; i++) {
+      final a = i * 2 * math.pi / 5 - math.pi / 2;
+      final rect = Rect.fromCenter(
+        center: c + Offset(math.cos(a), math.sin(a)) * s * .7,
+        width: s * .9,
+        height: s * .9,
+      );
+      canvas.drawOval(
+        rect,
+        Paint()
+          ..color = Palette.buddyPetalLine
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = stroke,
+      );
+      canvas.drawOval(
+        rect,
+        Paint()
+          ..shader = const RadialGradient(
+            colors: [Palette.buddyPetalLight, Palette.buddyPetal],
+          ).createShader(rect),
+      );
+    }
+    canvas.drawCircle(c, s * .38, Paint()..color = Palette.buddyGoldDeep);
+    canvas.drawCircle(c, s * .3, Paint()..color = Palette.buddyGold);
+  }
+
+  /// Half the seed's hull, worn as a cap with a cracked zigzag rim.
+  void _hull(Canvas canvas, Offset c, double r, double loop, double stroke) {
+    canvas.save();
+    canvas.translate(c.dx + r * .05, c.dy - r * .78);
+    canvas.rotate(-.18 + math.sin(loop) * .03);
+    final hull = Path()
+      ..moveTo(-r * .62, r * .12)
+      ..quadraticBezierTo(-r * .55, -r * .42, 0, -r * .44)
+      ..quadraticBezierTo(r * .55, -r * .42, r * .62, r * .12);
+    const teeth = 7;
+    for (var i = 1; i <= teeth; i++) {
+      final x = r * .62 - i * r * 1.24 / teeth;
+      hull
+        ..lineTo(x + r * .62 / teeth, r * (i.isOdd ? -.02 : .14))
+        ..lineTo(x, r * .1);
+    }
+    hull.close();
+    canvas.drawPath(
+      hull,
+      Paint()
+        ..color = Palette.buddyHullDeep
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPath(
+      hull,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Palette.buddyHullLight,
+            Palette.buddyHull,
+            Palette.buddyHullDeep,
+          ],
+        ).createShader(Rect.fromLTWH(-r * .62, -r * .44, r * 1.24, r * .6)),
+    );
+    final grain = Paint()
+      ..color = Palette.buddyHullDeep.withValues(alpha: .45)
+      ..strokeWidth = stroke * .6
+      ..strokeCap = StrokeCap.round;
+    for (final x in [-.3, 0.0, .3]) {
+      canvas.drawLine(
+        Offset(r * x * 1.1, -r * .34),
+        Offset(r * x, -r * .04),
+        grain,
+      );
+    }
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(-r * .28, -r * .28),
+        width: r * .2,
+        height: r * .08,
+      ),
+      Paint()..color = Colors.white.withValues(alpha: .55),
+    );
+    canvas.restore();
+  }
+
+  void _eyes(Canvas canvas, Offset c, double r, double eyeY, double stroke) {
+    final eyeDx = r * .38;
+    final ink = Paint()
+      ..color = Palette.buddyEye
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke * 1.3
+      ..strokeCap = StrokeCap.round;
+    switch (mood) {
+      case CoachMood.sleepy:
+        for (final side in [-1.0, 1.0]) {
+          final x = c.dx + side * eyeDx;
+          canvas.drawArc(
+            Rect.fromCenter(
+              center: Offset(x, eyeY),
+              width: r * .3,
+              height: r * .2,
+            ),
+            .2,
+            math.pi - .4,
+            false,
+            ink,
+          );
+          canvas.drawLine(
+            Offset(x + side * r * .15, eyeY + r * .02),
+            Offset(x + side * r * .21, eyeY + r * .07),
+            ink,
+          );
+        }
+      case CoachMood.party:
+        for (final side in [-1.0, 1.0]) {
+          _star(
+            canvas,
+            Offset(c.dx + side * eyeDx, eyeY),
+            r * .19,
+            Palette.buddyGold,
+            edge: Palette.buddyGoldDeep,
+            stroke: stroke,
+          );
+        }
+      case CoachMood.happy || CoachMood.nudge:
+        // Blink once a loop.
+        final b = ((phase - .72) / .06).clamp(0.0, 2.0);
+        final blink = b <= 0 || b >= 2 ? 0.0 : 1 - (b - 1).abs();
+        final lash = Paint()
+          ..color = Palette.buddyEye
+          ..strokeWidth = stroke * .8
+          ..strokeCap = StrokeCap.round;
+        for (final side in [-1.0, 1.0]) {
+          final e = Offset(c.dx + side * eyeDx, eyeY);
+          final rect = Rect.fromCenter(
+            center: e,
+            width: r * .27,
+            height: r * .34 * (1 - .9 * blink),
+          );
+          canvas.drawOval(
+            rect,
+            Paint()
+              ..shader = const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Palette.buddyEye, Palette.buddyEye, Palette.buddyIris],
+                stops: [0, .45, 1],
+              ).createShader(rect),
+          );
+          if (blink < .5) {
+            canvas.drawCircle(
+              e + Offset(r * .045, -r * .07),
+              r * .06,
+              Paint()..color = Colors.white,
+            );
+            canvas.drawCircle(
+              e + Offset(-r * .055, r * .08),
+              r * .028,
+              Paint()..color = Colors.white.withValues(alpha: .9),
+            );
+          }
+          for (final y in [-.06, .02]) {
+            canvas.drawLine(
+              e + Offset(side * r * .13, r * y),
+              e + Offset(side * r * .19, r * (y - .04)),
+              lash,
+            );
+          }
+        }
+    }
+  }
+
+  void _mouth(Canvas canvas, Offset c, double r, double eyeY, double stroke) {
+    final m = Offset(c.dx, eyeY + r * .26);
+    final ink = Paint()..color = Palette.buddyEye;
+    void open(double width, double depth, double tongue) {
+      final mouth = Path()
+        ..moveTo(m.dx - r * width, m.dy - r * .03)
+        ..quadraticBezierTo(
+          m.dx,
+          m.dy + r * depth,
+          m.dx + r * width,
+          m.dy - r * .03,
+        )
+        ..close();
+      canvas.drawPath(mouth, ink);
+      canvas.save();
+      canvas.clipPath(mouth);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: m + Offset(0, r * depth * .6),
+          width: r * tongue,
+          height: r * tongue * .65,
+        ),
+        Paint()..color = Palette.buddyTongue,
+      );
+      canvas.restore();
+    }
+
+    switch (mood) {
+      case CoachMood.happy:
+        open(.15, .24, .15);
+      case CoachMood.nudge:
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: m + Offset(0, r * .02),
+            width: r * .12,
+            height: r * .15,
+          ),
+          ink,
+        );
+      case CoachMood.party:
+        open(.2, .34, .24);
+      case CoachMood.sleepy:
+        final line = Paint()
+          ..color = Palette.buddyEye
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = stroke * .9
+          ..strokeCap = StrokeCap.round;
+        for (final side in [-1.0, 1.0]) {
+          canvas.drawArc(
+            Rect.fromCenter(
+              center: m + Offset(side * r * .06, -r * .02),
+              width: r * .12,
+              height: r * .12,
+            ),
+            .15,
+            math.pi - .3,
+            false,
+            line,
+          );
+        }
+    }
+  }
+
+  /// A crescent moon and two "z"s drifting up and fading.
+  void _night(Canvas canvas, Offset c, double r, double w) {
+    final moon = c + Offset(-r * 1.1, -r * 1.05);
+    final crescent = Path.combine(
+      PathOperation.difference,
+      Path()..addOval(Rect.fromCircle(center: moon, radius: r * .2)),
+      Path()..addOval(
+        Rect.fromCircle(
+          center: moon + Offset(r * .09, -r * .05),
+          radius: r * .17,
+        ),
+      ),
+    );
+    canvas.drawPath(crescent, Paint()..color = Palette.buddyGold);
+    for (final (i, s) in [(0, .16), (1, .11)]) {
+      final z = (phase + i * .5) % 1;
+      final tp = TextPainter(
+        text: TextSpan(
+          text: 'z',
+          style: D.text(
+            w * s,
+            weight: FontWeight.w800,
+            color: Palette.buddyLine.withValues(alpha: 1 - z),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(
+        canvas,
+        c +
+            Offset(
+              r * (.95 + i * .3) + z * r * .2,
+              -r * (1.25 + i * .2) - z * r * .4,
+            ),
+      );
+    }
+  }
+
+  /// Confetti and little stars around a party.
+  void _confetti(Canvas canvas, double w, double r) {
+    final rnd = math.Random(4);
+    const colors = [
+      D.orange,
+      D.green,
+      Palette.buddySpark,
+      D.blue,
+      Palette.buddyGold,
+      D.violet,
+    ];
+    for (var i = 0; i < 14; i++) {
+      final a = rnd.nextDouble() * 2 * math.pi;
+      final d = r * (1.4 + rnd.nextDouble() * .5);
+      final p =
+          Offset(w / 2, w * .52) +
+          Offset(math.cos(a) * d, math.sin(a) * d * .85);
+      final color = colors[i % colors.length];
+      if (i.isEven) {
+        _star(canvas, p, r * (.08 + rnd.nextDouble() * .06), color);
+      } else {
+        canvas.save();
+        canvas.translate(p.dx, p.dy);
+        canvas.rotate(rnd.nextDouble() * math.pi);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(
+              center: Offset.zero,
+              width: r * .16,
+              height: r * .07,
+            ),
+            Radius.circular(r * .02),
+          ),
+          Paint()..color = color,
+        );
+        canvas.restore();
+      }
+    }
+  }
+
+  /// A five-pointed star; with [edge], outlined and with a shine.
+  void _star(
+    Canvas canvas,
+    Offset c,
+    double s,
+    Color color, {
+    Color? edge,
+    double stroke = 0,
+  }) {
     final path = Path();
-    for (var i = 0; i < 8; i++) {
-      final a = i * math.pi / 4 - math.pi / 2;
-      final len = i.isEven ? size : size * .38;
-      final p = c + Offset(math.cos(a), math.sin(a)) * len;
+    for (var i = 0; i < 10; i++) {
+      final a = i * math.pi / 5 - math.pi / 2;
+      final p = c + Offset(math.cos(a), math.sin(a)) * (i.isEven ? s : s * .48);
       i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
     }
-    canvas.drawPath(path..close(), Paint()..color = color);
+    path.close();
+    if (edge != null) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = edge
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = stroke
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+    canvas.drawPath(path, Paint()..color = color);
+    if (edge != null) {
+      canvas.drawCircle(
+        c + Offset(-s * .2, -s * .2),
+        s * .14,
+        Paint()..color = Colors.white,
+      );
+    }
   }
 
   @override

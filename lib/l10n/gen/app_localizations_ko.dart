@@ -4809,4 +4809,47 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get leaderCircle => '랭킹';
+
+  @override
+  String get homeWhatToLearn => '오늘 무엇을 공부할지 고민되나요?';
+
+  @override
+  String get homeAskAi => 'AI에게 추천받기';
+
+  @override
+  String get coachScanTitle => 'AI가 오늘의 학습을 분석하고 있어요';
+
+  @override
+  String get coachScanReady => '이렇게 추천해요';
+
+  @override
+  String coachScanDue(int n) {
+    return '복습할 단어 $n개';
+  }
+
+  @override
+  String get coachScanNoDue => '복습할 단어가 없어요';
+
+  @override
+  String get coachScanReviewed => '오늘 단어를 복습했어요';
+
+  @override
+  String get coachScanListened => '오늘 듣기를 했어요';
+
+  @override
+  String get coachScanNotListened => '오늘 아직 듣기를 안 했어요';
+
+  @override
+  String get coachScanJournal => '오늘 일기를 썼어요';
+
+  @override
+  String get coachScanNoJournal => '오늘 일기를 아직 안 썼어요';
+
+  @override
+  String coachScanStreak(int n) {
+    return '$n일 연속 학습';
+  }
+
+  @override
+  String get coachScanNoStreak => '아직 연속 학습이 없어요';
 }

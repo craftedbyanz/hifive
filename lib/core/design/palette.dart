@@ -93,12 +93,33 @@ abstract final class Palette {
   static const levelC2 = Color(0xffdc2626);
   static const levelNote = Color(0xff0891b2);
 
-  // The study buddy on Home (`home_buddy.dart`): its body's light top, its
-  // cheeks, its tongue when it beams, and one of its sparkles.
+  // The study buddy on Home (`home_buddy.dart`): the AI sheet's glow, its
+  // tongue when it beams, and one of its sparkles.
   static const buddyTop = Color(0xff60a5fa);
-  static const buddyCheek = Color(0xfff9a8d4);
   static const buddyTongue = Color(0xfffb7185);
   static const buddySpark = Color(0xfff472b6);
+  // Mầm, the buddy (`BuddyPainter`): a mint mochi bean in a seed hull with
+  // a sprout. Body light, mid and deep; its sticker outline and belly; the
+  // leaves; the hull light, mid and deep; blush, eyes and iris; the flower
+  // that blooms in a party; and the gold of star eyes and the moon.
+  static const buddyBodyLight = Color(0xffdcfbe9);
+  static const buddyBody = Color(0xff8fe3b6);
+  static const buddyBodyDeep = Color(0xff5cc994);
+  static const buddyLine = Color(0xff2f8f66);
+  static const buddyBelly = Color(0xfff2fff7);
+  static const buddyLeaf = Color(0xff35b97d);
+  static const buddyLeafLight = Color(0xff9cecbf);
+  static const buddyHullLight = Color(0xfff3cf9c);
+  static const buddyHull = Color(0xffd9a46a);
+  static const buddyHullDeep = Color(0xffa86f3a);
+  static const buddyBlush = Color(0xffffa9c1);
+  static const buddyEye = Color(0xff16332a);
+  static const buddyIris = Color(0xff2aa58a);
+  static const buddyPetal = Color(0xffff8fb3);
+  static const buddyPetalLight = Color(0xffffd0df);
+  static const buddyPetalLine = Color(0xffe0608b);
+  static const buddyGold = Color(0xffffcf3f);
+  static const buddyGoldDeep = Color(0xffe0a516);
   static const voiceNormal = Color(0xff059669);
   static const previewDefault = Color(0xff3b82f6);
   static const inputOrange = Color(0xffff8e28);

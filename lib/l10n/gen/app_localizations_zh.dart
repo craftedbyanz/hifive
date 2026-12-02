@@ -4784,4 +4784,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get leaderCircle => '排行榜';
+
+  @override
+  String get homeWhatToLearn => '不知道今天学什么？';
+
+  @override
+  String get homeAskAi => '让 AI 为你推荐';
+
+  @override
+  String get coachScanTitle => 'AI 正在分析你今天的学习';
+
+  @override
+  String get coachScanReady => '这是给你的建议';
+
+  @override
+  String coachScanDue(int n) {
+    return '$n 个单词等待复习';
+  }
+
+  @override
+  String get coachScanNoDue => '没有需要复习的单词';
+
+  @override
+  String get coachScanReviewed => '今天已经复习过单词';
+
+  @override
+  String get coachScanListened => '今天已经练过听力';
+
+  @override
+  String get coachScanNotListened => '今天还没练听力';
+
+  @override
+  String get coachScanJournal => '今天的日记已写';
+
+  @override
+  String get coachScanNoJournal => '今天的日记还没写';
+
+  @override
+  String coachScanStreak(int n) {
+    return '连续学习 $n 天';
+  }
+
+  @override
+  String get coachScanNoStreak => '还没有连续学习';
 }
