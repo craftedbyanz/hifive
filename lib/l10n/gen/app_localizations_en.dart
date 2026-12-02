@@ -5131,4 +5131,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dictationCourseYoutube => 'YouTube videos';
+
+  @override
+  String get listenTabListen => 'Listening';
+
+  @override
+  String get listenTabIntro =>
+      'Listen to whole podcast episodes and videos for the gist.';
+
+  @override
+  String get dictationContinueCaps => 'CONTINUE';
+
+  @override
+  String get dictationSentencesCaps => 'SHORT SENTENCES · DEVICE VOICE';
+
+  @override
+  String get dictationSentencesHint =>
+      'Dictionary example sentences read by the device, by level or topic.';
 }

@@ -13,6 +13,9 @@ abstract interface class RecordedIndex {
   /// The lessons of [course], in section and lesson order.
   Future<List<RecordedLesson>> lessons(int course);
 
+  /// The lesson [id], or null when the pack has none.
+  Future<RecordedLesson?> lesson(int id);
+
   /// The sentences of [lesson], each with its start and end in the audio.
   Future<List<DictationSentence>> sentences(int lesson);
 

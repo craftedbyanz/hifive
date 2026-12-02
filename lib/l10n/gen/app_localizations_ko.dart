@@ -4943,4 +4943,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dictationCourseYoutube => '유튜브 영상';
+
+  @override
+  String get listenTabListen => '듣기';
+
+  @override
+  String get listenTabIntro => '팟캐스트와 영상을 끝까지 듣고 요점을 파악해요.';
+
+  @override
+  String get dictationContinueCaps => '이어서 학습';
+
+  @override
+  String get dictationSentencesCaps => '짧은 문장 · 기기 음성';
+
+  @override
+  String get dictationSentencesHint => '사전 예문을 기기가 읽어 줘요. 수준이나 주제로 골라요.';
 }

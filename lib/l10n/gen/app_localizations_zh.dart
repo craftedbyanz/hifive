@@ -4918,4 +4918,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dictationCourseYoutube => 'YouTube 视频';
+
+  @override
+  String get listenTabListen => '听力理解';
+
+  @override
+  String get listenTabIntro => '完整收听播客和视频，抓住大意。';
+
+  @override
+  String get dictationContinueCaps => '继续学习';
+
+  @override
+  String get dictationSentencesCaps => '短句 · 机器语音';
+
+  @override
+  String get dictationSentencesHint => '词典例句，由设备朗读，按级别或主题选择。';
 }

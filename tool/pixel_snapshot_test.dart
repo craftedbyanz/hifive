@@ -164,6 +164,10 @@ void main() {
         ..listened(e[1].id, position: 300, heard: 300);
       return const ListeningScreen();
     },
+    'listening_dictation': (s) {
+      s.listenTab = 1;
+      return const ListeningScreen();
+    },
     for (final m in StudyMode.values) ...{
       'topic_${m.name}': (s) => TopicScreen(mode: m),
       'gen_${m.name}': (s) => GeneratorScreen(mode: m),

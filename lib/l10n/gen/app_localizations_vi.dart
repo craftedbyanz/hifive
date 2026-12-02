@@ -5065,4 +5065,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dictationCourseYoutube => 'Video YouTube';
+
+  @override
+  String get listenTabListen => 'Nghe hiểu';
+
+  @override
+  String get listenTabIntro => 'Nghe cả bài podcast, video để nắm ý chính.';
+
+  @override
+  String get dictationContinueCaps => 'HỌC TIẾP';
+
+  @override
+  String get dictationSentencesCaps => 'CÂU NGẮN · GIỌNG MÁY';
+
+  @override
+  String get dictationSentencesHint =>
+      'Câu ví dụ trong từ điển, máy đọc, chọn theo cấp độ hoặc chủ đề.';
 }

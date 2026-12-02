@@ -72,8 +72,8 @@ void main() {
     expect(find.text('two'), findsOneWidget);
   });
 
-  testWidgets('the listening page opens Nghe – Chép, with reading aloud to '
-      'come', (tester) async {
+  testWidgets('the listening page has Nghe – Chép as a tab, with reading '
+      'aloud to come', (tester) async {
     final state = fresh();
     await mount(
       tester,
@@ -82,9 +82,14 @@ void main() {
       size: const Size(393, 1400),
     );
     await tester.pump(const Duration(seconds: 1));
+    // Listening to sources first; Nghe – Chép is the second tab.
+    expect(find.byType(DictationHome), findsNothing);
+    expect(find.text('Nguồn nghe'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('listen-dictation')));
     await tester.pumpAndSettle();
-    expect(find.byType(DictationHomeScreen), findsOneWidget);
+    expect(find.byType(DictationHome), findsOneWidget);
+    expect(find.text('Nguồn nghe'), findsNothing);
+    expect(state.listenTab, 1);
     expect(find.text('Sắp ra mắt'), findsOneWidget);
     // Without a pack, the levels wait for it; the learner's words don't.
     expect(find.byKey(const ValueKey('dictation-need-pack')), findsOneWidget);

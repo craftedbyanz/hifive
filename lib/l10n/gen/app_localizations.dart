@@ -9137,6 +9137,36 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Video YouTube'**
   String get dictationCourseYoutube;
+
+  /// No description provided for @listenTabListen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe hiểu'**
+  String get listenTabListen;
+
+  /// No description provided for @listenTabIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe cả bài podcast, video để nắm ý chính.'**
+  String get listenTabIntro;
+
+  /// No description provided for @dictationContinueCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'HỌC TIẾP'**
+  String get dictationContinueCaps;
+
+  /// No description provided for @dictationSentencesCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'CÂU NGẮN · GIỌNG MÁY'**
+  String get dictationSentencesCaps;
+
+  /// No description provided for @dictationSentencesHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu ví dụ trong từ điển, máy đọc, chọn theo cấp độ hoặc chủ đề.'**
+  String get dictationSentencesHint;
 }
 
 class _AppLocalizationsDelegate

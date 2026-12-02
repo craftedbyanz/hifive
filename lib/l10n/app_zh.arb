@@ -1505,5 +1505,10 @@
   "dictationCourseSpelling": "拼写名字",
   "dictationCourseNews": "新闻",
   "dictationCourseMedical": "医学英语（OET）",
-  "dictationCourseYoutube": "YouTube 视频"
+  "dictationCourseYoutube": "YouTube 视频",
+  "listenTabListen": "听力理解",
+  "listenTabIntro": "完整收听播客和视频，抓住大意。",
+  "dictationContinueCaps": "继续学习",
+  "dictationSentencesCaps": "短句 · 机器语音",
+  "dictationSentencesHint": "词典例句，由设备朗读，按级别或主题选择。"
 }

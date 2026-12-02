@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
+import '../../domain/dictation/recorded.dart';
 import '../../domain/dictionary/dictionary.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
@@ -9,13 +10,13 @@ import '../../widgets/common.dart';
 import 'dictation_recorded_screen.dart';
 import 'dictation_screen.dart';
 
-/// "Nghe – Chép" (docs/dictation-plan.md): the four steps of a sentence,
-/// the recorded courses (real voices), then lessons by level (the
-/// learner's own first), the sentences of the learner's words, and lessons
-/// by topic. Those come from the dictionary pack's translated examples,
-/// said by the device's voice.
-class DictationHomeScreen extends StatelessWidget {
-  const DictationHomeScreen({super.key});
+/// "Nghe – Chép", the listening page's second tab (docs/dictation-plan.md):
+/// what it is in a line and its steps, the recorded lesson left halfway,
+/// the recorded courses (real voices), then short sentences said by the
+/// device's voice: by level (the learner's own marked), the learner's own
+/// words, and by topic, from the dictionary pack's translated examples.
+class DictationHome extends StatelessWidget {
+  const DictationHome({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,111 +28,117 @@ class DictationHomeScreen extends StatelessWidget {
       context,
       DictationScreen(title: title, level: level, topic: topic),
     );
-    return AppPage(
-      title: t.dictationTitle,
-      background: Palette.settingsPage,
-      child: ListView(
-        key: const ValueKey('dictation-home'),
-        padding: EdgeInsets.fromLTRB(
-          20,
-          4,
-          20,
-          MediaQuery.paddingOf(context).bottom + 24,
+    return Column(
+      key: const ValueKey('dictation-home'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          t.dictationTagline,
+          style: D.text(14, color: D.secondary, height: 1.4),
         ),
-        children: [
-          const _Steps(),
-          const SizedBox(height: 22),
-          const RecordedCourses(),
-          if (!ready)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Text(
-                t.dictationNeedPack,
-                key: const ValueKey('dictation-need-pack'),
-                style: D.text(14, color: D.secondary, height: 1.4),
-              ),
+        const SizedBox(height: 10),
+        const _Steps(),
+        const SizedBox(height: 22),
+        const _Continue(),
+        const RecordedCourses(),
+        CapsLabel(t.dictationSentencesCaps),
+        const SizedBox(height: 4),
+        Text(
+          t.dictationSentencesHint,
+          style: D.text(13, color: D.secondary, height: 1.35),
+        ),
+        const SizedBox(height: 10),
+        if (!ready)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              t.dictationNeedPack,
+              key: const ValueKey('dictation-need-pack'),
+              style: D.text(14, color: D.secondary, height: 1.4),
             ),
-          CapsLabel(t.dictationLevelsCaps),
-          const SizedBox(height: 10),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 1.35,
+          ),
+        GridView.count(
+          crossAxisCount: 3,
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 1.6,
+          children: [
+            for (final level in state.dictationLevels)
+              _LevelTile(
+                key: ValueKey('dictation-level-$level'),
+                name: dictLevel(t, level),
+                mine: level == mine,
+                onTap: ready
+                    ? () => open(dictLevel(t, level), level: level)
+                    : null,
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Surface(
+          key: const ValueKey('dictation-mine'),
+          onTap: () => open(t.dictationMine),
+          radius: 20,
+          padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+          child: Row(
             children: [
-              for (final level in state.dictationLevels)
-                _LevelTile(
-                  key: ValueKey('dictation-level-$level'),
-                  name: dictLevel(t, level),
-                  mine: level == mine,
-                  onTap: ready
-                      ? () => open(dictLevel(t, level), level: level)
-                      : null,
+              const Icon(
+                CupertinoIcons.square_stack_3d_up_fill,
+                color: Palette.listenInk,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.dictationMine,
+                      style: D.text(15, weight: FontWeight.w700),
+                    ),
+                    Text(
+                      t.dictationMineHint,
+                      style: D.text(12.5, color: D.secondary),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                CupertinoIcons.chevron_right,
+                size: 16,
+                color: D.muted,
+              ),
+            ],
+          ),
+        ),
+        if (ready) ...[
+          const SizedBox(height: 16),
+          Text(
+            t.dictationTopicsCaps,
+            style: D.text(12, weight: FontWeight.w700, color: D.secondary),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final id in dictTopics)
+                ActionChip(
+                  key: ValueKey('dictation-topic-$id'),
+                  label: Text(topicName(t, id)),
+                  onPressed: () => open(topicName(t, id), topic: id),
                 ),
             ],
           ),
-          const SizedBox(height: 12),
-          Surface(
-            key: const ValueKey('dictation-mine'),
-            onTap: () => open(t.dictationMine),
-            radius: 20,
-            padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-            child: Row(
-              children: [
-                const Icon(
-                  CupertinoIcons.square_stack_3d_up_fill,
-                  color: Palette.listenInk,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        t.dictationMine,
-                        style: D.text(15, weight: FontWeight.w700),
-                      ),
-                      Text(
-                        t.dictationMineHint,
-                        style: D.text(12.5, color: D.secondary),
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  CupertinoIcons.chevron_right,
-                  size: 16,
-                  color: D.muted,
-                ),
-              ],
-            ),
-          ),
-          if (ready) ...[
-            const SizedBox(height: 22),
-            CapsLabel(t.dictationTopicsCaps),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final id in dictTopics)
-                  ActionChip(
-                    key: ValueKey('dictation-topic-$id'),
-                    label: Text(topicName(t, id)),
-                    onPressed: () => open(topicName(t, id), topic: id),
-                  ),
-              ],
-            ),
-          ],
         ],
-      ),
+      ],
     );
   }
 }
 
-/// The four steps of a sentence, the last one still to come.
+/// The steps of a sentence in one line, reading aloud still to come.
 class _Steps extends StatelessWidget {
   const _Steps();
 
@@ -139,73 +146,139 @@ class _Steps extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.t;
     final steps = [
-      (CupertinoIcons.headphones, t.dictationStepListen, false),
-      (CupertinoIcons.keyboard, t.dictationStepType, false),
-      (CupertinoIcons.checkmark_seal, t.dictationStepCheck, false),
-      (CupertinoIcons.mic, t.dictationStepSpeak, true),
+      (CupertinoIcons.headphones, t.dictationStepListen),
+      (CupertinoIcons.keyboard, t.dictationStepType),
+      (CupertinoIcons.checkmark_seal, t.dictationStepCheck),
     ];
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Palette.listenSoft, Colors.white],
-        ),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Palette.listenSoft),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    Widget step(IconData icon, String label, {bool soon = false}) => Opacity(
+      opacity: soon ? .5 : 1,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            t.dictationTagline,
-            style: D.text(14.5, weight: FontWeight.w600, height: 1.4),
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              for (final (i, (icon, label, soon)) in steps.indexed) ...[
-                if (i > 0)
-                  const Icon(
-                    CupertinoIcons.chevron_right,
-                    size: 12,
-                    color: D.muted,
-                  ),
-                Expanded(
-                  child: Opacity(
-                    opacity: soon ? .5 : 1,
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          alignment: Alignment.center,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(icon, size: 19, color: Palette.listenInk),
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          '${i + 1}. $label',
-                          textAlign: TextAlign.center,
-                          style: D.text(11.5, weight: FontWeight.w700),
-                        ),
-                        if (soon) ...[
-                          const SizedBox(height: 3),
-                          const FittedBox(child: SoonBadge()),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
+          Icon(icon, size: 15, color: Palette.listenInk),
+          const SizedBox(width: 4),
+          Text(label, style: D.text(12.5, weight: FontWeight.w700)),
         ],
       ),
+    );
+    const arrow = Padding(
+      padding: EdgeInsets.symmetric(horizontal: 6),
+      child: Icon(CupertinoIcons.chevron_right, size: 11, color: D.muted),
+    );
+    return Container(
+      key: const ValueKey('dictation-steps'),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: Palette.listenSoft,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      // One line, made smaller where it wouldn't fit.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Row(
+          children: [
+            for (final (i, (icon, label)) in steps.indexed) ...[
+              if (i > 0) arrow,
+              step(icon, label),
+            ],
+            arrow,
+            step(CupertinoIcons.mic, t.dictationStepSpeak, soon: true),
+            const SizedBox(width: 6),
+            const SizedBox(height: 18, child: FittedBox(child: SoonBadge())),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The recorded lesson the learner left halfway, to go on with.
+class _Continue extends StatefulWidget {
+  const _Continue();
+
+  @override
+  State<_Continue> createState() => _ContinueState();
+}
+
+class _ContinueState extends State<_Continue> {
+  late final AppState _app = AppScope.read(context);
+  late Future<(RecordedLesson, RecordedProgress)?> _last = _app.recordedLast();
+  int? _saves;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Progress saved in a lesson: read the lesson to go on with again.
+    final saves = AppScope.of(context).recordedSaves;
+    if (_saves != null && _saves != saves) _last = _app.recordedLast();
+    _saves = saves;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return FutureBuilder<(RecordedLesson, RecordedProgress)?>(
+      future: _last,
+      builder: (context, snap) {
+        final last = snap.data;
+        if (last == null) return const SizedBox.shrink();
+        final (lesson, progress) = last;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CapsLabel(t.dictationContinueCaps),
+              const SizedBox(height: 10),
+              Surface(
+                key: const ValueKey('dictation-continue'),
+                onTap: () => go<void>(
+                  context,
+                  DictationScreen(title: lesson.title, recorded: lesson),
+                ),
+                radius: 20,
+                padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+                child: Row(
+                  children: [
+                    const Icon(
+                      CupertinoIcons.play_circle_fill,
+                      size: 30,
+                      color: Palette.listenInk,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            lesson.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: D.text(15, weight: FontWeight.w700),
+                          ),
+                          Text(
+                            lesson.section,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: D.text(12.5, color: D.secondary),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    PillBadge(
+                      '${progress.next}/${lesson.sentences}',
+                      color: Palette.listenInk,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -225,7 +298,7 @@ class _LevelTile extends StatelessWidget {
   Widget build(BuildContext context) => Surface(
     onTap: onTap,
     radius: 18,
-    padding: const EdgeInsets.all(10),
+    padding: const EdgeInsets.all(8),
     child: Opacity(
       opacity: onTap == null ? .45 : 1,
       child: Column(
@@ -237,7 +310,7 @@ class _LevelTile extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: D.text(
-              18,
+              17,
               weight: FontWeight.w800,
               color: mine ? Palette.listenInk : D.ink,
             ),

@@ -52,6 +52,7 @@ class _ListeningScreenState extends State<ListeningScreen> {
     final state = AppScope.of(context);
     final sources = state.listening;
     final next = state.listenNext;
+    final tab = state.listenTab;
     return AppPage(
       title: t.listenTitle,
       child: ListView(
@@ -59,97 +60,132 @@ class _ListeningScreenState extends State<ListeningScreen> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           _TodayCard(minutes: state.listenedToday ~/ 60),
-          const SizedBox(height: 12),
-          const _DictationCard(),
-          if (next != null) ...[
-            _Heading(t.listenResume),
-            _ResumeCard(
-              source: next.source,
-              index: next.index,
-              position: next.position,
+          const SizedBox(height: 16),
+          // Two ways to listen, each with its own page: whole episodes for
+          // the gist, or "Nghe – Chép" sentence by sentence.
+          CupertinoSlidingSegmentedControl<int>(
+            key: const ValueKey('listen-tabs'),
+            groupValue: tab,
+            onValueChanged: (v) => state.setListenTab(v ?? 0),
+            children: {
+              for (final (i, (icon, label)) in [
+                (CupertinoIcons.headphones, t.listenTabListen),
+                (CupertinoIcons.keyboard, t.dictationTitle),
+              ].indexed)
+                i: Padding(
+                  key: ValueKey(
+                    i == 0 ? 'listen-tab-listen' : 'listen-dictation',
+                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(icon, size: 16, color: Palette.listenInk),
+                      const SizedBox(width: 6),
+                      Text(label, style: D.text(14, weight: FontWeight.w700)),
+                    ],
+                  ),
+                ),
+            },
+          ),
+          const SizedBox(height: 14),
+          if (tab == 1)
+            const DictationHome()
+          else ...[
+            Text(
+              t.listenTabIntro,
+              style: D.text(14, color: D.secondary, height: 1.4),
             ),
-          ],
-          _Heading(t.listenSources),
-          if (sources.isEmpty && _loading)
-            Padding(
-              padding: const EdgeInsets.only(top: 24),
-              child: Column(
-                key: const ValueKey('listen-loading'),
-                children: [
-                  const CupertinoActivityIndicator(),
-                  const SizedBox(height: 10),
-                  Text(
-                    t.listenLoading,
-                    textAlign: TextAlign.center,
-                    style: D.text(14, color: D.secondary, height: 1.5),
-                  ),
-                ],
-              ),
-            )
-          else if (sources.isEmpty && state.catalogSoon)
-            Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: Column(
-                key: const ValueKey('listen-soon'),
-                children: [
-                  const SoonBadge(),
-                  const SizedBox(height: 10),
-                  Text(
-                    t.listenSoon(state.language.nativeTitle),
-                    textAlign: TextAlign.center,
-                    style: D.text(14, color: D.secondary, height: 1.5),
-                  ),
-                ],
-              ),
-            )
-          else if (sources.isEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 24),
-              child: Column(
-                key: const ValueKey('listen-empty'),
-                children: [
-                  Text(
-                    t.catalogFailed,
-                    textAlign: TextAlign.center,
-                    style: D.text(14, color: D.secondary, height: 1.5),
-                  ),
-                  const SizedBox(height: 14),
-                  ActionButton(
-                    t.retry,
-                    key: const ValueKey('listen-retry'),
-                    onTap: _fetch,
-                  ),
-                ],
-              ),
-            )
-          else
-            for (final s in sources) _SourceCard(source: s),
-          const SizedBox(height: 4),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(top: 2),
-                child: Icon(
-                  CupertinoIcons.lightbulb_fill,
-                  size: 16,
-                  color: Palette.menuPlus,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  t.listenTip,
-                  style: D.text(
-                    13,
-                    weight: FontWeight.w500,
-                    color: D.secondary,
-                    height: 1.45,
-                  ),
-                ),
+            if (next != null) ...[
+              _Heading(t.listenResume),
+              _ResumeCard(
+                source: next.source,
+                index: next.index,
+                position: next.position,
               ),
             ],
-          ),
+            _Heading(t.listenSources),
+            if (sources.isEmpty && _loading)
+              Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: Column(
+                  key: const ValueKey('listen-loading'),
+                  children: [
+                    const CupertinoActivityIndicator(),
+                    const SizedBox(height: 10),
+                    Text(
+                      t.listenLoading,
+                      textAlign: TextAlign.center,
+                      style: D.text(14, color: D.secondary, height: 1.5),
+                    ),
+                  ],
+                ),
+              )
+            else if (sources.isEmpty && state.catalogSoon)
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Column(
+                  key: const ValueKey('listen-soon'),
+                  children: [
+                    const SoonBadge(),
+                    const SizedBox(height: 10),
+                    Text(
+                      t.listenSoon(state.language.nativeTitle),
+                      textAlign: TextAlign.center,
+                      style: D.text(14, color: D.secondary, height: 1.5),
+                    ),
+                  ],
+                ),
+              )
+            else if (sources.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: Column(
+                  key: const ValueKey('listen-empty'),
+                  children: [
+                    Text(
+                      t.catalogFailed,
+                      textAlign: TextAlign.center,
+                      style: D.text(14, color: D.secondary, height: 1.5),
+                    ),
+                    const SizedBox(height: 14),
+                    ActionButton(
+                      t.retry,
+                      key: const ValueKey('listen-retry'),
+                      onTap: _fetch,
+                    ),
+                  ],
+                ),
+              )
+            else
+              for (final s in sources) _SourceCard(source: s),
+            const SizedBox(height: 4),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 2),
+                  child: Icon(
+                    CupertinoIcons.lightbulb_fill,
+                    size: 16,
+                    color: Palette.menuPlus,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    t.listenTip,
+                    style: D.text(
+                      13,
+                      weight: FontWeight.w500,
+                      color: D.secondary,
+                      height: 1.45,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
@@ -165,57 +201,6 @@ class _Heading extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(2, 22, 2, 10),
     child: Text(text, style: D.text(18, weight: FontWeight.w800)),
   );
-}
-
-/// The way into "Nghe – Chép": listen to a sentence, type it, check it.
-class _DictationCard extends StatelessWidget {
-  const _DictationCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    return Surface(
-      key: const ValueKey('listen-dictation'),
-      onTap: () => go<void>(context, const DictationHomeScreen()),
-      radius: 24,
-      padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-      child: Row(
-        children: [
-          Container(
-            width: 46,
-            height: 46,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: Palette.listenSoft,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              CupertinoIcons.keyboard,
-              color: Palette.listenInk,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  t.dictationTitle,
-                  style: D.text(16, weight: FontWeight.w800),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  t.dictationTagline,
-                  style: D.text(12.5, color: D.secondary, height: 1.35),
-                ),
-              ],
-            ),
-          ),
-          const Icon(CupertinoIcons.chevron_right, size: 16, color: D.muted),
-        ],
-      ),
-    );
-  }
 }
 
 /// Today's minutes in a ring that fills towards [listenGoalMinutes].

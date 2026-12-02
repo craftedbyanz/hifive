@@ -30,6 +30,9 @@ class _Index implements RecordedIndex {
   @override
   Future<List<RecordedLesson>> lessons(int course) async => const [_lesson];
   @override
+  Future<RecordedLesson?> lesson(int id) async =>
+      id == _lesson.id ? _lesson : null;
+  @override
   Future<List<DictationSentence>> sentences(int lesson) async => const [
     DictationSentence('Hi Amanda.', start: 130, end: 1180),
     DictationSentence('I need a big house.', start: 1180, end: 9000),
@@ -96,11 +99,12 @@ void main() {
       recordedStore: store,
       recordedPacks: packs,
     );
+    state.listenTab = 1;
     await mount(
       tester,
       state,
-      const DictationHomeScreen(),
-      size: const Size(393, 1400),
+      const ListeningScreen(),
+      size: const Size(393, 1600),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('dictation-course-toeic')));
@@ -147,6 +151,17 @@ void main() {
     expect(find.text('2/2'), findsOneWidget);
     expect(packs.tokens, hasLength(1));
     expect(clips.played.last.$2, const Duration(milliseconds: 1180));
+
+    // Back on the tab, "Học tiếp" offers the lesson left halfway.
+    await tester.tap(find.byTooltip('Quay lại').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Quay lại').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('dictation-continue')), findsOneWidget);
+    expect(find.text('1/2'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('dictation-continue')));
+    await tester.pumpAndSettle();
+    expect(find.text('2/2'), findsOneWidget);
   });
 
   testWidgets('a lesson whose audio can\'t be fetched offers to try again', (
@@ -177,7 +192,12 @@ void main() {
   testWidgets('without a recorded pack the home shows no recorded courses', (
     tester,
   ) async {
-    await mount(tester, fresh(), const DictationHomeScreen());
+    await mount(
+      tester,
+      fresh()..listenTab = 1,
+      const ListeningScreen(),
+      size: const Size(393, 1400),
+    );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('dictation-course-toeic')), findsNothing);
     expect(find.byKey(const ValueKey('dictation-level-A1')), findsOneWidget);

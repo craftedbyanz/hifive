@@ -154,28 +154,38 @@ class SqliteRecordedIndex implements RecordedIndex {
       ),
   ];
 
+  static const _lessonColumns =
+      'SELECT l.id, l.sort, l.title, l.level, l.ms, l.sentences, l.audio, '
+      'l.bytes, l.sha256, s.title AS section FROM lesson l '
+      'JOIN section s ON s.id = l.section ';
+
+  static RecordedLesson _lesson(Row r) => RecordedLesson(
+    id: r['id'] as int,
+    sort: r['sort'] as int,
+    title: r['title'] as String,
+    section: r['section'] as String,
+    level: r['level'] as String?,
+    ms: r['ms'] as int,
+    sentences: r['sentences'] as int,
+    audio: r['audio'] as String,
+    bytes: r['bytes'] as int,
+    sha256: r['sha256'] as String,
+  );
+
   @override
   Future<List<RecordedLesson>> lessons(int course) async => [
     for (final r in _db.select(
-      'SELECT l.id, l.sort, l.title, l.level, l.ms, l.sentences, l.audio, '
-      'l.bytes, l.sha256, s.title AS section FROM lesson l '
-      'JOIN section s ON s.id = l.section WHERE s.course = ? '
-      'ORDER BY s.sort, s.id, l.sort, l.id',
+      '${_lessonColumns}WHERE s.course = ? ORDER BY s.sort, s.id, l.sort, l.id',
       [course],
     ))
-      RecordedLesson(
-        id: r['id'] as int,
-        sort: r['sort'] as int,
-        title: r['title'] as String,
-        section: r['section'] as String,
-        level: r['level'] as String?,
-        ms: r['ms'] as int,
-        sentences: r['sentences'] as int,
-        audio: r['audio'] as String,
-        bytes: r['bytes'] as int,
-        sha256: r['sha256'] as String,
-      ),
+      _lesson(r),
   ];
+
+  @override
+  Future<RecordedLesson?> lesson(int id) async {
+    final rows = _db.select('${_lessonColumns}WHERE l.id = ?', [id]);
+    return rows.isEmpty ? null : _lesson(rows.first);
+  }
 
   @override
   Future<List<DictationSentence>> sentences(int lesson) async => [

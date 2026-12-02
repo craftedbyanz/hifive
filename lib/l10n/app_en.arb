@@ -1505,5 +1505,10 @@
   "dictationCourseSpelling": "Spelling names",
   "dictationCourseNews": "News",
   "dictationCourseMedical": "Medical English (OET)",
-  "dictationCourseYoutube": "YouTube videos"
+  "dictationCourseYoutube": "YouTube videos",
+  "listenTabListen": "Listening",
+  "listenTabIntro": "Listen to whole podcast episodes and videos for the gist.",
+  "dictationContinueCaps": "CONTINUE",
+  "dictationSentencesCaps": "SHORT SENTENCES · DEVICE VOICE",
+  "dictationSentencesHint": "Dictionary example sentences read by the device, by level or topic."
 }

@@ -342,6 +342,8 @@ class AppState extends ChangeNotifier {
         lastSyncedAt = at == null ? null : DateTime.tryParse(at);
       }
       _loaded = true;
+      listenTab = (int.tryParse(await store.meta('listenTab') ?? '') ?? 0)
+          .clamp(0, 1);
       await _openDictionary();
       if (user != null) _startSyncing();
       unawaited(refreshCatalog());
@@ -1937,7 +1939,28 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// The recorded lesson last left halfway on this device, with how far
+  /// it got; null when there is none or it was finished.
+  Future<(RecordedLesson, RecordedProgress)?> recordedLast() async {
+    try {
+      final id = int.tryParse(
+        await store.meta('dictationLast:${language.code}') ?? '',
+      );
+      if (id == null) return null;
+      final progress = (await recordedProgress())[id];
+      if (progress == null || progress.next == 0) return null;
+      final lesson = await (await _recordedIndex())?.lesson(id);
+      return lesson == null ? null : (lesson, progress);
+    } on Object {
+      return null;
+    }
+  }
+
+  /// Counts saves of recorded progress, so what shows it reads it again.
+  int recordedSaves = 0;
+
   /// Keeps [progress] for [lesson]; a finished lesson keeps its best score.
+  /// The lesson becomes the one "Học tiếp" offers.
   Future<void> saveRecordedProgress(
     int lesson,
     RecordedProgress progress,
@@ -1950,12 +1973,34 @@ class AppState extends ChangeNotifier {
     ].fold<int?>(null, (a, b) => a == null || b > a ? b : a);
     all[lesson] = RecordedProgress(next: progress.next, best: best);
     try {
+      await store.setMeta('dictationLast:${language.code}', '$lesson');
       await store.setMeta(
         _recordedProgressKey,
         jsonEncode({for (final e in all.entries) '${e.key}': e.value.toJson()}),
       );
     } on Object {
       // Progress is a convenience: the lesson still works without it.
+    }
+    recordedSaves++;
+    if (!_disposed) notifyListeners();
+  }
+
+  /// The listening page's tab: 0 listening to sources, 1 "Nghe – Chép".
+  /// Kept on the device, so the page opens where the learner was.
+  int listenTab = 0;
+
+  void setListenTab(int tab) {
+    if (tab == listenTab) return;
+    listenTab = tab;
+    notifyListeners();
+    unawaited(_keepListenTab(tab));
+  }
+
+  Future<void> _keepListenTab(int tab) async {
+    try {
+      await store.setMeta('listenTab', '$tab');
+    } on Object {
+      // A convenience: the page opens on the first tab.
     }
   }
 
