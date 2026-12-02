@@ -361,11 +361,15 @@ void main() {
         of: find.text('Đoạn văn'),
         matching: find.byType(ModeCard),
       );
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
       final before = Rect.fromPoints(
         tester.getTopLeft(card),
         tester.getBottomRight(card),
       );
-      final gesture = await tester.startGesture(const Offset(270, 600));
+      final gesture = await tester.startGesture(
+        tester.getCenter(card) + const Offset(60, 0),
+      );
       await gesture.moveBy(const Offset(-10, 0));
       await tester.pump(const Duration(milliseconds: 16));
       await gesture.moveBy(const Offset(-100, 0));

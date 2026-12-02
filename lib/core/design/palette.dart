@@ -82,6 +82,13 @@ abstract final class Palette {
   static const levelC1 = Color(0xffef4444);
   static const levelC2 = Color(0xffdc2626);
   static const levelNote = Color(0xff0891b2);
+
+  // The study buddy on Home (`home_buddy.dart`): its body's light top, its
+  // cheeks, its tongue when it beams, and one of its sparkles.
+  static const buddyTop = Color(0xff60a5fa);
+  static const buddyCheek = Color(0xfff9a8d4);
+  static const buddyTongue = Color(0xfffb7185);
+  static const buddySpark = Color(0xfff472b6);
   static const voiceNormal = Color(0xff059669);
   static const previewDefault = Color(0xff3b82f6);
   static const inputOrange = Color(0xffff8e28);

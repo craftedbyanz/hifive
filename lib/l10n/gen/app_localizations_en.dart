@@ -71,10 +71,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get greetingEvening => 'Good evening,';
 
   @override
-  String get homeWhatToLearn => 'Not sure what to learn today?';
+  String get coachTitle => 'HIFIVE WITH YOU';
 
   @override
-  String get homeAiLesson => 'Create a lesson with AI';
+  String coachReview(int n, int m) {
+    return '$n words are waiting for review. About $m minutes and you\'re done!';
+  }
+
+  @override
+  String coachReviewEvening(int n, int m) {
+    return 'Before the day ends, review the last $n words? Just $m minutes.';
+  }
+
+  @override
+  String coachNewWords(int n) {
+    return 'Shall we learn some new words today? $n are waiting for you.';
+  }
+
+  @override
+  String get coachListen =>
+      'You haven\'t listened today. A short clip keeps your ears sharp!';
+
+  @override
+  String get coachJournal =>
+      'Write a few lines in today\'s journal, and I\'ll check them for you.';
+
+  @override
+  String get coachJournalEvening =>
+      'The day is almost over. Tell me about it in a few sentences?';
+
+  @override
+  String get coachCheckJournal =>
+      'You wrote your journal! Let me check what could be better.';
+
+  @override
+  String coachKeepStreak(int n) {
+    return 'Your $n-day streak is about to end! A few words keep it alive.';
+  }
+
+  @override
+  String get coachAllDone =>
+      'Amazing! You did your words, listening and journal today.';
+
+  @override
+  String get coachRest => 'It\'s late, time to rest. Let\'s carry on tomorrow!';
+
+  @override
+  String coachActionReview(int n) {
+    return 'Review $n words';
+  }
+
+  @override
+  String get coachActionLearn => 'Learn new words';
+
+  @override
+  String get coachActionListen => 'Listen';
+
+  @override
+  String get coachActionJournal => 'Write journal';
+
+  @override
+  String get coachActionCheck => 'Check it';
+
+  @override
+  String get coachActionStreak => 'Keep my streak';
+
+  @override
+  String get coachLater => 'Later';
+
+  @override
+  String get coachTaskVocab => 'Words';
+
+  @override
+  String get coachTaskListen => 'Listening';
+
+  @override
+  String get coachTaskJournal => 'Journal';
 
   @override
   String get homeModesTitle => 'Study modes';

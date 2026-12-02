@@ -22,7 +22,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Nhật ký'));
+    // The menu's item, over the study buddy's journal chip.
+    await tester.tap(find.text('Nhật ký').last);
     await tester.pumpAndSettle();
     expect(find.byType(JournalScreen), findsOneWidget);
     expect(tester.takeException(), isNull);

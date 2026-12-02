@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../core/services/feedback_service.dart';
 import '../core/services/system_actions.dart';
 import '../domain/activity/activity.dart';
+import '../domain/coach/coach.dart';
 import '../domain/community/community.dart';
 import '../domain/dictionary/dictionary.dart';
 import '../domain/garden/garden.dart';
@@ -1529,6 +1530,27 @@ class AppState extends ChangeNotifier {
       hints: hinted ? 1 : 0,
     );
     return true;
+  }
+
+  /// The study buddy's view of today (`coachDay`): what is done and what
+  /// to suggest next.
+  CoachDay get coach {
+    final n = now(), day = dayKey(n);
+    final plan = today;
+    final entry = journalFor(day);
+    return coachDay(
+      CoachInput(
+        now: n,
+        due: plan.due.length,
+        fresh: plan.fresh.length,
+        reviewed: rated.any((r) => dayKey(r.event.at) == day),
+        listened: listenLog.studyDays.contains(day),
+        journalWritten: entry != null && entry.text.trim().isNotEmpty,
+        journalChecked: entry?.review != null,
+        streak: streak,
+        studiedToday: studyDays.contains(day),
+      ),
+    );
   }
 
   /// Today's reviews and new words. Saved words come first, then the

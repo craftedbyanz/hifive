@@ -71,10 +71,82 @@ class AppLocalizationsVi extends AppLocalizations {
   String get greetingEvening => 'Chào buổi tối,';
 
   @override
-  String get homeWhatToLearn => 'Bạn chưa biết học gì hôm nay?';
+  String get coachTitle => 'HIFIVE CÙNG BẠN';
 
   @override
-  String get homeAiLesson => 'Tạo bài học với AI';
+  String coachReview(int n, int m) {
+    return 'Có $n từ đang chờ bạn ôn. Chỉ khoảng $m phút là xong thôi!';
+  }
+
+  @override
+  String coachReviewEvening(int n, int m) {
+    return 'Trước khi hết ngày, ôn nốt $n từ nhé? Khoảng $m phút thôi.';
+  }
+
+  @override
+  String coachNewWords(int n) {
+    return 'Hôm nay mình học từ mới cùng nhau nhé? Có $n từ đang chờ bạn.';
+  }
+
+  @override
+  String get coachListen =>
+      'Hôm nay bạn chưa luyện nghe. Nghe một đoạn ngắn cho tai quen nhé!';
+
+  @override
+  String get coachJournal =>
+      'Viết vài câu nhật ký hôm nay đi, mình sẽ chấm giúp bạn.';
+
+  @override
+  String get coachJournalEvening =>
+      'Một ngày sắp qua rồi. Kể cho mình nghe hôm nay của bạn bằng vài câu nhé?';
+
+  @override
+  String get coachCheckJournal =>
+      'Bạn viết nhật ký rồi nè! Để mình chấm xem có gì cần sửa nhé.';
+
+  @override
+  String coachKeepStreak(int n) {
+    return 'Chuỗi $n ngày của bạn sắp mất! Ôn vài từ là giữ được ngay.';
+  }
+
+  @override
+  String get coachAllDone =>
+      'Tuyệt vời! Hôm nay bạn đã học đủ từ vựng, nghe và nhật ký rồi.';
+
+  @override
+  String get coachRest => 'Muộn rồi, nghỉ ngơi thôi. Mai mình học tiếp nhé!';
+
+  @override
+  String coachActionReview(int n) {
+    return 'Ôn $n từ';
+  }
+
+  @override
+  String get coachActionLearn => 'Học từ mới';
+
+  @override
+  String get coachActionListen => 'Luyện nghe';
+
+  @override
+  String get coachActionJournal => 'Viết nhật ký';
+
+  @override
+  String get coachActionCheck => 'Chấm bài';
+
+  @override
+  String get coachActionStreak => 'Giữ chuỗi ngay';
+
+  @override
+  String get coachLater => 'Để sau';
+
+  @override
+  String get coachTaskVocab => 'Từ vựng';
+
+  @override
+  String get coachTaskListen => 'Nghe';
+
+  @override
+  String get coachTaskJournal => 'Nhật ký';
 
   @override
   String get homeModesTitle => 'Chế độ học tập';

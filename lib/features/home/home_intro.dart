@@ -8,9 +8,9 @@ import '../../widgets/common.dart';
 import '../flashcards/flashcards.dart';
 import '../garden/garden.dart';
 import 'home_assignment_card.dart';
+import 'home_buddy.dart';
 import 'home_design.dart';
 import 'home_lower.dart';
-import 'home_painters.dart';
 
 class HomeIntro extends StatelessWidget {
   final Animation<double> ambient;
@@ -40,42 +40,9 @@ class HomeIntro extends StatelessWidget {
             hint: t.homeDictSearch,
           ),
           const SizedBox(height: 20),
-          Text(t.homeWhatToLearn, style: HomeDesign.body),
-          const SizedBox(height: 4),
-          // AI lessons come later; the link shows what is coming.
-          Semantics(
-            label: '${t.homeAiLesson}, ${t.comingSoon}',
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Stack(
-                  children: [
-                    Positioned(
-                      left: 0,
-                      bottom: 0,
-                      width: 70,
-                      height: 6,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Palette.aiUnderline,
-                          borderRadius: BorderRadius.circular(1),
-                        ),
-                      ),
-                    ),
-                    Opacity(
-                      opacity: .5,
-                      child: Text(t.homeAiLesson, style: HomeDesign.aiLink),
-                    ),
-                  ],
-                ),
-                const SizedBox(width: 12),
-                AiOrb(size: 30, animation: ambient),
-                const SizedBox(width: 8),
-                const SoonBadge(),
-              ],
-            ),
-          ),
-          const SizedBox(height: 39),
+          // The study buddy: what to do next today, and the day's tasks.
+          HomeBuddyCard(ambient: ambient),
+          const SizedBox(height: 16),
           const HomeTodayCard(),
           const SizedBox(height: 12),
           const HomeAssignmentCard(),

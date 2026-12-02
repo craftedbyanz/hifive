@@ -70,10 +70,77 @@ class AppLocalizationsKo extends AppLocalizations {
   String get greetingEvening => '좋은 저녁이에요,';
 
   @override
-  String get homeWhatToLearn => '오늘 무엇을 공부할지 고민되나요?';
+  String get coachTitle => 'HIFIVE와 함께';
 
   @override
-  String get homeAiLesson => 'AI로 수업 만들기';
+  String coachReview(int n, int m) {
+    return '복습할 단어 $n개가 기다려요. $m분이면 끝나요!';
+  }
+
+  @override
+  String coachReviewEvening(int n, int m) {
+    return '하루가 끝나기 전에 남은 단어 $n개를 복습할까요? $m분이면 돼요.';
+  }
+
+  @override
+  String coachNewWords(int n) {
+    return '오늘 새 단어를 같이 배워 볼까요? $n개가 기다려요.';
+  }
+
+  @override
+  String get coachListen => '오늘은 아직 듣기를 안 했어요. 짧게 들으며 귀를 풀어요!';
+
+  @override
+  String get coachJournal => '오늘 일기를 몇 줄 써 봐요. 제가 첨삭해 줄게요.';
+
+  @override
+  String get coachJournalEvening => '하루가 거의 끝났어요. 오늘 하루를 몇 문장으로 들려줄래요?';
+
+  @override
+  String get coachCheckJournal => '일기를 썼네요! 고칠 곳이 있는지 봐 줄게요.';
+
+  @override
+  String coachKeepStreak(int n) {
+    return '$n일 연속 기록이 끊기려고 해요! 단어 몇 개만 복습하면 지킬 수 있어요.';
+  }
+
+  @override
+  String get coachAllDone => '대단해요! 오늘 단어, 듣기, 일기를 모두 했어요.';
+
+  @override
+  String get coachRest => '늦었어요, 이제 쉬어요. 내일 또 해요!';
+
+  @override
+  String coachActionReview(int n) {
+    return '$n개 복습';
+  }
+
+  @override
+  String get coachActionLearn => '새 단어 배우기';
+
+  @override
+  String get coachActionListen => '듣기';
+
+  @override
+  String get coachActionJournal => '일기 쓰기';
+
+  @override
+  String get coachActionCheck => '첨삭받기';
+
+  @override
+  String get coachActionStreak => '기록 지키기';
+
+  @override
+  String get coachLater => '나중에';
+
+  @override
+  String get coachTaskVocab => '단어';
+
+  @override
+  String get coachTaskListen => '듣기';
+
+  @override
+  String get coachTaskJournal => '일기';
 
   @override
   String get homeModesTitle => '학습 모드';

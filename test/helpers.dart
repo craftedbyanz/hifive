@@ -38,6 +38,7 @@ AppState fresh({
   DictionaryDetails? dictionaryDetails,
   DictionaryDetailCache? dictionaryDetailCache,
   bool onboarded = true,
+  DateTime Function()? now,
   // Tests read the Vietnamese copy (see flutter_test_config.dart).
   String appLanguage = 'vi',
 }) =>
@@ -62,7 +63,7 @@ AppState fresh({
         dictionaryStore: dictionaryStore,
         dictionaryDetails: dictionaryDetails,
         dictionaryDetailCache: dictionaryDetailCache,
-        now: () => DateTime(2026, 11, 1, 1, 43),
+        now: now ?? () => DateTime(2026, 11, 1, 1, 43),
       )
       ..onboarded = onboarded
       ..appLanguage = appLanguage;

@@ -24,15 +24,6 @@ void main() {
     expect(find.byType(TopicScreen), findsNothing);
   });
 
-  testWidgets('the AI lesson link is coming soon and does not open', (
-    tester,
-  ) async {
-    await mount(tester, fresh(), const HomeScreen(animateAmbient: false));
-    await tester.tap(find.text('Tạo bài học với AI'));
-    await tester.pumpAndSettle();
-    expect(find.byType(GeneratorScreen), findsNothing);
-  });
-
   testWidgets('history offers no way to start a coming-soon lesson', (
     tester,
   ) async {

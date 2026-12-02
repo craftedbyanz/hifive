@@ -20,8 +20,68 @@
   "greetingMorning": "Chào buổi sáng,",
   "greetingAfternoon": "Chào buổi chiều,",
   "greetingEvening": "Chào buổi tối,",
-  "homeWhatToLearn": "Bạn chưa biết học gì hôm nay?",
-  "homeAiLesson": "Tạo bài học với AI",
+  "coachTitle": "HIFIVE CÙNG BẠN",
+  "coachReview": "Có {n} từ đang chờ bạn ôn. Chỉ khoảng {m} phút là xong thôi!",
+  "@coachReview": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "coachReviewEvening": "Trước khi hết ngày, ôn nốt {n} từ nhé? Khoảng {m} phút thôi.",
+  "@coachReviewEvening": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "coachNewWords": "Hôm nay mình học từ mới cùng nhau nhé? Có {n} từ đang chờ bạn.",
+  "@coachNewWords": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coachListen": "Hôm nay bạn chưa luyện nghe. Nghe một đoạn ngắn cho tai quen nhé!",
+  "coachJournal": "Viết vài câu nhật ký hôm nay đi, mình sẽ chấm giúp bạn.",
+  "coachJournalEvening": "Một ngày sắp qua rồi. Kể cho mình nghe hôm nay của bạn bằng vài câu nhé?",
+  "coachCheckJournal": "Bạn viết nhật ký rồi nè! Để mình chấm xem có gì cần sửa nhé.",
+  "coachKeepStreak": "Chuỗi {n} ngày của bạn sắp mất! Ôn vài từ là giữ được ngay.",
+  "@coachKeepStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coachAllDone": "Tuyệt vời! Hôm nay bạn đã học đủ từ vựng, nghe và nhật ký rồi.",
+  "coachRest": "Muộn rồi, nghỉ ngơi thôi. Mai mình học tiếp nhé!",
+  "coachActionReview": "Ôn {n} từ",
+  "@coachActionReview": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coachActionLearn": "Học từ mới",
+  "coachActionListen": "Luyện nghe",
+  "coachActionJournal": "Viết nhật ký",
+  "coachActionCheck": "Chấm bài",
+  "coachActionStreak": "Giữ chuỗi ngay",
+  "coachLater": "Để sau",
+  "coachTaskVocab": "Từ vựng",
+  "coachTaskListen": "Nghe",
+  "coachTaskJournal": "Nhật ký",
   "homeModesTitle": "Chế độ học tập",
   "homeModesSubtitle": "Nâng cao kỹ năng viết, ngữ pháp và giao tiếp cùng AI.",
   "homeSuggestTitle": "Hifive đề xuất",

@@ -70,10 +70,77 @@ class AppLocalizationsZh extends AppLocalizations {
   String get greetingEvening => '晚上好，';
 
   @override
-  String get homeWhatToLearn => '不知道今天学什么？';
+  String get coachTitle => 'HIFIVE 陪你学';
 
   @override
-  String get homeAiLesson => '用 AI 生成课程';
+  String coachReview(int n, int m) {
+    return '有 $n 个单词等你复习，大约 $m 分钟就能完成！';
+  }
+
+  @override
+  String coachReviewEvening(int n, int m) {
+    return '今天结束前，把剩下的 $n 个单词复习完吧？只要 $m 分钟。';
+  }
+
+  @override
+  String coachNewWords(int n) {
+    return '今天一起学新单词吧？有 $n 个在等你。';
+  }
+
+  @override
+  String get coachListen => '今天还没练听力，听一小段让耳朵习惯一下吧！';
+
+  @override
+  String get coachJournal => '今天写几句日记吧，我帮你批改。';
+
+  @override
+  String get coachJournalEvening => '一天快过去了，用几句话告诉我你今天过得怎么样？';
+
+  @override
+  String get coachCheckJournal => '你写好日记啦！让我看看有什么可以改进的。';
+
+  @override
+  String coachKeepStreak(int n) {
+    return '你连续 $n 天的记录快断了！复习几个单词就能保住。';
+  }
+
+  @override
+  String get coachAllDone => '太棒了！今天的单词、听力和日记都完成了。';
+
+  @override
+  String get coachRest => '很晚了，休息吧。明天继续！';
+
+  @override
+  String coachActionReview(int n) {
+    return '复习 $n 个词';
+  }
+
+  @override
+  String get coachActionLearn => '学新词';
+
+  @override
+  String get coachActionListen => '练听力';
+
+  @override
+  String get coachActionJournal => '写日记';
+
+  @override
+  String get coachActionCheck => '批改';
+
+  @override
+  String get coachActionStreak => '保住记录';
+
+  @override
+  String get coachLater => '稍后';
+
+  @override
+  String get coachTaskVocab => '单词';
+
+  @override
+  String get coachTaskListen => '听力';
+
+  @override
+  String get coachTaskJournal => '日记';
 
   @override
   String get homeModesTitle => '学习模式';

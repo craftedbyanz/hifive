@@ -222,17 +222,131 @@ abstract class AppLocalizations {
   /// **'Chào buổi tối,'**
   String get greetingEvening;
 
-  /// No description provided for @homeWhatToLearn.
+  /// No description provided for @coachTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn chưa biết học gì hôm nay?'**
-  String get homeWhatToLearn;
+  /// **'HIFIVE CÙNG BẠN'**
+  String get coachTitle;
 
-  /// No description provided for @homeAiLesson.
+  /// No description provided for @coachReview.
   ///
   /// In vi, this message translates to:
-  /// **'Tạo bài học với AI'**
-  String get homeAiLesson;
+  /// **'Có {n} từ đang chờ bạn ôn. Chỉ khoảng {m} phút là xong thôi!'**
+  String coachReview(int n, int m);
+
+  /// No description provided for @coachReviewEvening.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trước khi hết ngày, ôn nốt {n} từ nhé? Khoảng {m} phút thôi.'**
+  String coachReviewEvening(int n, int m);
+
+  /// No description provided for @coachNewWords.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay mình học từ mới cùng nhau nhé? Có {n} từ đang chờ bạn.'**
+  String coachNewWords(int n);
+
+  /// No description provided for @coachListen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn chưa luyện nghe. Nghe một đoạn ngắn cho tai quen nhé!'**
+  String get coachListen;
+
+  /// No description provided for @coachJournal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết vài câu nhật ký hôm nay đi, mình sẽ chấm giúp bạn.'**
+  String get coachJournal;
+
+  /// No description provided for @coachJournalEvening.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một ngày sắp qua rồi. Kể cho mình nghe hôm nay của bạn bằng vài câu nhé?'**
+  String get coachJournalEvening;
+
+  /// No description provided for @coachCheckJournal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn viết nhật ký rồi nè! Để mình chấm xem có gì cần sửa nhé.'**
+  String get coachCheckJournal;
+
+  /// No description provided for @coachKeepStreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuỗi {n} ngày của bạn sắp mất! Ôn vài từ là giữ được ngay.'**
+  String coachKeepStreak(int n);
+
+  /// No description provided for @coachAllDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuyệt vời! Hôm nay bạn đã học đủ từ vựng, nghe và nhật ký rồi.'**
+  String get coachAllDone;
+
+  /// No description provided for @coachRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Muộn rồi, nghỉ ngơi thôi. Mai mình học tiếp nhé!'**
+  String get coachRest;
+
+  /// No description provided for @coachActionReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn {n} từ'**
+  String coachActionReview(int n);
+
+  /// No description provided for @coachActionLearn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Học từ mới'**
+  String get coachActionLearn;
+
+  /// No description provided for @coachActionListen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nghe'**
+  String get coachActionListen;
+
+  /// No description provided for @coachActionJournal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết nhật ký'**
+  String get coachActionJournal;
+
+  /// No description provided for @coachActionCheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấm bài'**
+  String get coachActionCheck;
+
+  /// No description provided for @coachActionStreak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ chuỗi ngay'**
+  String get coachActionStreak;
+
+  /// No description provided for @coachLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get coachLater;
+
+  /// No description provided for @coachTaskVocab.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ vựng'**
+  String get coachTaskVocab;
+
+  /// No description provided for @coachTaskListen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe'**
+  String get coachTaskListen;
+
+  /// No description provided for @coachTaskJournal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhật ký'**
+  String get coachTaskJournal;
 
   /// No description provided for @homeModesTitle.
   ///
