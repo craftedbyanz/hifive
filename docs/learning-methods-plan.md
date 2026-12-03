@@ -93,10 +93,10 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 ### Step 4: Sentence combining in Viết
 
-- [ ] Content: sets of 2–4 short sentences per level and topic, with model answers and the pattern each trains (and/but/so, because/although, relative clauses, participles, appositives).
-- [ ] Exercise: combine into one sentence; AI grading on the Worker (many right answers), with other good ways shown.
-- [ ] Daily limit and offline behaviour (model answers without AI).
-- [ ] Tests.
+- [x] Content: 25 English sets, A1–B2, of 2–4 short sentences with model answers and the pattern each trains (`lib/domain/combining/combining.dart`; Korean shows "Sắp ra mắt").
+- [x] Exercise: Viết → "Ghép câu" card → sets by level → combine into one sentence. A model answer (ignoring case and punctuation) is right on the phone; any other is graded by AI (`POST /v1/combining/check`, `worker/src/combining.ts`, task `sentenceCombining`), with the corrected sentence, a note and other good ways.
+- [x] 30 AI checks a day (`combining_usage`); offline or past the limit, the model answers are shown and nothing is scored. Each set's best is a `combine` record (last write wins), and a set done makes the day a study day.
+- [x] Tests (`combining_test` for the domain and the screens, Worker `combining.test.ts`).
 
 ### Step 5: SQ3R reading
 
@@ -125,3 +125,4 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 - 3 December 2026: step 0 shipped (Worker version 7498eeac). Step 1 built: speech service, Đọc to in dictation, `speech` records (Worker 3ab43e58 accepts them); the iPhone install failed ("Attempted to install a Beta profile without the proper entitlement"), so the iPhone run waits for the owner.
 - 3 December 2026: step 2 built: Nói theo on the recorded lessons; awaiting an iPhone run.
 - 3 December 2026: step 3 built: 4-3-2 under Home menu → Luyện nói, with AI feedback (migration 0010); awaiting an iPhone run.
+- 3 December 2026: step 4 built: Ghép câu in Viết, AI checks (migration 0011, Worker 1ece1238). Step 5 waits for the owner's choice of reading texts.
