@@ -4454,6 +4454,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dictationTagline => '听一句话，把听到的打出来，再和原句对照。';
 
   @override
+  String get dictationDailyTip => '每天至少练习30分钟，进步更快！';
+
+  @override
   String get dictationStepListen => '听';
 
   @override

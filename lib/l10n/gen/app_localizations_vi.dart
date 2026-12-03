@@ -4590,6 +4590,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nghe một câu, gõ lại những gì bạn nghe, rồi so với câu gốc.';
 
   @override
+  String get dictationDailyTip =>
+      'Luyện ít nhất 30 phút mỗi ngày để tiến bộ nhanh hơn!';
+
+  @override
   String get dictationStepListen => 'Nghe';
 
   @override

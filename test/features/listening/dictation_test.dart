@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/features/listening/listening.dart';
@@ -97,5 +97,26 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('dictation-mine')));
     await tester.pumpAndSettle();
     expect(find.byType(DictationScreen), findsOneWidget);
+  });
+
+  testWidgets('Nghe – Chép reminds the learner to practise 30 minutes a '
+      'day, in the interface language', (tester) async {
+    for (final (code, tip) in [
+      ('vi', 'Luyện ít nhất 30 phút mỗi ngày để tiến bộ nhanh hơn!'),
+      ('en', 'Practice at least 30 minutes every day to improve faster!'),
+    ]) {
+      final state = fresh()..setAppLanguage(code);
+      await mount(
+        tester,
+        state,
+        const Scaffold(body: SingleChildScrollView(child: DictationHome())),
+        size: const Size(393, 1400),
+      );
+      final card = find.byKey(const ValueKey('dictation-daily-tip'));
+      expect(
+        find.descendant(of: card, matching: find.text(tip)),
+        findsOneWidget,
+      );
+    }
   });
 }

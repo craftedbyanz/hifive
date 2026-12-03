@@ -1370,6 +1370,7 @@
   "gameDueWords": "今天要复习的词",
   "dictationTitle": "听写",
   "dictationTagline": "听一句话，把听到的打出来，再和原句对照。",
+  "dictationDailyTip": "每天至少练习30分钟，进步更快！",
   "dictationStepListen": "听",
   "dictationStepType": "写",
   "dictationStepCheck": "改",

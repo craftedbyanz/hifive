@@ -1370,6 +1370,7 @@
   "gameDueWords": "Words due today",
   "dictationTitle": "Listen & Type",
   "dictationTagline": "Hear a sentence, type what you hear, then check it.",
+  "dictationDailyTip": "Practice at least 30 minutes every day to improve faster!",
   "dictationStepListen": "Listen",
   "dictationStepType": "Type",
   "dictationStepCheck": "Check",

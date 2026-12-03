@@ -1370,6 +1370,7 @@
   "gameDueWords": "오늘 복습할 단어",
   "dictationTitle": "받아쓰기",
   "dictationTagline": "문장을 듣고 들은 대로 입력한 뒤 원문과 비교해요.",
+  "dictationDailyTip": "매일 30분 이상 연습하면 더 빨리 늘어요!",
   "dictationStepListen": "듣기",
   "dictationStepType": "받아쓰기",
   "dictationStepCheck": "확인",

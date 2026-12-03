@@ -11,7 +11,7 @@ import 'dictation_recorded_screen.dart';
 import 'dictation_screen.dart';
 
 /// "Nghe – Chép", the listening page's second tab (docs/dictation-plan.md):
-/// what it is in a line and its steps, the recorded lesson left halfway,
+/// what it is in a line, its steps and a nudge to practise daily, the recorded lesson left halfway,
 /// the recorded courses (real voices), then short sentences said by the
 /// device's voice: by level (the learner's own marked), the learner's own
 /// words, and by topic, from the dictionary pack's translated examples.
@@ -38,6 +38,8 @@ class DictationHome extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         const _Steps(),
+        const SizedBox(height: 12),
+        const _DailyTip(),
         const SizedBox(height: 22),
         const _Continue(),
         const RecordedCourses(),
@@ -322,6 +324,44 @@ class _LevelTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: D.text(11, weight: FontWeight.w600, color: D.secondary),
             ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A reminder that little and often works: at least 30 minutes a day.
+class _DailyTip extends StatelessWidget {
+  const _DailyTip();
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    key: const ValueKey('dictation-daily-tip'),
+    decoration: BoxDecoration(
+      color: Palette.listenSoft,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+      child: Row(
+        children: [
+          const Icon(
+            CupertinoIcons.clock_fill,
+            size: 18,
+            color: Palette.listenInk,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              context.t.dictationDailyTip,
+              style: D.text(
+                13.5,
+                weight: FontWeight.w600,
+                color: Palette.listenInk,
+                height: 1.35,
+              ),
+            ),
+          ),
         ],
       ),
     ),

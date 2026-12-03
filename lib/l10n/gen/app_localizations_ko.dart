@@ -4477,6 +4477,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dictationTagline => '문장을 듣고 들은 대로 입력한 뒤 원문과 비교해요.';
 
   @override
+  String get dictationDailyTip => '매일 30분 이상 연습하면 더 빨리 늘어요!';
+
+  @override
   String get dictationStepListen => '듣기';
 
   @override

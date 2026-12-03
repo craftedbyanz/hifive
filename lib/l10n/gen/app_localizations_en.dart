@@ -4655,6 +4655,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Hear a sentence, type what you hear, then check it.';
 
   @override
+  String get dictationDailyTip =>
+      'Practice at least 30 minutes every day to improve faster!';
+
+  @override
   String get dictationStepListen => 'Listen';
 
   @override

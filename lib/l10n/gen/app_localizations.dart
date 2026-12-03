@@ -8322,6 +8322,12 @@ abstract class AppLocalizations {
   /// **'Nghe một câu, gõ lại những gì bạn nghe, rồi so với câu gốc.'**
   String get dictationTagline;
 
+  /// No description provided for @dictationDailyTip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện ít nhất 30 phút mỗi ngày để tiến bộ nhanh hơn!'**
+  String get dictationDailyTip;
+
   /// No description provided for @dictationStepListen.
   ///
   /// In vi, this message translates to:
