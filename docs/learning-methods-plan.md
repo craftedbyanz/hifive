@@ -20,16 +20,54 @@ Goal: each common learner problem gets a proven method inside hifive. Audited on
 - **Sentence combining.** Nothing yet. The Viết mode translates Vietnamese sentences into English (260 `Question`s, graded by deterministic comparison with `alternatives`); the journal is free writing checked by AI.
 - **SQ3R.** Nothing yet: hifive has no reading texts.
 
+## AI providers (decided 3 December 2026)
+
+Every AI feature goes through one provider-neutral layer, so the model behind it can change from Cloudflare Workers AI to Claude (Anthropic API) or OpenAI by configuration, without touching the features. The app never knows which provider answers: it calls hifive's Worker endpoints through its repositories, as today.
+
+Today: `worker/src/generate.ts` (deck words, Llama 3.1 8B) and `worker/src/journal.ts` (journal review, Llama 3.3 70B) each name a Workers AI model; `index.ts` builds a `WordModel` from `env.AI` (`workersAi`, `replyText`) and tests pass their own.
+
+Structure in `worker/src/ai/`:
+
+```
+ai/
+  provider.ts        AiProvider interface, AiTask, AiRequest/AiReply, AiError
+  tasks.ts           each task's default model per provider and token budget
+  registry.ts        aiFor(env): the configured provider, with task overrides
+  providers/
+    workers-ai.ts    env.AI binding (today's behaviour, replyText moves here)
+    anthropic.ts     Messages API over fetch, key in a Worker secret
+    openai.ts        Chat Completions API over fetch, key in a Worker secret
+  fake.ts            scripted answers for tests
+```
+
+- **Interface.** `AiProvider.complete({ task, system, messages, maxTokens, json })` returns the reply's text, or throws `AiError` (unavailable, rate limited, refused, bad reply). Features pass a task, never a model name.
+- **Tasks.** `deckWords`, `journalReview`, then `readAloud`/`shadowing` feedback if any, `speakingFeedback` (4-3-2), `sentenceCombining`, `readingRecall` (SQ3R). Each has its model per provider in `tasks.ts`: a small fast model for deck words, a stronger one for judging writing and speech.
+- **Configuration.** `AI_PROVIDER` (`workers-ai` default, `anthropic`, `openai`) in `wrangler.jsonc` vars; optional `AI_MODEL_<TASK>` to override one task; keys only as secrets (`npx wrangler secret put ANTHROPIC_API_KEY`, `OPENAI_API_KEY`), never in git or the app. A provider without its key falls back to Workers AI.
+- **Features keep their own logic.** Prompts, the JSON shape asked for, validation of what comes back (clamping scores, quotes that must exist in the learner's text), and per-account daily limits stay in each feature's module (`journal.ts`, later `speaking.ts`, `combining.ts`, `reading.ts`). The provider only carries text.
+- **Limits and cost.** Each feature keeps its own daily limit table as today (`ai_usage`, `journal_usage`); usage can be logged per task and provider to compare cost.
+- **Tests.** Handlers take a provider factory (as `createHandler` takes a model today); `fake.ts` answers by task. Provider modules have their own tests against recorded HTTP bodies, never the real APIs.
+- **App side, the same idea.** Speech is an interface in `lib/core/services/` (`SpeechService`: record, transcribe with word timings, stop) with an iOS on-device implementation and a silent stand-in for tests; a server transcriber (for example OpenAI's) could be added behind it later. Features use `AppState` methods, never a plugin directly.
+
+Decision: speech is recognised and scored word by word on the device (free, works offline); feedback in words (fluency comments, sentence combining, SQ3R summaries) comes from the Worker's AI layer above, limited per day.
+
 ## Shared foundation
 
 Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learner, playing it back, and on-device speech recognition (iOS Speech framework) giving a transcript with word timings. Built once in step 1, used by steps 2 and 3. Needs `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`, and handles permission refused in Settings the way reminders do. Android has no native side yet.
 
 ## Steps
 
+### Step 0: AI provider layer on the Worker
+
+- [ ] `worker/src/ai/` as above: interface, tasks, registry, the Workers AI provider and a fake.
+- [ ] Move deck words and journal review onto it with no change in behaviour (same models, same limits); `createHandler` takes a provider factory.
+- [ ] Anthropic and OpenAI providers over `fetch`, chosen by `AI_PROVIDER`, keys as Worker secrets, falling back to Workers AI without a key; tests with recorded bodies.
+- [ ] `worker/CLAUDE.md` and the `deploy-worker` skill: how to switch provider and set keys.
+- [ ] `npm test`, deploy, smoke-check deck generation and a journal review.
+
 ### Step 1: Microphone foundation, through dictation's "Đọc to"
 
-- [ ] Decide: on-device recognition only, or server AI too (see open decisions).
-- [ ] Recording and speech recognition as a replaceable service in `lib/core/services/` (a silent stand-in for tests), iOS first.
+- [x] Decide: on-device recognition and scoring; feedback in words from the Worker's AI layer (3 December 2026).
+- [ ] `SpeechService` in `lib/core/services/` (record, transcribe with word timings), iOS on-device implementation, a silent stand-in for tests.
 - [ ] Permission flow: ask on first use, explain when refused, link to Settings.
 - [ ] Dictation step 4: read the sentence aloud, score it word by word with the alignment of `checkDictation`, show words missed or misheard, play the learner's recording after the original.
 - [ ] Records: what is kept (a score per sentence, never the audio by default) and its record kind and merge rule in `docs/backend-plan.md`.
@@ -70,11 +108,11 @@ Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learne
 
 ## Open decisions
 
-- On-device recognition only (free, offline, simpler scoring) or server AI as well (pronunciation and fluency feedback, costs requests).
 - Whether learners' recordings are ever kept or synced (privacy, storage); default: kept on the device for the session only.
 - Source and licence of reading texts for SQ3R.
 - Order after step 1 if priorities change.
 
 ## Progress log
 
-- 3 December 2026: audit done; plan written. Next: step 1.
+- 3 December 2026: audit done; plan written.
+- 3 December 2026: order of steps confirmed by the owner; AI goes through a provider layer that can switch between Workers AI, Claude and OpenAI (step 0 added); speech scored on the device. Next: step 0.
