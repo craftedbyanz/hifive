@@ -33,6 +33,8 @@ The lesson ends with the average accuracy in a ring, the sentences right in full
 
 ## Records
 
+**Nói theo (shadowing)**: the recorded lessons' list switches between "Nghe – Chép" and "Nói theo". Shadowing shows each sentence and its meaning, plays it, and records the learner saying it along with the voice (echo cancelled) or just after; the take is scored word by word, with its pace against the original and its lag, and stored as a `speech` record (`source: shadowing`). It starts from the first sentence and doesn't move the lesson's dictation progress.
+
 The time on each sentence is listening (`AppState.dictated`: a `listen` record under the video id `dictation`), so it counts for the day's listening goal, the streak and the study buddy's "Nghe"; Ôn tập's listening sessions leave it out.
 
 ## Later

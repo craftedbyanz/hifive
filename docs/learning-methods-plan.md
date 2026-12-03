@@ -77,10 +77,10 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 ### Step 2: Shadowing on the recorded lessons
 
-- [ ] Plan section in `docs/dictation-plan.md` or its own plan: where it lives (Luyện nghe tab, or a mode of a recorded lesson).
-- [ ] Per sentence: listen → speak with it (at the same time, or just after) → hear the learner's voice after the native one → score words, speed and lag.
-- [ ] Slow (0.75×) and repeat; a lesson-end summary; counts toward the day's minutes.
-- [ ] Tests, iPhone run.
+- [x] Where it lives: a mode of the recorded lessons. A course's lesson list has "Nghe – Chép | Nói theo"; Nói theo opens the lesson in `DictationScreen(shadowing: true)` (section in `docs/dictation-plan.md`).
+- [x] Per sentence: the text and meaning shown, listen → speak with it ("Nói cùng lúc": the sentence plays as recording starts, with the phone's echo cancellation; or "Nghe xong rồi nói") → hear the learner's voice after the native one → words scored (`checkSpoken`), pace and lag from the recognised words' times (`paceOf`), kept as `speech` records with `source: shadowing`.
+- [x] Slow (0.75×) and repeat; a lesson-end summary; counts toward the day's minutes; dictation's place in the lesson is left alone.
+- [ ] Tests (done: `dictation_recorded_test`, `spoken_test`), iPhone run.
 
 ### Step 3: 4-3-2 speaking
 
@@ -122,4 +122,5 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 - 3 December 2026: audit done; plan written.
 - 3 December 2026: order of steps confirmed by the owner; AI goes through a provider layer that can switch between Workers AI, Claude and OpenAI (step 0 added); speech scored on the device. Next: step 0.
 - 3 December 2026: recordings are kept for the session only, never uploaded or synced; only scores and numbers are stored; kept samples on the device come later.
-- 3 December 2026: step 0 shipped (Worker version 7498eeac). Step 1 built: speech service, Đọc to in dictation, `speech` records; awaiting an iPhone run.
+- 3 December 2026: step 0 shipped (Worker version 7498eeac). Step 1 built: speech service, Đọc to in dictation, `speech` records (Worker 3ab43e58 accepts them); the iPhone install failed ("Attempted to install a Beta profile without the proper entitlement"), so the iPhone run waits for the owner.
+- 3 December 2026: step 2 built: Nói theo on the recorded lessons; awaiting an iPhone run.

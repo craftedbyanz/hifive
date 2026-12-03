@@ -5321,4 +5321,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String readAloudScore(int n) {
     return '$n% heard right';
   }
+
+  @override
+  String get shadowTitle => 'Shadowing';
+
+  @override
+  String get shadowAlong => 'Along';
+
+  @override
+  String get shadowAfter => 'Just after';
+
+  @override
+  String get shadowAlongHint =>
+      'Tap the mic: the sentence plays and you speak along with it';
+
+  @override
+  String get shadowAfterHint =>
+      'Hear the sentence, then tap the mic and say it the same way';
+
+  @override
+  String get shadowUnsupported =>
+      'Listen and repeat each sentence; scoring isn\'t on this phone yet';
+
+  @override
+  String shadowPace(int n) {
+    return 'Pace $n% of the original';
+  }
+
+  @override
+  String shadowLag(String s) {
+    return '$s s behind';
+  }
 }

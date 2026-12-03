@@ -5097,4 +5097,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String readAloudScore(int n) {
     return '读对 $n%';
   }
+
+  @override
+  String get shadowTitle => '跟读';
+
+  @override
+  String get shadowAlong => '同步跟读';
+
+  @override
+  String get shadowAfter => '听完再说';
+
+  @override
+  String get shadowAlongHint => '点麦克风：句子开始播放，你同步跟着说';
+
+  @override
+  String get shadowAfterHint => '先听句子，再点麦克风照样说一遍';
+
+  @override
+  String get shadowUnsupported => '逐句听并跟读；这部手机暂不支持评分';
+
+  @override
+  String shadowPace(int n) {
+    return '语速为原声的 $n%';
+  }
+
+  @override
+  String shadowLag(String s) {
+    return '落后 $s 秒';
+  }
 }

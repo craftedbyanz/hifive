@@ -209,6 +209,9 @@ class _RecordedCourseScreenState extends State<RecordedCourseScreen> {
   Set<String> _downloaded = const {};
   String? _level;
 
+  /// Lessons open to shadow rather than to write down.
+  var _shadow = false;
+
   @override
   void initState() {
     super.initState();
@@ -229,7 +232,11 @@ class _RecordedCourseScreenState extends State<RecordedCourseScreen> {
   Future<void> _open(RecordedLesson lesson) async {
     await go<void>(
       context,
-      DictationScreen(title: lesson.title, recorded: lesson),
+      DictationScreen(
+        title: lesson.title,
+        recorded: lesson,
+        shadowing: _shadow,
+      ),
     );
     await _refresh();
   }
@@ -288,6 +295,39 @@ class _RecordedCourseScreenState extends State<RecordedCourseScreen> {
           return CustomScrollView(
             key: const ValueKey('dictation-lessons'),
             slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
+                sliver: SliverToBoxAdapter(
+                  child: CupertinoSlidingSegmentedControl<bool>(
+                    key: const ValueKey('recorded-mode'),
+                    groupValue: _shadow,
+                    onValueChanged: (v) => setState(() => _shadow = v ?? false),
+                    children: {
+                      for (final (shadow, icon, label) in [
+                        (false, CupertinoIcons.keyboard, t.dictationTitle),
+                        (true, CupertinoIcons.mic, t.shadowTitle),
+                      ])
+                        shadow: Padding(
+                          key: ValueKey(
+                            shadow ? 'recorded-shadow' : 'recorded-dictation',
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(icon, size: 16, color: Palette.listenInk),
+                              const SizedBox(width: 6),
+                              Text(
+                                label,
+                                style: D.text(14, weight: FontWeight.w700),
+                              ),
+                            ],
+                          ),
+                        ),
+                    },
+                  ),
+                ),
+              ),
               if (levels.length > 1)
                 SliverToBoxAdapter(
                   child: SizedBox(

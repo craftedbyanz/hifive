@@ -8,15 +8,25 @@ enum _Phase { loading, unsupported, denied, idle, recording, scoring, scored }
 /// typing. The learner can hear the original, then their own take. The
 /// take's audio stays in a temporary file until the next take or the next
 /// sentence; only the score is kept (`AppState.saveSpoken`).
+///
+/// With [shadow], the same for shadowing: said along with the original
+/// (it plays as recording starts, the phone cancelling its own sound) or
+/// just after it, and the take's pace and lag are shown too.
 class _ReadAloud extends StatefulWidget {
   final DictationSentence sentence;
   final VoidCallback onOriginal;
   final Duration originalLength;
+  final bool shadow;
+
+  /// Each scored take.
+  final ValueChanged<DictationCheck>? onScored;
   const _ReadAloud({
     super.key,
     required this.sentence,
     required this.onOriginal,
     required this.originalLength,
+    this.shadow = false,
+    this.onScored,
   });
 
   @override
@@ -28,6 +38,10 @@ class _ReadAloudState extends State<_ReadAloud> {
   var _phase = _Phase.loading;
   SpeechTake? _take;
   DictationCheck? _check;
+  SpeakingPace? _pace;
+
+  /// Shadowing: speak along with the original rather than after it.
+  var _along = true;
 
   /// A note under the card: nothing heard, a failed start, an interruption.
   String? _note;
@@ -89,8 +103,9 @@ class _ReadAloudState extends State<_ReadAloud> {
     _after?.cancel();
     unawaited(_app.stopSentence());
     _forget();
+    final along = widget.shadow && _along;
     try {
-      await _app.startSpeaking();
+      await _app.startSpeaking(echoCancel: along);
     } on SpeechException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -104,7 +119,11 @@ class _ReadAloudState extends State<_ReadAloud> {
       return;
     }
     if (!mounted) return;
-    _app.feedback.tap();
+    if (along) {
+      widget.onOriginal();
+    } else {
+      _app.feedback.tap();
+    }
     setState(() {
       _phase = _Phase.recording;
       _check = null;
@@ -128,16 +147,28 @@ class _ReadAloudState extends State<_ReadAloud> {
       return;
     }
     final check = checkSpoken(widget.sentence.text, take.transcript);
+    final words = take.words;
+    final pace = widget.shadow && words.isNotEmpty
+        ? paceOf(
+            start: words.first.start,
+            end: words.last.end,
+            original: widget.originalLength,
+            along: _along,
+          )
+        : null;
     _app.saveSpoken(
-      source: SpeechSource.dictation,
+      source: widget.shadow ? SpeechSource.shadowing : SpeechSource.dictation,
       text: widget.sentence.text,
       check: check,
       length: take.length,
+      pace: pace,
     );
+    widget.onScored?.call(check);
     check.perfect ? _app.feedback.success() : _app.feedback.tap();
     setState(() {
       _take = take;
       _check = check;
+      _pace = pace;
       _phase = _Phase.scored;
     });
   }
@@ -171,7 +202,7 @@ class _ReadAloudState extends State<_ReadAloud> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  t.dictationSpeak,
+                  widget.shadow ? t.shadowUnsupported : t.dictationSpeak,
                   style: D.text(13.5, weight: FontWeight.w600),
                 ),
               ),
@@ -203,11 +234,17 @@ class _ReadAloudState extends State<_ReadAloud> {
   }
 
   List<Widget> _idle(AppLocalizations t) => [
+    if (widget.shadow) ...[
+      _AlongSwitch(along: _along, onChanged: (v) => setState(() => _along = v)),
+      const SizedBox(height: 10),
+    ],
     Row(
       children: [
         Expanded(
           child: Text(
-            t.dictationSpeak,
+            widget.shadow
+                ? (_along ? t.shadowAlongHint : t.shadowAfterHint)
+                : t.dictationSpeak,
             style: D.text(13.5, weight: FontWeight.w600),
           ),
         ),
@@ -348,6 +385,18 @@ class _ReadAloudState extends State<_ReadAloud> {
         key: const ValueKey('read-aloud-marked'),
         style: D.system(16, height: 1.5),
       ),
+      if (_pace case final pace?) ...[
+        const SizedBox(height: 6),
+        Text(
+          [
+            t.shadowPace(pace.speed),
+            if (pace.lag case final lag?)
+              t.shadowLag((lag.inMilliseconds / 1000).toStringAsFixed(1)),
+          ].join(' · '),
+          key: const ValueKey('shadow-pace'),
+          style: D.text(13, color: D.secondary),
+        ),
+      ],
       if (_take?.file != null) ...[
         const SizedBox(height: 10),
         Align(
@@ -419,6 +468,106 @@ class _MicButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Shadowing's two ways: along with the voice, or just after it.
+class _AlongSwitch extends StatelessWidget {
+  final bool along;
+  final ValueChanged<bool> onChanged;
+  const _AlongSwitch({required this.along, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return CupertinoSlidingSegmentedControl<bool>(
+      key: const ValueKey('shadow-mode'),
+      groupValue: along,
+      onValueChanged: (v) => onChanged(v ?? true),
+      children: {
+        true: Padding(
+          key: const ValueKey('shadow-along'),
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Text(
+            t.shadowAlong,
+            style: D.text(13, weight: FontWeight.w700),
+          ),
+        ),
+        false: Padding(
+          key: const ValueKey('shadow-after'),
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Text(
+            t.shadowAfter,
+            style: D.text(13, weight: FontWeight.w700),
+          ),
+        ),
+      },
+    );
+  }
+}
+
+/// A shadowed sentence: its text and meaning, shadowing, and the next one.
+class _Shadow extends StatelessWidget {
+  final DictationSentence sentence;
+  final bool last;
+  final Duration originalLength;
+  final VoidCallback onOriginal, onNext;
+  final ValueChanged<DictationCheck> onScored;
+  const _Shadow({
+    super.key,
+    required this.sentence,
+    required this.last,
+    required this.originalLength,
+    required this.onOriginal,
+    required this.onScored,
+    required this.onNext,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Surface(
+          radius: 22,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                sentence.text,
+                key: const ValueKey('shadow-text'),
+                style: D.system(18, weight: FontWeight.w600, height: 1.45),
+              ),
+              if (sentence.meaning.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  sentence.meaning,
+                  style: D.text(14, color: D.secondary, height: 1.4),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        _ReadAloud(
+          key: ValueKey('shadow-take-${sentence.text}'),
+          sentence: sentence,
+          onOriginal: onOriginal,
+          originalLength: originalLength,
+          shadow: true,
+          onScored: onScored,
+        ),
+        const SizedBox(height: 14),
+        ActionButton(
+          last ? t.dictationFinish : t.dictationNext,
+          key: const ValueKey('dictation-next'),
+          icon: CupertinoIcons.arrow_right,
+          onTap: onNext,
+        ),
+      ],
     );
   }
 }

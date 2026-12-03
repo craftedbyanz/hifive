@@ -1562,5 +1562,13 @@
   "readAloudDenied": "hifive needs the microphone and speech recognition to check your pronunciation. You can allow them in Settings.",
   "readAloudSettings": "Open Settings",
   "readAloudPrivacy": "Your recording stays on this phone and is deleted when you move on.",
-  "readAloudScore": "{n}% heard right"
+  "readAloudScore": "{n}% heard right",
+  "shadowTitle": "Shadowing",
+  "shadowAlong": "Along",
+  "shadowAfter": "Just after",
+  "shadowAlongHint": "Tap the mic: the sentence plays and you speak along with it",
+  "shadowAfterHint": "Hear the sentence, then tap the mic and say it the same way",
+  "shadowUnsupported": "Listen and repeat each sentence; scoring isn't on this phone yet",
+  "shadowPace": "Pace {n}% of the original",
+  "shadowLag": "{s} s behind"
 }

@@ -24,19 +24,26 @@ part 'dictation_read_aloud.dart';
 /// A [recorded] lesson plays each sentence from its audio, downloaded on
 /// arrival when the device doesn't have it, and starts where the learner
 /// left it.
+///
+/// With [shadowing], a recorded lesson is shadowed instead
+/// (docs/learning-methods-plan.md, step 2): each sentence is shown, heard,
+/// then said along with the voice or just after it, and scored on the
+/// phone; the lesson's place in dictation is left as it was.
 class DictationScreen extends StatefulWidget {
   final String title;
 
   /// The lesson's level or topic; with neither, the learner's own words.
   final String? level, topic;
   final RecordedLesson? recorded;
+  final bool shadowing;
   const DictationScreen({
     super.key,
     required this.title,
     this.level,
     this.topic,
     this.recorded,
-  });
+    this.shadowing = false,
+  }) : assert(!shadowing || recorded != null);
 
   @override
   State<DictationScreen> createState() => _DictationScreenState();
@@ -88,7 +95,9 @@ class _DictationScreenState extends State<DictationScreen>
       lesson,
       progress: (v) => _received.value = v,
     );
-    final next = (await _app.recordedProgress())[lesson.id]?.next ?? 0;
+    final next = widget.shadowing
+        ? 0
+        : (await _app.recordedProgress())[lesson.id]?.next ?? 0;
     if (next > 0 && next < sentences.length) _index = next;
     return sentences;
   }
@@ -176,6 +185,24 @@ class _DictationScreenState extends State<DictationScreen>
     });
   }
 
+  /// Shadowing: a take of this sentence scored; the first counts.
+  void _shadowed(DictationCheck check) {
+    if (!_counted.add(_index)) return;
+    _scores.add(check.accuracy);
+    _misheard.addAll([
+      for (final w in check.words)
+        if (w.mark != DictationMark.right) w.said,
+    ]);
+  }
+
+  /// How long the sentence takes to say at the speed chosen.
+  Duration _length(DictationSentence s) {
+    final ms = s.recorded
+        ? s.end! - s.start!
+        : (dictationSeconds(s.text) * 1000).round();
+    return Duration(milliseconds: (ms / (_slow ? .75 : 1)).round());
+  }
+
   void _retry() {
     setState(() => _check = null);
     _focus.requestFocus();
@@ -184,7 +211,7 @@ class _DictationScreenState extends State<DictationScreen>
   void _next() {
     _record();
     final count = _sentences?.length ?? 0;
-    final lesson = widget.recorded;
+    final lesson = widget.shadowing ? null : widget.recorded;
     if (_index + 1 >= count) {
       if (lesson != null) {
         unawaited(
@@ -313,38 +340,46 @@ class _DictationScreenState extends State<DictationScreen>
                 onSlow: () => setState(() => _slow = !_slow),
               ),
               const SizedBox(height: 16),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 260),
-                switchInCurve: Curves.easeOutCubic,
-                transitionBuilder: (child, a) => FadeTransition(
-                  opacity: a,
-                  child: SizeTransition(sizeFactor: a, child: child),
+              if (widget.shadowing)
+                _Shadow(
+                  key: ValueKey('shadow-$_index'),
+                  sentence: s,
+                  last: _index + 1 >= sentences.length,
+                  originalLength: _length(s),
+                  onOriginal: _play,
+                  onScored: _shadowed,
+                  onNext: _next,
+                )
+              else
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 260),
+                  switchInCurve: Curves.easeOutCubic,
+                  transitionBuilder: (child, a) => FadeTransition(
+                    opacity: a,
+                    child: SizeTransition(sizeFactor: a, child: child),
+                  ),
+                  child: check == null
+                      ? _Typing(
+                          key: const ValueKey('dictation-typing'),
+                          controller: _text,
+                          focus: _focus,
+                          hint: _hint,
+                          onHint: _showHint,
+                          onCheck: _checkIt,
+                        )
+                      : _Checked(
+                          key: ValueKey('dictation-checked-$_index'),
+                          check: check,
+                          sentence: s,
+                          last: _index + 1 >= sentences.length,
+                          onRetry: _retry,
+                          onNext: _next,
+                          onSpeak: s.recorded
+                              ? _play
+                              : () => _app.speak(s.text),
+                          originalLength: _length(s),
+                        ),
                 ),
-                child: check == null
-                    ? _Typing(
-                        key: const ValueKey('dictation-typing'),
-                        controller: _text,
-                        focus: _focus,
-                        hint: _hint,
-                        onHint: _showHint,
-                        onCheck: _checkIt,
-                      )
-                    : _Checked(
-                        key: ValueKey('dictation-checked-$_index'),
-                        check: check,
-                        sentence: s,
-                        last: _index + 1 >= sentences.length,
-                        onRetry: _retry,
-                        onNext: _next,
-                        onSpeak: s.recorded ? _play : () => _app.speak(s.text),
-                        originalLength: s.recorded
-                            ? Duration(milliseconds: s.end! - s.start!)
-                            : Duration(
-                                milliseconds: (dictationSeconds(s.text) * 1000)
-                                    .round(),
-                              ),
-                      ),
-              ),
             ],
           );
         },

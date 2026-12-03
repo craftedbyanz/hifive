@@ -42,4 +42,26 @@ void main() {
     expect(b.seconds, 3);
     expect(b.source, 'dictation');
   });
+
+  test('pace compares the time said with the original\'s', () {
+    final slow = paceOf(
+      start: const Duration(milliseconds: 500),
+      end: const Duration(milliseconds: 2500),
+      original: const Duration(seconds: 1),
+      along: true,
+    )!;
+    expect(slow.speed, 50);
+    expect(slow.lag, const Duration(milliseconds: 500));
+    final after = paceOf(
+      start: const Duration(milliseconds: 400),
+      end: const Duration(milliseconds: 1400),
+      original: const Duration(milliseconds: 1250),
+    )!;
+    expect(after.speed, 125);
+    expect(after.lag, isNull);
+    expect(
+      paceOf(start: Duration.zero, end: Duration.zero, original: Duration.zero),
+      isNull,
+    );
+  });
 }

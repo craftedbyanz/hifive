@@ -9479,6 +9479,54 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Phát âm đúng {n}%'**
   String readAloudScore(int n);
+
+  /// No description provided for @shadowTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói theo'**
+  String get shadowTitle;
+
+  /// No description provided for @shadowAlong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói cùng lúc'**
+  String get shadowAlong;
+
+  /// No description provided for @shadowAfter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe xong rồi nói'**
+  String get shadowAfter;
+
+  /// No description provided for @shadowAlongHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bấm micro: câu sẽ phát, bạn nói cùng lúc với giọng đọc'**
+  String get shadowAlongHint;
+
+  /// No description provided for @shadowAfterHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe câu, rồi bấm micro và nói lại y như vậy'**
+  String get shadowAfterHint;
+
+  /// No description provided for @shadowUnsupported.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe rồi nói theo từng câu; chấm điểm giọng nói chưa có trên máy này'**
+  String get shadowUnsupported;
+
+  /// No description provided for @shadowPace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tốc độ {n}% so với bản gốc'**
+  String shadowPace(int n);
+
+  /// No description provided for @shadowLag.
+  ///
+  /// In vi, this message translates to:
+  /// **'trễ {s} giây'**
+  String shadowLag(String s);
 }
 
 class _AppLocalizationsDelegate

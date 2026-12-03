@@ -5252,4 +5252,34 @@ class AppLocalizationsVi extends AppLocalizations {
   String readAloudScore(int n) {
     return 'Phát âm đúng $n%';
   }
+
+  @override
+  String get shadowTitle => 'Nói theo';
+
+  @override
+  String get shadowAlong => 'Nói cùng lúc';
+
+  @override
+  String get shadowAfter => 'Nghe xong rồi nói';
+
+  @override
+  String get shadowAlongHint =>
+      'Bấm micro: câu sẽ phát, bạn nói cùng lúc với giọng đọc';
+
+  @override
+  String get shadowAfterHint => 'Nghe câu, rồi bấm micro và nói lại y như vậy';
+
+  @override
+  String get shadowUnsupported =>
+      'Nghe rồi nói theo từng câu; chấm điểm giọng nói chưa có trên máy này';
+
+  @override
+  String shadowPace(int n) {
+    return 'Tốc độ $n% so với bản gốc';
+  }
+
+  @override
+  String shadowLag(String s) {
+    return 'trễ $s giây';
+  }
 }

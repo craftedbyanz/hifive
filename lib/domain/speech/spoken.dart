@@ -9,6 +9,37 @@ import '../dictation/dictation.dart';
 abstract final class SpeechSource {
   /// Dictation's "Đọc to": the sentence just written, read aloud.
   static const dictation = 'dictation';
+
+  /// Shadowing a recorded lesson: said along with the voice, or just after.
+  static const shadowing = 'shadowing';
+}
+
+/// How a shadowed take kept time with the original: [speed] is the
+/// original's length over the learner's, in percent (100 the same pace,
+/// above it faster), and [lag] how long after the original started the
+/// learner's first word came, when said along with it.
+class SpeakingPace {
+  final int speed;
+  final Duration? lag;
+  const SpeakingPace(this.speed, {this.lag});
+}
+
+/// The pace of a take whose first recognised word started at [start] and
+/// whose last ended at [end], against an [original] that lasts this long;
+/// null when the times are unknown. [along]: the take started with the
+/// original, so [start] is the lag.
+SpeakingPace? paceOf({
+  required Duration start,
+  required Duration end,
+  required Duration original,
+  bool along = false,
+}) {
+  final spoken = end - start;
+  if (spoken <= Duration.zero || original <= Duration.zero) return null;
+  return SpeakingPace(
+    (100 * original.inMilliseconds / spoken.inMilliseconds).round(),
+    lag: along ? start : null,
+  );
 }
 
 /// One take scored: the sentence, how much of it was heard right (0–100),
@@ -19,6 +50,10 @@ class SpokenAttempt {
   final int score;
   final List<String> missed;
   final int seconds;
+
+  /// A shadowed take's pace ([SpeakingPace.speed]) and lag in
+  /// milliseconds, when known.
+  final int? pace, lagMs;
   const SpokenAttempt({
     required this.id,
     required this.at,
@@ -28,6 +63,8 @@ class SpokenAttempt {
     required this.score,
     this.missed = const [],
     this.seconds = 0,
+    this.pace,
+    this.lagMs,
   });
 
   Map<String, dynamic> toJson() => {
@@ -38,6 +75,8 @@ class SpokenAttempt {
     'score': score,
     'missed': missed,
     'seconds': seconds,
+    'pace': ?pace,
+    'lagMs': ?lagMs,
   };
 
   factory SpokenAttempt.fromJson(String id, Map<String, dynamic> d) =>
@@ -50,6 +89,8 @@ class SpokenAttempt {
         score: (d['score'] as num?)?.toInt() ?? 0,
         missed: [for (final w in (d['missed'] as List?) ?? const []) '$w'],
         seconds: (d['seconds'] as num?)?.toInt() ?? 0,
+        pace: (d['pace'] as num?)?.toInt(),
+        lagMs: (d['lagMs'] as num?)?.toInt(),
       );
 }
 

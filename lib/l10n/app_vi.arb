@@ -3016,5 +3016,27 @@
         "type": "int"
       }
     }
+  },
+  "shadowTitle": "Nói theo",
+  "shadowAlong": "Nói cùng lúc",
+  "shadowAfter": "Nghe xong rồi nói",
+  "shadowAlongHint": "Bấm micro: câu sẽ phát, bạn nói cùng lúc với giọng đọc",
+  "shadowAfterHint": "Nghe câu, rồi bấm micro và nói lại y như vậy",
+  "shadowUnsupported": "Nghe rồi nói theo từng câu; chấm điểm giọng nói chưa có trên máy này",
+  "shadowPace": "Tốc độ {n}% so với bản gốc",
+  "@shadowPace": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shadowLag": "trễ {s} giây",
+  "@shadowLag": {
+    "placeholders": {
+      "s": {
+        "type": "String"
+      }
+    }
   }
 }

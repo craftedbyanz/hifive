@@ -5122,4 +5122,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String readAloudScore(int n) {
     return '$n% 정확해요';
   }
+
+  @override
+  String get shadowTitle => '따라 말하기';
+
+  @override
+  String get shadowAlong => '동시에';
+
+  @override
+  String get shadowAfter => '듣고 나서';
+
+  @override
+  String get shadowAlongHint => '마이크를 누르면 문장이 재생돼요. 함께 따라 말하세요';
+
+  @override
+  String get shadowAfterHint => '문장을 듣고 마이크를 눌러 똑같이 말해 보세요';
+
+  @override
+  String get shadowUnsupported => '문장마다 듣고 따라 하세요. 이 휴대폰에서는 아직 채점할 수 없어요';
+
+  @override
+  String shadowPace(int n) {
+    return '원본 대비 속도 $n%';
+  }
+
+  @override
+  String shadowLag(String s) {
+    return '$s초 늦음';
+  }
 }

@@ -1562,5 +1562,13 @@
   "readAloudDenied": "발음을 확인하려면 마이크와 음성 인식이 필요해요. 설정에서 허용할 수 있어요.",
   "readAloudSettings": "설정 열기",
   "readAloudPrivacy": "녹음은 이 휴대폰에만 있고 다음 문장으로 넘어가면 삭제돼요.",
-  "readAloudScore": "{n}% 정확해요"
+  "readAloudScore": "{n}% 정확해요",
+  "shadowTitle": "따라 말하기",
+  "shadowAlong": "동시에",
+  "shadowAfter": "듣고 나서",
+  "shadowAlongHint": "마이크를 누르면 문장이 재생돼요. 함께 따라 말하세요",
+  "shadowAfterHint": "문장을 듣고 마이크를 눌러 똑같이 말해 보세요",
+  "shadowUnsupported": "문장마다 듣고 따라 하세요. 이 휴대폰에서는 아직 채점할 수 없어요",
+  "shadowPace": "원본 대비 속도 {n}%",
+  "shadowLag": "{s}초 늦음"
 }

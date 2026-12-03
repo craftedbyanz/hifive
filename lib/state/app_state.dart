@@ -2079,6 +2079,7 @@ class AppState extends ChangeNotifier {
     required String text,
     required DictationCheck check,
     Duration length = Duration.zero,
+    SpeakingPace? pace,
   }) {
     final attempt = SpokenAttempt(
       id: newId(),
@@ -2092,6 +2093,8 @@ class AppState extends ChangeNotifier {
           if (w.mark != DictationMark.right) w.said,
       ],
       seconds: length.inSeconds,
+      pace: pace?.speed,
+      lagMs: pace?.lag?.inMilliseconds,
     );
     spoken = [...spoken, attempt];
     _put(RecordKind.speech, attempt.id, attempt.toJson());

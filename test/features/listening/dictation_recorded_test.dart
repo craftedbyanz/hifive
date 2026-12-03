@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/domain/dictation/dictation.dart';
 import 'package:hifive/domain/dictation/recorded.dart';
 import 'package:hifive/domain/repositories/repositories.dart';
+import 'package:hifive/domain/speech/spoken.dart';
 import 'package:hifive/features/listening/listening.dart';
 import 'package:hifive/state/state.dart';
 
@@ -267,5 +268,85 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('dictation-course-toeic')), findsNothing);
     expect(find.byKey(const ValueKey('dictation-level-A1')), findsOneWidget);
+  });
+
+  testWidgets('a recorded lesson can be shadowed: said along with the voice, '
+      'scored with its pace, without moving dictation\'s place', (
+    tester,
+  ) async {
+    final clips = SilentClipPlayer();
+    final speech = SilentSpeech(
+      takes: [
+        const SpeechTake(
+          'hi Amanda',
+          file: '/tmp/a.m4a',
+          length: Duration(seconds: 2),
+          words: [
+            SpokenWord(
+              'hi',
+              start: Duration(milliseconds: 300),
+              end: Duration(milliseconds: 600),
+            ),
+            SpokenWord(
+              'Amanda',
+              start: Duration(milliseconds: 600),
+              end: Duration(milliseconds: 1350),
+            ),
+          ],
+        ),
+      ],
+    );
+    final state = fresh(
+      auth: signedIn(),
+      clips: clips,
+      speech: speech,
+      recordedStore: _Store(),
+      recordedPacks: _Packs(),
+    );
+    state.listenTab = 1;
+    await mount(
+      tester,
+      state,
+      const ListeningScreen(),
+      size: const Size(393, 1600),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('dictation-course-toeic')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('recorded-shadow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('dictation-lesson-12')));
+    await tester.pumpAndSettle();
+
+    // The sentence is shown, not typed.
+    expect(find.byKey(const ValueKey('dictation-text')), findsNothing);
+    expect(find.byKey(const ValueKey('shadow-text')), findsOneWidget);
+    expect(find.text('Hi Amanda.'), findsOneWidget);
+    final played = clips.played.length;
+
+    // Along: recording starts with the phone's echo cancelled, then the
+    // sentence plays.
+    await tester.tap(find.byKey(const ValueKey('read-aloud-start')));
+    await tester.pump();
+    expect(speech.echoCancelled.single, isTrue);
+    expect(clips.played.length, played + 1);
+    await tester.tap(find.byKey(const ValueKey('read-aloud-stop')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Phát âm chuẩn cả câu!'), findsOneWidget);
+    // 1,050 ms of original over 1,050 ms said, starting 0.3 s in.
+    expect(
+      find.text('Tốc độ 100% so với bản gốc · trễ 0.3 giây'),
+      findsOneWidget,
+    );
+    final kept = state.spoken.single;
+    expect(kept.source, SpeechSource.shadowing);
+    expect(kept.pace, 100);
+    expect(kept.lagMs, 300);
+
+    // Dictation's place in the lesson is left alone.
+    await tester.tap(find.byKey(const ValueKey('dictation-next')));
+    await tester.pumpAndSettle();
+    expect((await state.recordedProgress())[12], isNull);
   });
 }
