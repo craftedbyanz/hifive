@@ -21,6 +21,14 @@ void main() {
     });
   }
 
+  test('Hifive 101 shows every article once, each method included', () {
+    expect(helpOrder.toSet(), {for (var i = 0; i < helpCount; i++) i});
+    expect(helpOrder, hasLength(helpCount));
+    final titles = [for (final i in helpOrder) helpTitle(vi, i)];
+    expect(titles, containsAll(['Nói & phát âm', 'Đọc hiểu SQ3R']));
+    expect(helpBody(vi, 1), contains('Ghép câu'));
+  });
+
   testWidgets('Plus lets you switch plans without purchasing', (tester) async {
     await mount(tester, fresh(), const PlusScreen(), size: tall);
     await tester.tap(find.text('Hàng tháng'));

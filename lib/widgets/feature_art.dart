@@ -38,6 +38,26 @@ class CommunityFeatureArt extends StatelessWidget {
       const _Card(tint: D.violet, painter: _CommunityPainter());
 }
 
+/// Hifive 101's speaking, abstract like the other cards: a microphone
+/// beside the words it heard, scored, and a timer's three rounds.
+class SpeakFeatureArt extends StatelessWidget {
+  const SpeakFeatureArt({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const _Card(tint: Palette.practiceTalk, painter: _SpeakPainter());
+}
+
+/// Hifive 101's SQ3R reading, abstract like the other cards: a page of
+/// text with a question bubble, and five step dots, three done.
+class ReadFeatureArt extends StatelessWidget {
+  const ReadFeatureArt({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const _Card(tint: Palette.practiceRead, painter: _ReadPainter());
+}
+
 /// A card's art: a faint glow of [tint] behind [painter]'s 160 by 120 stage.
 class _Card extends StatelessWidget {
   final Color tint;
@@ -279,6 +299,90 @@ class _CommunityPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CommunityPainter old) => false;
+}
+
+class _SpeakPainter extends CustomPainter {
+  const _SpeakPainter();
+
+  @override
+  void paint(Canvas c, Size size) {
+    const ink = Palette.practiceTalk;
+    final pale = Color.lerp(Colors.white, ink, .2)!;
+    // The microphone, in a round button.
+    const mic = Offset(52, 56);
+    _shadow(
+      c,
+      Rect.fromCircle(center: mic, radius: 22),
+      22,
+      ink.withValues(alpha: .18),
+      8,
+    );
+    c.drawCircle(mic, 22, Paint()..color = ink);
+    _icon(c, CupertinoIcons.mic_fill, mic, 22, Colors.white);
+    // The words heard, as pills: right ones full, one to work on pale.
+    const card = Rect.fromLTRB(82, 36, 134, 76);
+    _shadow(c, card, 12, ink.withValues(alpha: .12), 6);
+    _box(c, card, 12, Colors.white);
+    _box(c, const Rect.fromLTRB(90, 45, 108, 50), 2.5, ink);
+    _box(c, const Rect.fromLTRB(111, 45, 126, 50), 2.5, ink);
+    _box(c, const Rect.fromLTRB(90, 55, 102, 60), 2.5, pale);
+    _box(c, const Rect.fromLTRB(105, 55, 126, 60), 2.5, ink);
+    _box(c, const Rect.fromLTRB(90, 65, 116, 70), 2.5, ink);
+    // Three rounds, shorter each time: 4, 3, 2.
+    for (final (i, w) in [36.0, 27.0, 18.0].indexed) {
+      final x = 40.0 + i * 30;
+      _box(c, Rect.fromLTWH(x, 94, 26, 6), 3, pale);
+      _box(c, Rect.fromLTWH(x, 94, w * 26 / 36, 6), 3, ink);
+    }
+    _sparkle(c, const Offset(30, 30), 4.5, ink.withValues(alpha: .55));
+    _sparkle(c, const Offset(138, 28), 3, ink.withValues(alpha: .4));
+  }
+
+  @override
+  bool shouldRepaint(_SpeakPainter old) => false;
+}
+
+class _ReadPainter extends CustomPainter {
+  const _ReadPainter();
+
+  @override
+  void paint(Canvas c, Size size) {
+    const ink = Palette.practiceRead;
+    final pale = Color.lerp(Colors.white, ink, .2)!;
+    // The page.
+    const page = Rect.fromLTRB(46, 18, 106, 92);
+    _shadow(c, page, 12, ink.withValues(alpha: .14), 8);
+    _box(c, page, 12, Colors.white);
+    _box(c, const Rect.fromLTRB(55, 28, 85, 33), 2.5, ink);
+    for (final (i, w) in [42.0, 38.0, 42.0, 30.0, 40.0, 24.0].indexed) {
+      final y = 40.0 + i * 7.5;
+      _box(c, Rect.fromLTWH(55, y, w, 3.6), 1.8, i == 2 ? ink : pale);
+    }
+    // A question, asked before reading.
+    const bubble = Offset(114, 34);
+    _shadow(
+      c,
+      Rect.fromCircle(center: bubble, radius: 13),
+      13,
+      ink.withValues(alpha: .16),
+      6,
+    );
+    c.drawCircle(bubble, 13, Paint()..color = ink);
+    _icon(c, CupertinoIcons.question, bubble, 15, Colors.white);
+    // Five steps, three done.
+    for (var i = 0; i < 5; i++) {
+      c.drawCircle(
+        Offset(60 + i * 10.0, 104),
+        3.2,
+        Paint()..color = i < 3 ? ink : pale,
+      );
+    }
+    _sparkle(c, const Offset(32, 44), 4.5, ink.withValues(alpha: .55));
+    _sparkle(c, const Offset(124, 76), 3, ink.withValues(alpha: .4));
+  }
+
+  @override
+  bool shouldRepaint(_ReadPainter old) => false;
 }
 
 /// Draws its [child] on a 160 by 120 stage, scaled to fit the space, so the

@@ -24,11 +24,11 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = .94;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await launch(tester);
-    final height = tester.getSize(find.text('Chế độ học tập')).height;
+    final height = tester.getSize(find.text('Chế độ học tập').first).height;
 
     tester.platformDispatcher.textScaleFactorTestValue = 1;
     await tester.pumpAndSettle();
-    expect(height, tester.getSize(find.text('Chế độ học tập')).height);
+    expect(height, tester.getSize(find.text('Chế độ học tập').first).height);
   });
 
   testWidgets('cold launch shows the listening card first', (tester) async {

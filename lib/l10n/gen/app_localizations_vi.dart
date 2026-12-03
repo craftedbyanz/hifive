@@ -1704,53 +1704,53 @@ class AppLocalizationsVi extends AppLocalizations {
   String get seeMore => 'Xem thêm';
 
   @override
-  String get helpTitle1 => '3 Chế Độ Luyện Tập Chính';
+  String get helpTitle1 => 'Chế độ học tập';
 
   @override
-  String get helpTitle2 => 'Trợ Lý AI & Hệ Thống Phản Hồi';
+  String get helpTitle2 => 'AI trong hifive';
 
   @override
-  String get helpTitle3 => 'AI Magic Generator';
+  String get helpTitle3 => 'Bộ thẻ & từ điển';
 
   @override
-  String get helpTitle4 => 'Hệ thống Flashcard & SRS';
+  String get helpTitle4 => 'Thẻ lật & lặp lại ngắt quãng';
 
   @override
-  String get helpTitle5 => 'Hệ Thống Theo Dõi Tiến Độ';
+  String get helpTitle5 => 'Theo dõi tiến độ';
 
   @override
-  String get helpTitle6 => 'Chức Năng Ôn Tập Thông Minh';
+  String get helpTitle6 => 'Nhật ký & Ghép câu';
 
   @override
-  String get helpTitle7 => 'Mini Game: Flow Letter';
+  String get helpTitle7 => 'Trò chơi từ vựng';
 
   @override
   String get helpBody1 =>
-      'Ứng dụng cung cấp 3 phương thức thực hành riêng biệt nhằm phát triển toàn diện các kỹ năng:\n\n• Đoạn văn (Paragraph): Tập trung kỹ năng viết và dịch thuật văn bản dài. Người dùng viết đoạn văn theo gợi ý, sau đó AI sẽ chấm điểm và chỉnh sửa văn phong tự nhiên.\n\n• Luyện câu (Sentence): Giải quyết các lỗi ngữ pháp và cấu trúc trong câu đơn. Phù hợp cho việc ôn tập nhanh các quy tắc ngữ pháp cơ bản.\n\n• Hội thoại (Conversation): Thực hành phản xạ giao tiếp. Bao gồm chế độ \'Kịch bản\' (tình huống giả định như đi du lịch, phỏng vấn) và \'Tự do\' (trò chuyện mở với AI).';
+      'Mỗi thẻ trong Chế độ học tập trên Home là một phương pháp học đã được kiểm chứng, dành cho một khó khăn người học hay gặp.\n\nNăm thẻ\n\n• Luyện nghe: nghe hiểu podcast, video và Nghe – Chép từng câu để tai quen tiếng.\n• Nói theo: shadowing, nghe giọng bản xứ rồi nói theo để sửa phát âm và ngữ điệu.\n• Luyện nói: kỹ thuật 4-3-2, nói một chủ đề ba lần trong 4, 3 rồi 2 phút để nói trôi chảy hơn.\n• Đọc hiểu: phương pháp SQ3R, đọc có mục đích rồi tóm tắt bằng trí nhớ để nhớ lâu.\n• Ghép câu: nối các câu ngắn thành một câu hay hơn để câu viết phong phú hơn.\n\nTừ vựng\n\n• Từ vựng được ôn bằng lặp lại ngắt quãng, với thẻ lật và Nhớ lại từ. Xem bài Thẻ lật & lặp lại ngắt quãng.\n\nSắp ra mắt\n\n• Viết đoạn văn, Ngữ pháp và Hội thoại sẽ trở lại đây khi có nội dung thật.';
 
   @override
   String get helpBody2 =>
-      'Sau mỗi bài tập, AI sẽ cung cấp phân tích chi tiết để người dùng hiểu rõ các lỗi đã mắc phải:\n\n1. Nhận diện lỗi: Màu đỏ đánh dấu các lỗi sai về ngữ pháp hoặc từ vựng cần sửa đổi.\n2. Gợi ý nâng cao: Màu xanh lá hiển thị các cách diễn đạt tự nhiên hơn hoặc chính xác hơn về mặt ngữ cảnh.\n3. Giải thích chi tiết: Chạm vào vùng được đánh dấu lỗi hoặc gợi ý để xem giải thích sâu về quy tắc ngôn ngữ hoặc lý do tại sao gợi ý đó lại tốt hơn.';
+      'AI giúp bạn biết nên học gì tiếp và mình đang tiến bộ ra sao. Các tính năng AI cần đăng nhập, có mạng, và có số lượt mỗi ngày.\n\nGợi ý mỗi ngày\n\n• Bấm Để AI gợi ý cho bạn trên Home: hifive xem ngày học của bạn, gợi ý việc nên làm tiếp và đánh dấu ba việc trong ngày: từ vựng, nghe và nhật ký.\n\nAI nhận xét\n\n• Nhật ký: chấm điểm, chỉ lỗi kèm cách sửa và viết lại cho tự nhiên hơn, 3 lần mỗi ngày.\n• Luyện nói: chấm độ trôi chảy, từ vựng, ngữ pháp qua ba vòng nói và gợi ý cách nói hay hơn, 3 lần mỗi ngày.\n• Ghép câu: chấm câu bạn ghép và gợi ý cách khác, 30 lần mỗi ngày. Câu giống đáp án mẫu được chấm ngay trên máy.\n• Đọc hiểu: so bản tóm tắt với bài gốc, chỉ ra ý còn sót và chỗ nhớ sai, 10 lần mỗi ngày.\n\nTạo bộ thẻ\n\n• Tạo bằng AI: nhập một chủ đề, AI chọn từ, còn nghĩa lấy từ từ điển của hifive. Xem bài Bộ thẻ & từ điển.\n\nKhi hết lượt hoặc mất mạng\n\n• Bạn vẫn học tiếp được: Ghép câu hiện đáp án mẫu, Đọc hiểu hiện bài gốc để bạn tự so.';
 
   @override
   String get helpBody3 =>
-      'AI Magic Generator cho phép người dùng tự thiết kế lộ trình học tập dựa trên nhu cầu thực tế thay vì các bài học cố định:\n\n1. Cách sử dụng: Nhập bất kỳ chủ đề hoặc tình huống cụ thể (Ví dụ: \'Phỏng vấn xin việc\', \'Email phàn nàn về dịch vụ\', \'Hội thoại đi mua sắm\').\n2. Tùy chỉnh: Lựa chọn độ khó từ Cơ bản đến Nâng cao để nội dung bài tập được tối ưu theo trình độ của bạn.\n3. Kết quả: AI sẽ phân tích yêu cầu và tạo ra các bài tập cụ thể (Viết hoặc Hội thoại) liên quan trực tiếp đến chủ đề đã nhập.';
+      'Từ để học đến từ nhiều nơi, và mỗi từ chỉ có một trí nhớ dù nằm trong bao nhiêu bộ thẻ.\n\nTra từ\n\n• Gõ vào ô Tra từ trên Home để tra từ điển Anh – Việt của hifive. Từ điển nằm trên máy nên tra được cả khi không có mạng.\n• Mở một từ để xem nghĩa, giải thích, ví dụ và từ đồng nghĩa (khi đã đăng nhập), rồi lưu vào Từ đã lưu.\n• Quét chữ: chụp hoặc chọn một ảnh có chữ, chạm vào một từ để tra và lưu.\n\nTạo bộ thẻ\n\n• Chọn một chủ đề gợi ý như Ẩm thực hay Du lịch: bộ thẻ được tạo ngay từ từ điển trên máy, theo trình độ của bạn.\n• Tạo bằng AI: nhập chủ đề bất kỳ, AI chọn từ phù hợp, nghĩa lấy từ từ điển.\n• Thêm từ bằng tay, sửa, xoá hoặc chia sẻ bộ thẻ với bạn bè.';
 
   @override
   String get helpBody4 =>
-      'Hệ thống tích hợp giúp bạn lưu trữ và ôn tập từ vựng hiệu quả thông qua phương pháp lặp lại ngắt quãng (Spaced Repetition):\n\n1. Thu thập từ: Trong quá trình luyện tập, chạm vào bất kỳ từ nào bạn chưa biết để xem định nghĩa và nhấn nút \'Lưu\' để thêm vào bộ sưu tập cá nhân.\n2. Cơ chế ôn tập: Ứng dụng tự động tính toán và nhắc nhở ôn tập các từ đã lưu dựa trên mức độ ghi nhớ của bạn (Sử dụng các mức: Luyện lại, Tốt, Dễ).\n3. Thư viện: Quản lý các bộ từ vựng theo chủ đề để tập trung ôn luyện vào các nhóm từ vựng cụ thể.';
+      'hifive dùng lặp lại ngắt quãng (thuật toán FSRS): mỗi từ quay lại đúng lúc bạn sắp quên.\n\nÔn hôm nay\n\n• Thẻ Ôn từ vựng trên Home gom các từ đến hạn và từ mới trong ngày. Số từ mới mỗi ngày đổi được trong Hồ sơ.\n• Chạm để lật thẻ xem nghĩa, bấm loa để nghe phát âm.\n• Chấm mức nhớ bằng nút hoặc vuốt: trái là Học lại, xuống là Khó, lên là Tốt, phải là Dễ. Dưới mỗi nút là lúc từ sẽ quay lại.\n• Từ hẹn từ một ngày trở lên sẽ đến hạn lúc 4 giờ sáng hôm đó.\n\nNhớ lại từ\n\n• Trong Trí nhớ từ vựng, Nhớ lại từ cho bạn xem nghĩa rồi gõ lại từ. Khó hơn lật thẻ nên nhớ sâu hơn; cần thì bấm Gợi ý để hiện từng chữ cái.\n\nNhắc ôn\n\n• Bật Nhắc ôn từ mỗi ngày để nhận thông báo vào giờ bạn chọn.\n• Từ vựng trên màn hình khoá: mỗi ngày mười từ hiện trên màn hình khoá, chạm vào để mở từ.';
 
   @override
   String get helpBody5 =>
-      'Các công cụ giúp người dùng đánh giá quá trình học tập theo thời gian:\n\n1. Lịch (Calendar): Ghi nhận chi tiết các ngày có tham gia học tập trong tháng dưới dạng giao diện lịch trực quan.\n2. Chuỗi (Streak): Đếm số ngày liên tiếp luyện tập nhằm khuyến khích thói quen học tập hàng ngày.\n3. Huy hiệu: Các mốc thành tựu ghi nhận sự nỗ lực khi người dùng đạt được các mục tiêu học tập nhất định.';
+      'Nhìn lại chặng đường đã đi giúp bạn giữ nhịp học.\n\n• Chuỗi của tôi: số ngày học liên tiếp và lịch những ngày đã học. Ôn từ, nghe một phút, đọc to, nói theo, luyện nói, ghép câu hay đọc hiểu đều được tính.\n• Insight: số từ đã học, thời gian học, phút nghe, số trò chơi và phút tập trung.\n• Trí nhớ từ vựng: số từ ở từng mức nhớ, lịch ôn bảy ngày tới và những từ khó.\n• Bảng xếp hạng: thời gian học và phút tập trung trong tuần hoặc tháng, trên toàn app hoặc trong nhóm, lớp của bạn.';
 
   @override
   String get helpBody6 =>
-      'Mục Ôn tập là nơi lưu trữ toàn bộ lịch sử học tập để bạn củng cố kiến thức:\n\n1. Xem lại lịch sử: Truy cập và xem lại nội dung bài làm bất cứ lúc nào, bao gồm các sửa lỗi và nhận xét chi tiết của AI.\n2. Chức năng Làm lại (Redo): Cho phép thực hiện lại các bài tập đã hoàn thành để kiểm tra mức độ cải thiện kỹ năng so với lần làm trước.';
+      'Viết mỗi ngày một chút là cách nhanh nhất để dùng được từ đã học.\n\nNhật ký\n\n• Menu → Nhật ký: mỗi ngày một trang, kèm gợi ý nên viết gì. Bài được lưu ngay khi bạn gõ, cả khi không có mạng.\n• Bấm Chấm bài để AI chấm điểm, chỉ lỗi kèm cách sửa và viết lại cho tự nhiên hơn.\n• Bật nhắc viết buổi tối nếu bạn muốn.\n\nGhép câu\n\n• Chế độ học tập → Ghép câu: nối hai, ba câu ngắn thành một câu bằng từ nối, mệnh đề quan hệ hay cụm phân từ.\n• Mỗi bộ ghi điểm cao nhất của bạn; làm lại bao nhiêu lần cũng được.';
 
   @override
   String get helpBody7 =>
-      'Đây là phương thức học tập bổ trợ thông qua mô hình trò chơi giải đố:\n\n1. Cách chơi: Hệ thống hiển thị các chữ cái bị xáo trộn, nhiệm vụ của bạn là sắp xếp lại thành từ vựng hoàn chỉnh dựa trên định nghĩa hoặc ví dụ.\n2. Hỗ trợ Offline: Đây là tính năng duy nhất trong ứng dụng có thể sử dụng khi thiết bị không có kết nối internet.\n3. Giới hạn: Hiện tại tính năng này chỉ được thiết kế dành riêng cho ngôn ngữ học tập là Tiếng Anh.';
+      'Ôn từ nhẹ nhàng mà vẫn được tính vào trí nhớ.\n\n• Flow Letter: xếp các chữ cái bị xáo trộn thành từ đúng, dựa vào nghĩa.\n• Chọn từ: xem nghĩa tiếng Việt rồi chọn đúng từ trong bốn đáp án.\n• Với từ đã đến hạn ôn, câu trả lời được tính như một lần ôn. Từ chưa đến hạn chỉ là luyện thêm, lịch ôn không đổi.\n• Cần thì bấm Gợi ý: Flow Letter hiện chữ cái đầu, Chọn từ hiện câu ví dụ có chỗ trống.';
 
   @override
   String get privacyAiCoach => 'Huấn luyện viên AI';
@@ -3408,7 +3408,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpBody9 =>
-      'Tai quen tiếng Anh nhờ nghe mỗi ngày một chút.\n\nĐang có\n\n• Nguồn nghe hifive chọn lọc theo trình độ, bắt đầu với podcast A1 của kênh REACH.\n• Phát ngay trong app: lùi hoặc tới 5 giây, nghe chậm 0.75× hay 0.5×, kéo thanh thời gian.\n• App nhớ chỗ bạn đang nghe, tự chuyển sang tập tiếp theo và đánh dấu tập đã nghe xong.\n• Nghe đủ 1 phút là ngày đó được tính vào chuỗi ngày học. Mục tiêu gợi ý: 15 phút mỗi ngày.\n• Gặp từ lạ thì bấm Lưu từ, từ đó sẽ có trong Ôn hôm nay.\n\nSắp ra mắt\n\n• Phụ đề song ngữ chạy theo lời.\n• Shadowing: nghe rồi nói theo, thu âm để so sánh.\n• Thêm nhiều nguồn nghe cho từng trình độ.';
+      'Tai quen tiếng nhờ nghe mỗi ngày một chút. Luyện nghe có hai thẻ: Nghe hiểu và Nghe – Chép.\n\nNghe hiểu\n\n• Podcast và video chọn lọc theo trình độ, phát ngay trong app: lùi hoặc tới 5 giây, nghe chậm 0.75× hay 0.5×.\n• App nhớ chỗ bạn đang nghe, tự chuyển sang tập tiếp theo và đánh dấu tập đã nghe xong.\n• Gặp từ lạ thì bấm Lưu từ, từ đó sẽ có trong Ôn hôm nay.\n\nNghe – Chép\n\n• Gần 2.000 bài thu âm giọng thật (hội thoại, truyện, tin tức, TOEIC, IELTS, TED-Ed…): nghe từng câu, gõ lại rồi kiểm tra từng từ. Cần thì nghe chậm 0.75×.\n• Đọc to: chép xong một câu thì đọc to câu đó, điện thoại nhận giọng và chấm từng từ.\n• Câu ngắn theo trình độ, theo chủ đề hoặc từ bạn đang học, đọc bằng giọng máy.\n\nMục tiêu\n\n• Nghe đủ 1 phút là ngày đó được tính vào chuỗi. Mục tiêu gợi ý: 30 phút mỗi ngày.\n\nSắp ra mắt\n\n• Phụ đề song ngữ chạy theo lời.\n• Thêm nhiều nguồn nghe cho từng trình độ.';
 
   @override
   String get helpTitle10 => 'Cộng đồng';
@@ -3416,6 +3416,20 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get helpBody10 =>
       'Học cùng nhau thì dễ giữ nhịp hơn. Mở Bộ thẻ rồi bấm biểu tượng quả địa cầu để vào Cộng đồng.\n\nChia sẻ bộ thẻ\n\n• Mở bộ thẻ, chọn ••• rồi Chia sẻ bộ thẻ để nhận mã 6 ký tự và liên kết gửi cho bạn bè.\n• Trong Bộ thẻ, bấm Nhập mã, dán mã hoặc liên kết, xem trước rồi thêm vào bộ của bạn.\n• Chỉ từ và nghĩa được chia sẻ, tiến độ học của bạn thì không.\n\nKhám phá\n\n• Tìm bộ thẻ công khai, xem phổ biến hay mới nhất và thêm vào bộ của bạn.\n• Bật Công khai khi chia sẻ để bộ thẻ của bạn hiện ở đây (lần đầu cần đồng ý quy tắc cộng đồng).\n• Gặp bộ thẻ không phù hợp thì Báo cáo, hoặc Chặn người tạo.\n\nNhóm học\n\n• Tạo nhóm, đặt mục tiêu số ngày học mỗi tuần rồi gửi mã mời cho bạn bè.\n• Bảng tuần cho thấy ai đã học ngày nào và ai đạt mục tiêu. Ôn từ, học bài hay nghe một phút đều được tính.\n\nLớp học\n\n• Giáo viên tạo lớp, gửi mã cho học sinh và giao bộ thẻ có hạn chót.\n• Học sinh bấm Học để thêm bộ thẻ và ôn như bình thường; tiến độ tự cập nhật.\n• Giáo viên xem từng học sinh đã học bao nhiêu từ, ai đã xong, ai trễ hạn.';
+
+  @override
+  String get helpTitle11 => 'Nói & phát âm';
+
+  @override
+  String get helpBody11 =>
+      'Ba cách luyện nói, đều được chấm ngay trên điện thoại.\n\nNói theo\n\n• Chọn một bài thu âm; với mỗi câu, nghe giọng bản xứ rồi nói theo: Nói cùng lúc với giọng mẫu, hoặc Nghe xong rồi nói.\n• App chấm từng từ, cho biết tốc độ so với bản gốc và độ trễ, rồi phát giọng mẫu và giọng bạn để so.\n• Bấm dừng và chấm xong thì mới sang câu tiếp theo.\n\nĐọc to\n\n• Trong Nghe – Chép, chép xong một câu thì đọc to câu đó để luyện phát âm.\n\nLuyện nói 4-3-2\n\n• Chọn một chủ đề, xem gợi ý ý tưởng, rồi nói ba vòng: 4 phút, 3 phút và 2 phút. Nói lại cùng nội dung trong ít thời gian hơn giúp bạn nói trôi chảy hơn.\n• Sau mỗi vòng: số từ mỗi phút, số lần ngập ngừng và số từ đệm như um, uh.\n• Bấm nhận xét để AI xem cả ba vòng và gợi ý cách nói hay hơn.\n\nLưu ý\n\n• Lần đầu dùng, app xin quyền micro và nhận dạng giọng nói. Hiện có trên iPhone; Android sắp ra mắt.';
+
+  @override
+  String get helpTitle12 => 'Đọc hiểu SQ3R';
+
+  @override
+  String get helpBody12 =>
+      'SQ3R là phương pháp đọc để nhớ lâu, gồm năm bước. Bài đọc là truyện ngắn, truyện thiếu nhi, tin tức và bài TED-Ed từ A1 đến C2.\n\nNăm bước\n\n1. Xem lướt: tiêu đề, độ dài, câu mở đầu; đoán xem bài nói về gì.\n2. Đặt câu hỏi: viết 1–3 câu hỏi bạn muốn bài trả lời.\n3. Đọc: đọc kỹ để tìm câu trả lời; chạm vào một từ để tra nghĩa và lưu.\n4. Nhớ lại: gấp bài lại và tóm tắt bằng trí nhớ. AI cho biết bạn nhớ được bao nhiêu ý chính, ý nào còn sót, chỗ nào nhớ sai.\n5. Ôn lại: bài quay lại sau 1, 3, 7, 14 rồi 30 ngày, trong mục Ôn lại hôm nay.\n\nMẹo\n\n• Không cần nhớ từng chữ: viết bằng lời của bạn, ý chính mới là điều quan trọng.';
 
   @override
   String get sharePublic => 'Công khai trong Khám phá';

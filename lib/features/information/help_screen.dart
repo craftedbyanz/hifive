@@ -18,6 +18,8 @@ class HelpScreen extends StatelessWidget {
       8 => const GardenFeatureArt(),
       9 => const ListenFeatureArt(),
       10 => const CommunityFeatureArt(),
+      11 => const SpeakFeatureArt(),
+      12 => const ReadFeatureArt(),
       _ => null,
     };
     return own == null

@@ -1758,53 +1758,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeMore => 'See more';
 
   @override
-  String get helpTitle1 => 'The 3 Main Practice Modes';
+  String get helpTitle1 => 'Study modes';
 
   @override
-  String get helpTitle2 => 'AI Assistant & Feedback';
+  String get helpTitle2 => 'AI in hifive';
 
   @override
-  String get helpTitle3 => 'AI Magic Generator';
+  String get helpTitle3 => 'Decks & dictionary';
 
   @override
-  String get helpTitle4 => 'Flashcards & Spaced Repetition';
+  String get helpTitle4 => 'Flip cards & spaced repetition';
 
   @override
-  String get helpTitle5 => 'Progress Tracking';
+  String get helpTitle5 => 'Tracking progress';
 
   @override
-  String get helpTitle6 => 'Smart Review';
+  String get helpTitle6 => 'Journal & Sentence combining';
 
   @override
-  String get helpTitle7 => 'Mini Game: Flow Letter';
+  String get helpTitle7 => 'Word games';
 
   @override
   String get helpBody1 =>
-      'The app offers 3 separate ways to practise, to build every skill:\n\n• Paragraph: Focuses on writing and translating longer texts. You write a paragraph from a prompt, then AI scores it and makes the style sound natural.\n\n• Sentence: Tackles grammar and structure mistakes in single sentences. Good for a quick review of basic grammar rules.\n\n• Conversation: Builds your speaking reflexes. Includes \'Scripted\' mode (set situations such as travel or interviews) and \'Free\' mode (open chat with AI).';
+      'Each card under Study modes on Home is a proven learning method, aimed at something learners often find hard.\n\nThe five cards\n\n• Listening: podcasts and videos to understand, and Listen & Type sentence by sentence, so your ear gets used to the language.\n• Shadowing: hear a native voice, then speak along to fix pronunciation and intonation.\n• Speaking: the 4-3-2 technique, talking about one topic three times in 4, 3, then 2 minutes to speak more fluently.\n• Reading: the SQ3R method, reading with a purpose and then summarising from memory so it stays.\n• Combining: join short sentences into one better sentence to write richer sentences.\n\nVocabulary\n\n• Words are reviewed with spaced repetition, through flip cards and Recall the word. See Flip cards & spaced repetition.\n\nComing soon\n\n• Paragraph writing, Grammar and Conversation will come back here once their content is real.';
 
   @override
   String get helpBody2 =>
-      'After every exercise, AI gives a detailed breakdown so you understand your mistakes:\n\n1. Spotting mistakes: Red marks grammar or vocabulary errors to fix.\n2. Better phrasing: Green shows more natural or more accurate ways to say it in context.\n3. Detailed explanations: Tap a marked mistake or suggestion to see the language rule behind it, or why the suggestion works better.';
+      'AI helps you know what to study next and how you are improving. AI features need you signed in, online, and have a number of uses a day.\n\nA suggestion every day\n\n• Tap Let AI suggest for you on Home: hifive looks at your day, suggests what to do next and ticks off the day\'s three tasks: words, listening and journal.\n\nAI feedback\n\n• Journal: a score, the mistakes with how to fix them, and a more natural rewrite, 3 times a day.\n• Speaking: fluency, vocabulary and grammar across the three rounds, with tips to say it better, 3 times a day.\n• Sentence combining: your sentence checked with other ways to write it, 30 times a day. A sentence matching the model answer is checked right on the phone.\n• Reading: your summary compared with the text, showing the ideas missed and what you remembered wrong, 10 times a day.\n\nMaking decks\n\n• Generate Deck: type a topic, AI picks the words, and their meanings come from hifive\'s dictionary. See Decks & dictionary.\n\nOut of uses or offline\n\n• You can keep studying: Sentence combining shows the model answers, and Reading shows the text for you to compare yourself.';
 
   @override
   String get helpBody3 =>
-      'AI Magic Generator lets you design your own learning path from real needs instead of fixed lessons:\n\n1. How to use it: Enter any topic or situation (for example \'Job interview\', \'Email complaining about a service\', \'Shopping conversation\').\n2. Customise: Choose a difficulty from Basic to Advanced so the exercises match your level.\n3. Result: AI reads your request and creates exercises (Writing or Conversation) directly about that topic.';
+      'Words to learn come from many places, and each word has one memory however many decks it is in.\n\nLooking up\n\n• Type in the search bar on Home to look up hifive\'s English – Vietnamese dictionary. The dictionary is on your phone, so it works offline too.\n• Open a word to see its meanings, explanations, examples and synonyms (when signed in), then save it to Saved words.\n• Scan text: take or pick a photo with text, and tap a word to look it up and save it.\n\nMaking decks\n\n• Pick a suggested topic such as Food or Travel: the deck is made straight from the dictionary on your phone, at your level.\n• Generate Deck: type any topic, AI picks fitting words, and their meanings come from the dictionary.\n• Add words by hand, edit, delete or share decks with friends.';
 
   @override
   String get helpBody4 =>
-      'A built-in system helps you save and review words well with spaced repetition:\n\n1. Collecting words: While practising, tap any word you don\'t know to see its meaning, then tap \'Save\' to add it to your collection.\n2. How review works: The app works out when to remind you about saved words based on how well you remember them (Again, Good, Easy).\n3. Library: Organise word decks by topic so you can focus on specific groups of words.';
+      'hifive uses spaced repetition (the FSRS algorithm): each word comes back just as you are about to forget it.\n\nToday\'s review\n\n• The word review card on Home gathers the day\'s due and new words. The number of new words a day can be changed in Profile.\n• Tap to flip a card and see its meaning; tap the speaker to hear it.\n• Rate how well you remembered with the buttons or a swipe: left is Again, down is Hard, up is Good, right is Easy. Under each button is when the word comes back.\n• A word put away for a day or more comes due at 4 a.m. on its day.\n\nRecall\n\n• In Word memory, Recall the word shows you the meaning and you type the word. It is harder than flipping, so it sticks deeper; tap Hint to show it letter by letter if needed.\n\nReminders\n\n• Turn on Daily review reminder to get a notification at the time you choose.\n• Words on the lock screen: ten words a day show on your lock screen; tap one to open it.';
 
   @override
   String get helpBody5 =>
-      'Tools that help you see how your learning goes over time:\n\n1. Calendar: Shows each day you studied this month in a clear calendar view.\n2. Streak: Counts the days in a row you practised, to build a daily habit.\n3. Badges: Milestones that recognise your effort when you reach certain learning goals.';
+      'Looking back at how far you have come helps you keep going.\n\n• My streak: how many days in a row you have studied, and a calendar of the days you studied. Reviewing words, a minute of listening, reading aloud, shadowing, speaking, sentence combining or reading all count.\n• Insights: words learned, time studied, minutes listened, games played and minutes of focus.\n• Word memory: how many words are at each memory level, the next seven days of reviews and your hard words.\n• Leaderboards: time studied and minutes of focus this week or month, across the app or in your group or class.';
 
   @override
   String get helpBody6 =>
-      'Review keeps your whole learning history so you can strengthen what you\'ve learned:\n\n1. Look back: Open any past exercise at any time, with AI\'s corrections and detailed notes.\n2. Redo: Do a finished exercise again to see how much you\'ve improved since last time.';
+      'Writing a little every day is the quickest way to use the words you have learned.\n\nJournal\n\n• Menu → Journal: one page a day, with an idea of what to write. Your entry is saved as you type, even offline.\n• Tap Check my writing to have AI score it, point out mistakes with how to fix them and rewrite it more naturally.\n• Turn on an evening writing reminder if you like.\n\nSentence combining\n\n• Study modes → Combining: join two or three short sentences into one with linking words, relative clauses or participle phrases.\n• Each set keeps your best score; redo it as often as you like.';
 
   @override
   String get helpBody7 =>
-      'An extra way to learn through a puzzle game:\n\n1. How to play: The letters are shuffled, and your job is to put them back into the word using its meaning or an example.\n2. Works offline: It\'s the only feature in the app you can use without an internet connection.\n3. Limits: For now it\'s designed only for English as the language you\'re learning.';
+      'Review words the light way, and it still counts towards your memory.\n\n• Flow Letter: arrange jumbled letters into the right word, from its meaning.\n• Pick the word: see a Vietnamese meaning and pick the right word of four.\n• For a word that is due, your answer counts as its review. A word not yet due is extra practice, and its schedule doesn\'t change.\n• Tap Hint if you need it: Flow Letter shows the first letter, and Pick the word shows an example sentence with a gap.';
 
   @override
   String get privacyAiCoach => 'AI Coach';
@@ -3467,7 +3467,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpBody9 =>
-      'Your ear gets used to English by listening a little every day.\n\nAvailable now\n\n• Listening sources hifive picks for each level, starting with REACH\'s A1 podcast.\n• Plays right in the app: back or forward 5 seconds, slow it to 0.75× or 0.5×, drag the time bar.\n• The app remembers where you stopped, plays the next episode and ticks the ones you finished.\n• A minute of listening counts that day toward your streak. Suggested goal: 15 minutes a day.\n• Hear a new word? Tap Save word and it shows up in Today\'s review.\n\nComing soon\n\n• Bilingual subtitles that follow the speech.\n• Shadowing: listen, repeat and record to compare.\n• More sources for every level.';
+      'Your ear gets used to the language by listening a little every day. Listening has two tabs: Listening and Listen & Type.\n\nListening\n\n• Podcasts and videos picked by level, played right in the app: back or forward 5 seconds, slow down to 0.75× or 0.5×.\n• The app remembers where you are, moves on to the next episode and marks episodes you have finished.\n• Hear a new word? Tap Save word and it will be in today\'s review.\n\nListen & Type\n\n• Nearly 2,000 lessons recorded by real voices (conversations, stories, news, TOEIC, IELTS, TED-Ed…): hear each sentence, type it, then check it word by word. Slow it to 0.75× if needed.\n• Read aloud: once a sentence is typed, read it aloud; your phone recognises your voice and scores each word.\n• Short sentences by level, by topic or from the words you are learning, said by the device\'s voice.\n\nGoal\n\n• One minute of listening counts that day towards your streak. Suggested goal: 30 minutes a day.\n\nComing soon\n\n• Bilingual subtitles that follow the audio.\n• More listening sources for each level.';
 
   @override
   String get helpTitle10 => 'Community';
@@ -3475,6 +3475,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpBody10 =>
       'Studying together makes it easier to keep going. Open Decks and tap the globe to enter Community.\n\nShare a deck\n\n• Open a deck, tap ••• then Share deck to get a 6-character code and a link to send.\n• In Decks, tap Enter code, paste the code or link, preview it and add it to your decks.\n• Only the words and meanings are shared, never your progress.\n\nExplore\n\n• Find public decks, popular or newest, and add them to yours.\n• Turn on Public when sharing to list your deck here (the first time, you agree to the community rules).\n• See something wrong? Report the deck or block its creator.\n\nStudy groups\n\n• Make a group, set a goal of study days a week and send friends the invite code.\n• The week shows who studied which day and who met the goal. Reviewing words, a lesson or a minute of listening all count.\n\nClasses\n\n• Teachers make a class, send students the code and set decks with a due date.\n• Students tap Study to add the deck and review as usual; progress updates by itself.\n• Teachers see how many words each student learned, who finished and who is late.';
+
+  @override
+  String get helpTitle11 => 'Speaking & pronunciation';
+
+  @override
+  String get helpBody11 =>
+      'Three ways to practise speaking, all scored right on your phone.\n\nShadowing\n\n• Pick a recorded lesson; for each sentence, hear the native voice and speak: Along with the voice, or Just after it.\n• The app scores each word, shows your pace against the original and your lag, then plays the model and your voice to compare.\n• Stop and get your score before moving on to the next sentence.\n\nRead aloud\n\n• In Listen & Type, once a sentence is typed, read it aloud to practise pronunciation.\n\nSpeaking 4-3-2\n\n• Pick a topic, look at the idea prompts, then speak three rounds: 4 minutes, 3 minutes and 2 minutes. Saying the same thing in less time helps you speak more fluently.\n• After each round: words a minute, pauses and fillers such as um and uh.\n• Ask for feedback to have AI look at all three rounds and suggest how to say it better.\n\nGood to know\n\n• The first time, the app asks for the microphone and speech recognition. Available on iPhone; Android is coming soon.';
+
+  @override
+  String get helpTitle12 => 'SQ3R reading';
+
+  @override
+  String get helpBody12 =>
+      'SQ3R is a five-step way to read so that it stays. The texts are short stories, children\'s stories, news and TED-Ed talks from A1 to C2.\n\nThe five steps\n\n1. Survey: the title, the length, the opening line; guess what the text is about.\n2. Question: write 1–3 questions you want the text to answer.\n3. Read: read carefully for the answers; tap a word to look it up and save it.\n4. Recite: close the text and summarise it from memory. AI tells you how many main ideas you remembered, which are missing and what you remembered wrong.\n5. Review: the text comes back after 1, 3, 7, 14 and 30 days, under Review today.\n\nTip\n\n• You don\'t need every word: write it in your own words; the main ideas are what matter.';
 
   @override
   String get sharePublic => 'Public in Explore';
