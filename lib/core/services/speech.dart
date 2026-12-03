@@ -108,6 +108,10 @@ class PlatformSpeech implements SpeechService {
   VoidCallback? _interrupted;
   var _listening = false;
 
+  /// The longest words heard during this take: iOS sometimes ends with an
+  /// empty final result, or drops what came before a pause.
+  var _heard = '';
+
   /// Listens to the channel from the first take on, so building the
   /// service needs no Flutter binding.
   void _listen() {
@@ -116,10 +120,9 @@ class PlatformSpeech implements SpeechService {
     _channel.setMethodCallHandler((call) async {
       switch (call.method) {
         case 'partial':
-          _progress.value = SpeechProgress(
-            call.arguments as String? ?? '',
-            _progress.value.level,
-          );
+          final partial = call.arguments as String? ?? '';
+          if (partial.trim().length >= _heard.trim().length) _heard = partial;
+          _progress.value = SpeechProgress(partial, _progress.value.level);
         case 'level':
           _progress.value = SpeechProgress(
             _progress.value.partial,
@@ -170,6 +173,7 @@ class PlatformSpeech implements SpeechService {
     if (!_native) throw const SpeechException(SpeechFailure.unavailable);
     _listen();
     _progress.value = const SpeechProgress('', 0);
+    _heard = '';
     try {
       await _channel.invokeMethod<void>('start', {
         'locale': locale,
@@ -216,8 +220,13 @@ class PlatformSpeech implements SpeechService {
             confidence: (w['confidence'] as num?)?.toDouble() ?? 0,
           ),
     ];
+    final transcript = out['transcript'] as String? ?? '';
+    final heard = _heard;
+    _heard = '';
     return SpeechTake(
-      out['transcript'] as String? ?? '',
+      // Empty at the end though words were heard: keep those, without
+      // their timings.
+      transcript.trim().isEmpty ? heard : transcript,
       words: words,
       file: out['file'] as String?,
       length: at(out['seconds']),

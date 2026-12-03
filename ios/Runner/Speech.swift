@@ -19,6 +19,10 @@ import Speech
 ///   The file is the caller's to delete; it never leaves the phone.
 /// - `cancel`: ends the recording and deletes it.
 ///
+/// Results are merged: an empty one (iOS sometimes ends with it) never
+/// replaces words heard, and a new transcription that starts after the
+/// last word heard (after a pause) is added to it instead of replacing it.
+///
 /// Recognition runs on the phone when it can (`requiresOnDeviceRecognition`);
 /// a phone that can't for the language uses Apple's recognition. When a
 /// call or another app interrupts, the take is cancelled and `interrupted`
@@ -31,7 +35,12 @@ final class SpeechChannel: NSObject {
   private var task: SFSpeechRecognitionTask?
   private var file: AVAudioFile?
   private var fileURL: URL?
-  private var latest: SFSpeechRecognitionResult?
+  /// The words of the utterance being recognised.
+  private var current: [SFTranscriptionSegment] = []
+  /// Words of earlier utterances: after a pause iOS may start a new
+  /// transcription that holds only what follows it.
+  private var earlier: [SFTranscriptionSegment] = []
+  private var finalSeen = false
   private var startedAt = Date()
   private var running = false
   /// Answers `stop` once the final result is in (or after a short wait).
@@ -154,7 +163,9 @@ final class SpeechChannel: NSObject {
       self.file = file
       self.fileURL = url
       self.request = request
-      self.latest = nil
+      self.current = []
+      self.earlier = []
+      self.finalSeen = false
       self.startedAt = Date()
       self.running = true
       self.task = recognizer.recognitionTask(with: request) { [weak self] result, error in
@@ -171,12 +182,35 @@ final class SpeechChannel: NSObject {
 
   private func recognized(_ result: SFSpeechRecognitionResult?, _ error: Error?) {
     if let result {
-      latest = result
-      if running { channel?.invokeMethod("partial", arguments: result.bestTranscription.formattedString) }
-      if result.isFinal { finish?() }
+      merge(result.bestTranscription.segments)
+      if running { channel?.invokeMethod("partial", arguments: transcript) }
+      if result.isFinal {
+        finalSeen = true
+        finish?()
+      }
     }
     if error != nil { finish?() }
   }
+
+  /// Takes in a result's words: nothing from an empty one, and a new
+  /// utterance (its first word after the last one heard) is kept after
+  /// the words before it.
+  private func merge(_ segments: [SFTranscriptionSegment]) {
+    let words = segments.filter { !$0.substring.isEmpty }
+    guard let first = words.first else { return }
+    // Partial results may carry no timings (all zero): then a new
+    // utterance can't be told apart, and the words are only replaced.
+    if let last = current.last, last.duration > 0, first.timestamp > 0,
+      first.timestamp >= last.timestamp + last.duration - 0.05
+    {
+      earlier += current
+    }
+    current = words
+  }
+
+  private var heard: [SFTranscriptionSegment] { earlier + current }
+
+  private var transcript: String { heard.map(\.substring).joined(separator: " ") }
 
   /// Sends the input's loudness, about 12 times a second.
   private func measure(_ buffer: AVAudioPCMBuffer) {
@@ -205,10 +239,9 @@ final class SpeechChannel: NSObject {
     let answer = { [weak self] in
       guard let self, !answered else { return }
       answered = true
-      let best = self.latest?.bestTranscription
       result([
-        "transcript": best?.formattedString ?? "",
-        "words": (best?.segments ?? []).map {
+        "transcript": self.transcript,
+        "words": self.heard.map {
           ["text": $0.substring, "start": $0.timestamp, "duration": $0.duration, "confidence": $0.confidence]
         },
         "file": url.path,
@@ -216,13 +249,14 @@ final class SpeechChannel: NSObject {
       ] as [String: Any])
       self.task = nil
       self.request = nil
-      self.latest = nil
+      self.current = []
+      self.earlier = []
       self.finish = nil
       self.fileURL = nil
       self.restoreSession()
     }
     finish = answer
-    if latest?.isFinal == true { return answer() }
+    if finalSeen { return answer() }
     // The final result usually follows within a second; never wait long.
     DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { answer() }
   }
@@ -235,7 +269,8 @@ final class SpeechChannel: NSObject {
     task?.cancel()
     task = nil
     request = nil
-    latest = nil
+    current = []
+    earlier = []
     deleteFile()
     if wasRunning { restoreSession() }
   }
