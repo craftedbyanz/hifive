@@ -11,6 +11,7 @@ import '../../state/state.dart';
 import '../../widgets/common.dart';
 import '../information/information.dart';
 import 'collection_screen.dart';
+import 'combining_screen.dart';
 import 'conversation_guide.dart';
 import 'generator_screen.dart';
 
@@ -221,6 +222,12 @@ class _TopicScreenState extends State<TopicScreen> {
                       : D.blue,
                 ),
               ),
+              if (mode == StudyMode.writing) ...[
+                const SizedBox(height: 20),
+                _CombineCard(
+                  onTap: () => go<void>(context, const CombiningScreen()),
+                ),
+              ],
               const SizedBox(height: 27),
               CapsLabel(context.t.categoriesCaps),
               const SizedBox(height: 19.1),
@@ -323,6 +330,54 @@ class _TopicScreenState extends State<TopicScreen> {
           },
         ),
       ],
+    );
+  }
+}
+
+/// Viết's way into "Ghép câu": short sentences joined into one.
+class _CombineCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const _CombineCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return Surface(
+      key: const ValueKey('writing-combine'),
+      onTap: onTap,
+      radius: 20,
+      padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: Palette.grammarAccent.withValues(alpha: .25),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(CupertinoIcons.link, size: 20, color: D.ink),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  t.combineTitle,
+                  style: D.text(15.5, weight: FontWeight.w800),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  t.combineCard,
+                  style: D.text(13, color: D.secondary, height: 1.35),
+                ),
+              ],
+            ),
+          ),
+          const Icon(CupertinoIcons.chevron_right, size: 16, color: D.muted),
+        ],
+      ),
     );
   }
 }

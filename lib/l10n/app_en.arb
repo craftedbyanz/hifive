@@ -1598,5 +1598,18 @@
   "speakMinutes": "{n} min",
   "speakStartRound": "Start round {n} · {minutes} min",
   "speakRoundDone": "Round {n} done!",
-  "speakPlayRound": "Hear round {n}"
+  "speakPlayRound": "Hear round {n}",
+  "combineTitle": "Sentence combining",
+  "combineCard": "Join short sentences into one better sentence",
+  "combineIntro": "Join the short sentences into one that keeps every idea. Each set practises a pattern: and/but/so, because, although, who/which… Many answers are right; AI checks yours.",
+  "combineSoon": "Sentence combining for this language is coming soon.",
+  "combineAsk": "Join into one sentence:",
+  "combineHint": "Write the combined sentence…",
+  "combineOffline": "AI can't check it right now. Compare with the model answers.",
+  "combineLimit": "Today's AI checks are used up. Compare with the model answers.",
+  "combineBetter": "Corrected",
+  "combineOthers": "Other good ways",
+  "combinePattern": "Practise: {words}",
+  "combineRight": "Right! {n}%",
+  "combineScore": "{n}%"
 }

@@ -32,6 +32,7 @@ AppState fresh({
   DeckGenerator? deckGenerator,
   JournalReviewer? journalReviewer,
   SpeakingCoach? speakingCoach,
+  SentenceChecker? sentenceChecker,
   InsightRepository? insights,
   ShareRepository? shares,
   CircleRepository? circles,
@@ -67,6 +68,9 @@ AppState fresh({
             journalReviewer ?? MockJournalReviewer(latency: Duration.zero),
         speakingCoach:
             speakingCoach ?? const MockSpeakingCoach(latency: Duration.zero),
+        sentenceChecker:
+            sentenceChecker ??
+            const MockSentenceChecker(latency: Duration.zero),
         insights: insights,
         shares: shares,
         circles: circles,

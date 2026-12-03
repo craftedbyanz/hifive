@@ -5380,4 +5380,52 @@ class AppLocalizationsVi extends AppLocalizations {
   String speakPlayRound(int n) {
     return 'Nghe lại vòng $n';
   }
+
+  @override
+  String get combineTitle => 'Ghép câu';
+
+  @override
+  String get combineCard => 'Nối các câu ngắn thành một câu hay hơn';
+
+  @override
+  String get combineIntro =>
+      'Gộp các câu ngắn thành một câu duy nhất, giữ đủ ý. Mỗi bộ luyện một mẫu câu: and/but/so, because, although, who/which… Có nhiều cách đúng; AI sẽ chấm câu của bạn.';
+
+  @override
+  String get combineSoon => 'Bài ghép câu cho ngôn ngữ này sắp ra mắt.';
+
+  @override
+  String get combineAsk => 'Gộp thành một câu:';
+
+  @override
+  String get combineHint => 'Viết câu đã ghép…';
+
+  @override
+  String get combineOffline =>
+      'Chưa chấm bằng AI được lúc này. So sánh với đáp án mẫu nhé.';
+
+  @override
+  String get combineLimit =>
+      'Hôm nay đã hết lượt chấm bằng AI. So sánh với đáp án mẫu nhé.';
+
+  @override
+  String get combineBetter => 'Câu đã sửa';
+
+  @override
+  String get combineOthers => 'Cách viết khác';
+
+  @override
+  String combinePattern(String words) {
+    return 'Luyện: $words';
+  }
+
+  @override
+  String combineRight(int n) {
+    return 'Đúng rồi! $n%';
+  }
+
+  @override
+  String combineScore(int n) {
+    return 'Được $n%';
+  }
 }

@@ -53,6 +53,7 @@ import {
   returnReview,
   takeReview,
 } from "./journal";
+import { combiningLimits, combiningPrompt, parseCheck, parseCombining, returnCheck, takeCheck } from "./combining";
 import { parseFeedback, parseSpeaking, returnFeedback, speakingLimits, speakingPrompt, takeFeedback } from "./speaking";
 import { afterSync, board, circleBoard, parsePlayer, setPlayer, type Board } from "./leaderboard";
 import { parseSyncRequest, sync } from "./sync";
@@ -361,6 +362,37 @@ export function createHandler(
     return json({ feedback, left });
   }
 
+  /** An AI check of a combined sentence, signed in and within the day's allowance. */
+  async function combiningCheck(request: Request, env: Env): Promise<Response> {
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    const caller = await signedIn(request, env);
+    if (caller instanceof Response) return caller;
+    const b = await body(request, combiningLimits.bodyBytes);
+    if (b instanceof Response) return b;
+    const parsed = parseCombining(b.value);
+    if (typeof parsed === "string") return json({ error: "invalid_request", detail: parsed }, 400);
+    const left = await takeCheck(env.DB, caller.uid, now());
+    if (left < 0) return json({ error: "daily_limit", left: 0 }, 429);
+    let reply: string;
+    try {
+      reply = await ai(env).complete({
+        task: "sentenceCombining",
+        messages: combiningPrompt(parsed),
+        maxTokens: combiningLimits.maxTokens,
+      });
+    } catch (e) {
+      console.error("ai failed for combining check", e instanceof Error ? e.message : String(e));
+      await returnCheck(env.DB, caller.uid, now());
+      return json({ error: "ai_unavailable" }, 503);
+    }
+    const check = parseCheck(reply, parsed);
+    if (check === null) {
+      await returnCheck(env.DB, caller.uid, now());
+      return json({ error: "no_check" }, 502);
+    }
+    return json({ check, left });
+  }
+
   /** Full entries for the keys asked, signed in and within the day's allowance. */
   async function dictionary(request: Request, env: Env, url: URL): Promise<Response> {
     const path = url.pathname.slice("/v1/dictionary/".length);
@@ -407,6 +439,7 @@ export function createHandler(
       if (url.pathname === "/v1/decks/generate") return generate(request, env);
       if (url.pathname === "/v1/journal/review") return journalReview(request, env);
       if (url.pathname === "/v1/speaking/feedback") return speakingFeedback(request, env);
+      if (url.pathname === "/v1/combining/check") return combiningCheck(request, env);
       if (url.pathname === "/v1/account") {
         // Deletes the caller's account data; the app then deletes the
         // Firebase account (docs/backend-plan.md, account deletion).

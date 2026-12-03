@@ -10,6 +10,7 @@ import '../core/services/speech.dart';
 import '../core/services/system_actions.dart';
 import '../domain/activity/activity.dart';
 import '../domain/coach/coach.dart';
+import '../domain/combining/combining.dart';
 import '../domain/community/community.dart';
 import '../domain/dictation/dictation.dart';
 import '../domain/dictation/recorded.dart';
@@ -72,6 +73,9 @@ class AppState extends ChangeNotifier {
 
   /// AI feedback on 4-3-2 talks.
   final SpeakingCoach speakingCoach;
+
+  /// The AI's check of combined sentences.
+  final SentenceChecker sentenceChecker;
 
   /// Decks shared by link or code; null when the build has no server, which
   /// hides sharing.
@@ -150,6 +154,7 @@ class AppState extends ChangeNotifier {
     required this.deckGenerator,
     required this.journalReviewer,
     SpeakingCoach? speakingCoach,
+    SentenceChecker? sentenceChecker,
     required this.insights,
     required List<Deck> decks,
     List<StudySession> examples = const [],
@@ -167,6 +172,7 @@ class AppState extends ChangeNotifier {
        clips = clips ?? PlatformClipPlayer(),
        speech = speech ?? PlatformSpeech(),
        speakingCoach = speakingCoach ?? const _NoSpeakingCoach(),
+       sentenceChecker = sentenceChecker ?? const _NoSentenceChecker(),
        system = system ?? const PlatformSystemActions(),
        now = now ?? DateTime.now {
     _clock = HlcClock(node: _deviceId, now: this.now);
@@ -946,6 +952,7 @@ class AppState extends ChangeNotifier {
     listenLog = ListenLog(r.listenDays);
     journal = {...r.journal};
     spoken = [...r.spoken];
+    combined = {...r.combined};
     sharedDecks = {...r.sharedDecks};
     publicDecks = {...r.publicDecks};
     communityRules = s['communityRules'] as bool? ?? communityRules;
@@ -2130,6 +2137,46 @@ class AppState extends ChangeNotifier {
     return attempt;
   }
 
+  // Sentence combining (docs/learning-methods-plan.md, step 4).
+
+  /// Sets done, by set id: the best score and when last done.
+  Map<String, CombineResult> combined = {};
+
+  /// Checks [answer] to [set]: a model answer is right on the phone;
+  /// anything else goes to the AI, and without it (offline, or no checks
+  /// left) comes back [CombineCheck.offline] with only the model answers to
+  /// compare. Throws [CombineCheckException] only when the day's checks
+  /// are used up, which the learner should be told. A scored check keeps
+  /// the set's best.
+  Future<CombineCheck> checkCombined(CombineSet set, String answer) async {
+    CombineCheck check;
+    if (matchesModel(set, answer)) {
+      check = CombineCheck.model(answer.trim());
+    } else {
+      try {
+        check = await sentenceChecker.check(
+          idToken: await auth.idToken(),
+          language: language,
+          level: level,
+          set: set,
+          answer: answer.trim(),
+        );
+      } on CombineCheckException catch (e) {
+        if (e.error == CombineCheckError.dailyLimit) rethrow;
+        check = const CombineCheck.offline();
+      }
+    }
+    final score = check.score;
+    if (score != null) {
+      final before = combined[set.id]?.best ?? 0;
+      final result = CombineResult(score > before ? score : before, now());
+      combined[set.id] = result;
+      _put(RecordKind.combine, set.id, result.toJson());
+      commit();
+    }
+    return check;
+  }
+
   /// The AI's feedback on a talk on [topic]. Throws
   /// [SpeakingFeedbackException].
   Future<SpeakingFeedback> talkFeedback(
@@ -3029,6 +3076,7 @@ class AppState extends ChangeNotifier {
     for (final r in rated) dayKey(r.event.at),
     ...listenLog.studyDays,
     for (final s in spoken) dayKey(s.at),
+    for (final c in combined.values) dayKey(c.at),
   };
   // Days step by the calendar, not by 24 hours: a day around a daylight
   // saving change is 23 or 25 hours long.
@@ -3087,4 +3135,17 @@ class _NoSpeakingCoach implements SpeakingCoach {
     required List<RoundStats> rounds,
   }) async =>
       throw const SpeakingFeedbackException(SpeakingFeedbackError.unavailable);
+}
+
+/// No checker: every answer but a model one is checked offline.
+class _NoSentenceChecker implements SentenceChecker {
+  const _NoSentenceChecker();
+  @override
+  Future<CombineCheck> check({
+    required String? idToken,
+    required Language language,
+    required String level,
+    required CombineSet set,
+    required String answer,
+  }) async => throw const CombineCheckException(CombineCheckError.unavailable);
 }

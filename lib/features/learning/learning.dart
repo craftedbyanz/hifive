@@ -1,5 +1,6 @@
 export 'chat_screen.dart';
 export 'collection_screen.dart';
+export 'combining_screen.dart';
 export 'completion_screen.dart';
 export 'conversation_guide.dart';
 export 'dictionary.dart';

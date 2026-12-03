@@ -1,4 +1,5 @@
 import '../domain/activity/activity.dart';
+import '../domain/combining/combining.dart';
 import '../domain/garden/garden.dart';
 import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
@@ -85,6 +86,9 @@ class RestoredState {
   /// Scored speaking takes, oldest first.
   final List<SpokenAttempt> spoken;
 
+  /// Sentence-combining sets done, by set id.
+  final Map<String, CombineResult> combined;
+
   /// Codes of the learner's decks shared by link, by deck id.
   final Map<String, String> sharedDecks;
 
@@ -121,6 +125,7 @@ class RestoredState {
     this.listenDays = const [],
     this.journal = const {},
     this.spoken = const [],
+    this.combined = const {},
     this.sharedDecks = const {},
     this.publicDecks = const {},
     this.studyCredits = const [],
@@ -223,6 +228,7 @@ RestoredState restore(
   final sessions = <(Hlc, StudySession)>[];
   final focus = <FocusSession>[];
   final spoken = <SpokenAttempt>[];
+  final combined = <String, CombineResult>{};
   final listen = <ListenDay>[];
   final journal = <String, JournalEntry>{};
   final games = <GameResult>[];
@@ -320,6 +326,8 @@ RestoredState restore(
         journal[r.id] = JournalEntry.fromJson(d);
       case RecordKind.speech:
         spoken.add(SpokenAttempt.fromJson(r.id, d));
+      case RecordKind.combine:
+        combined[r.id] = CombineResult.fromJson(d);
       case RecordKind.share:
         shared[r.id] = d['code'] as String;
         if (d['public'] == true) listed.add(r.id);
@@ -400,6 +408,7 @@ RestoredState restore(
     listenDays: listen,
     journal: journal,
     spoken: spoken..sort((a, b) => a.at.compareTo(b.at)),
+    combined: combined,
     sharedDecks: shared,
     publicDecks: listed,
     studyCredits: credits,

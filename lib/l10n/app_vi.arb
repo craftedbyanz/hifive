@@ -3097,5 +3097,39 @@
         "type": "int"
       }
     }
+  },
+  "combineTitle": "Ghép câu",
+  "combineCard": "Nối các câu ngắn thành một câu hay hơn",
+  "combineIntro": "Gộp các câu ngắn thành một câu duy nhất, giữ đủ ý. Mỗi bộ luyện một mẫu câu: and/but/so, because, although, who/which… Có nhiều cách đúng; AI sẽ chấm câu của bạn.",
+  "combineSoon": "Bài ghép câu cho ngôn ngữ này sắp ra mắt.",
+  "combineAsk": "Gộp thành một câu:",
+  "combineHint": "Viết câu đã ghép…",
+  "combineOffline": "Chưa chấm bằng AI được lúc này. So sánh với đáp án mẫu nhé.",
+  "combineLimit": "Hôm nay đã hết lượt chấm bằng AI. So sánh với đáp án mẫu nhé.",
+  "combineBetter": "Câu đã sửa",
+  "combineOthers": "Cách viết khác",
+  "combinePattern": "Luyện: {words}",
+  "@combinePattern": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "combineRight": "Đúng rồi! {n}%",
+  "@combineRight": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combineScore": "Được {n}%",
+  "@combineScore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

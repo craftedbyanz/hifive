@@ -9695,6 +9695,84 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Nghe lại vòng {n}'**
   String speakPlayRound(int n);
+
+  /// No description provided for @combineTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghép câu'**
+  String get combineTitle;
+
+  /// No description provided for @combineCard.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nối các câu ngắn thành một câu hay hơn'**
+  String get combineCard;
+
+  /// No description provided for @combineIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp các câu ngắn thành một câu duy nhất, giữ đủ ý. Mỗi bộ luyện một mẫu câu: and/but/so, because, although, who/which… Có nhiều cách đúng; AI sẽ chấm câu của bạn.'**
+  String get combineIntro;
+
+  /// No description provided for @combineSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài ghép câu cho ngôn ngữ này sắp ra mắt.'**
+  String get combineSoon;
+
+  /// No description provided for @combineAsk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp thành một câu:'**
+  String get combineAsk;
+
+  /// No description provided for @combineHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết câu đã ghép…'**
+  String get combineHint;
+
+  /// No description provided for @combineOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa chấm bằng AI được lúc này. So sánh với đáp án mẫu nhé.'**
+  String get combineOffline;
+
+  /// No description provided for @combineLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay đã hết lượt chấm bằng AI. So sánh với đáp án mẫu nhé.'**
+  String get combineLimit;
+
+  /// No description provided for @combineBetter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu đã sửa'**
+  String get combineBetter;
+
+  /// No description provided for @combineOthers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách viết khác'**
+  String get combineOthers;
+
+  /// No description provided for @combinePattern.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện: {words}'**
+  String combinePattern(String words);
+
+  /// No description provided for @combineRight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đúng rồi! {n}%'**
+  String combineRight(int n);
+
+  /// No description provided for @combineScore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Được {n}%'**
+  String combineScore(int n);
 }
 
 class _AppLocalizationsDelegate

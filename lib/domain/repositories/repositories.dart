@@ -12,6 +12,7 @@ export 'leaderboard_repository.dart';
 export 'lesson_repository.dart';
 export 'record_store.dart';
 export 'recorded_repository.dart';
+export 'sentence_checker.dart';
 export 'share_repository.dart';
 export 'speaking_coach.dart';
 export 'sync_service.dart';

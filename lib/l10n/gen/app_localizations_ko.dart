@@ -5244,4 +5244,50 @@ class AppLocalizationsKo extends AppLocalizations {
   String speakPlayRound(int n) {
     return '$n라운드 다시 듣기';
   }
+
+  @override
+  String get combineTitle => '문장 합치기';
+
+  @override
+  String get combineCard => '짧은 문장을 더 좋은 한 문장으로';
+
+  @override
+  String get combineIntro =>
+      '짧은 문장들을 모든 뜻을 살려 한 문장으로 합치세요. 세트마다 and/but/so, because, although, who/which 같은 패턴을 연습해요. 정답은 여러 개이고 AI가 확인해 줘요.';
+
+  @override
+  String get combineSoon => '이 언어의 문장 합치기는 곧 추가돼요.';
+
+  @override
+  String get combineAsk => '한 문장으로 합치세요:';
+
+  @override
+  String get combineHint => '합친 문장을 쓰세요…';
+
+  @override
+  String get combineOffline => '지금은 AI로 확인할 수 없어요. 모범 답안과 비교해 보세요.';
+
+  @override
+  String get combineLimit => '오늘의 AI 확인을 모두 사용했어요. 모범 답안과 비교해 보세요.';
+
+  @override
+  String get combineBetter => '고친 문장';
+
+  @override
+  String get combineOthers => '다른 좋은 표현';
+
+  @override
+  String combinePattern(String words) {
+    return '연습: $words';
+  }
+
+  @override
+  String combineRight(int n) {
+    return '맞아요! $n%';
+  }
+
+  @override
+  String combineScore(int n) {
+    return '$n%';
+  }
 }

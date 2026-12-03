@@ -14,6 +14,7 @@ abstract final class RecordKind {
       share = 'share',
       journal = 'journal',
       speech = 'speech',
+      combine = 'combine',
       legacyStats = 'legacyStats',
       device = 'device';
 

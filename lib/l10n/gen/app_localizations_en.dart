@@ -5450,4 +5450,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String speakPlayRound(int n) {
     return 'Hear round $n';
   }
+
+  @override
+  String get combineTitle => 'Sentence combining';
+
+  @override
+  String get combineCard => 'Join short sentences into one better sentence';
+
+  @override
+  String get combineIntro =>
+      'Join the short sentences into one that keeps every idea. Each set practises a pattern: and/but/so, because, although, who/which… Many answers are right; AI checks yours.';
+
+  @override
+  String get combineSoon =>
+      'Sentence combining for this language is coming soon.';
+
+  @override
+  String get combineAsk => 'Join into one sentence:';
+
+  @override
+  String get combineHint => 'Write the combined sentence…';
+
+  @override
+  String get combineOffline =>
+      'AI can\'t check it right now. Compare with the model answers.';
+
+  @override
+  String get combineLimit =>
+      'Today\'s AI checks are used up. Compare with the model answers.';
+
+  @override
+  String get combineBetter => 'Corrected';
+
+  @override
+  String get combineOthers => 'Other good ways';
+
+  @override
+  String combinePattern(String words) {
+    return 'Practise: $words';
+  }
+
+  @override
+  String combineRight(int n) {
+    return 'Right! $n%';
+  }
+
+  @override
+  String combineScore(int n) {
+    return '$n%';
+  }
 }

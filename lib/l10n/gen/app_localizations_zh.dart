@@ -5217,4 +5217,50 @@ class AppLocalizationsZh extends AppLocalizations {
   String speakPlayRound(int n) {
     return '重听第 $n 轮';
   }
+
+  @override
+  String get combineTitle => '句子合并';
+
+  @override
+  String get combineCard => '把短句合并成一个更好的句子';
+
+  @override
+  String get combineIntro =>
+      '把几个短句合并成一句，保留所有意思。每组练习一种句型：and/but/so、because、although、who/which……正确答案不止一个，AI 会批改你的句子。';
+
+  @override
+  String get combineSoon => '该语言的句子合并练习即将推出。';
+
+  @override
+  String get combineAsk => '合并成一句：';
+
+  @override
+  String get combineHint => '写出合并后的句子……';
+
+  @override
+  String get combineOffline => '暂时无法用 AI 批改，请对照参考答案。';
+
+  @override
+  String get combineLimit => '今天的 AI 批改次数已用完，请对照参考答案。';
+
+  @override
+  String get combineBetter => '修改后';
+
+  @override
+  String get combineOthers => '其他写法';
+
+  @override
+  String combinePattern(String words) {
+    return '练习：$words';
+  }
+
+  @override
+  String combineRight(int n) {
+    return '正确！$n%';
+  }
+
+  @override
+  String combineScore(int n) {
+    return '得分 $n%';
+  }
 }
