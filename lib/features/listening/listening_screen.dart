@@ -12,7 +12,7 @@ import 'dictation_home_screen.dart';
 import 'listen_screen.dart';
 
 /// Minutes of listening a day that hifive suggests.
-const listenGoalMinutes = 15;
+const listenGoalMinutes = 30;
 
 /// Listening: today's minutes against a small goal, the episode to keep
 /// listening to, and the sources hifive recommends, from the catalog. With

@@ -39,7 +39,7 @@ Cùng một từ ở cả hai nguồn chỉ có một hồ sơ trí nhớ.
 | Gặp từ | Kho từ của hifive theo trình độ và chủ đề (gói khởi đầu 3 bộ A1, phát từ Worker) | xong, đã deploy |
 | | Bộ thẻ tự tạo, sửa, xoá | xong |
 | | Từ điển, lưu từ (chưa lưu kèm câu gốc) | xong |
-| | Nghe: từng tập YouTube phát ngay trong app (mục Nghe trong menu), danh sách tập, lùi/tới 5 giây, tốc độ 0.5–1.25×, nhớ chỗ đang nghe, tự chuyển tập, phút nghe hôm nay (mục tiêu 15 phút), nghe 1 phút giữ chuỗi ngày học, lưu từ vừa nghe; phụ đề tính sau | xong; nguồn đầu tiên: playlist A1 của kênh REACH, 100/212 tập (gói kho từ 3, chờ deploy) |
+| | Nghe: từng tập YouTube phát ngay trong app (mục Nghe trong menu), danh sách tập, lùi/tới 5 giây, tốc độ 0.5–1.25×, nhớ chỗ đang nghe, tự chuyển tập, phút nghe hôm nay (mục tiêu 30 phút từ 3 tháng 12 năm 2026), nghe 1 phút giữ chuỗi ngày học, lưu từ vừa nghe; phụ đề tính sau | xong; nguồn đầu tiên: playlist A1 của kênh REACH, 100/212 tập (gói kho từ 3, chờ deploy) |
 | Hiểu | Thẻ từ: nghĩa, phiên âm, giọng đọc, câu ví dụ | xong |
 | | Cụm từ, cụm đi kèm, nhiều câu ví dụ | xong 30/11/2026: cụm từ là thẻ riêng (trang từ → Cụm từ); mặt sau thẻ tối đa 3 câu ví dụ |
 | Nhớ | Flashcard với lịch ôn FSRS, cùng một từ ở nhiều bộ dùng chung một trí nhớ | xong |

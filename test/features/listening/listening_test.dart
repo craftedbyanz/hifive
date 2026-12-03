@@ -128,6 +128,16 @@ void main() {
     expect(find.text('Ăn chay'), findsOneWidget);
   });
 
+  testWidgets('the day\'s goal is 30 minutes', (tester) async {
+    final state = fresh()..listening = [source];
+    state.listened(source.episodes[0].id, position: 900, heard: 15 * 60);
+    await mount(tester, state, const ListeningScreen());
+    expect(find.text('Bạn đã nghe 15/30 phút'), findsOneWidget);
+    state.listened(source.episodes[0].id, position: 1800, heard: 15 * 60);
+    await tester.pump();
+    expect(find.text('Đạt mục tiêu nghe hôm nay rồi!'), findsOneWidget);
+  });
+
   testWidgets('listening is counted, saved and resumed where it stopped', (
     tester,
   ) async {
