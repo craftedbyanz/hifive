@@ -9773,6 +9773,222 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Được {n}%'**
   String combineScore(int n);
+
+  /// No description provided for @menuRead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc hiểu'**
+  String get menuRead;
+
+  /// No description provided for @readingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc hiểu SQ3R'**
+  String get readingTitle;
+
+  /// No description provided for @readingIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc để nhớ lâu theo 5 bước: xem lướt, tự đặt câu hỏi, đọc kỹ, gấp bài lại và tóm tắt bằng trí nhớ, rồi ôn lại sau 1, 3, 7… ngày.'**
+  String get readingIntro;
+
+  /// No description provided for @readingCoursesCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn bài đọc'**
+  String get readingCoursesCaps;
+
+  /// No description provided for @readingNoTexts.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bài đọc trên máy. Hãy kết nối mạng để tải gói bài.'**
+  String get readingNoTexts;
+
+  /// No description provided for @sq3rSurvey.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lướt'**
+  String get sq3rSurvey;
+
+  /// No description provided for @sq3rQuestion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt câu hỏi'**
+  String get sq3rQuestion;
+
+  /// No description provided for @sq3rRead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc'**
+  String get sq3rRead;
+
+  /// No description provided for @sq3rRecite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ lại'**
+  String get sq3rRecite;
+
+  /// No description provided for @sq3rReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn lại'**
+  String get sq3rReview;
+
+  /// No description provided for @readingSurveyTip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lướt: tiêu đề, độ dài, câu mở đầu. Đoán xem bài nói về gì trước khi đọc.'**
+  String get readingSurveyTip;
+
+  /// No description provided for @readingOpening.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu mở đầu'**
+  String get readingOpening;
+
+  /// No description provided for @readingNextQuestion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp: đặt câu hỏi'**
+  String get readingNextQuestion;
+
+  /// No description provided for @readingQuestionTip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết 1–3 câu hỏi bạn muốn bài trả lời (bằng tiếng Anh). Đọc có mục đích sẽ nhớ lâu hơn.'**
+  String get readingQuestionTip;
+
+  /// No description provided for @readingNextRead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp: đọc bài'**
+  String get readingNextRead;
+
+  /// No description provided for @readingReadTip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc kỹ và tìm câu trả lời. Chạm vào một từ để tra nghĩa và lưu lại.'**
+  String get readingReadTip;
+
+  /// No description provided for @readingNextRecite.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc xong, gấp bài lại'**
+  String get readingNextRecite;
+
+  /// No description provided for @readingReciteTip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không nhìn bài: tóm tắt những gì bạn nhớ và trả lời câu hỏi của mình. AI sẽ so với bài gốc.'**
+  String get readingReciteTip;
+
+  /// No description provided for @readingReviewTip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn lại: không mở bài, viết những gì bạn còn nhớ về bài này.'**
+  String get readingReviewTip;
+
+  /// No description provided for @readingSummaryHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tóm tắt bằng lời của bạn…'**
+  String get readingSummaryHint;
+
+  /// No description provided for @readingErrLength.
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết thêm một chút nữa để AI so sánh nhé.'**
+  String get readingErrLength;
+
+  /// No description provided for @readingErrLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay đã hết lượt chấm bằng AI. So sánh với bài gốc bên dưới nhé.'**
+  String get readingErrLimit;
+
+  /// No description provided for @readingErrOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa chấm bằng AI được lúc này. So sánh với bài gốc bên dưới nhé.'**
+  String get readingErrOffline;
+
+  /// No description provided for @readingCoverage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ được ý chính'**
+  String get readingCoverage;
+
+  /// No description provided for @readingAccuracy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính xác'**
+  String get readingAccuracy;
+
+  /// No description provided for @readingMissed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ý chính còn sót'**
+  String get readingMissed;
+
+  /// No description provided for @readingMistakes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ chưa đúng'**
+  String get readingMistakes;
+
+  /// No description provided for @readingAnswers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài trả lời câu hỏi của bạn'**
+  String get readingAnswers;
+
+  /// No description provided for @readingCompare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài gốc'**
+  String get readingCompare;
+
+  /// No description provided for @readingDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong'**
+  String get readingDone;
+
+  /// No description provided for @readingYourQuestions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu hỏi của bạn'**
+  String get readingYourQuestions;
+
+  /// No description provided for @readingDueCaps.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn lại hôm nay ({n})'**
+  String readingDueCaps(int n);
+
+  /// No description provided for @readingTextCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} bài'**
+  String readingTextCount(int n);
+
+  /// No description provided for @readingMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} phút đọc'**
+  String readingMinutes(int n);
+
+  /// No description provided for @readingParagraphs.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} đoạn'**
+  String readingParagraphs(int n);
+
+  /// No description provided for @readingNextReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn lại vào {date}'**
+  String readingNextReview(String date);
 }
 
 class _AppLocalizationsDelegate

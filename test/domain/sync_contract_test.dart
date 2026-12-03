@@ -20,6 +20,7 @@ const _appSynced = {
   RecordKind.journal,
   RecordKind.speech,
   RecordKind.combine,
+  RecordKind.reading,
   RecordKind.legacyStats,
   AppKinds.firstUse,
 };

@@ -23,6 +23,7 @@ beforeEach(async () => {
     env.DB.prepare("DELETE FROM journal_usage"),
     env.DB.prepare("DELETE FROM speaking_usage"),
     env.DB.prepare("DELETE FROM combining_usage"),
+    env.DB.prepare("DELETE FROM reading_usage"),
     env.DB.prepare("DELETE FROM leaderboard_players"),
     env.DB.prepare("DELETE FROM leaderboard_totals"),
   ]);

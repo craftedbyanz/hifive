@@ -20,6 +20,7 @@ import '../domain/garden/garden.dart';
 import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
 import '../domain/models/models.dart';
+import '../domain/reading/reading.dart';
 import '../domain/repositories/repositories.dart';
 import '../domain/speaking/speaking.dart';
 import '../domain/speech/spoken.dart';
@@ -76,6 +77,9 @@ class AppState extends ChangeNotifier {
 
   /// The AI's check of combined sentences.
   final SentenceChecker sentenceChecker;
+
+  /// The AI's check of what was recalled of a text.
+  final RecallChecker recallChecker;
 
   /// Decks shared by link or code; null when the build has no server, which
   /// hides sharing.
@@ -155,6 +159,7 @@ class AppState extends ChangeNotifier {
     required this.journalReviewer,
     SpeakingCoach? speakingCoach,
     SentenceChecker? sentenceChecker,
+    RecallChecker? recallChecker,
     required this.insights,
     required List<Deck> decks,
     List<StudySession> examples = const [],
@@ -173,6 +178,7 @@ class AppState extends ChangeNotifier {
        speech = speech ?? PlatformSpeech(),
        speakingCoach = speakingCoach ?? const _NoSpeakingCoach(),
        sentenceChecker = sentenceChecker ?? const _NoSentenceChecker(),
+       recallChecker = recallChecker ?? const _NoRecallChecker(),
        system = system ?? const PlatformSystemActions(),
        now = now ?? DateTime.now {
     _clock = HlcClock(node: _deviceId, now: this.now);
@@ -953,6 +959,7 @@ class AppState extends ChangeNotifier {
     journal = {...r.journal};
     spoken = [...r.spoken];
     combined = {...r.combined};
+    readings = {...r.readings};
     sharedDecks = {...r.sharedDecks};
     publicDecks = {...r.publicDecks};
     communityRules = s['communityRules'] as bool? ?? communityRules;
@@ -1926,6 +1933,15 @@ class AppState extends ChangeNotifier {
   Future<List<RecordedLesson>> recordedLessons(int course) async =>
       await (await _recordedIndex())?.lessons(course) ?? const [];
 
+  /// Recorded lesson [id] of the studied language's pack, if there.
+  Future<RecordedLesson?> recordedLesson(int id) async {
+    try {
+      return await (await _recordedIndex())?.lesson(id);
+    } on Object {
+      return null;
+    }
+  }
+
   /// The sentences of [lesson], timed in its audio.
   Future<List<DictationSentence>> recordedSentences(int lesson) async =>
       await (await _recordedIndex())?.sentences(lesson) ?? const [];
@@ -2135,6 +2151,66 @@ class AppState extends ChangeNotifier {
     _put(RecordKind.speech, attempt.id, attempt.toJson());
     commit();
     return attempt;
+  }
+
+  // SQ3R reading (docs/learning-methods-plan.md, step 5).
+
+  /// Texts read, by record id (`<language>:<lesson>`), in every language.
+  Map<String, ReadingRecord> readings = {};
+
+  /// The study language's prose courses from the recorded pack.
+  Future<List<RecordedCourse>> readingCourseList() async => [
+    for (final c in await recordedCourses())
+      if (readingCourses.contains(c.slug)) c,
+  ];
+
+  /// The study language's texts due for review, most overdue first.
+  List<ReadingRecord> get readingsDue {
+    final at = now();
+    return [
+      for (final r in readings.values)
+        if (r.language == language.code && r.dueBy(at)) r,
+    ]..sort((a, b) => a.dueOn!.compareTo(b.dueOn!));
+  }
+
+  /// The record of [lesson] in the study language, if it was read.
+  ReadingRecord? readingOf(int lesson) =>
+      readings[ReadingRecord.idFor(language.code, lesson)];
+
+  /// The AI's verdict on [summary], recited from memory of [text]. Throws
+  /// [RecallCheckException].
+  Future<ReadingRecall> checkRecall({
+    required String title,
+    required String text,
+    required List<String> questions,
+    required String summary,
+  }) async => recallChecker.check(
+    idToken: await auth.idToken(),
+    language: language,
+    level: level,
+    title: title,
+    text: text,
+    questions: questions,
+    summary: summary.trim(),
+  );
+
+  /// Keeps a recital of [lesson] (with its [coverage] when the AI checked
+  /// it), which schedules its next review.
+  ReadingRecord recited(RecordedLesson lesson, {int? coverage}) {
+    final id = ReadingRecord.idFor(language.code, lesson.id);
+    final before =
+        readings[id] ??
+        ReadingRecord(
+          language: language.code,
+          lesson: lesson.id,
+          title: lesson.title,
+          level: lesson.level,
+        );
+    final record = before.visited(ReadingVisit(now(), coverage));
+    readings[id] = record;
+    _put(RecordKind.reading, id, record.toJson());
+    commit();
+    return record;
   }
 
   // Sentence combining (docs/learning-methods-plan.md, step 4).
@@ -3077,6 +3153,8 @@ class AppState extends ChangeNotifier {
     ...listenLog.studyDays,
     for (final s in spoken) dayKey(s.at),
     for (final c in combined.values) dayKey(c.at),
+    for (final r in readings.values)
+      for (final v in r.visits) dayKey(v.at),
   };
   // Days step by the calendar, not by 24 hours: a day around a daylight
   // saving change is 23 or 25 hours long.
@@ -3148,4 +3226,19 @@ class _NoSentenceChecker implements SentenceChecker {
     required CombineSet set,
     required String answer,
   }) async => throw const CombineCheckException(CombineCheckError.unavailable);
+}
+
+/// No checker: a recital is kept without the AI's verdict.
+class _NoRecallChecker implements RecallChecker {
+  const _NoRecallChecker();
+  @override
+  Future<ReadingRecall> check({
+    required String? idToken,
+    required Language language,
+    required String level,
+    required String title,
+    required String text,
+    required List<String> questions,
+    required String summary,
+  }) async => throw const RecallCheckException(RecallCheckError.unavailable);
 }

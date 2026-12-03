@@ -13,6 +13,7 @@ export const syncedKinds = new Set([
   "journal",
   "speech",
   "combine",
+  "reading",
   "legacyStats",
   "firstUse",
 ]);

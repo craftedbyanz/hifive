@@ -222,6 +222,7 @@ abstract final class Palette {
   static const menuListen = Color(0xffe8598b);
   static const menuJournal = Color(0xff4a8fe7);
   static const menuSpeak = Color(0xffef6f5e);
+  static const menuRead = Color(0xff2fa7a0);
 
   /// The soft sky behind a plant chosen as the profile picture.
   static const avatarSky = Color(0xffe6f4ec);

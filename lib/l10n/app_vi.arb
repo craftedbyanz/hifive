@@ -3131,5 +3131,76 @@
         "type": "int"
       }
     }
+  },
+  "menuRead": "Đọc hiểu",
+  "readingTitle": "Đọc hiểu SQ3R",
+  "readingIntro": "Đọc để nhớ lâu theo 5 bước: xem lướt, tự đặt câu hỏi, đọc kỹ, gấp bài lại và tóm tắt bằng trí nhớ, rồi ôn lại sau 1, 3, 7… ngày.",
+  "readingCoursesCaps": "Chọn bài đọc",
+  "readingNoTexts": "Chưa có bài đọc trên máy. Hãy kết nối mạng để tải gói bài.",
+  "sq3rSurvey": "Xem lướt",
+  "sq3rQuestion": "Đặt câu hỏi",
+  "sq3rRead": "Đọc",
+  "sq3rRecite": "Nhớ lại",
+  "sq3rReview": "Ôn lại",
+  "readingSurveyTip": "Xem lướt: tiêu đề, độ dài, câu mở đầu. Đoán xem bài nói về gì trước khi đọc.",
+  "readingOpening": "Câu mở đầu",
+  "readingNextQuestion": "Tiếp: đặt câu hỏi",
+  "readingQuestionTip": "Viết 1–3 câu hỏi bạn muốn bài trả lời (bằng tiếng Anh). Đọc có mục đích sẽ nhớ lâu hơn.",
+  "readingNextRead": "Tiếp: đọc bài",
+  "readingReadTip": "Đọc kỹ và tìm câu trả lời. Chạm vào một từ để tra nghĩa và lưu lại.",
+  "readingNextRecite": "Đọc xong, gấp bài lại",
+  "readingReciteTip": "Không nhìn bài: tóm tắt những gì bạn nhớ và trả lời câu hỏi của mình. AI sẽ so với bài gốc.",
+  "readingReviewTip": "Ôn lại: không mở bài, viết những gì bạn còn nhớ về bài này.",
+  "readingSummaryHint": "Tóm tắt bằng lời của bạn…",
+  "readingErrLength": "Viết thêm một chút nữa để AI so sánh nhé.",
+  "readingErrLimit": "Hôm nay đã hết lượt chấm bằng AI. So sánh với bài gốc bên dưới nhé.",
+  "readingErrOffline": "Chưa chấm bằng AI được lúc này. So sánh với bài gốc bên dưới nhé.",
+  "readingCoverage": "Nhớ được ý chính",
+  "readingAccuracy": "Chính xác",
+  "readingMissed": "Ý chính còn sót",
+  "readingMistakes": "Nhớ chưa đúng",
+  "readingAnswers": "Bài trả lời câu hỏi của bạn",
+  "readingCompare": "Bài gốc",
+  "readingDone": "Xong",
+  "readingYourQuestions": "Câu hỏi của bạn",
+  "readingDueCaps": "Ôn lại hôm nay ({n})",
+  "@readingDueCaps": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "readingTextCount": "{n} bài",
+  "@readingTextCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "readingMinutes": "{n} phút đọc",
+  "@readingMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "readingParagraphs": "{n} đoạn",
+  "@readingParagraphs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "readingNextReview": "Ôn lại vào {date}",
+  "@readingNextReview": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

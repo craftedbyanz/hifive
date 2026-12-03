@@ -9,4 +9,5 @@ enum HomeMenuItem {
   listen,
   journal,
   speaking,
+  reading,
 }

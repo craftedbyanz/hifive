@@ -5263,4 +5263,122 @@ class AppLocalizationsZh extends AppLocalizations {
   String combineScore(int n) {
     return '得分 $n%';
   }
+
+  @override
+  String get menuRead => '阅读';
+
+  @override
+  String get readingTitle => 'SQ3R 阅读';
+
+  @override
+  String get readingIntro => '五步阅读，记得更牢：浏览、自己提问、细读、合上文章凭记忆总结，然后在 1、3、7……天后复习。';
+
+  @override
+  String get readingCoursesCaps => '选择文章';
+
+  @override
+  String get readingNoTexts => '手机上还没有文章，请联网下载。';
+
+  @override
+  String get sq3rSurvey => '浏览';
+
+  @override
+  String get sq3rQuestion => '提问';
+
+  @override
+  String get sq3rRead => '阅读';
+
+  @override
+  String get sq3rRecite => '复述';
+
+  @override
+  String get sq3rReview => '复习';
+
+  @override
+  String get readingSurveyTip => '浏览：标题、长度、开头几句。读之前先猜猜文章讲什么。';
+
+  @override
+  String get readingOpening => '开头';
+
+  @override
+  String get readingNextQuestion => '下一步：提问';
+
+  @override
+  String get readingQuestionTip => '写下 1–3 个你希望文章回答的问题。带着目的阅读记得更牢。';
+
+  @override
+  String get readingNextRead => '下一步：阅读';
+
+  @override
+  String get readingReadTip => '仔细阅读，寻找答案。点一个词可以查词并保存。';
+
+  @override
+  String get readingNextRecite => '读完了，合上文章';
+
+  @override
+  String get readingReciteTip => '不看原文：总结你记得的内容并回答自己的问题。AI 会和原文对比。';
+
+  @override
+  String get readingReviewTip => '复习：不打开原文，写下你还记得的内容。';
+
+  @override
+  String get readingSummaryHint => '用自己的话总结……';
+
+  @override
+  String get readingErrLength => '再多写一点，AI 才能对比。';
+
+  @override
+  String get readingErrLimit => '今天的 AI 批改次数已用完，请对照下面的原文。';
+
+  @override
+  String get readingErrOffline => '暂时无法用 AI 批改，请对照下面的原文。';
+
+  @override
+  String get readingCoverage => '记住的要点';
+
+  @override
+  String get readingAccuracy => '准确度';
+
+  @override
+  String get readingMissed => '遗漏的要点';
+
+  @override
+  String get readingMistakes => '记错的地方';
+
+  @override
+  String get readingAnswers => '文章对你问题的回答';
+
+  @override
+  String get readingCompare => '原文';
+
+  @override
+  String get readingDone => '完成';
+
+  @override
+  String get readingYourQuestions => '你的问题';
+
+  @override
+  String readingDueCaps(int n) {
+    return '今天复习（$n）';
+  }
+
+  @override
+  String readingTextCount(int n) {
+    return '$n 篇';
+  }
+
+  @override
+  String readingMinutes(int n) {
+    return '阅读 $n 分钟';
+  }
+
+  @override
+  String readingParagraphs(int n) {
+    return '$n 段';
+  }
+
+  @override
+  String readingNextReview(String date) {
+    return '$date 复习';
+  }
 }

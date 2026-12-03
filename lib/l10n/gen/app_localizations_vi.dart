@@ -5428,4 +5428,131 @@ class AppLocalizationsVi extends AppLocalizations {
   String combineScore(int n) {
     return 'Được $n%';
   }
+
+  @override
+  String get menuRead => 'Đọc hiểu';
+
+  @override
+  String get readingTitle => 'Đọc hiểu SQ3R';
+
+  @override
+  String get readingIntro =>
+      'Đọc để nhớ lâu theo 5 bước: xem lướt, tự đặt câu hỏi, đọc kỹ, gấp bài lại và tóm tắt bằng trí nhớ, rồi ôn lại sau 1, 3, 7… ngày.';
+
+  @override
+  String get readingCoursesCaps => 'Chọn bài đọc';
+
+  @override
+  String get readingNoTexts =>
+      'Chưa có bài đọc trên máy. Hãy kết nối mạng để tải gói bài.';
+
+  @override
+  String get sq3rSurvey => 'Xem lướt';
+
+  @override
+  String get sq3rQuestion => 'Đặt câu hỏi';
+
+  @override
+  String get sq3rRead => 'Đọc';
+
+  @override
+  String get sq3rRecite => 'Nhớ lại';
+
+  @override
+  String get sq3rReview => 'Ôn lại';
+
+  @override
+  String get readingSurveyTip =>
+      'Xem lướt: tiêu đề, độ dài, câu mở đầu. Đoán xem bài nói về gì trước khi đọc.';
+
+  @override
+  String get readingOpening => 'Câu mở đầu';
+
+  @override
+  String get readingNextQuestion => 'Tiếp: đặt câu hỏi';
+
+  @override
+  String get readingQuestionTip =>
+      'Viết 1–3 câu hỏi bạn muốn bài trả lời (bằng tiếng Anh). Đọc có mục đích sẽ nhớ lâu hơn.';
+
+  @override
+  String get readingNextRead => 'Tiếp: đọc bài';
+
+  @override
+  String get readingReadTip =>
+      'Đọc kỹ và tìm câu trả lời. Chạm vào một từ để tra nghĩa và lưu lại.';
+
+  @override
+  String get readingNextRecite => 'Đọc xong, gấp bài lại';
+
+  @override
+  String get readingReciteTip =>
+      'Không nhìn bài: tóm tắt những gì bạn nhớ và trả lời câu hỏi của mình. AI sẽ so với bài gốc.';
+
+  @override
+  String get readingReviewTip =>
+      'Ôn lại: không mở bài, viết những gì bạn còn nhớ về bài này.';
+
+  @override
+  String get readingSummaryHint => 'Tóm tắt bằng lời của bạn…';
+
+  @override
+  String get readingErrLength => 'Viết thêm một chút nữa để AI so sánh nhé.';
+
+  @override
+  String get readingErrLimit =>
+      'Hôm nay đã hết lượt chấm bằng AI. So sánh với bài gốc bên dưới nhé.';
+
+  @override
+  String get readingErrOffline =>
+      'Chưa chấm bằng AI được lúc này. So sánh với bài gốc bên dưới nhé.';
+
+  @override
+  String get readingCoverage => 'Nhớ được ý chính';
+
+  @override
+  String get readingAccuracy => 'Chính xác';
+
+  @override
+  String get readingMissed => 'Ý chính còn sót';
+
+  @override
+  String get readingMistakes => 'Nhớ chưa đúng';
+
+  @override
+  String get readingAnswers => 'Bài trả lời câu hỏi của bạn';
+
+  @override
+  String get readingCompare => 'Bài gốc';
+
+  @override
+  String get readingDone => 'Xong';
+
+  @override
+  String get readingYourQuestions => 'Câu hỏi của bạn';
+
+  @override
+  String readingDueCaps(int n) {
+    return 'Ôn lại hôm nay ($n)';
+  }
+
+  @override
+  String readingTextCount(int n) {
+    return '$n bài';
+  }
+
+  @override
+  String readingMinutes(int n) {
+    return '$n phút đọc';
+  }
+
+  @override
+  String readingParagraphs(int n) {
+    return '$n đoạn';
+  }
+
+  @override
+  String readingNextReview(String date) {
+    return 'Ôn lại vào $date';
+  }
 }

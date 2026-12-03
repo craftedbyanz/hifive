@@ -9,7 +9,7 @@ Goal: each common learner problem gets a proven method inside hifive. Audited on
 | Pronunciation | Shadowing | Missing; the audio it needs is there |
 | Speaking without fluency | 4-3-2 technique | Missing |
 | Flat, simple sentences | Sentence combining | Missing |
-| Reading without remembering | SQ3R | Missing; no reading at all |
+| Reading without remembering | SQ3R | Đọc hiểu from the Home menu (step 5) |
 
 ## Audit (3 December 2026)
 
@@ -18,7 +18,7 @@ Goal: each common learner problem gets a proven method inside hifive. Audited on
 - **Shadowing.** Nothing yet. Ready to reuse: the recorded sentences with their start and end, and `ClipPlayer` (`setClip`, speed).
 - **4-3-2.** Nothing yet. The Hội thoại mode is a typed, scripted chat (`chat_screen.dart`). Reusable: the focus timer, lesson topics and categories, Workers AI on the Worker with a daily limit (as the journal check).
 - **Sentence combining.** Nothing yet. The Viết mode translates Vietnamese sentences into English (260 `Question`s, graded by deterministic comparison with `alternatives`); the journal is free writing checked by AI.
-- **SQ3R.** Nothing yet: hifive has no reading texts.
+- **SQ3R.** Đọc hiểu reads the recorded lessons' transcripts (step 5).
 
 ## AI providers (decided 3 December 2026)
 
@@ -100,9 +100,10 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 ### Step 5: SQ3R reading
 
-- [ ] Decide the source of reading texts and its licence (the recorded lessons' transcripts — news, TED-Ed, short stories — are one option; the owner confirms the licence as for the dictation audio).
-- [ ] The five steps: Survey (title, headings, first lines), Question (the learner writes questions), Read (tap a word for the dictionary, save it), Recite (summarise without looking, AI check), Review (comes back with spaced repetition, like words).
-- [ ] Tests.
+- [x] Source: the transcripts of the recorded lessons in the prose courses (`readingCourses`: short stories, stories for kids, news, TED-Ed), read from the dictation text pack on the device; no audio needed. The owner chose them, as for the dictation audio.
+- [x] The five steps (`lib/features/reading/`, `lib/domain/reading/`): Survey (title, level, length, opening lines), Question (1–3 of the learner's own), Read (paragraphs; a tapped word opens the dictionary lookup with save), Recite (a summary from memory, checked by the Worker's `/v1/reading/recall`, `readingRecall` task, 10 a day, migration 0012; offline or past the limit the text shows to compare), Review (due 1, 3, 7, 14, then every 30 days after each recital, worked out from the recitals, never stored).
+- [x] `reading` records (`<language>:<lesson>`, the text's title and level and each recital `{at, coverage}`); recitals count as study days.
+- [x] Tests (`test/domain/reading/`, `test/features/reading/`, Worker `reading.test.ts`).
 
 ### Later: kept voice samples
 
@@ -114,7 +115,6 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 ## Open decisions
 
-- Source and licence of reading texts for SQ3R.
 - Order after step 1 if priorities change.
 
 ## Progress log
@@ -126,3 +126,4 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 - 3 December 2026: step 2 built: Nói theo on the recorded lessons; awaiting an iPhone run.
 - 3 December 2026: step 3 built: 4-3-2 under Home menu → Luyện nói, with AI feedback (migration 0010); awaiting an iPhone run.
 - 3 December 2026: step 4 built: Ghép câu in Viết, AI checks (migration 0011, Worker 1ece1238). Step 5 waits for the owner's choice of reading texts.
+- 3 December 2026: the daily listening goal raised to 30 minutes. Step 5 built: Đọc hiểu (SQ3R) from the recorded transcripts, chosen by the owner (migration 0012). Steps 1–5 still wait for a run on the iPhone.

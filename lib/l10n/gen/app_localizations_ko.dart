@@ -5290,4 +5290,125 @@ class AppLocalizationsKo extends AppLocalizations {
   String combineScore(int n) {
     return '$n%';
   }
+
+  @override
+  String get menuRead => '읽기';
+
+  @override
+  String get readingTitle => 'SQ3R 읽기';
+
+  @override
+  String get readingIntro =>
+      '다섯 단계로 오래 기억하는 읽기: 훑어보기, 질문 만들기, 읽기, 글을 덮고 기억으로 요약하기, 그리고 1, 3, 7…일 뒤 복습하기.';
+
+  @override
+  String get readingCoursesCaps => '글 고르기';
+
+  @override
+  String get readingNoTexts => '아직 휴대폰에 글이 없어요. 인터넷에 연결해 내려받으세요.';
+
+  @override
+  String get sq3rSurvey => '훑어보기';
+
+  @override
+  String get sq3rQuestion => '질문';
+
+  @override
+  String get sq3rRead => '읽기';
+
+  @override
+  String get sq3rRecite => '떠올리기';
+
+  @override
+  String get sq3rReview => '복습';
+
+  @override
+  String get readingSurveyTip => '훑어보기: 제목, 길이, 첫 문장. 읽기 전에 무슨 내용일지 짐작해 보세요.';
+
+  @override
+  String get readingOpening => '첫 문장';
+
+  @override
+  String get readingNextQuestion => '다음: 질문 만들기';
+
+  @override
+  String get readingQuestionTip =>
+      '글이 답해 주길 바라는 질문을 1–3개 써 보세요. 목적을 갖고 읽으면 더 잘 기억해요.';
+
+  @override
+  String get readingNextRead => '다음: 읽기';
+
+  @override
+  String get readingReadTip => '꼼꼼히 읽으며 답을 찾아보세요. 단어를 누르면 뜻을 찾고 저장할 수 있어요.';
+
+  @override
+  String get readingNextRecite => '다 읽었어요, 글 덮기';
+
+  @override
+  String get readingReciteTip =>
+      '글을 보지 말고 기억나는 것을 요약하고 질문에 답해 보세요. AI가 원문과 비교해 줘요.';
+
+  @override
+  String get readingReviewTip => '복습: 글을 열지 말고 아직 기억나는 내용을 써 보세요.';
+
+  @override
+  String get readingSummaryHint => '내 말로 요약하기…';
+
+  @override
+  String get readingErrLength => 'AI가 비교할 수 있도록 조금 더 써 주세요.';
+
+  @override
+  String get readingErrLimit => '오늘의 AI 확인을 모두 사용했어요. 아래 원문과 비교해 보세요.';
+
+  @override
+  String get readingErrOffline => '지금은 AI로 확인할 수 없어요. 아래 원문과 비교해 보세요.';
+
+  @override
+  String get readingCoverage => '기억한 요점';
+
+  @override
+  String get readingAccuracy => '정확도';
+
+  @override
+  String get readingMissed => '빠진 요점';
+
+  @override
+  String get readingMistakes => '잘못 기억한 부분';
+
+  @override
+  String get readingAnswers => '질문에 대한 글의 답';
+
+  @override
+  String get readingCompare => '원문';
+
+  @override
+  String get readingDone => '완료';
+
+  @override
+  String get readingYourQuestions => '내 질문';
+
+  @override
+  String readingDueCaps(int n) {
+    return '오늘 복습 ($n)';
+  }
+
+  @override
+  String readingTextCount(int n) {
+    return '$n편';
+  }
+
+  @override
+  String readingMinutes(int n) {
+    return '$n분 읽기';
+  }
+
+  @override
+  String readingParagraphs(int n) {
+    return '$n문단';
+  }
+
+  @override
+  String readingNextReview(String date) {
+    return '$date에 복습';
+  }
 }

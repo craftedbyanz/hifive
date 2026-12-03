@@ -117,6 +117,11 @@ class HomeMenuGlyph extends StatelessWidget {
       size: 21,
       color: Colors.white,
     ),
+    HomeMenuItem.reading => const Icon(
+      CupertinoIcons.book_fill,
+      size: 20,
+      color: Colors.white,
+    ),
   };
 }
 

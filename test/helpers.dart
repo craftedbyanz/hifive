@@ -33,6 +33,7 @@ AppState fresh({
   JournalReviewer? journalReviewer,
   SpeakingCoach? speakingCoach,
   SentenceChecker? sentenceChecker,
+  RecallChecker? recallChecker,
   InsightRepository? insights,
   ShareRepository? shares,
   CircleRepository? circles,
@@ -71,6 +72,8 @@ AppState fresh({
         sentenceChecker:
             sentenceChecker ??
             const MockSentenceChecker(latency: Duration.zero),
+        recallChecker:
+            recallChecker ?? const MockRecallChecker(latency: Duration.zero),
         insights: insights,
         shares: shares,
         circles: circles,

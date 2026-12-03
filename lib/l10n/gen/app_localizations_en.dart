@@ -5499,4 +5499,131 @@ class AppLocalizationsEn extends AppLocalizations {
   String combineScore(int n) {
     return '$n%';
   }
+
+  @override
+  String get menuRead => 'Reading';
+
+  @override
+  String get readingTitle => 'SQ3R reading';
+
+  @override
+  String get readingIntro =>
+      'Read to remember in five steps: survey, ask your own questions, read, close the text and summarise from memory, then review after 1, 3, 7… days.';
+
+  @override
+  String get readingCoursesCaps => 'Pick a text';
+
+  @override
+  String get readingNoTexts =>
+      'No texts on this phone yet. Connect to download them.';
+
+  @override
+  String get sq3rSurvey => 'Survey';
+
+  @override
+  String get sq3rQuestion => 'Question';
+
+  @override
+  String get sq3rRead => 'Read';
+
+  @override
+  String get sq3rRecite => 'Recite';
+
+  @override
+  String get sq3rReview => 'Review';
+
+  @override
+  String get readingSurveyTip =>
+      'Survey: the title, the length, the opening lines. Guess what it is about before reading.';
+
+  @override
+  String get readingOpening => 'Opening lines';
+
+  @override
+  String get readingNextQuestion => 'Next: ask questions';
+
+  @override
+  String get readingQuestionTip =>
+      'Write 1–3 questions you want the text to answer. Reading with a purpose helps you remember.';
+
+  @override
+  String get readingNextRead => 'Next: read';
+
+  @override
+  String get readingReadTip =>
+      'Read carefully and look for the answers. Tap a word to look it up and save it.';
+
+  @override
+  String get readingNextRecite => 'Done, close the text';
+
+  @override
+  String get readingReciteTip =>
+      'Without looking: summarise what you remember and answer your questions. AI compares it with the text.';
+
+  @override
+  String get readingReviewTip =>
+      'Review: without opening the text, write what you still remember of it.';
+
+  @override
+  String get readingSummaryHint => 'Summarise in your own words…';
+
+  @override
+  String get readingErrLength => 'Write a little more for AI to compare.';
+
+  @override
+  String get readingErrLimit =>
+      'Today\'s AI checks are used up. Compare with the text below.';
+
+  @override
+  String get readingErrOffline =>
+      'AI can\'t check it right now. Compare with the text below.';
+
+  @override
+  String get readingCoverage => 'Main points recalled';
+
+  @override
+  String get readingAccuracy => 'Accuracy';
+
+  @override
+  String get readingMissed => 'Main points missed';
+
+  @override
+  String get readingMistakes => 'Remembered wrongly';
+
+  @override
+  String get readingAnswers => 'What the text says to your questions';
+
+  @override
+  String get readingCompare => 'The text';
+
+  @override
+  String get readingDone => 'Done';
+
+  @override
+  String get readingYourQuestions => 'Your questions';
+
+  @override
+  String readingDueCaps(int n) {
+    return 'Review today ($n)';
+  }
+
+  @override
+  String readingTextCount(int n) {
+    return '$n texts';
+  }
+
+  @override
+  String readingMinutes(int n) {
+    return '$n min read';
+  }
+
+  @override
+  String readingParagraphs(int n) {
+    return '$n paragraphs';
+  }
+
+  @override
+  String readingNextReview(String date) {
+    return 'Review on $date';
+  }
 }

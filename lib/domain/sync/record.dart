@@ -15,6 +15,7 @@ abstract final class RecordKind {
       journal = 'journal',
       speech = 'speech',
       combine = 'combine',
+      reading = 'reading',
       legacyStats = 'legacyStats',
       device = 'device';
 
