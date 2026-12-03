@@ -2,14 +2,16 @@
 
 Goal: each common learner problem gets a proven method inside hifive. Audited on 3 December 2026; work goes one step at a time, and each step is ticked here when it ships (with its commit), so the next session picks up from this file.
 
-| Problem | Method | State on 3 December 2026 |
+| Problem | Method | State on 3 December 2026 (end of day) |
 |---|---|---|
-| Words learned, then forgotten | Spaced repetition | Done (~90%) |
-| Weak listening | Dictation | Done but for reading aloud (~80%) |
-| Pronunciation | Shadowing | Missing; the audio it needs is there |
-| Speaking without fluency | 4-3-2 technique | Missing |
-| Flat, simple sentences | Sentence combining | Missing |
-| Reading without remembering | SQ3R | Đọc hiểu from the Home menu (step 5) |
+| Words learned, then forgotten | Spaced repetition | Done: flip cards, plus Nhớ lại từ (recall by typing, step 6) |
+| Weak listening | Dictation | Done: Nghe – Chép with Đọc to (step 1) |
+| Pronunciation | Shadowing | Done: Nói theo on the recorded lessons (step 2) |
+| Speaking without fluency | 4-3-2 technique | Done: Luyện nói with AI feedback (step 3) |
+| Flat, simple sentences | Sentence combining | Done: Ghép câu in Viết (step 4) |
+| Reading without remembering | SQ3R | Done: Đọc hiểu (step 5) |
+
+All in TestFlight build 28; none yet tried on a real iPhone. The audit below is the state before the work.
 
 ## Audit (3 December 2026)
 
