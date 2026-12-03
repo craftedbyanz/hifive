@@ -25,6 +25,7 @@ export const taskModels: Record<AiTask, TaskModels> = {
   speakingFeedback: { workersAi: llamaLarge, anthropic: { model: claude, effort: "medium" } },
   sentenceCombining: { workersAi: llamaLarge, anthropic: { model: claude, effort: "medium" } },
   readingRecall: { workersAi: llamaLarge, anthropic: { model: claude, effort: "medium" } },
+  sentenceTranslation: { workersAi: llamaLarge, anthropic: { model: claude, effort: "low" } },
 };
 
 /** The variable that overrides [task]'s model: `deckWords` → `AI_MODEL_DECK_WORDS`. */

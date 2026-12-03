@@ -13,6 +13,7 @@ export const aiTasks = [
   "speakingFeedback",
   "sentenceCombining",
   "readingRecall",
+  "sentenceTranslation",
 ] as const;
 export type AiTask = (typeof aiTasks)[number];
 
