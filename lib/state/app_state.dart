@@ -20,6 +20,7 @@ import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
 import '../domain/models/models.dart';
 import '../domain/repositories/repositories.dart';
+import '../domain/speaking/speaking.dart';
 import '../domain/speech/spoken.dart';
 import '../domain/sync/sync.dart';
 import '../domain/vocab/vocab.dart';
@@ -68,6 +69,9 @@ class AppState extends ChangeNotifier {
 
   /// Records the learner and recognises what they say, on the phone.
   final SpeechService speech;
+
+  /// AI feedback on 4-3-2 talks.
+  final SpeakingCoach speakingCoach;
 
   /// Decks shared by link or code; null when the build has no server, which
   /// hides sharing.
@@ -145,6 +149,7 @@ class AppState extends ChangeNotifier {
     required this.conversation,
     required this.deckGenerator,
     required this.journalReviewer,
+    SpeakingCoach? speakingCoach,
     required this.insights,
     required List<Deck> decks,
     List<StudySession> examples = const [],
@@ -161,6 +166,7 @@ class AppState extends ChangeNotifier {
        feedback = feedback ?? PlatformFeedback(),
        clips = clips ?? PlatformClipPlayer(),
        speech = speech ?? PlatformSpeech(),
+       speakingCoach = speakingCoach ?? const _NoSpeakingCoach(),
        system = system ?? const PlatformSystemActions(),
        now = now ?? DateTime.now {
     _clock = HlcClock(node: _deviceId, now: this.now);
@@ -2102,6 +2108,41 @@ class AppState extends ChangeNotifier {
     return attempt;
   }
 
+  /// Keeps a finished 4-3-2 round on [topic] as a `speech` record: its
+  /// words a minute, pauses and fillers, never the audio or transcript.
+  SpokenAttempt saveTalkRound(String topic, RoundStats stats) {
+    final attempt = SpokenAttempt(
+      id: newId(),
+      at: now(),
+      source: SpeechSource.talk,
+      language: language.code,
+      text: topic,
+      score: 0,
+      seconds: stats.length.inSeconds,
+      round: stats.round,
+      wpm: stats.wordsPerMinute,
+      pauses: stats.pauses,
+      fillers: stats.fillers,
+    );
+    spoken = [...spoken, attempt];
+    _put(RecordKind.speech, attempt.id, attempt.toJson());
+    commit();
+    return attempt;
+  }
+
+  /// The AI's feedback on a talk on [topic]. Throws
+  /// [SpeakingFeedbackException].
+  Future<SpeakingFeedback> talkFeedback(
+    String topic,
+    List<RoundStats> rounds,
+  ) async => speakingCoach.feedback(
+    idToken: await auth.idToken(),
+    language: language,
+    level: level,
+    topic: topic,
+    rounds: rounds,
+  );
+
   /// The study buddy's view of today (`coachDay`): what is done and what
   /// to suggest next.
   CoachDay get coach => coachDay(coachInput);
@@ -2979,14 +3020,15 @@ class AppState extends ChangeNotifier {
   }
 
   /// Days the learner studied: a finished lesson, any rating of a word
-  /// (Flashcard, Ôn hôm nay, the break after focus) or a minute of
-  /// listening. Sample results don't count; a focus session alone doesn't
+  /// (Flashcard, Ôn hôm nay, the break after focus), a minute of
+  /// listening, or a scored speaking take. Sample results don't count; a focus session alone doesn't
   /// either.
   Set<String> get studyDays => {
     for (final h in history)
       if (!h.isExample) dayKey(h.date),
     for (final r in rated) dayKey(r.event.at),
     ...listenLog.studyDays,
+    for (final s in spoken) dayKey(s.at),
   };
   // Days step by the calendar, not by 24 hours: a day around a daylight
   // saving change is 23 or 25 hours long.
@@ -3031,4 +3073,18 @@ class AppScope extends InheritedNotifier<AppState> {
       context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
   static AppState read(BuildContext context) =>
       context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}
+
+/// No coach: a talk gets no AI feedback.
+class _NoSpeakingCoach implements SpeakingCoach {
+  const _NoSpeakingCoach();
+  @override
+  Future<SpeakingFeedback> feedback({
+    required String? idToken,
+    required Language language,
+    required String level,
+    required String topic,
+    required List<RoundStats> rounds,
+  }) async =>
+      throw const SpeakingFeedbackException(SpeakingFeedbackError.unavailable);
 }

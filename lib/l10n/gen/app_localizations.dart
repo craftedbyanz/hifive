@@ -9527,6 +9527,174 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'trễ {s} giây'**
   String shadowLag(String s);
+
+  /// No description provided for @menuSpeak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nói'**
+  String get menuSpeak;
+
+  /// No description provided for @speakTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nói 4-3-2'**
+  String get speakTitle;
+
+  /// No description provided for @speakIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói về một chủ đề ba lần: 4 phút, rồi 3 phút, rồi 2 phút. Cùng những ý đó, mỗi vòng ít thời gian hơn, nên bạn sẽ nói ngày càng trôi chảy.'**
+  String get speakIntro;
+
+  /// No description provided for @speakSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ đề luyện nói cho ngôn ngữ này sắp ra mắt.'**
+  String get speakSoon;
+
+  /// No description provided for @speakPickTopic.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn chủ đề'**
+  String get speakPickTopic;
+
+  /// No description provided for @speakUnsupported.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy này chưa ghi âm và nhận dạng giọng nói được, nên chưa luyện nói 4-3-2 được.'**
+  String get speakUnsupported;
+
+  /// No description provided for @speakIdeas.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý ý tưởng'**
+  String get speakIdeas;
+
+  /// No description provided for @speakPrep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc gợi ý và nghĩ xem bạn sẽ nói gì. Khi sẵn sàng, bắt đầu vòng 1 và cứ nói đến hết giờ.'**
+  String get speakPrep;
+
+  /// No description provided for @speakFinishEarly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong sớm'**
+  String get speakFinishEarly;
+
+  /// No description provided for @speakListening.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang nghe… cứ nói tiếp đến hết giờ'**
+  String get speakListening;
+
+  /// No description provided for @speakNextHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vòng tiếp: nói lại cùng nội dung trong ít thời gian hơn. Bớt ngập ngừng, nói liền mạch hơn.'**
+  String get speakNextHint;
+
+  /// No description provided for @speakWpm.
+  ///
+  /// In vi, this message translates to:
+  /// **'từ/phút'**
+  String get speakWpm;
+
+  /// No description provided for @speakPauses.
+  ///
+  /// In vi, this message translates to:
+  /// **'lần ngập ngừng'**
+  String get speakPauses;
+
+  /// No description provided for @speakFillers.
+  ///
+  /// In vi, this message translates to:
+  /// **'từ đệm'**
+  String get speakFillers;
+
+  /// No description provided for @speakDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong cả ba vòng!'**
+  String get speakDone;
+
+  /// No description provided for @speakAskAi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhận xét bằng AI'**
+  String get speakAskAi;
+
+  /// No description provided for @speakAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện lại chủ đề này'**
+  String get speakAgain;
+
+  /// No description provided for @speakFluency.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trôi chảy'**
+  String get speakFluency;
+
+  /// No description provided for @speakVocabulary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ vựng'**
+  String get speakVocabulary;
+
+  /// No description provided for @speakGrammar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngữ pháp'**
+  String get speakGrammar;
+
+  /// No description provided for @speakErrLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn đã dùng hết lượt nhận xét. Mai quay lại nhé.'**
+  String get speakErrLimit;
+
+  /// No description provided for @speakErrLength.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn nói còn ít quá để nhận xét.'**
+  String get speakErrLength;
+
+  /// No description provided for @speakErrUnauthorized.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hãy đăng nhập lại để nhận xét.'**
+  String get speakErrUnauthorized;
+
+  /// No description provided for @speakErrUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nhận xét được lúc này, thử lại sau nhé.'**
+  String get speakErrUnavailable;
+
+  /// No description provided for @speakMinutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} phút'**
+  String speakMinutes(int n);
+
+  /// No description provided for @speakStartRound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu vòng {n} · {minutes} phút'**
+  String speakStartRound(int n, int minutes);
+
+  /// No description provided for @speakRoundDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong vòng {n}!'**
+  String speakRoundDone(int n);
+
+  /// No description provided for @speakPlayRound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe lại vòng {n}'**
+  String speakPlayRound(int n);
 }
 
 class _AppLocalizationsDelegate

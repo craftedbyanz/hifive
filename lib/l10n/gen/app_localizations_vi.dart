@@ -5282,4 +5282,102 @@ class AppLocalizationsVi extends AppLocalizations {
   String shadowLag(String s) {
     return 'trễ $s giây';
   }
+
+  @override
+  String get menuSpeak => 'Luyện nói';
+
+  @override
+  String get speakTitle => 'Luyện nói 4-3-2';
+
+  @override
+  String get speakIntro =>
+      'Nói về một chủ đề ba lần: 4 phút, rồi 3 phút, rồi 2 phút. Cùng những ý đó, mỗi vòng ít thời gian hơn, nên bạn sẽ nói ngày càng trôi chảy.';
+
+  @override
+  String get speakSoon => 'Chủ đề luyện nói cho ngôn ngữ này sắp ra mắt.';
+
+  @override
+  String get speakPickTopic => 'Chọn chủ đề';
+
+  @override
+  String get speakUnsupported =>
+      'Máy này chưa ghi âm và nhận dạng giọng nói được, nên chưa luyện nói 4-3-2 được.';
+
+  @override
+  String get speakIdeas => 'Gợi ý ý tưởng';
+
+  @override
+  String get speakPrep =>
+      'Đọc gợi ý và nghĩ xem bạn sẽ nói gì. Khi sẵn sàng, bắt đầu vòng 1 và cứ nói đến hết giờ.';
+
+  @override
+  String get speakFinishEarly => 'Xong sớm';
+
+  @override
+  String get speakListening => 'Đang nghe… cứ nói tiếp đến hết giờ';
+
+  @override
+  String get speakNextHint =>
+      'Vòng tiếp: nói lại cùng nội dung trong ít thời gian hơn. Bớt ngập ngừng, nói liền mạch hơn.';
+
+  @override
+  String get speakWpm => 'từ/phút';
+
+  @override
+  String get speakPauses => 'lần ngập ngừng';
+
+  @override
+  String get speakFillers => 'từ đệm';
+
+  @override
+  String get speakDone => 'Xong cả ba vòng!';
+
+  @override
+  String get speakAskAi => 'Nhận xét bằng AI';
+
+  @override
+  String get speakAgain => 'Luyện lại chủ đề này';
+
+  @override
+  String get speakFluency => 'Trôi chảy';
+
+  @override
+  String get speakVocabulary => 'Từ vựng';
+
+  @override
+  String get speakGrammar => 'Ngữ pháp';
+
+  @override
+  String get speakErrLimit =>
+      'Hôm nay bạn đã dùng hết lượt nhận xét. Mai quay lại nhé.';
+
+  @override
+  String get speakErrLength => 'Bạn nói còn ít quá để nhận xét.';
+
+  @override
+  String get speakErrUnauthorized => 'Hãy đăng nhập lại để nhận xét.';
+
+  @override
+  String get speakErrUnavailable =>
+      'Chưa nhận xét được lúc này, thử lại sau nhé.';
+
+  @override
+  String speakMinutes(int n) {
+    return '$n phút';
+  }
+
+  @override
+  String speakStartRound(int n, int minutes) {
+    return 'Bắt đầu vòng $n · $minutes phút';
+  }
+
+  @override
+  String speakRoundDone(int n) {
+    return 'Xong vòng $n!';
+  }
+
+  @override
+  String speakPlayRound(int n) {
+    return 'Nghe lại vòng $n';
+  }
 }

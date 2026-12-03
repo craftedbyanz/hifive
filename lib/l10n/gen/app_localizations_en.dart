@@ -5352,4 +5352,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String shadowLag(String s) {
     return '$s s behind';
   }
+
+  @override
+  String get menuSpeak => 'Speaking';
+
+  @override
+  String get speakTitle => '4-3-2 speaking';
+
+  @override
+  String get speakIntro =>
+      'Talk about one topic three times: 4 minutes, then 3, then 2. The same ideas in less time each round, so you speak more fluently.';
+
+  @override
+  String get speakSoon => 'Speaking topics for this language are coming soon.';
+
+  @override
+  String get speakPickTopic => 'Pick a topic';
+
+  @override
+  String get speakUnsupported =>
+      'This phone can\'t record and recognise speech yet, so 4-3-2 isn\'t available here.';
+
+  @override
+  String get speakIdeas => 'Ideas';
+
+  @override
+  String get speakPrep =>
+      'Read the ideas and think about what you will say. When ready, start round 1 and keep talking until time is up.';
+
+  @override
+  String get speakFinishEarly => 'Finish early';
+
+  @override
+  String get speakListening => 'Listening… keep talking until time is up';
+
+  @override
+  String get speakNextHint =>
+      'Next round: say the same things in less time, with fewer pauses.';
+
+  @override
+  String get speakWpm => 'words/min';
+
+  @override
+  String get speakPauses => 'pauses';
+
+  @override
+  String get speakFillers => 'fillers';
+
+  @override
+  String get speakDone => 'All three rounds done!';
+
+  @override
+  String get speakAskAi => 'Get AI feedback';
+
+  @override
+  String get speakAgain => 'Practise this topic again';
+
+  @override
+  String get speakFluency => 'Fluency';
+
+  @override
+  String get speakVocabulary => 'Vocabulary';
+
+  @override
+  String get speakGrammar => 'Grammar';
+
+  @override
+  String get speakErrLimit =>
+      'You\'ve used today\'s feedback. Come back tomorrow.';
+
+  @override
+  String get speakErrLength => 'Too little was said to give feedback.';
+
+  @override
+  String get speakErrUnauthorized => 'Sign in again to get feedback.';
+
+  @override
+  String get speakErrUnavailable =>
+      'Feedback isn\'t available right now. Try again later.';
+
+  @override
+  String speakMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String speakStartRound(int n, int minutes) {
+    return 'Start round $n · $minutes min';
+  }
+
+  @override
+  String speakRoundDone(int n) {
+    return 'Round $n done!';
+  }
+
+  @override
+  String speakPlayRound(int n) {
+    return 'Hear round $n';
+  }
 }

@@ -3038,5 +3038,64 @@
         "type": "String"
       }
     }
+  },
+  "menuSpeak": "Luyện nói",
+  "speakTitle": "Luyện nói 4-3-2",
+  "speakIntro": "Nói về một chủ đề ba lần: 4 phút, rồi 3 phút, rồi 2 phút. Cùng những ý đó, mỗi vòng ít thời gian hơn, nên bạn sẽ nói ngày càng trôi chảy.",
+  "speakSoon": "Chủ đề luyện nói cho ngôn ngữ này sắp ra mắt.",
+  "speakPickTopic": "Chọn chủ đề",
+  "speakUnsupported": "Máy này chưa ghi âm và nhận dạng giọng nói được, nên chưa luyện nói 4-3-2 được.",
+  "speakIdeas": "Gợi ý ý tưởng",
+  "speakPrep": "Đọc gợi ý và nghĩ xem bạn sẽ nói gì. Khi sẵn sàng, bắt đầu vòng 1 và cứ nói đến hết giờ.",
+  "speakFinishEarly": "Xong sớm",
+  "speakListening": "Đang nghe… cứ nói tiếp đến hết giờ",
+  "speakNextHint": "Vòng tiếp: nói lại cùng nội dung trong ít thời gian hơn. Bớt ngập ngừng, nói liền mạch hơn.",
+  "speakWpm": "từ/phút",
+  "speakPauses": "lần ngập ngừng",
+  "speakFillers": "từ đệm",
+  "speakDone": "Xong cả ba vòng!",
+  "speakAskAi": "Nhận xét bằng AI",
+  "speakAgain": "Luyện lại chủ đề này",
+  "speakFluency": "Trôi chảy",
+  "speakVocabulary": "Từ vựng",
+  "speakGrammar": "Ngữ pháp",
+  "speakErrLimit": "Hôm nay bạn đã dùng hết lượt nhận xét. Mai quay lại nhé.",
+  "speakErrLength": "Bạn nói còn ít quá để nhận xét.",
+  "speakErrUnauthorized": "Hãy đăng nhập lại để nhận xét.",
+  "speakErrUnavailable": "Chưa nhận xét được lúc này, thử lại sau nhé.",
+  "speakMinutes": "{n} phút",
+  "@speakMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "speakStartRound": "Bắt đầu vòng {n} · {minutes} phút",
+  "@speakStartRound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "speakRoundDone": "Xong vòng {n}!",
+  "@speakRoundDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "speakPlayRound": "Nghe lại vòng {n}",
+  "@speakPlayRound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

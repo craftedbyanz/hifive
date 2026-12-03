@@ -12,6 +12,9 @@ abstract final class SpeechSource {
 
   /// Shadowing a recorded lesson: said along with the voice, or just after.
   static const shadowing = 'shadowing';
+
+  /// A round of a 4-3-2 talk; its text is the topic.
+  static const talk = 'talk';
 }
 
 /// How a shadowed take kept time with the original: [speed] is the
@@ -54,6 +57,10 @@ class SpokenAttempt {
   /// A shadowed take's pace ([SpeakingPace.speed]) and lag in
   /// milliseconds, when known.
   final int? pace, lagMs;
+
+  /// A talk round's number (1–3), words a minute, pauses and filler words;
+  /// a talk has no [score].
+  final int? round, wpm, pauses, fillers;
   const SpokenAttempt({
     required this.id,
     required this.at,
@@ -65,6 +72,10 @@ class SpokenAttempt {
     this.seconds = 0,
     this.pace,
     this.lagMs,
+    this.round,
+    this.wpm,
+    this.pauses,
+    this.fillers,
   });
 
   Map<String, dynamic> toJson() => {
@@ -77,6 +88,10 @@ class SpokenAttempt {
     'seconds': seconds,
     'pace': ?pace,
     'lagMs': ?lagMs,
+    'round': ?round,
+    'wpm': ?wpm,
+    'pauses': ?pauses,
+    'fillers': ?fillers,
   };
 
   factory SpokenAttempt.fromJson(String id, Map<String, dynamic> d) =>
@@ -91,6 +106,10 @@ class SpokenAttempt {
         seconds: (d['seconds'] as num?)?.toInt() ?? 0,
         pace: (d['pace'] as num?)?.toInt(),
         lagMs: (d['lagMs'] as num?)?.toInt(),
+        round: (d['round'] as num?)?.toInt(),
+        wpm: (d['wpm'] as num?)?.toInt(),
+        pauses: (d['pauses'] as num?)?.toInt(),
+        fillers: (d['fillers'] as num?)?.toInt(),
       );
 }
 

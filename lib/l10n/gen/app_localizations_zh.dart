@@ -5125,4 +5125,96 @@ class AppLocalizationsZh extends AppLocalizations {
   String shadowLag(String s) {
     return '落后 $s 秒';
   }
+
+  @override
+  String get menuSpeak => '口语练习';
+
+  @override
+  String get speakTitle => '4-3-2 口语';
+
+  @override
+  String get speakIntro => '就同一个话题说三遍：4 分钟、3 分钟、再 2 分钟。同样的内容，每一轮时间更短，你会越说越流利。';
+
+  @override
+  String get speakSoon => '该语言的口语话题即将推出。';
+
+  @override
+  String get speakPickTopic => '选择话题';
+
+  @override
+  String get speakUnsupported => '这部手机暂不支持录音和语音识别，因此无法使用 4-3-2。';
+
+  @override
+  String get speakIdeas => '思路提示';
+
+  @override
+  String get speakPrep => '先看提示，想想要说什么。准备好后开始第一轮，一直说到时间结束。';
+
+  @override
+  String get speakFinishEarly => '提前结束';
+
+  @override
+  String get speakListening => '正在听……一直说到时间结束';
+
+  @override
+  String get speakNextHint => '下一轮：用更短的时间说同样的内容，少停顿。';
+
+  @override
+  String get speakWpm => '词/分钟';
+
+  @override
+  String get speakPauses => '停顿';
+
+  @override
+  String get speakFillers => '填充词';
+
+  @override
+  String get speakDone => '三轮全部完成！';
+
+  @override
+  String get speakAskAi => '获取 AI 点评';
+
+  @override
+  String get speakAgain => '再练一次这个话题';
+
+  @override
+  String get speakFluency => '流利度';
+
+  @override
+  String get speakVocabulary => '词汇';
+
+  @override
+  String get speakGrammar => '语法';
+
+  @override
+  String get speakErrLimit => '今天的点评次数已用完，明天再来吧。';
+
+  @override
+  String get speakErrLength => '说的内容太少，无法点评。';
+
+  @override
+  String get speakErrUnauthorized => '请重新登录以获取点评。';
+
+  @override
+  String get speakErrUnavailable => '暂时无法点评，请稍后再试。';
+
+  @override
+  String speakMinutes(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String speakStartRound(int n, int minutes) {
+    return '开始第 $n 轮 · $minutes 分钟';
+  }
+
+  @override
+  String speakRoundDone(int n) {
+    return '第 $n 轮完成！';
+  }
+
+  @override
+  String speakPlayRound(int n) {
+    return '重听第 $n 轮';
+  }
 }

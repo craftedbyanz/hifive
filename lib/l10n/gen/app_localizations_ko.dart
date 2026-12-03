@@ -5150,4 +5150,98 @@ class AppLocalizationsKo extends AppLocalizations {
   String shadowLag(String s) {
     return '$s초 늦음';
   }
+
+  @override
+  String get menuSpeak => '말하기 연습';
+
+  @override
+  String get speakTitle => '4-3-2 말하기';
+
+  @override
+  String get speakIntro =>
+      '한 주제로 세 번 말해요: 4분, 3분, 그리고 2분. 같은 내용을 점점 짧은 시간에 말하면서 더 유창해져요.';
+
+  @override
+  String get speakSoon => '이 언어의 말하기 주제는 곧 추가돼요.';
+
+  @override
+  String get speakPickTopic => '주제 고르기';
+
+  @override
+  String get speakUnsupported => '이 휴대폰은 아직 녹음과 음성 인식을 지원하지 않아 4-3-2를 쓸 수 없어요.';
+
+  @override
+  String get speakIdeas => '아이디어';
+
+  @override
+  String get speakPrep =>
+      '아이디어를 읽고 무엇을 말할지 생각해 보세요. 준비되면 1라운드를 시작해 시간이 끝날 때까지 말하세요.';
+
+  @override
+  String get speakFinishEarly => '일찍 끝내기';
+
+  @override
+  String get speakListening => '듣고 있어요… 시간이 끝날 때까지 계속 말하세요';
+
+  @override
+  String get speakNextHint => '다음 라운드: 같은 내용을 더 짧은 시간에, 덜 멈추며 말해 보세요.';
+
+  @override
+  String get speakWpm => '단어/분';
+
+  @override
+  String get speakPauses => '멈춤';
+
+  @override
+  String get speakFillers => '군말';
+
+  @override
+  String get speakDone => '세 라운드 모두 완료!';
+
+  @override
+  String get speakAskAi => 'AI 피드백 받기';
+
+  @override
+  String get speakAgain => '이 주제 다시 연습하기';
+
+  @override
+  String get speakFluency => '유창성';
+
+  @override
+  String get speakVocabulary => '어휘';
+
+  @override
+  String get speakGrammar => '문법';
+
+  @override
+  String get speakErrLimit => '오늘의 피드백을 모두 사용했어요. 내일 다시 와 주세요.';
+
+  @override
+  String get speakErrLength => '피드백을 하기에는 말한 내용이 너무 적어요.';
+
+  @override
+  String get speakErrUnauthorized => '피드백을 받으려면 다시 로그인하세요.';
+
+  @override
+  String get speakErrUnavailable => '지금은 피드백을 받을 수 없어요. 나중에 다시 시도하세요.';
+
+  @override
+  String speakMinutes(int n) {
+    return '$n분';
+  }
+
+  @override
+  String speakStartRound(int n, int minutes) {
+    return '$n라운드 시작 · $minutes분';
+  }
+
+  @override
+  String speakRoundDone(int n) {
+    return '$n라운드 완료!';
+  }
+
+  @override
+  String speakPlayRound(int n) {
+    return '$n라운드 다시 듣기';
+  }
 }

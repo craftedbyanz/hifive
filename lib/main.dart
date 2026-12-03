@@ -48,6 +48,7 @@ Future<void> main() async {
         : HttpLeaderboardRepository(Uri.parse(_api)),
     deckGenerator: _api.isEmpty ? null : HttpDeckGenerator(Uri.parse(_api)),
     journalReviewer: _api.isEmpty ? null : HttpJournalReviewer(Uri.parse(_api)),
+    speakingCoach: _api.isEmpty ? null : HttpSpeakingCoach(Uri.parse(_api)),
     // No sample decks or results: learners start from hifive's catalog.
     sampleDecks: false,
   );

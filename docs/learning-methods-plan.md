@@ -84,12 +84,12 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 ### Step 3: 4-3-2 speaking
 
-- [ ] Topic picker (reuse lesson topics), a short prep screen with key ideas.
-- [ ] Three rounds on one topic: 4, 3, then 2 minutes, recorded, with a visible countdown.
-- [ ] After each round: words per minute, pauses, filler words (um, uh), from the transcript; the three rounds compared, aiming at more fluency each time.
-- [ ] Optional AI feedback on the transcript, limited per day like the journal check.
-- [ ] Records and merge rule; counts toward the day's study.
-- [ ] Tests, iPhone run.
+- [x] Topic picker (12 English topics with ideas, `lib/domain/speaking/speaking.dart`; Korean shows "Sắp ra mắt"), the ideas shown before round 1. Home menu → Luyện nói (`lib/features/speaking/`).
+- [x] Three rounds on one topic: 4, 3, then 2 minutes, recorded, with a countdown ring; "Xong sớm" ends a round early; a call cuts the round off and it starts again.
+- [x] After each round: words per minute, pauses of a second or more, filler words (`roundStats`), with the change from round 1; at the end the three side by side, each to hear again.
+- [x] Optional AI feedback on the transcripts (`POST /v1/speaking/feedback`, `worker/src/speaking.ts`, task `speakingFeedback`, 3 a day, `speaking_usage`; app `SpeakingCoach`, `HttpSpeakingCoach`). Transcripts are sent as text only and not stored.
+- [x] Records: a `speech` record per round (`source: talk`, round, wpm, pauses, fillers; no transcript, no audio). Any `speech` record makes the day a study day (`studyDays`).
+- [ ] Tests (done: `talk_test`, `speaking_test`, `http_speaking_coach_test`, Worker `speaking.test.ts`), iPhone run. Note: phones without on-device recognition use Apple's server recognition, which may stop transcribing after about a minute.
 
 ### Step 4: Sentence combining in Viết
 
@@ -124,3 +124,4 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 - 3 December 2026: recordings are kept for the session only, never uploaded or synced; only scores and numbers are stored; kept samples on the device come later.
 - 3 December 2026: step 0 shipped (Worker version 7498eeac). Step 1 built: speech service, Đọc to in dictation, `speech` records (Worker 3ab43e58 accepts them); the iPhone install failed ("Attempted to install a Beta profile without the proper entitlement"), so the iPhone run waits for the owner.
 - 3 December 2026: step 2 built: Nói theo on the recorded lessons; awaiting an iPhone run.
+- 3 December 2026: step 3 built: 4-3-2 under Home menu → Luyện nói, with AI feedback (migration 0010); awaiting an iPhone run.

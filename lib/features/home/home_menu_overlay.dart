@@ -12,6 +12,7 @@ import '../information/information.dart';
 import '../insights/insights.dart';
 import '../journal/journal.dart';
 import '../listening/listening.dart';
+import '../speaking/speaking.dart';
 import 'home_design.dart';
 import 'home_menu_art.dart';
 import 'home_menu_motion.dart';
@@ -42,6 +43,7 @@ class HomeMenuOverlay extends StatelessWidget {
       (t.menuFocus, Palette.menuFocus, const GardenScreen()),
       (t.menuListen, Palette.menuListen, const ListeningScreen()),
       (t.menuJournal, Palette.menuJournal, const JournalScreen()),
+      (t.menuSpeak, Palette.menuSpeak, const SpeakingScreen()),
     ];
     return AnimatedBuilder(
       animation: motion,

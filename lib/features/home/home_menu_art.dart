@@ -8,4 +8,5 @@ enum HomeMenuItem {
   focus,
   listen,
   journal,
+  speaking,
 }
