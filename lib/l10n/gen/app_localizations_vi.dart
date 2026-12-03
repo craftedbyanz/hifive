@@ -5195,10 +5195,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get readAloudSettings => 'Mở Cài đặt';
 
   @override
-  String get readAloudPrivacy =>
-      'Bản ghi chỉ nằm trên máy và được xoá khi bạn sang câu khác.';
-
-  @override
   String readAloudScore(int n) {
     return 'Phát âm đúng $n%';
   }
@@ -5593,5 +5589,5 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shadowingIntro =>
-      'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo. Bản ghi chỉ dùng để chấm và bị xoá ngay sau đó.';
+      'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo.';
 }

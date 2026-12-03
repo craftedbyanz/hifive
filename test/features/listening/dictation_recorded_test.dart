@@ -8,6 +8,7 @@ import 'package:hifive/domain/repositories/repositories.dart';
 import 'package:hifive/domain/speech/spoken.dart';
 import 'package:hifive/features/listening/listening.dart';
 import 'package:hifive/state/state.dart';
+import 'package:hifive/widgets/common.dart';
 
 import '../../helpers.dart';
 
@@ -323,6 +324,13 @@ void main() {
     expect(find.byKey(const ValueKey('shadow-text')), findsOneWidget);
     expect(find.text('Hi Amanda.'), findsOneWidget);
     final played = clips.played.length;
+    bool canGoOn() =>
+        tester
+            .widget<ActionButton>(find.byKey(const ValueKey('dictation-next')))
+            .onTap !=
+        null;
+    // Nothing said yet: the next sentence waits for a scored take.
+    expect(canGoOn(), isFalse);
 
     // Along: recording starts with the phone's echo cancelled, then the
     // sentence plays.
@@ -330,6 +338,8 @@ void main() {
     await tester.pump();
     expect(speech.echoCancelled.single, isTrue);
     expect(clips.played.length, played + 1);
+    // Recording: stop and check first.
+    expect(canGoOn(), isFalse);
     await tester.tap(find.byKey(const ValueKey('read-aloud-stop')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -343,6 +353,16 @@ void main() {
     expect(kept.source, SpeechSource.shadowing);
     expect(kept.pace, 100);
     expect(kept.lagMs, 300);
+    expect(canGoOn(), isTrue);
+    // Trying again: locked while recording, open once stopped.
+    await tester.tap(find.byKey(const ValueKey('read-aloud-again')));
+    await tester.pump();
+    await tester.pump();
+    expect(canGoOn(), isFalse);
+    await tester.tap(find.byKey(const ValueKey('read-aloud-stop')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(canGoOn(), isTrue);
 
     // Dictation's place in the lesson is left alone.
     await tester.tap(find.byKey(const ValueKey('dictation-next')));

@@ -9372,12 +9372,6 @@ abstract class AppLocalizations {
   /// **'Mở Cài đặt'**
   String get readAloudSettings;
 
-  /// No description provided for @readAloudPrivacy.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bản ghi chỉ nằm trên máy và được xoá khi bạn sang câu khác.'**
-  String get readAloudPrivacy;
-
   /// No description provided for @readAloudScore.
   ///
   /// In vi, this message translates to:
@@ -10047,7 +10041,7 @@ abstract class AppLocalizations {
   /// No description provided for @shadowingIntro.
   ///
   /// In vi, this message translates to:
-  /// **'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo. Bản ghi chỉ dùng để chấm và bị xoá ngay sau đó.'**
+  /// **'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo.'**
   String get shadowingIntro;
 }
 

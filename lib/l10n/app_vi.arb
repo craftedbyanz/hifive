@@ -2985,7 +2985,6 @@
   "readAloudInterrupted": "Bản ghi bị ngắt. Đọc lại nhé.",
   "readAloudDenied": "hifive cần micro và nhận dạng giọng nói để chấm phát âm. Bạn có thể bật trong Cài đặt.",
   "readAloudSettings": "Mở Cài đặt",
-  "readAloudPrivacy": "Bản ghi chỉ nằm trên máy và được xoá khi bạn sang câu khác.",
   "readAloudScore": "Phát âm đúng {n}%",
   "@readAloudScore": {
     "placeholders": {
@@ -3215,5 +3214,5 @@
   "practiceCombineTag": "VIẾT",
   "practiceCombineTitle": "Ghép câu",
   "practiceCombineBlurb": "Nối các câu ngắn thành một câu hay hơn, AI chấm từng câu.",
-  "shadowingIntro": "Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo. Bản ghi chỉ dùng để chấm và bị xoá ngay sau đó."
+  "shadowingIntro": "Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo."
 }

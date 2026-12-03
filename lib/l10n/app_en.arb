@@ -1545,7 +1545,6 @@
   "readAloudInterrupted": "The recording was cut off. Read it again.",
   "readAloudDenied": "hifive needs the microphone and speech recognition to check your pronunciation. You can allow them in Settings.",
   "readAloudSettings": "Open Settings",
-  "readAloudPrivacy": "Your recording stays on this phone and is deleted when you move on.",
   "readAloudScore": "{n}% heard right",
   "shadowTitle": "Shadowing",
   "shadowAlong": "Along",
@@ -1657,5 +1656,5 @@
   "practiceCombineTag": "WRITING",
   "practiceCombineTitle": "Combining",
   "practiceCombineBlurb": "Join short sentences into one better sentence, each checked by AI.",
-  "shadowingIntro": "Pick a recorded course: for each sentence, hear the native voice, then speak along. Recordings are only scored, then deleted."
+  "shadowingIntro": "Pick a recorded course: for each sentence, hear the native voice, then speak along."
 }

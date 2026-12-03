@@ -1545,7 +1545,6 @@
   "readAloudInterrupted": "녹음이 중단됐어요. 다시 읽어 주세요.",
   "readAloudDenied": "발음을 확인하려면 마이크와 음성 인식이 필요해요. 설정에서 허용할 수 있어요.",
   "readAloudSettings": "설정 열기",
-  "readAloudPrivacy": "녹음은 이 휴대폰에만 있고 다음 문장으로 넘어가면 삭제돼요.",
   "readAloudScore": "{n}% 정확해요",
   "shadowTitle": "따라 말하기",
   "shadowAlong": "동시에",
@@ -1657,5 +1656,5 @@
   "practiceCombineTag": "쓰기",
   "practiceCombineTitle": "문장 합치기",
   "practiceCombineBlurb": "짧은 문장을 더 좋은 한 문장으로 합치면 AI가 확인해 줘요.",
-  "shadowingIntro": "녹음 강좌를 고르세요. 문장마다 원어민 목소리를 듣고 따라 말해요. 녹음은 점수를 매긴 뒤 바로 지워져요."
+  "shadowingIntro": "녹음 강좌를 고르세요. 문장마다 원어민 목소리를 듣고 따라 말해요."
 }

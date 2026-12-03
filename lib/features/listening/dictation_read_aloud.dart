@@ -20,6 +20,9 @@ class _ReadAloud extends StatefulWidget {
 
   /// Each scored take.
   final ValueChanged<DictationCheck>? onScored;
+
+  /// Where reading aloud is, each time it changes.
+  final ValueChanged<_Phase>? onPhase;
   const _ReadAloud({
     super.key,
     required this.sentence,
@@ -27,6 +30,7 @@ class _ReadAloud extends StatefulWidget {
     required this.originalLength,
     this.shadow = false,
     this.onScored,
+    this.onPhase,
   });
 
   @override
@@ -42,6 +46,9 @@ class _ReadAloudState extends State<_ReadAloud> {
 
   /// Shadowing: speak along with the original rather than after it.
   var _along = true;
+
+  /// The phase last reported to [_ReadAloud.onPhase].
+  _Phase? _reported;
 
   /// A note under the card: nothing heard, a failed start, an interruption.
   String? _note;
@@ -185,8 +192,18 @@ class _ReadAloudState extends State<_ReadAloud> {
     );
   }
 
+  void _report() {
+    final phase = _phase;
+    if (phase == _reported || widget.onPhase == null) return;
+    _reported = phase;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onPhase?.call(phase);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    _report();
     final t = context.t;
     if (_phase == _Phase.loading) return const SizedBox(height: 64);
     if (_phase == _Phase.unsupported) {
@@ -265,11 +282,6 @@ class _ReadAloudState extends State<_ReadAloud> {
         style: D.text(13, color: D.orange, height: 1.35),
       ),
     ],
-    const SizedBox(height: 6),
-    Text(
-      t.readAloudPrivacy,
-      style: D.text(12, color: D.secondary, height: 1.35),
-    ),
   ];
 
   List<Widget> _denied(AppLocalizations t) => [
@@ -507,8 +519,10 @@ class _AlongSwitch extends StatelessWidget {
   }
 }
 
-/// A shadowed sentence: its text and meaning, shadowing, and the next one.
-class _Shadow extends StatelessWidget {
+/// A shadowed sentence: its text and meaning, shadowing, and the next one,
+/// which waits until a take is stopped and scored (or the phone can't
+/// record).
+class _Shadow extends StatefulWidget {
   final DictationSentence sentence;
   final bool last;
   final Duration originalLength;
@@ -525,8 +539,27 @@ class _Shadow extends StatelessWidget {
   });
 
   @override
+  State<_Shadow> createState() => _ShadowState();
+}
+
+class _ShadowState extends State<_Shadow> {
+  var _phase = _Phase.loading;
+
+  /// A take of this sentence was scored.
+  var _scored = false;
+
+  /// Never while recording or scoring; otherwise once a take was scored,
+  /// or when the phone can't record.
+  bool get _canGoOn => switch (_phase) {
+    _Phase.recording || _Phase.scoring || _Phase.loading => false,
+    _Phase.unsupported || _Phase.denied => true,
+    _ => _scored,
+  };
+
+  @override
   Widget build(BuildContext context) {
     final t = context.t;
+    final sentence = widget.sentence;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -555,17 +588,21 @@ class _Shadow extends StatelessWidget {
         _ReadAloud(
           key: ValueKey('shadow-take-${sentence.text}'),
           sentence: sentence,
-          onOriginal: onOriginal,
-          originalLength: originalLength,
+          onOriginal: widget.onOriginal,
+          originalLength: widget.originalLength,
           shadow: true,
-          onScored: onScored,
+          onScored: widget.onScored,
+          onPhase: (phase) => setState(() {
+            _phase = phase;
+            if (phase == _Phase.scored) _scored = true;
+          }),
         ),
         const SizedBox(height: 14),
         ActionButton(
-          last ? t.dictationFinish : t.dictationNext,
+          widget.last ? t.dictationFinish : t.dictationNext,
           key: const ValueKey('dictation-next'),
           icon: CupertinoIcons.arrow_right,
-          onTap: onNext,
+          onTap: _canGoOn ? widget.onNext : null,
         ),
       ],
     );

@@ -64,6 +64,8 @@ void main() {
     await _checked(tester, state);
 
     expect(find.byKey(const ValueKey('read-aloud')), findsOneWidget);
+    // No note about where the take is kept.
+    expect(find.textContaining('Bản ghi'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('read-aloud-start')));
     await tester.pump();
     // Asked on first use, then recording in the study language.

@@ -1545,7 +1545,6 @@
   "readAloudInterrupted": "录音被打断了，请再读一遍。",
   "readAloudDenied": "hifive 需要麦克风和语音识别来检查你的发音。你可以在设置中开启。",
   "readAloudSettings": "打开设置",
-  "readAloudPrivacy": "录音只保存在这部手机上，换下一句时即被删除。",
   "readAloudScore": "读对 {n}%",
   "shadowTitle": "跟读",
   "shadowAlong": "同步跟读",
@@ -1657,5 +1656,5 @@
   "practiceCombineTag": "写作",
   "practiceCombineTitle": "合并句子",
   "practiceCombineBlurb": "把短句合并成更好的一句，AI 逐句批改。",
-  "shadowingIntro": "选择一个录音课程：每句先听母语者发音，再跟读。录音只用于评分，随后删除。"
+  "shadowingIntro": "选择一个录音课程：每句先听母语者发音，再跟读。"
 }

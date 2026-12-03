@@ -5066,9 +5066,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get readAloudSettings => '설정 열기';
 
   @override
-  String get readAloudPrivacy => '녹음은 이 휴대폰에만 있고 다음 문장으로 넘어가면 삭제돼요.';
-
-  @override
   String readAloudScore(int n) {
     return '$n% 정확해요';
   }
@@ -5443,6 +5440,5 @@ class AppLocalizationsKo extends AppLocalizations {
   String get practiceCombineBlurb => '짧은 문장을 더 좋은 한 문장으로 합치면 AI가 확인해 줘요.';
 
   @override
-  String get shadowingIntro =>
-      '녹음 강좌를 고르세요. 문장마다 원어민 목소리를 듣고 따라 말해요. 녹음은 점수를 매긴 뒤 바로 지워져요.';
+  String get shadowingIntro => '녹음 강좌를 고르세요. 문장마다 원어민 목소리를 듣고 따라 말해요.';
 }

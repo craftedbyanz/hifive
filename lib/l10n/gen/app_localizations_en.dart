@@ -5264,10 +5264,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readAloudSettings => 'Open Settings';
 
   @override
-  String get readAloudPrivacy =>
-      'Your recording stays on this phone and is deleted when you move on.';
-
-  @override
   String readAloudScore(int n) {
     return '$n% heard right';
   }
@@ -5664,5 +5660,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shadowingIntro =>
-      'Pick a recorded course: for each sentence, hear the native voice, then speak along. Recordings are only scored, then deleted.';
+      'Pick a recorded course: for each sentence, hear the native voice, then speak along.';
 }

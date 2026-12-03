@@ -5041,9 +5041,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readAloudSettings => '打开设置';
 
   @override
-  String get readAloudPrivacy => '录音只保存在这部手机上，换下一句时即被删除。';
-
-  @override
   String readAloudScore(int n) {
     return '读对 $n%';
   }
@@ -5410,5 +5407,5 @@ class AppLocalizationsZh extends AppLocalizations {
   String get practiceCombineBlurb => '把短句合并成更好的一句，AI 逐句批改。';
 
   @override
-  String get shadowingIntro => '选择一个录音课程：每句先听母语者发音，再跟读。录音只用于评分，随后删除。';
+  String get shadowingIntro => '选择一个录音课程：每句先听母语者发音，再跟读。';
 }
