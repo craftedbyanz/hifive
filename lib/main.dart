@@ -51,6 +51,9 @@ Future<void> main() async {
     speakingCoach: _api.isEmpty ? null : HttpSpeakingCoach(Uri.parse(_api)),
     sentenceChecker: _api.isEmpty ? null : HttpSentenceChecker(Uri.parse(_api)),
     recallChecker: _api.isEmpty ? null : HttpRecallChecker(Uri.parse(_api)),
+    sentenceTranslator: _api.isEmpty
+        ? null
+        : HttpSentenceTranslator(Uri.parse(_api)),
     // No sample decks or results: learners start from hifive's catalog.
     sampleDecks: false,
   );

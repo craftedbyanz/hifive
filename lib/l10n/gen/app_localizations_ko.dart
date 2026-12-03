@@ -1699,7 +1699,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpBody3 =>
-      '배울 단어는 여러 곳에서 오고, 한 단어가 덱 몇 개에 있든 기억은 하나예요.\n\n단어 찾기\n\n• 홈의 검색창에 입력해 hifive의 영어–베트남어 사전을 찾아보세요. 사전이 휴대폰에 있어서 오프라인에서도 쓸 수 있어요.\n• 단어를 열면 뜻, 설명, 예문, 동의어(로그인 시)를 보고 저장할 수 있어요.\n• 텍스트 스캔: 글자가 있는 사진을 찍거나 골라 단어를 누르면 찾아보고 저장할 수 있어요.\n\n덱 만들기\n\n• 음식, 여행 같은 추천 주제를 고르면 휴대폰의 사전에서 내 수준에 맞는 덱이 바로 만들어져요.\n• 덱 생성: 아무 주제나 입력하면 AI가 알맞은 단어를 고르고, 뜻은 사전에서 가져와요.\n• 단어를 직접 추가하거나 덱을 수정, 삭제하고 친구와 공유할 수 있어요.';
+      '배울 단어는 여러 곳에서 오고, 한 단어가 덱 몇 개에 있든 기억은 하나예요.\n\n단어 찾기\n\n• 홈의 검색창에 입력해 hifive의 영어–베트남어 사전을 찾아보세요. 사전이 휴대폰에 있어서 오프라인에서도 쓸 수 있어요.\n• 단어를 열면 뜻, 설명, 예문, 동의어(로그인 시)를 보고 저장할 수 있어요.\n• 텍스트 스캔: 글자가 있는 사진을 찍거나 골라 단어를 누르면 찾아보고 저장할 수 있고, \'문장 번역\'을 누르면 문장 전체를 베트남어로 볼 수 있어요.\n\n덱 만들기\n\n• 음식, 여행 같은 추천 주제를 고르면 휴대폰의 사전에서 내 수준에 맞는 덱이 바로 만들어져요.\n• 덱 생성: 아무 주제나 입력하면 AI가 알맞은 단어를 고르고, 뜻은 사전에서 가져와요.\n• 단어를 직접 추가하거나 덱을 수정, 삭제하고 친구와 공유할 수 있어요.';
 
   @override
   String get helpBody4 =>
@@ -5455,4 +5455,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shadowingIntro => '녹음 강좌를 고르세요. 문장마다 원어민 목소리를 듣고 따라 말해요.';
+
+  @override
+  String get scanTranslate => '문장 번역';
+
+  @override
+  String get scanTranslateLimit => '오늘 문장 번역 횟수를 모두 썼어요.';
+
+  @override
+  String get scanTranslateSignIn => '로그인하면 문장을 번역할 수 있어요.';
+
+  @override
+  String get scanTranslateFailed => '이 문장을 번역하지 못했어요. 나중에 다시 시도해 주세요.';
 }

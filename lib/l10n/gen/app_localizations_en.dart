@@ -1788,7 +1788,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpBody3 =>
-      'Words to learn come from many places, and each word has one memory however many decks it is in.\n\nLooking up\n\n• Type in the search bar on Home to look up hifive\'s English – Vietnamese dictionary. The dictionary is on your phone, so it works offline too.\n• Open a word to see its meanings, explanations, examples and synonyms (when signed in), then save it to Saved words.\n• Scan text: take or pick a photo with text, and tap a word to look it up and save it.\n\nMaking decks\n\n• Pick a suggested topic such as Food or Travel: the deck is made straight from the dictionary on your phone, at your level.\n• Generate Deck: type any topic, AI picks fitting words, and their meanings come from the dictionary.\n• Add words by hand, edit, delete or share decks with friends.';
+      'Words to learn come from many places, and each word has one memory however many decks it is in.\n\nLooking up\n\n• Type in the search bar on Home to look up hifive\'s English – Vietnamese dictionary. The dictionary is on your phone, so it works offline too.\n• Open a word to see its meanings, explanations, examples and synonyms (when signed in), then save it to Saved words.\n• Scan text: take or pick a photo with text, and tap a word to look it up and save it, or tap Translate sentence to read the whole sentence in Vietnamese.\n\nMaking decks\n\n• Pick a suggested topic such as Food or Travel: the deck is made straight from the dictionary on your phone, at your level.\n• Generate Deck: type any topic, AI picks fitting words, and their meanings come from the dictionary.\n• Add words by hand, edit, delete or share decks with friends.';
 
   @override
   String get helpBody4 =>
@@ -5675,4 +5675,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shadowingIntro =>
       'Pick a recorded course: for each sentence, hear the native voice, then speak along.';
+
+  @override
+  String get scanTranslate => 'Translate sentence';
+
+  @override
+  String get scanTranslateLimit =>
+      'You\'ve used today\'s sentence translations.';
+
+  @override
+  String get scanTranslateSignIn => 'Sign in to translate sentences.';
+
+  @override
+  String get scanTranslateFailed =>
+      'Couldn\'t translate this sentence. Try again later.';
 }

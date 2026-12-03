@@ -8,6 +8,7 @@ import '../core/services/clip_player.dart';
 import '../core/services/feedback_service.dart';
 import '../core/services/speech.dart';
 import '../core/services/system_actions.dart';
+import '../core/services/translation.dart';
 import '../domain/activity/activity.dart';
 import '../domain/coach/coach.dart';
 import '../domain/combining/combining.dart';
@@ -80,6 +81,8 @@ class AppState extends ChangeNotifier {
 
   /// The AI's check of what was recalled of a text.
   final RecallChecker recallChecker;
+  final SentenceTranslator sentenceTranslator;
+  final DeviceTranslation deviceTranslation;
 
   /// Decks shared by link or code; null when the build has no server, which
   /// hides sharing.
@@ -160,6 +163,8 @@ class AppState extends ChangeNotifier {
     SpeakingCoach? speakingCoach,
     SentenceChecker? sentenceChecker,
     RecallChecker? recallChecker,
+    SentenceTranslator? sentenceTranslator,
+    DeviceTranslation? deviceTranslation,
     required this.insights,
     required List<Deck> decks,
     List<StudySession> examples = const [],
@@ -179,6 +184,8 @@ class AppState extends ChangeNotifier {
        speakingCoach = speakingCoach ?? const _NoSpeakingCoach(),
        sentenceChecker = sentenceChecker ?? const _NoSentenceChecker(),
        recallChecker = recallChecker ?? const _NoRecallChecker(),
+       sentenceTranslator = sentenceTranslator ?? const _NoTranslator(),
+       deviceTranslation = deviceTranslation ?? PlatformTranslation(),
        system = system ?? const PlatformSystemActions(),
        now = now ?? DateTime.now {
     _clock = HlcClock(node: _deviceId, now: this.now);
@@ -2233,6 +2240,30 @@ class AppState extends ChangeNotifier {
     summary: summary.trim(),
   );
 
+  /// Sentences translated this run, by language and text, so asking again
+  /// spends nothing.
+  final _translations = <String, String>{};
+
+  /// [text], in the study language, in Vietnamese: by the phone when it
+  /// can, otherwise by the Worker's AI, which needs an account and has a
+  /// daily allowance. Throws [TranslateException].
+  Future<String> translateSentence(String text) async {
+    final sentence = text.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (sentence.isEmpty) {
+      throw const TranslateException(TranslateError.unavailable);
+    }
+    final key = '${language.code}\u0000$sentence';
+    if (_translations[key] case final done?) return done;
+    final out =
+        await deviceTranslation.translate(sentence, from: language.code) ??
+        await sentenceTranslator.translate(
+          idToken: await auth.idToken(),
+          language: language,
+          text: sentence,
+        );
+    return _translations[key] = out;
+  }
+
   /// Keeps a recital of [lesson] (with its [coverage] when the AI checked
   /// it), which schedules its next review.
   ReadingRecord recited(RecordedLesson lesson, {int? coverage}) {
@@ -3265,6 +3296,17 @@ class _NoSentenceChecker implements SentenceChecker {
     required CombineSet set,
     required String answer,
   }) async => throw const CombineCheckException(CombineCheckError.unavailable);
+}
+
+/// No translator: only the phone translates.
+class _NoTranslator implements SentenceTranslator {
+  const _NoTranslator();
+  @override
+  Future<String> translate({
+    required String? idToken,
+    required Language language,
+    required String text,
+  }) async => throw const TranslateException(TranslateError.unavailable);
 }
 
 /// No checker: a recital is kept without the AI's verdict.

@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart' show Colors;
 
 import '../../core/design/design.dart';
 import '../../domain/dictionary/dictionary.dart';
 import '../../domain/models/models.dart';
+import '../../domain/repositories/sentence_translator.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
@@ -18,7 +20,8 @@ typedef AddedWords = Map<String, (Deck, FlashWord)>;
 /// The meaning of a word picked in a scanned photo or the live camera,
 /// shown under it while the photo stays in view: the best few entries with
 /// 🔊 and [+], or a way to type the word in. A card added here takes the
-/// [sentence] it was found in as its example.
+/// [sentence] it was found in as its example. When [translatable], the
+/// whole sentence can be put into Vietnamese ([AppState.translateSentence]).
 class ScanLookupPanel extends StatefulWidget {
   final String query;
   final String sentence;
@@ -30,6 +33,7 @@ class ScanLookupPanel extends StatefulWidget {
   final Deck? deck;
   final AddedWords added;
   final VoidCallback onClose;
+  final bool translatable;
   const ScanLookupPanel({
     super.key,
     required this.query,
@@ -38,6 +42,7 @@ class ScanLookupPanel extends StatefulWidget {
     required this.added,
     required this.onClose,
     this.header,
+    this.translatable = true,
   });
 
   @override
@@ -46,6 +51,9 @@ class ScanLookupPanel extends StatefulWidget {
 
 class _ScanLookupPanelState extends State<ScanLookupPanel> {
   Future<DictResult>? _result;
+
+  /// The sentence in Vietnamese, once asked for.
+  Future<String>? _translation;
 
   @override
   void initState() {
@@ -57,6 +65,18 @@ class _ScanLookupPanelState extends State<ScanLookupPanel> {
   void didUpdateWidget(ScanLookupPanel old) {
     super.didUpdateWidget(old);
     if (old.query != widget.query) _lookUp();
+    if (old.sentence != widget.sentence) _translation = null;
+  }
+
+  void _translate() {
+    final state = AppScope.read(context);
+    state.feedback.tap();
+    // Its failure is shown by the FutureBuilder, which listens only from
+    // the next frame.
+    final translation = state.translateSentence(widget.sentence)..ignore();
+    setState(() {
+      _translation = translation;
+    });
   }
 
   void _lookUp() {
@@ -208,6 +228,17 @@ class _ScanLookupPanelState extends State<ScanLookupPanel> {
               padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
               child: header,
             ),
+          if (widget.translatable && _example.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 2, 20, 2),
+              child: _translation == null
+                  ? _TranslateButton(onTap: _translate)
+                  : FutureBuilder<String>(
+                      future: _translation,
+                      builder: (context, snap) =>
+                          _Translation(snap: snap, onRetry: _translate),
+                    ),
+            ),
           Flexible(
             child: ListView(
               shrinkWrap: true,
@@ -276,6 +307,105 @@ class _ScanLookupPanelState extends State<ScanLookupPanel> {
         if (hits.isEmpty)
           DictManualRow(label: t.dictManual(widget.query), onTap: _manual),
       ],
+    );
+  }
+}
+
+class _TranslateButton extends StatelessWidget {
+  final VoidCallback onTap;
+  const _TranslateButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: PressFade(
+      key: const ValueKey('scan-translate'),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(CupertinoIcons.globe, size: 16, color: D.blue),
+            const SizedBox(width: 6),
+            Text(
+              context.t.scanTranslate,
+              style: D.text(14, weight: FontWeight.w700, color: D.blue),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// The sentence in Vietnamese, or why it couldn't be translated, with a
+/// way to try again.
+class _Translation extends StatelessWidget {
+  final AsyncSnapshot<String> snap;
+  final VoidCallback onRetry;
+  const _Translation({required this.snap, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    if (snap.connectionState != ConnectionState.done) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 8),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: CupertinoActivityIndicator(key: ValueKey('scan-translating')),
+        ),
+      );
+    }
+    if (snap.data case final text? when !snap.hasError) {
+      return Container(
+        key: const ValueKey('scan-translation'),
+        margin: const EdgeInsets.only(top: 4, bottom: 2),
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Text(text, style: D.text(15, height: 1.4)),
+      );
+    }
+    final error = snap.error;
+    final message = switch (error) {
+      TranslateException(error: TranslateError.dailyLimit) =>
+        t.scanTranslateLimit,
+      TranslateException(error: TranslateError.unauthorized) =>
+        t.scanTranslateSignIn,
+      _ => t.scanTranslateFailed,
+    };
+    final retry =
+        error is! TranslateException ||
+        error.error == TranslateError.unavailable;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              message,
+              key: const ValueKey('scan-translation-error'),
+              style: D.text(13.5, color: D.secondary, height: 1.35),
+            ),
+          ),
+          if (retry)
+            PressFade(
+              key: const ValueKey('scan-translate-retry'),
+              onTap: onRetry,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  t.retry,
+                  style: D.text(14, weight: FontWeight.w700, color: D.blue),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

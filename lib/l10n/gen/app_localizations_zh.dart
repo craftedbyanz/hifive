@@ -1690,7 +1690,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpBody3 =>
-      '要学的单词来自很多地方，而且无论一个词在多少个卡组里，它都只有一份记忆。\n\n查词\n\n• 在首页的搜索栏输入，即可查 hifive 的英越词典。词典存在手机上，没有网络也能查。\n• 打开一个词，可以看到释义、解释、例句和同义词（登录后），再保存到已保存的单词。\n• 扫描文字：拍摄或选择一张有文字的照片，点一个词即可查询并保存。\n\n生成卡组\n\n• 选一个推荐话题，比如美食或旅行：卡组会直接用手机上的词典按你的水平生成。\n• 生成卡组：输入任意话题，AI 选出合适的词，释义来自词典。\n• 也可以手动加词、编辑、删除，或与朋友分享卡组。';
+      '要学的单词来自很多地方，而且无论一个词在多少个卡组里，它都只有一份记忆。\n\n查词\n\n• 在首页的搜索栏输入，即可查 hifive 的英越词典。词典存在手机上，没有网络也能查。\n• 打开一个词，可以看到释义、解释、例句和同义词（登录后），再保存到已保存的单词。\n• 扫描文字：拍摄或选择一张有文字的照片，点一个词即可查询并保存，或点“翻译整句”查看整句的越南语意思。\n\n生成卡组\n\n• 选一个推荐话题，比如美食或旅行：卡组会直接用手机上的词典按你的水平生成。\n• 生成卡组：输入任意话题，AI 选出合适的词，释义来自词典。\n• 也可以手动加词、编辑、删除，或与朋友分享卡组。';
 
   @override
   String get helpBody4 =>
@@ -5422,4 +5422,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shadowingIntro => '选择一个录音课程：每句先听母语者发音，再跟读。';
+
+  @override
+  String get scanTranslate => '翻译整句';
+
+  @override
+  String get scanTranslateLimit => '今天的整句翻译次数已用完。';
+
+  @override
+  String get scanTranslateSignIn => '登录后即可翻译整句。';
+
+  @override
+  String get scanTranslateFailed => '暂时无法翻译这句话，请稍后再试。';
 }

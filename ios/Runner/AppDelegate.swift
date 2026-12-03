@@ -77,6 +77,9 @@ import WidgetKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "Speech") {
       SpeechChannel.shared.attach(registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "Translate") {
+      TranslateChannel.shared.attach(registrar)
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HomeWidget") {
       HomeWidgetBridge.attach(FlutterMethodChannel(name: "hifive/widget", binaryMessenger: registrar.messenger()))
     }

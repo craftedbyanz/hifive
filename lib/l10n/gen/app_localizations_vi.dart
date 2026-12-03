@@ -1734,7 +1734,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpBody3 =>
-      'Từ để học đến từ nhiều nơi, và mỗi từ chỉ có một trí nhớ dù nằm trong bao nhiêu bộ thẻ.\n\nTra từ\n\n• Gõ vào ô Tra từ trên Home để tra từ điển Anh – Việt của hifive. Từ điển nằm trên máy nên tra được cả khi không có mạng.\n• Mở một từ để xem nghĩa, giải thích, ví dụ và từ đồng nghĩa (khi đã đăng nhập), rồi lưu vào Từ đã lưu.\n• Quét chữ: chụp hoặc chọn một ảnh có chữ, chạm vào một từ để tra và lưu.\n\nTạo bộ thẻ\n\n• Chọn một chủ đề gợi ý như Ẩm thực hay Du lịch: bộ thẻ được tạo ngay từ từ điển trên máy, theo trình độ của bạn.\n• Tạo bằng AI: nhập chủ đề bất kỳ, AI chọn từ phù hợp, nghĩa lấy từ từ điển.\n• Thêm từ bằng tay, sửa, xoá hoặc chia sẻ bộ thẻ với bạn bè.';
+      'Từ để học đến từ nhiều nơi, và mỗi từ chỉ có một trí nhớ dù nằm trong bao nhiêu bộ thẻ.\n\nTra từ\n\n• Gõ vào ô Tra từ trên Home để tra từ điển Anh – Việt của hifive. Từ điển nằm trên máy nên tra được cả khi không có mạng.\n• Mở một từ để xem nghĩa, giải thích, ví dụ và từ đồng nghĩa (khi đã đăng nhập), rồi lưu vào Từ đã lưu.\n• Quét chữ: chụp hoặc chọn một ảnh có chữ, chạm vào một từ để tra và lưu, hoặc bấm Dịch cả câu để xem cả câu bằng tiếng Việt.\n\nTạo bộ thẻ\n\n• Chọn một chủ đề gợi ý như Ẩm thực hay Du lịch: bộ thẻ được tạo ngay từ từ điển trên máy, theo trình độ của bạn.\n• Tạo bằng AI: nhập chủ đề bất kỳ, AI chọn từ phù hợp, nghĩa lấy từ từ điển.\n• Thêm từ bằng tay, sửa, xoá hoặc chia sẻ bộ thẻ với bạn bè.';
 
   @override
   String get helpBody4 =>
@@ -5604,4 +5604,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get shadowingIntro =>
       'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo.';
+
+  @override
+  String get scanTranslate => 'Dịch cả câu';
+
+  @override
+  String get scanTranslateLimit => 'Hôm nay bạn đã dùng hết lượt dịch câu.';
+
+  @override
+  String get scanTranslateSignIn => 'Đăng nhập để dịch cả câu.';
+
+  @override
+  String get scanTranslateFailed => 'Chưa dịch được câu này. Thử lại sau nhé.';
 }

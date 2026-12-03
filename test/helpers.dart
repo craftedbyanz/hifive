@@ -34,6 +34,8 @@ AppState fresh({
   SpeakingCoach? speakingCoach,
   SentenceChecker? sentenceChecker,
   RecallChecker? recallChecker,
+  SentenceTranslator? sentenceTranslator,
+  DeviceTranslation? deviceTranslation,
   InsightRepository? insights,
   ShareRepository? shares,
   CircleRepository? circles,
@@ -74,6 +76,10 @@ AppState fresh({
             const MockSentenceChecker(latency: Duration.zero),
         recallChecker:
             recallChecker ?? const MockRecallChecker(latency: Duration.zero),
+        sentenceTranslator:
+            sentenceTranslator ??
+            const MockSentenceTranslator(latency: Duration.zero),
+        deviceTranslation: deviceTranslation ?? const NoDeviceTranslation(),
         insights: insights,
         shares: shares,
         circles: circles,

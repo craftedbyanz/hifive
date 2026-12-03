@@ -169,6 +169,8 @@ class _TappableRewriteState extends State<_TappableRewrite> {
         deck: null,
         added: added,
         onClose: () => Navigator.of(ctx).pop(),
+        // The learner's own writing needs no translating.
+        translatable: false,
       ),
     );
     if (mounted) setState(() => _open = null);

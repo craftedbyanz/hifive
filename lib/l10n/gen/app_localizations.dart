@@ -3309,7 +3309,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpBody3.
   ///
   /// In vi, this message translates to:
-  /// **'Từ để học đến từ nhiều nơi, và mỗi từ chỉ có một trí nhớ dù nằm trong bao nhiêu bộ thẻ.\n\nTra từ\n\n• Gõ vào ô Tra từ trên Home để tra từ điển Anh – Việt của hifive. Từ điển nằm trên máy nên tra được cả khi không có mạng.\n• Mở một từ để xem nghĩa, giải thích, ví dụ và từ đồng nghĩa (khi đã đăng nhập), rồi lưu vào Từ đã lưu.\n• Quét chữ: chụp hoặc chọn một ảnh có chữ, chạm vào một từ để tra và lưu.\n\nTạo bộ thẻ\n\n• Chọn một chủ đề gợi ý như Ẩm thực hay Du lịch: bộ thẻ được tạo ngay từ từ điển trên máy, theo trình độ của bạn.\n• Tạo bằng AI: nhập chủ đề bất kỳ, AI chọn từ phù hợp, nghĩa lấy từ từ điển.\n• Thêm từ bằng tay, sửa, xoá hoặc chia sẻ bộ thẻ với bạn bè.'**
+  /// **'Từ để học đến từ nhiều nơi, và mỗi từ chỉ có một trí nhớ dù nằm trong bao nhiêu bộ thẻ.\n\nTra từ\n\n• Gõ vào ô Tra từ trên Home để tra từ điển Anh – Việt của hifive. Từ điển nằm trên máy nên tra được cả khi không có mạng.\n• Mở một từ để xem nghĩa, giải thích, ví dụ và từ đồng nghĩa (khi đã đăng nhập), rồi lưu vào Từ đã lưu.\n• Quét chữ: chụp hoặc chọn một ảnh có chữ, chạm vào một từ để tra và lưu, hoặc bấm Dịch cả câu để xem cả câu bằng tiếng Việt.\n\nTạo bộ thẻ\n\n• Chọn một chủ đề gợi ý như Ẩm thực hay Du lịch: bộ thẻ được tạo ngay từ từ điển trên máy, theo trình độ của bạn.\n• Tạo bằng AI: nhập chủ đề bất kỳ, AI chọn từ phù hợp, nghĩa lấy từ từ điển.\n• Thêm từ bằng tay, sửa, xoá hoặc chia sẻ bộ thẻ với bạn bè.'**
   String get helpBody3;
 
   /// No description provided for @helpBody4.
@@ -10067,6 +10067,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo.'**
   String get shadowingIntro;
+
+  /// No description provided for @scanTranslate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dịch cả câu'**
+  String get scanTranslate;
+
+  /// No description provided for @scanTranslateLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn đã dùng hết lượt dịch câu.'**
+  String get scanTranslateLimit;
+
+  /// No description provided for @scanTranslateSignIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập để dịch cả câu.'**
+  String get scanTranslateSignIn;
+
+  /// No description provided for @scanTranslateFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa dịch được câu này. Thử lại sau nhé.'**
+  String get scanTranslateFailed;
 }
 
 class _AppLocalizationsDelegate
