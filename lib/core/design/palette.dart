@@ -480,6 +480,15 @@ class ArtTone {
     Color(0xfffcfcff),
     Color(0xffb8c1ff),
   );
+  static const journal = ArtTone(
+    Color(0xff1f5fc4),
+    Color(0xff3d84e6),
+    Color(0xff7fb3f7),
+    Color(0xffdcebff),
+    Color(0xffeef5ff),
+    Color(0xffffffff),
+    Color(0xffb3d2ff),
+  );
   static const listen = ArtTone(
     Color(0xffc22a63),
     Color(0xffe2477f),

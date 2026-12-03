@@ -26,7 +26,11 @@ enum MenuArtKind {
   sprout(Duration(milliseconds: 3200), 0),
 
   /// Listening: the headphones nod to a beat while two notes float up.
-  headphones(Duration(milliseconds: 3000), 0);
+  headphones(Duration(milliseconds: 3000), 0),
+
+  /// Journal: a pencil writes a wavy line across a page, lifts, and the
+  /// line fades as it goes back to the start.
+  journal(Duration(milliseconds: 3400), .7);
 
   final Duration loop;
 
@@ -120,6 +124,8 @@ class MenuArtPainter extends CustomPainter {
         _sprout(canvas, x);
       case MenuArtKind.headphones:
         _headphones(canvas, x);
+      case MenuArtKind.journal:
+        _journal(canvas, x);
     }
     canvas.restore();
   }
@@ -425,6 +431,72 @@ class MenuArtPainter extends CustomPainter {
     c.drawPath(
       _sparkle(const Offset(41, 23), 5),
       Paint()..color = Colors.white.withValues(alpha: glint),
+    );
+    c.restore();
+  }
+
+  void _journal(Canvas c, double x) {
+    const tone = ArtTone.journal;
+    const page = Rect.fromLTWH(10, 8, 24, 32);
+    _round(c, page, 5, _body(tone, page));
+    const face = Rect.fromLTWH(13, 11, 18, 26);
+    _round(c, face, 3.4, _core(tone, face));
+
+    // Two lines already written, and the one being written between them.
+    final ink = Paint()
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    c.drawLine(
+      const Offset(16.5, 17),
+      const Offset(27.5, 17),
+      ink..color = tone.light,
+    );
+    c.drawLine(
+      const Offset(16.5, 31),
+      const Offset(23, 31),
+      ink..color = tone.light,
+    );
+    final written = key(x, const [(0, 0), (.12, 0), (.55, 1), (1, 1)]);
+    final fade = key(x, const [(0, 0), (.8, 0), (.94, 1)]);
+    final pen = key(x, const [(0, 0), (.12, 0), (.55, 1), (.8, 1), (.96, 0)]);
+    final lift = key(x, const [(0, 0), (.55, 0), (.63, 1), (.9, 1), (.98, 0)]);
+    const from = 16.5, span = 11.0;
+    double wave(double at) =>
+        24 + 1.3 * math.sin((at - from) / span * 2.5 * math.pi);
+    if (written > 0 && fade < 1) {
+      final line = Path()..moveTo(from, wave(from));
+      for (var i = 1; i <= 24; i++) {
+        final at = from + span * written * i / 24;
+        line.lineTo(at, wave(at));
+      }
+      c.drawPath(
+        line,
+        ink
+          ..color = tone.deep.withValues(alpha: 1 - fade)
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+
+    // The pencil, its tip on the line, pointing down to the left.
+    final at = from + span * pen;
+    c.save();
+    c.translate(at, wave(at) - 3.5 * lift);
+    c.rotate(-math.pi / 4);
+    final cone = Path()
+      ..moveTo(0, 0)
+      ..lineTo(5, -2.6)
+      ..lineTo(5, 2.6)
+      ..close();
+    c.drawPath(cone, Paint()..color = tone.core0);
+    c.drawCircle(const Offset(.8, 0), .9, Paint()..color = tone.deep);
+    const body = Rect.fromLTWH(5, -2.6, 13, 5.2);
+    _round(c, body, 1.2, _body(tone, body));
+    _round(
+      c,
+      const Rect.fromLTWH(18.6, -2.6, 3.6, 5.2),
+      1.4,
+      Paint()..color = tone.core3,
     );
     c.restore();
   }

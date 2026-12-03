@@ -105,11 +105,7 @@ class HomeMenuGlyph extends StatelessWidget {
     HomeMenuItem.plus => const MenuArt(kind: MenuArtKind.gem),
     HomeMenuItem.flashcards => const MenuArt(kind: MenuArtKind.cards),
     HomeMenuItem.game => const MenuArt(kind: MenuArtKind.blocks),
-    HomeMenuItem.journal => const Icon(
-      CupertinoIcons.pencil_outline,
-      size: 22,
-      color: Colors.white,
-    ),
+    HomeMenuItem.journal => const MenuArt(kind: MenuArtKind.journal),
   };
 }
 

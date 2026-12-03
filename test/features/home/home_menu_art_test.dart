@@ -73,6 +73,7 @@ void main() {
       (HomeMenuItem.plus, 'menu-art-gem'),
       (HomeMenuItem.flashcards, 'menu-art-cards'),
       (HomeMenuItem.game, 'menu-art-blocks'),
+      (HomeMenuItem.journal, 'menu-art-journal'),
     ]) {
       await row(item);
       expect(find.byKey(ValueKey(key)), findsOneWidget, reason: item.name);
