@@ -1,7 +1,10 @@
 part of 'review_screen.dart';
 
 /// A 3D turn. Past the edge the faces cross-fade, so the far side shows mirrored
-/// for a moment, as on the reference.
+/// for a moment, as on the reference. Both faces stay mounted for the whole
+/// card, so the meaning side (and its examples, read from the device) is
+/// built when the card comes up, never mid-turn; the hidden face doesn't
+/// paint and takes no taps.
 class _FlipCard extends StatelessWidget {
   final double turn;
   final Widget front, back;
@@ -21,8 +24,9 @@ class _FlipCard extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (frontOpacity < 1)
-            Opacity(
+          IgnorePointer(
+            ignoring: frontOpacity > 0,
+            child: Opacity(
               opacity: 1 - frontOpacity,
               child: Transform(
                 alignment: Alignment.center,
@@ -30,7 +34,11 @@ class _FlipCard extends StatelessWidget {
                 child: back,
               ),
             ),
-          if (frontOpacity > 0) Opacity(opacity: frontOpacity, child: front),
+          ),
+          IgnorePointer(
+            ignoring: frontOpacity < 1,
+            child: Opacity(opacity: frontOpacity, child: front),
+          ),
         ],
       ),
     );

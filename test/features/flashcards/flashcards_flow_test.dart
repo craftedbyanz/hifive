@@ -206,13 +206,24 @@ void main() {
     testWidgets('tapping flips to the meaning and back', (tester) async {
       final (_, deck) = await open(tester);
       final w = deck.words.first;
-      expect(find.text(w.meaning), findsNothing);
+      // The meaning side stays mounted and is shown by its opacity.
+      double meaning() => tester
+          .widget<Opacity>(
+            find
+                .ancestor(
+                  of: find.text(w.meaning),
+                  matching: find.byType(Opacity),
+                )
+                .first,
+          )
+          .opacity;
+      expect(meaning(), 0);
       await tester.tap(find.byKey(const ValueKey('review-card')));
       await tester.pumpAndSettle();
-      expect(find.text(w.meaning), findsOneWidget);
+      expect(meaning(), 1);
       await tester.tap(find.byKey(const ValueKey('review-card')));
       await tester.pumpAndSettle();
-      expect(find.text(w.meaning), findsNothing);
+      expect(meaning(), 0);
     });
 
     testWidgets(

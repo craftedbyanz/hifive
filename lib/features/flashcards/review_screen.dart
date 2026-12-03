@@ -113,25 +113,10 @@ class _ReviewScreenState extends State<ReviewScreen>
   double dragBadge = 0;
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _sayWord());
-  }
-
-  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _wateredBefore;
     activeFeedback = AppScope.read(context).feedback;
-  }
-
-  /// Says the top card's word when its word side comes up: a new card, or
-  /// one turned back from its meaning. Only with sounds on; autoplay says
-  /// it on its own.
-  void _sayWord() {
-    if (!mounted || queue.isEmpty || autoplay) return;
-    final state = AppScope.read(context);
-    if (state.sound) unawaited(state.speak(queue.first.word));
   }
 
   @override
@@ -165,7 +150,6 @@ class _ReviewScreenState extends State<ReviewScreen>
       flip.forward();
     } else {
       flip.reverse();
-      _sayWord();
     }
   }
 
@@ -258,11 +242,8 @@ class _ReviewScreenState extends State<ReviewScreen>
         flying = null;
         if (queue.isEmpty) done = true;
       });
-      if (autoplay && queue.isNotEmpty) {
-        playWord(context, queue.first.word);
-      } else {
-        _sayWord();
-      }
+      // A card speaks only when its speaker is tapped, or in autoplay.
+      if (autoplay && queue.isNotEmpty) playWord(context, queue.first.word);
     });
   }
 
@@ -369,7 +350,9 @@ class _ReviewScreenState extends State<ReviewScreen>
     return Scaffold(
       backgroundColor: Palette.settingsPage,
       body: AnimatedBuilder(
-        animation: Listenable.merge([settle, fly, snap, flip, badge]),
+        // The turn has its own builder in [_top]: a flip rebuilds the card
+        // alone, not the bars, the stack and the rating row.
+        animation: Listenable.merge([settle, fly, snap, badge]),
         builder: (context, _) {
           final s = Curves.easeOutCubic.transform(settle.value);
           final shown = _shown;
@@ -502,6 +485,14 @@ class _ReviewScreenState extends State<ReviewScreen>
 
   Widget _top(FlashWord word, double s, double tilt, Offset shown) {
     final depth = 1 - s;
+    // Each face is built and painted once per card, then moved, tilted and
+    // turned as a layer instead of being rebuilt on every frame.
+    final front = RepaintBoundary(
+      child: _CardFront(word: word, color: _cardColor(word)),
+    );
+    final back = RepaintBoundary(
+      child: _CardBack(word: word, color: _cardColor(word)),
+    );
     return Transform.translate(
       offset: shown + Offset(0, _depthY(depth)),
       child: Transform.rotate(
@@ -515,15 +506,12 @@ class _ReviewScreenState extends State<ReviewScreen>
             onTap: toggleFlip,
             onPanUpdate: _onDragUpdate,
             onPanEnd: _onDragEnd,
-            child: _FlipCard(
-              turn: Curves.easeOut.transform(flip.value),
-              // Each face is painted once and moved, tilted and turned as a
-              // layer, instead of being repainted on every frame.
-              front: RepaintBoundary(
-                child: _CardFront(word: word, color: _cardColor(word)),
-              ),
-              back: RepaintBoundary(
-                child: _CardBack(word: word, color: _cardColor(word)),
+            child: AnimatedBuilder(
+              animation: flip,
+              builder: (context, _) => _FlipCard(
+                turn: Curves.easeOut.transform(flip.value),
+                front: front,
+                back: back,
               ),
             ),
           ),
