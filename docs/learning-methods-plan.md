@@ -52,7 +52,9 @@ Decision: speech is recognised and scored word by word on the device (free, work
 
 ## Shared foundation
 
-Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learner, playing it back, and on-device speech recognition (iOS Speech framework) giving a transcript with word timings. Built once in step 1, used by steps 2 and 3. Needs `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`, and handles permission refused in Settings the way reminders do. Android has no native side yet.
+Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learner, playing it back, and on-device speech recognition (iOS Speech framework) giving a transcript with word timings. Built once in step 1, used by steps 2 and 3.
+
+Recordings (decided 3 December 2026): a recording lives only in memory or a temporary file for the session (to hear it after the native voice, and to compare 4-3-2's rounds), then is deleted. What is kept and synced is text and numbers: scores, words per minute, pauses, words misheard, enough to chart progress. Audio is never uploaded or synced, so speech needs no server storage and the App Store privacy answers stay simple. Later, a "Giữ bản ghi này" button may let the learner keep a few samples on the device only (to hear themselves a month apart), deletable, never synced. Needs `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`, and handles permission refused in Settings the way reminders do. Android has no native side yet.
 
 ## Steps
 
@@ -70,7 +72,7 @@ Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learne
 - [ ] `SpeechService` in `lib/core/services/` (record, transcribe with word timings), iOS on-device implementation, a silent stand-in for tests.
 - [ ] Permission flow: ask on first use, explain when refused, link to Settings.
 - [ ] Dictation step 4: read the sentence aloud, score it word by word with the alignment of `checkDictation`, show words missed or misheard, play the learner's recording after the original.
-- [ ] Records: what is kept (a score per sentence, never the audio by default) and its record kind and merge rule in `docs/backend-plan.md`.
+- [ ] Records: a score per sentence and the words misheard (never the audio), with its record kind and merge rule in `docs/backend-plan.md`; the session's recording deleted when it ends.
 - [ ] Tests, Simulator run, iPhone run (the Simulator has no real microphone input).
 
 ### Step 2: Shadowing on the recorded lessons
@@ -102,13 +104,16 @@ Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learne
 - [ ] The five steps: Survey (title, headings, first lines), Question (the learner writes questions), Read (tap a word for the dictionary, save it), Recite (summarise without looking, AI check), Review (comes back with spaced repetition, like words).
 - [ ] Tests.
 
+### Later: kept voice samples
+
+- [ ] "Giữ bản ghi này": the learner keeps chosen recordings on the device only, lists and deletes them, hears day one beside today.
+
 ### Later: spaced repetition gap
 
 - [ ] A recall review: the meaning shown, the learner types or says the word (`skill: recall`), feeding the same memory.
 
 ## Open decisions
 
-- Whether learners' recordings are ever kept or synced (privacy, storage); default: kept on the device for the session only.
 - Source and licence of reading texts for SQ3R.
 - Order after step 1 if priorities change.
 
@@ -116,3 +121,4 @@ Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learne
 
 - 3 December 2026: audit done; plan written.
 - 3 December 2026: order of steps confirmed by the owner; AI goes through a provider layer that can switch between Workers AI, Claude and OpenAI (step 0 added); speech scored on the device. Next: step 0.
+- 3 December 2026: recordings are kept for the session only, never uploaded or synced; only scores and numbers are stored; kept samples on the device come later.
