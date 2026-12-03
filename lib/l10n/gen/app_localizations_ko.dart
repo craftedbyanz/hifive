@@ -146,7 +146,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeModesTitle => '학습 모드';
 
   @override
-  String get homeModesSubtitle => 'AI와 함께 쓰기, 문법, 회화 실력을 높이세요.';
+  String get homeModesSubtitle => '듣기, 말하기, 읽기, 쓰기, 발음을 AI 피드백과 함께.';
 
   @override
   String get homeSuggestTitle => 'Hifive 추천';
@@ -525,53 +525,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get styleGlass => '글래스';
-
-  @override
-  String get cardOrder => '카드 순서';
-
-  @override
-  String get reset => '초기화';
-
-  @override
-  String reorderItem(String name) {
-    return '$name 순서 바꾸기';
-  }
-
-  @override
-  String get previewWritingTag => '번역';
-
-  @override
-  String get previewWritingTitle => '문단';
-
-  @override
-  String get previewWritingName => '번역';
-
-  @override
-  String get previewWritingBlurb => '문장 구조와 흐름을 익혀요.';
-
-  @override
-  String get previewGrammarTag => '문법';
-
-  @override
-  String get previewGrammarTitle => '빠른 교정';
-
-  @override
-  String get previewGrammarName => '문법';
-
-  @override
-  String get previewGrammarBlurb => '흔한 실수를 바로 고쳐요.';
-
-  @override
-  String get previewChatTag => '대화';
-
-  @override
-  String get previewChatTitle => '말하기';
-
-  @override
-  String get previewChatName => '대화';
-
-  @override
-  String get previewChatBlurb => '실제 대화를 연습해요.';
 
   @override
   String get pushNotifications => '푸시 알림';
@@ -2408,9 +2361,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get closeTip => '팁 닫기';
-
-  @override
-  String get menuFocus => '정원';
 
   @override
   String get focusStart => '집중 시작';
@@ -5152,9 +5102,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get menuSpeak => '말하기 연습';
-
-  @override
   String get speakTitle => '4-3-2 말하기';
 
   @override
@@ -5290,9 +5237,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String combineScore(int n) {
     return '$n%';
   }
-
-  @override
-  String get menuRead => '읽기';
 
   @override
   String get readingTitle => 'SQ3R 읽기';
@@ -5450,4 +5394,55 @@ class AppLocalizationsKo extends AppLocalizations {
   String recallDone(int right, int total) {
     return '$total개 중 $right개 기억';
   }
+
+  @override
+  String get practiceListenTag => '듣기';
+
+  @override
+  String get practiceListenTitle => '듣기';
+
+  @override
+  String get practiceListenBlurb => '팟캐스트, 영상, 그리고 실제 목소리로 한 문장씩 받아쓰기.';
+
+  @override
+  String get practiceShadowTag => '발음';
+
+  @override
+  String get practiceShadowTitle => '따라 말하기';
+
+  @override
+  String get practiceShadowBlurb => '원어민 목소리를 듣고 따라 말하면 단어별 점수와 속도, 지연을 알려 줘요.';
+
+  @override
+  String get practiceTalkTag => '말하기';
+
+  @override
+  String get practiceTalkTitle => '말하기 연습';
+
+  @override
+  String get practiceTalkBlurb =>
+      '4-3-2 기법: 한 주제로 4분, 3분, 2분 세 번 말하고 AI 피드백을 받아요.';
+
+  @override
+  String get practiceReadTag => '읽기';
+
+  @override
+  String get practiceReadTitle => '읽기';
+
+  @override
+  String get practiceReadBlurb =>
+      'SQ3R로 이야기, 뉴스, TED-Ed 읽기: 읽고, 기억으로 요약하고, 복습해요.';
+
+  @override
+  String get practiceCombineTag => '쓰기';
+
+  @override
+  String get practiceCombineTitle => '문장 합치기';
+
+  @override
+  String get practiceCombineBlurb => '짧은 문장을 더 좋은 한 문장으로 합치면 AI가 확인해 줘요.';
+
+  @override
+  String get shadowingIntro =>
+      '녹음 강좌를 고르세요. 문장마다 원어민 목소리를 듣고 따라 말해요. 녹음은 점수를 매긴 뒤 바로 지워져요.';
 }

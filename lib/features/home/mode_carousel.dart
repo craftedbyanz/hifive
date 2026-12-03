@@ -4,21 +4,23 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
-import '../../domain/models/models.dart';
+import '../../widgets/common.dart';
 import 'home_design.dart';
 import 'mode_card.dart';
 
 class ModeCarousel extends StatelessWidget {
   final PageController controller;
-  final List<StudyMode> modes;
+  final List<HomePractice> modes;
   final int selected;
   final ValueChanged<int> onPageChanged;
+  final ValueChanged<HomePractice> onOpen;
   const ModeCarousel({
     super.key,
     required this.controller,
     required this.modes,
     required this.selected,
     required this.onPageChanged,
+    required this.onOpen,
   });
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -63,12 +65,7 @@ class ModeCarousel extends StatelessWidget {
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 7.5),
-              child: ModeCard(
-                mode: modes[i],
-                // Writing, grammar and conversation still run on simulated
-                // content, so they are shown as coming soon.
-                onTap: null,
-              ),
+              child: ModeCard(mode: modes[i], onTap: () => onOpen(modes[i])),
             ),
           ),
         ),

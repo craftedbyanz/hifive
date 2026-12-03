@@ -1,30 +1,25 @@
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
-import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
 import 'home_design.dart';
 
+/// A card of Home's "Chế độ học tập": one practice, opened by a tap.
 class ModeCard extends StatelessWidget {
-  final StudyMode mode;
-
-  /// Null while the mode's content is still simulated: the card is dimmed,
-  /// marked "Sắp ra mắt" and can't be opened.
-  final VoidCallback? onTap;
+  final HomePractice mode;
+  final VoidCallback onTap;
   const ModeCard({super.key, required this.mode, required this.onTap});
   @override
   Widget build(BuildContext context) {
     final appearance = AppScope.of(context).appearance;
     final (tint, foreground) = mode.cardLook(appearance);
-    final soon = onTap == null;
-    final card = Semantics(
-      button: !soon,
-      label: soon
-          ? '${mode.title(context)}, ${context.t.comingSoon}'
-          : mode.title(context),
+    return Semantics(
+      button: true,
+      label: mode.title(context),
       child: GestureDetector(
+        key: ValueKey('practice-${mode.name}'),
         onTap: onTap,
         child: Container(
           clipBehavior: Clip.antiAlias,
@@ -194,21 +189,11 @@ class ModeCard extends StatelessWidget {
                               backgroundColor: foreground.withValues(
                                 alpha: .17,
                               ),
-                              child: mode == StudyMode.writing
-                                  ? _WritingGlyph(color: mode.color)
-                                  : CustomPaint(
-                                      size: Size.square(
-                                        mode == StudyMode.grammar ? 30 : 26,
-                                      ),
-                                      painter: mode == StudyMode.grammar
-                                          ? GrammarBadgePainter(
-                                              color: foreground,
-                                            )
-                                          : ConversationBadgePainter(
-                                              color: foreground,
-                                              dots: tint,
-                                            ),
-                                    ),
+                              child: Icon(
+                                mode.icon,
+                                size: 23,
+                                color: foreground,
+                              ),
                             ),
                           ),
                         ],
@@ -227,43 +212,5 @@ class ModeCard extends StatelessWidget {
         ),
       ),
     );
-    if (!soon) return card;
-    return Stack(
-      children: [
-        Opacity(opacity: .55, child: card),
-        // Below the mode icon, beside the title.
-        const Positioned(top: 100, right: 22, child: SoonBadge(light: true)),
-      ],
-    );
   }
-}
-
-/// The writing card's badge: a white tile with two bars.
-class _WritingGlyph extends StatelessWidget {
-  final Color color;
-  const _WritingGlyph({required this.color});
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 24,
-    height: 24,
-    padding: const EdgeInsets.symmetric(horizontal: 6),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(7),
-    ),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (var i = 0; i < 2; i++)
-          Container(
-            height: 2.4,
-            margin: const EdgeInsets.symmetric(vertical: 1.5),
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-      ],
-    ),
-  );
 }

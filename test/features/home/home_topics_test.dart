@@ -53,10 +53,6 @@ void main() {
       );
       await tester.runAsync(state.load);
       await mount(tester, state, const HomeScreen(animateAmbient: false));
-      expect(
-        find.text('Sắp ra mắt'),
-        findsWidgets,
-      ); // the practice modes still are
       await pick(tester, 'Ẩm thực');
       expect(find.byKey(const ValueKey('topic-deck-sheet')), findsOneWidget);
       expect(

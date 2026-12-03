@@ -1,45 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../core/design/design.dart';
-import '../../domain/models/models.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
 import 'settings_kit.dart';
 
-/// Each mode's preview copy (tag, title, name, number, blurb, Glass tint).
-(String, String, String, String, String, Color) _modeCopy(
+/// Each practice's preview copy (tag, title, number, blurb).
+(String, String, String, String) _practiceCopy(
   BuildContext context,
-  StudyMode mode,
-) {
-  final t = context.t;
-  return switch (mode) {
-    StudyMode.writing => (
-      t.previewWritingTag,
-      t.previewWritingTitle,
-      t.previewWritingName,
-      '01',
-      t.previewWritingBlurb,
-      Palette.previewBlue,
-    ),
-    StudyMode.grammar => (
-      t.previewGrammarTag,
-      t.previewGrammarTitle,
-      t.previewGrammarName,
-      '02',
-      t.previewGrammarBlurb,
-      Palette.previewPurple,
-    ),
-    StudyMode.conversation => (
-      t.previewChatTag,
-      t.previewChatTitle,
-      t.previewChatName,
-      '03',
-      t.previewChatBlurb,
-      Palette.previewCyan,
-    ),
-  };
-}
+  HomePractice practice,
+) => (
+  practice.category(context),
+  practice.title(context),
+  '0${practice.index + 1}',
+  practice.blurb(context),
+);
 
 /// A card style's name; the stored id stays the English word.
 String _styleName(BuildContext context, String style) {
@@ -86,10 +62,13 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                 controller: _preview,
                 padEnds: false,
                 children: [
-                  for (final mode in s.modeOrder)
+                  for (final practice in HomePractice.values)
                     Padding(
                       padding: const EdgeInsets.only(left: 16, top: 9),
-                      child: _PreviewCard(mode: mode, style: s.appearance),
+                      child: _PreviewCard(
+                        practice: practice,
+                        style: s.appearance,
+                      ),
                     ),
                 ],
               ),
@@ -118,149 +97,10 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 23),
-          Padding(
-            padding: const EdgeInsets.only(left: 8, right: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  context.t.cardOrder,
-                  style: D.text(16, weight: FontWeight.w700, height: 20 / 16),
-                ),
-                PressFade(
-                  key: const ValueKey('appearance-reset'),
-                  onTap: s.resetModeOrder,
-                  child: Container(
-                    width: 55,
-                    height: 27,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: Palette.settingsPanel,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Text(
-                      context.t.reset,
-                      style: D.text(
-                        12,
-                        weight: FontWeight.w600,
-                        color: Palette.settingsMuted,
-                        height: 1,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 13),
-          Container(
-            decoration: ShapeDecoration(
-              color: Colors.white,
-              shape: RoundedSuperellipseBorder(
-                borderRadius: BorderRadius.circular(26),
-                side: const BorderSide(color: Palette.settingsEdge),
-              ),
-            ),
-            child: ReorderableListView(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              buildDefaultDragHandles: false,
-              onReorderItem: s.moveMode,
-              proxyDecorator: (child, _, _) =>
-                  Material(color: Colors.transparent, child: child),
-              children: [
-                for (final (i, mode) in s.modeOrder.indexed)
-                  _OrderRow(key: ValueKey(mode), mode: mode, index: i),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
-}
-
-class _OrderRow extends StatelessWidget {
-  final StudyMode mode;
-  final int index;
-  const _OrderRow({super.key, required this.mode, required this.index});
-  @override
-  Widget build(BuildContext context) {
-    final copy = _modeCopy(context, mode);
-    return SizedBox(
-      height: 76,
-      child: Row(
-        children: [
-          const SizedBox(width: 16),
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: mode.color.withValues(alpha: .72),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(mode.icon, size: 22, color: Colors.white),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  copy.$2,
-                  style: D.text(14, weight: FontWeight.w600, height: 19 / 14),
-                ),
-                const SizedBox(height: 1),
-                Text(
-                  copy.$3,
-                  style: D.text(
-                    12.5,
-                    color: Palette.settingsMuted,
-                    height: 16 / 12.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          ReorderableDragStartListener(
-            index: index,
-            child: Semantics(
-              label: context.t.reorderItem(copy.$2),
-              child: const SizedBox(
-                width: 53,
-                height: 45,
-                child: Center(
-                  child: CustomPaint(
-                    size: Size(21, 12),
-                    painter: _HandlePainter(),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HandlePainter extends CustomPainter {
-  const _HandlePainter();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Palette.ctaDisabled
-      ..strokeWidth = 1.3;
-    for (var i = 0; i < 3; i++) {
-      final y = .65 + i * (size.height - 1.3) / 2;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_HandlePainter oldDelegate) => false;
 }
 
 class _StyleTile extends StatelessWidget {
@@ -355,15 +195,13 @@ class _StyleTile extends StatelessWidget {
 /// One card of the swipeable preview: the Home card at 88%, clipped by the panel
 /// and fading into it at the bottom, in the same look as the Home cards.
 class _PreviewCard extends StatelessWidget {
-  final StudyMode mode;
+  final HomePractice practice;
   final String style;
-  const _PreviewCard({required this.mode, required this.style});
+  const _PreviewCard({required this.practice, required this.style});
   @override
   Widget build(BuildContext context) {
-    final copy = _modeCopy(context, mode);
-    final look = mode.cardLook(style);
-    final fill = style == 'Glass' ? copy.$6 : look.$1;
-    final ink = look.$2;
+    final copy = _practiceCopy(context, practice);
+    final (fill, ink) = practice.cardLook(style);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(40)),
       child: DecoratedBox(
@@ -419,7 +257,7 @@ class _PreviewCard extends StatelessWidget {
                   color: ink.withValues(alpha: .2),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(mode.icon, size: 24, color: ink),
+                child: Icon(practice.icon, size: 24, color: ink),
               ),
             ),
             Positioned(
@@ -448,7 +286,7 @@ class _PreviewCard extends StatelessWidget {
                   child: Transform.translate(
                     offset: const Offset(0, -32),
                     child: Text(
-                      copy.$4,
+                      copy.$3,
                       textAlign: TextAlign.center,
                       style: D.text(
                         112,
@@ -465,7 +303,7 @@ class _PreviewCard extends StatelessWidget {
               left: 32,
               top: 296,
               child: Text(
-                copy.$5,
+                copy.$4,
                 style: D.text(13.5, color: ink, height: 18 / 13.5),
               ),
             ),

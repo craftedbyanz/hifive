@@ -153,7 +153,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get homeModesSubtitle =>
-      'Nâng cao kỹ năng viết, ngữ pháp và giao tiếp cùng AI.';
+      'Nghe, nói, đọc, viết và phát âm, có AI nhận xét.';
 
   @override
   String get homeSuggestTitle => 'Hifive đề xuất';
@@ -540,53 +540,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get styleGlass => 'Glass';
-
-  @override
-  String get cardOrder => 'Card Order';
-
-  @override
-  String get reset => 'Reset';
-
-  @override
-  String reorderItem(String name) {
-    return 'Reorder $name';
-  }
-
-  @override
-  String get previewWritingTag => 'TRANSLATION';
-
-  @override
-  String get previewWritingTitle => 'Paragraph';
-
-  @override
-  String get previewWritingName => 'Translation';
-
-  @override
-  String get previewWritingBlurb => 'Master sentence structure & flow.';
-
-  @override
-  String get previewGrammarTag => 'GRAMMAR';
-
-  @override
-  String get previewGrammarTitle => 'Quick Fix';
-
-  @override
-  String get previewGrammarName => 'Grammar';
-
-  @override
-  String get previewGrammarBlurb => 'Fix common mistakes instantly.';
-
-  @override
-  String get previewChatTag => 'DIALOGUE';
-
-  @override
-  String get previewChatTitle => 'Speaking';
-
-  @override
-  String get previewChatName => 'Dialogue';
-
-  @override
-  String get previewChatBlurb => 'Simulate real-life chats.';
 
   @override
   String get pushNotifications => 'Thông báo đẩy';
@@ -2468,9 +2421,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get closeTip => 'Đóng gợi ý';
-
-  @override
-  String get menuFocus => 'Vườn';
 
   @override
   String get focusStart => 'Bắt đầu tập trung';
@@ -5284,9 +5234,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get menuSpeak => 'Luyện nói';
-
-  @override
   String get speakTitle => 'Luyện nói 4-3-2';
 
   @override
@@ -5428,9 +5375,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String combineScore(int n) {
     return 'Được $n%';
   }
-
-  @override
-  String get menuRead => 'Đọc hiểu';
 
   @override
   String get readingTitle => 'Đọc hiểu SQ3R';
@@ -5596,4 +5540,58 @@ class AppLocalizationsVi extends AppLocalizations {
   String recallDone(int right, int total) {
     return 'Nhớ đúng $right/$total từ';
   }
+
+  @override
+  String get practiceListenTag => 'NGHE';
+
+  @override
+  String get practiceListenTitle => 'Luyện nghe';
+
+  @override
+  String get practiceListenBlurb =>
+      'Podcast, video và Nghe – Chép từng câu với giọng thật.';
+
+  @override
+  String get practiceShadowTag => 'PHÁT ÂM';
+
+  @override
+  String get practiceShadowTitle => 'Nói theo';
+
+  @override
+  String get practiceShadowBlurb =>
+      'Nghe giọng bản xứ rồi nói theo, chấm từng từ, nhịp và độ trễ.';
+
+  @override
+  String get practiceTalkTag => 'NÓI';
+
+  @override
+  String get practiceTalkTitle => 'Luyện nói';
+
+  @override
+  String get practiceTalkBlurb =>
+      'Kỹ thuật 4-3-2: một chủ đề, ba vòng 4, 3 rồi 2 phút, AI nhận xét.';
+
+  @override
+  String get practiceReadTag => 'ĐỌC';
+
+  @override
+  String get practiceReadTitle => 'Đọc hiểu';
+
+  @override
+  String get practiceReadBlurb =>
+      'Truyện, tin tức, TED-Ed theo SQ3R: đọc, tóm tắt bằng trí nhớ, ôn lại.';
+
+  @override
+  String get practiceCombineTag => 'VIẾT';
+
+  @override
+  String get practiceCombineTitle => 'Ghép câu';
+
+  @override
+  String get practiceCombineBlurb =>
+      'Nối các câu ngắn thành một câu hay hơn, AI chấm từng câu.';
+
+  @override
+  String get shadowingIntro =>
+      'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo. Bản ghi chỉ dùng để chấm và bị xoá ngay sau đó.';
 }

@@ -131,9 +131,6 @@ abstract final class Palette {
   static const inputIndigo = Color(0xff6366f0);
   static const toggleOff = Color(0xffc1c0c4);
   static const hintDisc = Color(0xffe8eaed);
-  static const previewBlue = Color(0xff5a94f6);
-  static const previewPurple = Color(0xff9a74f4);
-  static const previewCyan = Color(0xff4cc9de);
   static const styleRegularStart = Color(0xff2563eb);
   static const styleRegularEnd = Color(0xff06b6d4);
   static const styleGlassStart = Color(0xffa78bfa);
@@ -221,8 +218,9 @@ abstract final class Palette {
   static const menuFocus = Color(0xff5b6cf0);
   static const menuListen = Color(0xffe8598b);
   static const menuJournal = Color(0xff4a8fe7);
-  static const menuSpeak = Color(0xffef6f5e);
-  static const menuRead = Color(0xff2fa7a0);
+  static const practiceTalk = Color(0xffef6f5e);
+  static const practiceRead = Color(0xff2fa7a0);
+  static const practiceListen = Color(0xffe8598b);
 
   /// The soft sky behind a plant chosen as the profile picture.
   static const avatarSky = Color(0xffe6f4ec);

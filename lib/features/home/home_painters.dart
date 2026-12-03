@@ -105,21 +105,9 @@ class HomeMenuGlyph extends StatelessWidget {
     HomeMenuItem.plus => const MenuArt(kind: MenuArtKind.gem),
     HomeMenuItem.flashcards => const MenuArt(kind: MenuArtKind.cards),
     HomeMenuItem.game => const MenuArt(kind: MenuArtKind.blocks),
-    HomeMenuItem.listen => const MenuArt(kind: MenuArtKind.headphones),
-    HomeMenuItem.focus => const MenuArt(kind: MenuArtKind.sprout),
     HomeMenuItem.journal => const Icon(
       CupertinoIcons.pencil_outline,
       size: 22,
-      color: Colors.white,
-    ),
-    HomeMenuItem.speaking => const Icon(
-      CupertinoIcons.mic_fill,
-      size: 21,
-      color: Colors.white,
-    ),
-    HomeMenuItem.reading => const Icon(
-      CupertinoIcons.book_fill,
-      size: 20,
       color: Colors.white,
     ),
   };

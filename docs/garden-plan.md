@@ -56,7 +56,7 @@ Still to do: Android lock detection (`ACTION_SCREEN_OFF`) and the Android warnin
 
 ### 5. Entry points - done
 
-- The Home menu's last item, "Vườn", with a small animated oak, opens the garden.
+- The garden opens from Home's garden banner; its Home menu item, "Vườn", was removed on 3 December 2026.
 - A garden card on Home under Flow Letter shows the study tree growing and opens the garden.
 - The flashcard review summary shows "Cây học +N lượt tưới" when the session watered the study tree.
 - `docs/design-system.md` has a "Garden art" section.

@@ -357,7 +357,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeModesSubtitle.
   ///
   /// In vi, this message translates to:
-  /// **'Nâng cao kỹ năng viết, ngữ pháp và giao tiếp cùng AI.'**
+  /// **'Nghe, nói, đọc, viết và phát âm, có AI nhận xét.'**
   String get homeModesSubtitle;
 
   /// No description provided for @homeSuggestTitle.
@@ -1103,96 +1103,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Glass'**
   String get styleGlass;
-
-  /// No description provided for @cardOrder.
-  ///
-  /// In vi, this message translates to:
-  /// **'Card Order'**
-  String get cardOrder;
-
-  /// No description provided for @reset.
-  ///
-  /// In vi, this message translates to:
-  /// **'Reset'**
-  String get reset;
-
-  /// No description provided for @reorderItem.
-  ///
-  /// In vi, this message translates to:
-  /// **'Reorder {name}'**
-  String reorderItem(String name);
-
-  /// No description provided for @previewWritingTag.
-  ///
-  /// In vi, this message translates to:
-  /// **'TRANSLATION'**
-  String get previewWritingTag;
-
-  /// No description provided for @previewWritingTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Paragraph'**
-  String get previewWritingTitle;
-
-  /// No description provided for @previewWritingName.
-  ///
-  /// In vi, this message translates to:
-  /// **'Translation'**
-  String get previewWritingName;
-
-  /// No description provided for @previewWritingBlurb.
-  ///
-  /// In vi, this message translates to:
-  /// **'Master sentence structure & flow.'**
-  String get previewWritingBlurb;
-
-  /// No description provided for @previewGrammarTag.
-  ///
-  /// In vi, this message translates to:
-  /// **'GRAMMAR'**
-  String get previewGrammarTag;
-
-  /// No description provided for @previewGrammarTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quick Fix'**
-  String get previewGrammarTitle;
-
-  /// No description provided for @previewGrammarName.
-  ///
-  /// In vi, this message translates to:
-  /// **'Grammar'**
-  String get previewGrammarName;
-
-  /// No description provided for @previewGrammarBlurb.
-  ///
-  /// In vi, this message translates to:
-  /// **'Fix common mistakes instantly.'**
-  String get previewGrammarBlurb;
-
-  /// No description provided for @previewChatTag.
-  ///
-  /// In vi, this message translates to:
-  /// **'DIALOGUE'**
-  String get previewChatTag;
-
-  /// No description provided for @previewChatTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Speaking'**
-  String get previewChatTitle;
-
-  /// No description provided for @previewChatName.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dialogue'**
-  String get previewChatName;
-
-  /// No description provided for @previewChatBlurb.
-  ///
-  /// In vi, this message translates to:
-  /// **'Simulate real-life chats.'**
-  String get previewChatBlurb;
 
   /// No description provided for @pushNotifications.
   ///
@@ -4655,12 +4565,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đóng gợi ý'**
   String get closeTip;
-
-  /// No description provided for @menuFocus.
-  ///
-  /// In vi, this message translates to:
-  /// **'Vườn'**
-  String get menuFocus;
 
   /// No description provided for @focusStart.
   ///
@@ -9528,12 +9432,6 @@ abstract class AppLocalizations {
   /// **'trễ {s} giây'**
   String shadowLag(String s);
 
-  /// No description provided for @menuSpeak.
-  ///
-  /// In vi, this message translates to:
-  /// **'Luyện nói'**
-  String get menuSpeak;
-
   /// No description provided for @speakTitle.
   ///
   /// In vi, this message translates to:
@@ -9773,12 +9671,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Được {n}%'**
   String combineScore(int n);
-
-  /// No description provided for @menuRead.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đọc hiểu'**
-  String get menuRead;
 
   /// No description provided for @readingTitle.
   ///
@@ -10061,6 +9953,102 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Nhớ đúng {right}/{total} từ'**
   String recallDone(int right, int total);
+
+  /// No description provided for @practiceListenTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'NGHE'**
+  String get practiceListenTag;
+
+  /// No description provided for @practiceListenTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nghe'**
+  String get practiceListenTitle;
+
+  /// No description provided for @practiceListenBlurb.
+  ///
+  /// In vi, this message translates to:
+  /// **'Podcast, video và Nghe – Chép từng câu với giọng thật.'**
+  String get practiceListenBlurb;
+
+  /// No description provided for @practiceShadowTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'PHÁT ÂM'**
+  String get practiceShadowTag;
+
+  /// No description provided for @practiceShadowTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói theo'**
+  String get practiceShadowTitle;
+
+  /// No description provided for @practiceShadowBlurb.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe giọng bản xứ rồi nói theo, chấm từng từ, nhịp và độ trễ.'**
+  String get practiceShadowBlurb;
+
+  /// No description provided for @practiceTalkTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'NÓI'**
+  String get practiceTalkTag;
+
+  /// No description provided for @practiceTalkTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nói'**
+  String get practiceTalkTitle;
+
+  /// No description provided for @practiceTalkBlurb.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỹ thuật 4-3-2: một chủ đề, ba vòng 4, 3 rồi 2 phút, AI nhận xét.'**
+  String get practiceTalkBlurb;
+
+  /// No description provided for @practiceReadTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'ĐỌC'**
+  String get practiceReadTag;
+
+  /// No description provided for @practiceReadTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc hiểu'**
+  String get practiceReadTitle;
+
+  /// No description provided for @practiceReadBlurb.
+  ///
+  /// In vi, this message translates to:
+  /// **'Truyện, tin tức, TED-Ed theo SQ3R: đọc, tóm tắt bằng trí nhớ, ôn lại.'**
+  String get practiceReadBlurb;
+
+  /// No description provided for @practiceCombineTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'VIẾT'**
+  String get practiceCombineTag;
+
+  /// No description provided for @practiceCombineTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghép câu'**
+  String get practiceCombineTitle;
+
+  /// No description provided for @practiceCombineBlurb.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nối các câu ngắn thành một câu hay hơn, AI chấm từng câu.'**
+  String get practiceCombineBlurb;
+
+  /// No description provided for @shadowingIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo. Bản ghi chỉ dùng để chấm và bị xoá ngay sau đó.'**
+  String get shadowingIntro;
 }
 
 class _AppLocalizationsDelegate

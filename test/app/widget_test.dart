@@ -6,7 +6,6 @@ import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/domain/vocab/vocab.dart';
 import 'package:hifive/features/flashcards/flashcards.dart';
 import 'package:hifive/features/game/game.dart';
-import 'package:hifive/features/home/home.dart';
 import 'package:hifive/features/information/information.dart';
 import 'package:hifive/features/insights/insights.dart';
 import 'package:hifive/features/learning/learning.dart';
@@ -383,10 +382,7 @@ void main() {
         HifiveApp(state: fresh(auth: signedIn()), animateAmbient: false),
       );
       await tester.pumpAndSettle();
-      final card = find.ancestor(
-        of: find.text('Đoạn văn'),
-        matching: find.byType(ModeCard),
-      );
+      final card = find.byKey(const ValueKey('practice-listen'));
       await tester.ensureVisible(card);
       await tester.pumpAndSettle();
       final before = Rect.fromPoints(

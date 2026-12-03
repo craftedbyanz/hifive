@@ -107,16 +107,17 @@ void main() {
     expect(find.text('Bài tập gõ từ'), findsNothing);
   });
 
-  testWidgets('appearance changes style and resets card order', (tester) async {
+  testWidgets('appearance previews the practice cards in the style chosen', (
+    tester,
+  ) async {
     final state = fresh();
-    state.modeOrder = StudyMode.values.reversed.toList();
     await mount(tester, state, const AppearanceScreen(), size: tall);
+    expect(find.text('Luyện nghe'), findsOneWidget);
+    // Home's order is fixed: nothing to reorder.
+    expect(find.text('Reset'), findsNothing);
     await tester.tap(find.text('Mono'));
     await tester.pump();
     expect(state.appearance, 'Mono');
-    await tester.tap(find.text('Reset'));
-    await tester.pump();
-    expect(state.modeOrder, StudyMode.values);
   });
 
   testWidgets('unavailable languages only announce coming soon', (

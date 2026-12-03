@@ -31,9 +31,11 @@ void main() {
     expect(height, tester.getSize(find.text('Chế độ học tập')).height);
   });
 
-  testWidgets('cold launch shows the writing card first', (tester) async {
+  testWidgets('cold launch shows the listening card first', (tester) async {
     await launch(tester);
-    final left = tester.getTopLeft(find.text('Đoạn văn')).dx;
+    final left = tester
+        .getTopLeft(find.byKey(const ValueKey('practice-listen')))
+        .dx;
     expect(left, inInclusiveRange(16, 60));
   });
 

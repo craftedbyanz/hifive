@@ -146,7 +146,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeModesTitle => '学习模式';
 
   @override
-  String get homeModesSubtitle => '借助 AI 提升写作、语法和口语。';
+  String get homeModesSubtitle => '听、说、读、写和发音，AI 点评。';
 
   @override
   String get homeSuggestTitle => 'Hifive 推荐';
@@ -521,53 +521,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get styleGlass => '玻璃';
-
-  @override
-  String get cardOrder => '卡片顺序';
-
-  @override
-  String get reset => '重置';
-
-  @override
-  String reorderItem(String name) {
-    return '调整“$name”的顺序';
-  }
-
-  @override
-  String get previewWritingTag => '翻译';
-
-  @override
-  String get previewWritingTitle => '段落';
-
-  @override
-  String get previewWritingName => '翻译';
-
-  @override
-  String get previewWritingBlurb => '掌握句子结构与表达。';
-
-  @override
-  String get previewGrammarTag => '语法';
-
-  @override
-  String get previewGrammarTitle => '快速改错';
-
-  @override
-  String get previewGrammarName => '语法';
-
-  @override
-  String get previewGrammarBlurb => '立即改正常见错误。';
-
-  @override
-  String get previewChatTag => '对话';
-
-  @override
-  String get previewChatTitle => '口语';
-
-  @override
-  String get previewChatName => '对话';
-
-  @override
-  String get previewChatBlurb => '模拟真实对话。';
 
   @override
   String get pushNotifications => '推送通知';
@@ -2390,9 +2343,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get closeTip => '关闭提示';
-
-  @override
-  String get menuFocus => '花园';
 
   @override
   String get focusStart => '开始专注';
@@ -5127,9 +5077,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get menuSpeak => '口语练习';
-
-  @override
   String get speakTitle => '4-3-2 口语';
 
   @override
@@ -5263,9 +5210,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String combineScore(int n) {
     return '得分 $n%';
   }
-
-  @override
-  String get menuRead => '阅读';
 
   @override
   String get readingTitle => 'SQ3R 阅读';
@@ -5419,4 +5363,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String recallDone(int right, int total) {
     return '回想对 $right/$total 个';
   }
+
+  @override
+  String get practiceListenTag => '听力';
+
+  @override
+  String get practiceListenTitle => '听力';
+
+  @override
+  String get practiceListenBlurb => '播客、视频，以及真人发音的逐句听写。';
+
+  @override
+  String get practiceShadowTag => '发音';
+
+  @override
+  String get practiceShadowTitle => '跟读';
+
+  @override
+  String get practiceShadowBlurb => '听母语者发音并跟读，逐词评分，并测语速和延迟。';
+
+  @override
+  String get practiceTalkTag => '口语';
+
+  @override
+  String get practiceTalkTitle => '口语练习';
+
+  @override
+  String get practiceTalkBlurb => '4-3-2 方法：一个话题，4、3、2 分钟三轮，AI 点评。';
+
+  @override
+  String get practiceReadTag => '阅读';
+
+  @override
+  String get practiceReadTitle => '阅读理解';
+
+  @override
+  String get practiceReadBlurb => '用 SQ3R 读故事、新闻和 TED-Ed：阅读、凭记忆总结、复习。';
+
+  @override
+  String get practiceCombineTag => '写作';
+
+  @override
+  String get practiceCombineTitle => '合并句子';
+
+  @override
+  String get practiceCombineBlurb => '把短句合并成更好的一句，AI 逐句批改。';
+
+  @override
+  String get shadowingIntro => '选择一个录音课程：每句先听母语者发音，再跟读。录音只用于评分，随后删除。';
 }

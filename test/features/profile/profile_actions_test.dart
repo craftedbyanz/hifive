@@ -258,6 +258,13 @@ void main() {
       const Offset(-250, 0),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Fix common mistakes instantly.'), findsOneWidget);
+    expect(
+      tester
+          .widget<PageView>(find.byKey(const ValueKey('appearance-preview')))
+          .controller!
+          .page,
+      1,
+    );
+    expect(find.text('Nói theo'), findsOneWidget);
   });
 }

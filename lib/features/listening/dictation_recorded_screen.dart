@@ -44,7 +44,9 @@ IconData _courseIcon(String slug) => switch (slug) {
 /// each lesson's audio downloaded when it is opened. Hidden when the
 /// studied language has none.
 class RecordedCourses extends StatefulWidget {
-  const RecordedCourses({super.key});
+  /// Courses open in Nói theo.
+  final bool shadowing;
+  const RecordedCourses({super.key, this.shadowing = false});
 
   @override
   State<RecordedCourses> createState() => _RecordedCoursesState();
@@ -124,8 +126,13 @@ class _RecordedCoursesState extends State<RecordedCourses> {
                     _CourseTile(
                       key: ValueKey('dictation-course-${c.slug}'),
                       course: c,
-                      onTap: () =>
-                          go<void>(context, RecordedCourseScreen(course: c)),
+                      onTap: () => go<void>(
+                        context,
+                        RecordedCourseScreen(
+                          course: c,
+                          shadowing: widget.shadowing,
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -194,7 +201,14 @@ class _CourseTile extends StatelessWidget {
 /// the learner got and whether the audio is on the device.
 class RecordedCourseScreen extends StatefulWidget {
   final RecordedCourse course;
-  const RecordedCourseScreen({super.key, required this.course});
+
+  /// Opens in Nói theo instead of Chép.
+  final bool shadowing;
+  const RecordedCourseScreen({
+    super.key,
+    required this.course,
+    this.shadowing = false,
+  });
 
   @override
   State<RecordedCourseScreen> createState() => _RecordedCourseScreenState();
@@ -210,7 +224,7 @@ class _RecordedCourseScreenState extends State<RecordedCourseScreen> {
   String? _level;
 
   /// Lessons open to shadow rather than to write down.
-  var _shadow = false;
+  late var _shadow = widget.shadowing;
 
   @override
   void initState() {

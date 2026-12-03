@@ -83,7 +83,7 @@
   "coachTaskListen": "Nghe",
   "coachTaskJournal": "Nhật ký",
   "homeModesTitle": "Chế độ học tập",
-  "homeModesSubtitle": "Nâng cao kỹ năng viết, ngữ pháp và giao tiếp cùng AI.",
+  "homeModesSubtitle": "Nghe, nói, đọc, viết và phát âm, có AI nhận xét.",
   "homeSuggestTitle": "Hifive đề xuất",
   "homeSuggestSubtitle": "Các chủ đề được chọn lọc để giúp bạn học nhanh hơn.",
   "topicSurprise": "Làm tôi bất ngờ",
@@ -215,28 +215,6 @@
   "styleMono": "Mono",
   "styleMinimal": "Minimal",
   "styleGlass": "Glass",
-  "cardOrder": "Card Order",
-  "reset": "Reset",
-  "reorderItem": "Reorder {name}",
-  "@reorderItem": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "previewWritingTag": "TRANSLATION",
-  "previewWritingTitle": "Paragraph",
-  "previewWritingName": "Translation",
-  "previewWritingBlurb": "Master sentence structure & flow.",
-  "previewGrammarTag": "GRAMMAR",
-  "previewGrammarTitle": "Quick Fix",
-  "previewGrammarName": "Grammar",
-  "previewGrammarBlurb": "Fix common mistakes instantly.",
-  "previewChatTag": "DIALOGUE",
-  "previewChatTitle": "Speaking",
-  "previewChatName": "Dialogue",
-  "previewChatBlurb": "Simulate real-life chats.",
   "pushNotifications": "Thông báo đẩy",
   "notEnabledInSettings": "Chưa bật trong Cài đặt",
   "cannotOpenSettings": "Không mở được Cài đặt.",
@@ -1091,7 +1069,6 @@
   "customizeLessonTitle": "Tùy chỉnh Bài học",
   "customizeLessonBody": "Chuyển đổi giữa Trò chuyện Tự do và Kịch bản. Điều chỉnh độ khó, giọng và số câu hỏi.",
   "closeTip": "Đóng gợi ý",
-  "menuFocus": "Vườn",
   "focusStart": "Bắt đầu tập trung",
   "focusDoneYoung": "Phiên ngắn mọc một cây non. Tập trung từ {minutes} phút để cây trưởng thành và nở hoa được.",
   "@focusDoneYoung": {
@@ -3039,7 +3016,6 @@
       }
     }
   },
-  "menuSpeak": "Luyện nói",
   "speakTitle": "Luyện nói 4-3-2",
   "speakIntro": "Nói về một chủ đề ba lần: 4 phút, rồi 3 phút, rồi 2 phút. Cùng những ý đó, mỗi vòng ít thời gian hơn, nên bạn sẽ nói ngày càng trôi chảy.",
   "speakSoon": "Chủ đề luyện nói cho ngôn ngữ này sắp ra mắt.",
@@ -3132,7 +3108,6 @@
       }
     }
   },
-  "menuRead": "Đọc hiểu",
   "readingTitle": "Đọc hiểu SQ3R",
   "readingIntro": "Đọc để nhớ lâu theo 5 bước: xem lướt, tự đặt câu hỏi, đọc kỹ, gấp bài lại và tóm tắt bằng trí nhớ, rồi ôn lại sau 1, 3, 7… ngày.",
   "readingCoursesCaps": "Chọn bài đọc",
@@ -3224,5 +3199,21 @@
         "type": "int"
       }
     }
-  }
+  },
+  "practiceListenTag": "NGHE",
+  "practiceListenTitle": "Luyện nghe",
+  "practiceListenBlurb": "Podcast, video và Nghe – Chép từng câu với giọng thật.",
+  "practiceShadowTag": "PHÁT ÂM",
+  "practiceShadowTitle": "Nói theo",
+  "practiceShadowBlurb": "Nghe giọng bản xứ rồi nói theo, chấm từng từ, nhịp và độ trễ.",
+  "practiceTalkTag": "NÓI",
+  "practiceTalkTitle": "Luyện nói",
+  "practiceTalkBlurb": "Kỹ thuật 4-3-2: một chủ đề, ba vòng 4, 3 rồi 2 phút, AI nhận xét.",
+  "practiceReadTag": "ĐỌC",
+  "practiceReadTitle": "Đọc hiểu",
+  "practiceReadBlurb": "Truyện, tin tức, TED-Ed theo SQ3R: đọc, tóm tắt bằng trí nhớ, ôn lại.",
+  "practiceCombineTag": "VIẾT",
+  "practiceCombineTitle": "Ghép câu",
+  "practiceCombineBlurb": "Nối các câu ngắn thành một câu hay hơn, AI chấm từng câu.",
+  "shadowingIntro": "Chọn một khoá thu âm: mỗi câu, nghe giọng bản xứ rồi nói theo. Bản ghi chỉ dùng để chấm và bị xoá ngay sau đó."
 }

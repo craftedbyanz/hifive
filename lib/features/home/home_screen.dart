@@ -14,7 +14,11 @@ import '../../widgets/common.dart';
 import '../community/community.dart';
 import '../flashcards/flashcards.dart';
 import '../journal/journal.dart';
+import '../learning/learning.dart';
+import '../listening/listening.dart';
 import '../profile/profile.dart';
+import '../reading/reading.dart';
+import '../speaking/speaking.dart';
 import 'home_footer.dart';
 import 'home_intro.dart';
 import 'home_lower.dart';
@@ -209,8 +213,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context), modes = state.modeOrder;
-    final color = modes[selected.clamp(0, 2)].color;
+    final state = AppScope.of(context);
+    const modes = HomePractice.values;
+    final color = modes[selected.clamp(0, modes.length - 1)].color;
     final bottom = MediaQuery.paddingOf(context).bottom + 8;
     return PopScope(
       canPop: !menu,
@@ -255,6 +260,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                 selected: selected,
                                 onPageChanged: (i) =>
                                     setState(() => selected = i),
+                                onOpen: (p) =>
+                                    go<void>(context, practicePage(p)),
                               ),
                               const SizedBox(height: 20),
                               ModeIndicator(
@@ -400,3 +407,12 @@ class _MenuFade extends StatelessWidget {
     },
   );
 }
+
+/// The screen a practice card opens.
+Widget practicePage(HomePractice practice) => switch (practice) {
+  HomePractice.listen => const ListeningScreen(),
+  HomePractice.shadow => const ShadowingScreen(),
+  HomePractice.talk => const SpeakingScreen(),
+  HomePractice.read => const ReadingScreen(),
+  HomePractice.combine => const CombiningScreen(),
+};

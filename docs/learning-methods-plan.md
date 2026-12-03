@@ -86,7 +86,7 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 ### Step 3: 4-3-2 speaking
 
-- [x] Topic picker (12 English topics with ideas, `lib/domain/speaking/speaking.dart`; Korean shows "Sắp ra mắt"), the ideas shown before round 1. Home menu → Luyện nói (`lib/features/speaking/`).
+- [x] Topic picker (12 English topics with ideas, `lib/domain/speaking/speaking.dart`; Korean shows "Sắp ra mắt"), the ideas shown before round 1. Home's Chế độ học tập → Luyện nói (`lib/features/speaking/`).
 - [x] Three rounds on one topic: 4, 3, then 2 minutes, recorded, with a countdown ring; "Xong sớm" ends a round early; a call cuts the round off and it starts again.
 - [x] After each round: words per minute, pauses of a second or more, filler words (`roundStats`), with the change from round 1; at the end the three side by side, each to hear again.
 - [x] Optional AI feedback on the transcripts (`POST /v1/speaking/feedback`, `worker/src/speaking.ts`, task `speakingFeedback`, 3 a day, `speaking_usage`; app `SpeakingCoach`, `HttpSpeakingCoach`). Transcripts are sent as text only and not stored.
@@ -128,3 +128,4 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 - 3 December 2026: the daily listening goal raised to 30 minutes. Step 5 built: Đọc hiểu (SQ3R) from the recorded transcripts, chosen by the owner (migration 0012). Steps 1–5 still wait for a run on the iPhone.
 - 3 December 2026: the owner decided no recording is kept, not even on the device; the kept-samples idea is dropped. The recall review is next.
 - 3 December 2026: step 6, the recall review (Nhớ lại từ), built.
+- 3 December 2026: the practices moved onto Home's Chế độ học tập cards (Luyện nghe, Nói theo, Luyện nói, Đọc hiểu, Ghép câu) in place of the three simulated modes; Ghép câu had no way in until then. The Home menu lost Vườn, Luyện nghe, Luyện nói and Đọc hiểu.

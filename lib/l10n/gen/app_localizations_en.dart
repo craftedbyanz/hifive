@@ -153,7 +153,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeModesSubtitle =>
-      'Improve your writing, grammar and conversation with AI.';
+      'Listen, speak, read, write and pronounce, with AI feedback.';
 
   @override
   String get homeSuggestTitle => 'Picked by Hifive';
@@ -547,53 +547,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get styleGlass => 'Glass';
-
-  @override
-  String get cardOrder => 'Card order';
-
-  @override
-  String get reset => 'Reset';
-
-  @override
-  String reorderItem(String name) {
-    return 'Reorder $name';
-  }
-
-  @override
-  String get previewWritingTag => 'TRANSLATION';
-
-  @override
-  String get previewWritingTitle => 'Paragraph';
-
-  @override
-  String get previewWritingName => 'Translation';
-
-  @override
-  String get previewWritingBlurb => 'Master sentence structure and flow.';
-
-  @override
-  String get previewGrammarTag => 'GRAMMAR';
-
-  @override
-  String get previewGrammarTitle => 'Quick Fix';
-
-  @override
-  String get previewGrammarName => 'Grammar';
-
-  @override
-  String get previewGrammarBlurb => 'Fix common mistakes instantly.';
-
-  @override
-  String get previewChatTag => 'DIALOGUE';
-
-  @override
-  String get previewChatTitle => 'Speaking';
-
-  @override
-  String get previewChatName => 'Dialogue';
-
-  @override
-  String get previewChatBlurb => 'Simulate real-life chats.';
 
   @override
   String get pushNotifications => 'Push notifications';
@@ -2527,9 +2480,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeTip => 'Close tip';
-
-  @override
-  String get menuFocus => 'Garden';
 
   @override
   String get focusStart => 'Start focusing';
@@ -5354,9 +5304,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get menuSpeak => 'Speaking';
-
-  @override
   String get speakTitle => '4-3-2 speaking';
 
   @override
@@ -5499,9 +5446,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String combineScore(int n) {
     return '$n%';
   }
-
-  @override
-  String get menuRead => 'Reading';
 
   @override
   String get readingTitle => 'SQ3R reading';
@@ -5667,4 +5611,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String recallDone(int right, int total) {
     return 'Recalled $right of $total';
   }
+
+  @override
+  String get practiceListenTag => 'LISTENING';
+
+  @override
+  String get practiceListenTitle => 'Listening';
+
+  @override
+  String get practiceListenBlurb =>
+      'Podcasts, videos and sentence-by-sentence dictation with real voices.';
+
+  @override
+  String get practiceShadowTag => 'PRONUNCIATION';
+
+  @override
+  String get practiceShadowTitle => 'Shadowing';
+
+  @override
+  String get practiceShadowBlurb =>
+      'Hear a native voice and speak along, scored word by word, with pace and lag.';
+
+  @override
+  String get practiceTalkTag => 'SPEAKING';
+
+  @override
+  String get practiceTalkTitle => 'Speaking';
+
+  @override
+  String get practiceTalkBlurb =>
+      'The 4-3-2 technique: one topic, three rounds of 4, 3 and 2 minutes, with AI feedback.';
+
+  @override
+  String get practiceReadTag => 'READING';
+
+  @override
+  String get practiceReadTitle => 'Reading';
+
+  @override
+  String get practiceReadBlurb =>
+      'Stories, news and TED-Ed with SQ3R: read, summarise from memory, review.';
+
+  @override
+  String get practiceCombineTag => 'WRITING';
+
+  @override
+  String get practiceCombineTitle => 'Combining';
+
+  @override
+  String get practiceCombineBlurb =>
+      'Join short sentences into one better sentence, each checked by AI.';
+
+  @override
+  String get shadowingIntro =>
+      'Pick a recorded course: for each sentence, hear the native voice, then speak along. Recordings are only scored, then deleted.';
 }
