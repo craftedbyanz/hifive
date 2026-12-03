@@ -34,6 +34,7 @@ AppState createAppState({
   InsightRepository? insights,
   FeedbackService? feedback,
   ClipPlayer? clips,
+  SpeechService? speech,
   SystemActions? system,
   DateTime Function()? now,
 }) => AppState(
@@ -61,6 +62,7 @@ AppState createAppState({
   examples: includeExamples ? sampleHistory() : const [],
   feedback: feedback,
   clips: clips,
+  speech: speech,
   system: system,
   now: now,
 );

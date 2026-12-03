@@ -1,2 +1,8 @@
 /* Asked before the dictionary's scan opens the camera. */
 "NSCameraUsageDescription" = "hifive는 카메라로 찍은 영어 문장을 읽어 단어의 뜻을 찾아볼 수 있게 합니다.";
+
+/* Asked before reading aloud, shadowing or speaking practice records the learner. */
+"NSMicrophoneUsageDescription" = "hifive는 문장을 소리 내어 읽는 목소리를 녹음해 원어민 발음 다음에 내 목소리를 들어 볼 수 있게 합니다. 녹음은 휴대폰에만 남고 연습이 끝나면 삭제됩니다.";
+
+/* Asked before the words the learner says are recognised. */
+"NSSpeechRecognitionUsageDescription" = "hifive는 발음을 확인하기 위해 말한 단어를 인식하며, 가능하면 휴대폰 안에서 처리합니다.";

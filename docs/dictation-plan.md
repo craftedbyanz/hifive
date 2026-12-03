@@ -1,6 +1,6 @@
 # "Nghe – Chép" plan
 
-Goal: dictation practice in four steps per sentence: listen, type what you hear, check and correct, read it aloud. Built on 2 December 2026; reading aloud is shown as coming soon.
+Goal: dictation practice in four steps per sentence: listen, type what you hear, check and correct, read it aloud. Built on 2 December 2026; reading aloud added on 3 December 2026 (docs/learning-methods-plan.md, step 1).
 
 ## Content
 
@@ -27,7 +27,7 @@ Real voices, above the short sentences in the "Nghe – Chép" tab (`RecordedCou
 1. **Listen**: played on arrival; the play button replays it, rings spreading from it and bars dancing while it plays; "Chậm" slows it.
 2. **Type**: a plain field (no autocorrect). "Gợi ý" shows the first word not yet right as its first letter and a line for each other one (`b___`).
 3. **Check & correct** (`checkDictation`): words compared without case or punctuation, aligned by their longest common run, so a missed word doesn't shift the rest: right words green, a misheard one red and struck out with the right word after it, a missed one on an orange line, extra words listed. Korean spacing isn't marked. The accuracy counts up; the Vietnamese meaning shows. "Sửa lại" goes back to the text to fix it; only the first check of a sentence counts for the lesson.
-4. **Read aloud**: "Sắp ra mắt" (needs speech recognition, `speech_to_text`, and the iOS microphone and speech permissions).
+4. **Read aloud** (`dictation_read_aloud.dart`): the learner taps the microphone, reads the sentence, and taps stop. The phone recognises it (`SpeechService`, `ios/Runner/Speech.swift`, on the device when it can), and `checkSpoken` marks each word as typing is marked (small numbers heard as digits count as words). "Nghe giọng bản xứ rồi giọng bạn" plays the original, then the take. Microphone and speech recognition are asked on first use; refused, the card explains and opens Settings. The take is a temporary file deleted at the next take or sentence; only a `speech` record (score, words missed) is kept. Android shows "Sắp ra mắt".
 
 The lesson ends with the average accuracy in a ring, the sentences right in full, the minutes, and the words misheard as chips that say them.
 
@@ -37,6 +37,5 @@ The time on each sentence is listening (`AppState.dictated`: a `listen` record u
 
 ## Later
 
-- Reading aloud with on-device speech recognition, scored word by word.
 - Sync recorded lessons' progress across devices (a record kind and merge rule in `docs/backend-plan.md`).
 - The 31 YouTube lessons with a transcript but no audio.

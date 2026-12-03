@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hifive/domain/models/models.dart';
 import 'package:hifive/features/listening/listening.dart';
+import 'package:hifive/state/state.dart';
 
 import '../../helpers.dart';
 
@@ -48,7 +49,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Chính xác 78%'), findsOneWidget);
-    expect(find.byKey(const ValueKey('dictation-speak-soon')), findsOneWidget);
+    expect(find.byKey(const ValueKey('read-aloud')), findsOneWidget);
 
     // Fixed and checked again: perfect.
     await tester.tap(find.byKey(const ValueKey('dictation-retry')));
@@ -73,8 +74,10 @@ void main() {
   });
 
   testWidgets('the listening page has Nghe – Chép as a tab, with reading '
-      'aloud to come', (tester) async {
-    final state = fresh();
+      'aloud to come where speech is unsupported', (tester) async {
+    final state = fresh(
+      speech: SilentSpeech(accessIs: SpeechAccess.unsupported),
+    );
     await mount(
       tester,
       state,

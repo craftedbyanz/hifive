@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../core/services/clip_player.dart';
 import '../core/services/feedback_service.dart';
+import '../core/services/speech.dart';
 import '../core/services/system_actions.dart';
 import '../domain/activity/activity.dart';
 import '../domain/coach/coach.dart';
@@ -19,6 +20,7 @@ import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
 import '../domain/models/models.dart';
 import '../domain/repositories/repositories.dart';
+import '../domain/speech/spoken.dart';
 import '../domain/sync/sync.dart';
 import '../domain/vocab/vocab.dart';
 import 'app_records.dart';
@@ -63,6 +65,9 @@ class AppState extends ChangeNotifier {
 
   /// Plays a recorded dictation sentence.
   final ClipPlayer clips;
+
+  /// Records the learner and recognises what they say, on the phone.
+  final SpeechService speech;
 
   /// Decks shared by link or code; null when the build has no server, which
   /// hides sharing.
@@ -145,6 +150,7 @@ class AppState extends ChangeNotifier {
     List<StudySession> examples = const [],
     FeedbackService? feedback,
     ClipPlayer? clips,
+    SpeechService? speech,
     SystemActions? system,
     DateTime Function()? now,
   }) : _builtIn = List.unmodifiable(decks),
@@ -154,6 +160,7 @@ class AppState extends ChangeNotifier {
        history = [...examples],
        feedback = feedback ?? PlatformFeedback(),
        clips = clips ?? PlatformClipPlayer(),
+       speech = speech ?? PlatformSpeech(),
        system = system ?? const PlatformSystemActions(),
        now = now ?? DateTime.now {
     _clock = HlcClock(node: _deviceId, now: this.now);
@@ -932,6 +939,7 @@ class AppState extends ChangeNotifier {
     focusSessions = [...r.focusSessions];
     listenLog = ListenLog(r.listenDays);
     journal = {...r.journal};
+    spoken = [...r.spoken];
     sharedDecks = {...r.sharedDecks};
     publicDecks = {...r.publicDecks};
     communityRules = s['communityRules'] as bool? ?? communityRules;
@@ -2038,6 +2046,58 @@ class AppState extends ChangeNotifier {
 
   /// Stops a recorded sentence playing.
   Future<void> stopSentence() => clips.stop();
+
+  // Speaking (docs/learning-methods-plan.md): takes are recorded and
+  // recognised on the phone; only their scores are stored and synced.
+
+  /// Scored speaking takes, oldest first, in every language.
+  List<SpokenAttempt> spoken = [];
+
+  /// Whether the phone may record and recognise the study language; with
+  /// [ask], asks first for what was never asked.
+  Future<SpeechAccess> speechAccess({bool ask = false}) {
+    final locale = language.speechLocale;
+    return ask ? speech.ask(locale) : speech.access(locale);
+  }
+
+  /// Starts recording the learner in the study language. Throws
+  /// [SpeechException].
+  Future<void> startSpeaking({bool echoCancel = false}) =>
+      speech.start(locale: language.speechLocale, echoCancel: echoCancel);
+
+  /// Plays the learner's [take] from the start.
+  Future<void> playTake(SpeechTake take) async {
+    final file = take.file;
+    if (file == null) return;
+    await clips.play(file, start: Duration.zero, end: take.length);
+  }
+
+  /// Keeps [check], a take of [text] from [source] ([SpeechSource]), as a
+  /// `speech` record: its score and the words missed or misheard.
+  SpokenAttempt saveSpoken({
+    required String source,
+    required String text,
+    required DictationCheck check,
+    Duration length = Duration.zero,
+  }) {
+    final attempt = SpokenAttempt(
+      id: newId(),
+      at: now(),
+      source: source,
+      language: language.code,
+      text: text,
+      score: check.accuracy,
+      missed: [
+        for (final w in check.words)
+          if (w.mark != DictationMark.right) w.said,
+      ],
+      seconds: length.inSeconds,
+    );
+    spoken = [...spoken, attempt];
+    _put(RecordKind.speech, attempt.id, attempt.toJson());
+    commit();
+    return attempt;
+  }
 
   /// The study buddy's view of today (`coachDay`): what is done and what
   /// to suggest next.

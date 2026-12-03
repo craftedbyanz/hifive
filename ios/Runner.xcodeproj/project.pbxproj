@@ -23,6 +23,7 @@
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		8BE64B322433051D5D8A9F33 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CD40C6E0F6CF30EFF9740896 /* SwiftUI.framework */; };
 		9002E1584DA467EDDA897276 /* TextScan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EEEF1985549967AC90512F0 /* TextScan.swift */; };
+		594B07C62E610D05AD47B178 /* Speech.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE24B7F1464B5CCEE881ED4B /* Speech.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
@@ -76,6 +77,7 @@
 /* Begin PBXFileReference section */
 		09B6A78D76D02B31A13773C8 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		0EEEF1985549967AC90512F0 /* TextScan.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TextScan.swift; sourceTree = "<group>"; };
+		AE24B7F1464B5CCEE881ED4B /* Speech.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Speech.swift; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
 		2CD657D54776F0B9799AAB82 /* FocusActivity.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FocusActivity.entitlements; sourceTree = "<group>"; };
@@ -232,6 +234,7 @@
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				7C124A0194972EC16BABCCC5 /* Runner.entitlements */,
 				0EEEF1985549967AC90512F0 /* TextScan.swift */,
+				AE24B7F1464B5CCEE881ED4B /* Speech.swift */,
 				CC07E641DFE20499A8295FAE /* InfoPlist.strings */,
 			);
 			path = Runner;
@@ -510,6 +513,7 @@
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 				428B1EC2B641F4D22DE62A50 /* FocusAttributes.swift in Sources */,
 				9002E1584DA467EDDA897276 /* TextScan.swift in Sources */,
+				594B07C62E610D05AD47B178 /* Speech.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

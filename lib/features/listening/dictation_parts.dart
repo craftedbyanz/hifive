@@ -303,14 +303,73 @@ class _Typing extends StatelessWidget {
   }
 }
 
+/// [check]'s sentence word by word: right ones green, wrong ones red with
+/// what was typed or heard struck out, missed ones on an orange line.
+List<InlineSpan> _marked(DictationCheck check) {
+  final spans = <InlineSpan>[];
+  for (final (i, w) in check.words.indexed) {
+    if (i > 0) spans.add(const TextSpan(text: ' '));
+    switch (w.mark) {
+      case DictationMark.right:
+        spans.add(
+          TextSpan(
+            text: w.said,
+            style: const TextStyle(color: D.green),
+          ),
+        );
+      case DictationMark.wrong:
+        spans
+          ..add(
+            TextSpan(
+              text: w.typed,
+              style: const TextStyle(
+                color: Palette.wrong,
+                decoration: TextDecoration.lineThrough,
+                decorationColor: Palette.wrong,
+              ),
+            ),
+          )
+          ..add(const TextSpan(text: ' '))
+          ..add(
+            TextSpan(
+              text: w.said,
+              style: TextStyle(
+                color: D.ink,
+                fontWeight: FontWeight.w800,
+                backgroundColor: Palette.wrong.withValues(alpha: .1),
+              ),
+            ),
+          );
+      case DictationMark.missing:
+        spans.add(
+          TextSpan(
+            text: w.said,
+            style: TextStyle(
+              color: D.orange,
+              fontWeight: FontWeight.w800,
+              decoration: TextDecoration.underline,
+              decorationColor: D.orange,
+              decorationThickness: 2,
+              backgroundColor: D.orange.withValues(alpha: .08),
+            ),
+          ),
+        );
+    }
+  }
+  return spans;
+}
+
 /// A checked sentence: the words as said, right ones green, misheard ones
 /// red with what was typed struck out, missed ones on an orange line; the
-/// accuracy, the meaning, reading aloud (coming soon), and the buttons.
+/// accuracy, the meaning, reading aloud, and the buttons.
 class _Checked extends StatelessWidget {
   final DictationCheck check;
   final DictationSentence sentence;
   final bool last;
   final VoidCallback onRetry, onNext, onSpeak;
+
+  /// How long the original takes to say, so the learner's take follows it.
+  final Duration originalLength;
   const _Checked({
     super.key,
     required this.check,
@@ -319,61 +378,13 @@ class _Checked extends StatelessWidget {
     required this.onRetry,
     required this.onNext,
     required this.onSpeak,
+    required this.originalLength,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final spans = <InlineSpan>[];
-    for (final (i, w) in check.words.indexed) {
-      if (i > 0) spans.add(const TextSpan(text: ' '));
-      switch (w.mark) {
-        case DictationMark.right:
-          spans.add(
-            TextSpan(
-              text: w.said,
-              style: const TextStyle(color: D.green),
-            ),
-          );
-        case DictationMark.wrong:
-          spans
-            ..add(
-              TextSpan(
-                text: w.typed,
-                style: const TextStyle(
-                  color: Palette.wrong,
-                  decoration: TextDecoration.lineThrough,
-                  decorationColor: Palette.wrong,
-                ),
-              ),
-            )
-            ..add(const TextSpan(text: ' '))
-            ..add(
-              TextSpan(
-                text: w.said,
-                style: TextStyle(
-                  color: D.ink,
-                  fontWeight: FontWeight.w800,
-                  backgroundColor: Palette.wrong.withValues(alpha: .1),
-                ),
-              ),
-            );
-        case DictationMark.missing:
-          spans.add(
-            TextSpan(
-              text: w.said,
-              style: TextStyle(
-                color: D.orange,
-                fontWeight: FontWeight.w800,
-                decoration: TextDecoration.underline,
-                decorationColor: D.orange,
-                decorationThickness: 2,
-                backgroundColor: D.orange.withValues(alpha: .08),
-              ),
-            ),
-          );
-      }
-    }
+    final spans = _marked(check);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -440,26 +451,11 @@ class _Checked extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Opacity(
-          opacity: .55,
-          child: Surface(
-            key: const ValueKey('dictation-speak-soon'),
-            radius: 18,
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-            child: Row(
-              children: [
-                const Icon(CupertinoIcons.mic_fill, color: Palette.listenInk),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    t.dictationSpeak,
-                    style: D.text(13.5, weight: FontWeight.w600),
-                  ),
-                ),
-                const SoonBadge(),
-              ],
-            ),
-          ),
+        _ReadAloud(
+          key: ValueKey('read-aloud-${sentence.text}'),
+          sentence: sentence,
+          onOriginal: onSpeak,
+          originalLength: originalLength,
         ),
         const SizedBox(height: 14),
         Row(

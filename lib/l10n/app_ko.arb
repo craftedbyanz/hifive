@@ -1549,5 +1549,18 @@
   "choiceTipMissed": "판이 끝나면 틀린 단어를 다시 풀어요",
   "helpTryIt": "답을 눌러 보세요",
   "journalReviewReady": "일기 검토가 끝났어요!",
-  "dictationAudioReady": "강의가 준비됐어요!"
+  "dictationAudioReady": "강의가 준비됐어요!",
+  "readAloudStart": "소리 내어 읽기",
+  "readAloudStop": "멈추기",
+  "readAloudListening": "듣고 있어요… 다 읽으면 멈추기를 누르세요",
+  "readAloudPerfect": "모든 단어를 정확히 읽었어요!",
+  "readAloudAgain": "다시 읽기",
+  "readAloudCompare": "원어민 발음 다음에 내 목소리 듣기",
+  "readAloudNothing": "아무것도 들리지 않았어요. 마이크 가까이에서 더 크게 읽어 보세요.",
+  "readAloudFailed": "녹음을 시작할 수 없어요. 다시 시도해 주세요.",
+  "readAloudInterrupted": "녹음이 중단됐어요. 다시 읽어 주세요.",
+  "readAloudDenied": "발음을 확인하려면 마이크와 음성 인식이 필요해요. 설정에서 허용할 수 있어요.",
+  "readAloudSettings": "설정 열기",
+  "readAloudPrivacy": "녹음은 이 휴대폰에만 있고 다음 문장으로 넘어가면 삭제돼요.",
+  "readAloudScore": "{n}% 정확해요"
 }

@@ -35,6 +35,7 @@ Everything the learner creates is a **record**: `kind`, `id`, a JSON `data` map 
 | `listen` | `<video>@<yyyy-mm-dd>` | yes | One row per video and local day: position, seconds heard, done. Rewritten as listening goes on, so the later stamp wins; a video's progress is its latest day, done once any day is done. |
 | `share` | deck id | yes | The code of a deck the learner shares by link and whether Explore lists it (`{code, public}`); stopping sharing deletes it. The shared snapshot itself lives in the `shares` table, not in records. |
 | `journal` | `<language>@<yyyy-mm-dd>` | yes | One journal entry a language and local day, with its AI review (`docs/journal-plan.md`). Rewritten as the learner types, so the later stamp wins; emptied before any review, it is deleted. |
+| `speech` | take id | yes | Append-only; union. One row per scored speaking take (`{at, source, language, text, score, missed, seconds}`, `lib/domain/speech/spoken.dart`): dictation's "Đọc to" now, shadowing and 4-3-2 later. The recording itself is never stored or synced (docs/learning-methods-plan.md). |
 | `legacyStats` | device id | yes | Counters from the old JSON blob, added to the derived totals. |
 | `firstUse` | device id | yes | When each device was first used; the app shows the earliest. |
 | `device` | name | no | Device-only state: sound, haptic and the unfinished game. |

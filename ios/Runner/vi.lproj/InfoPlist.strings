@@ -1,2 +1,8 @@
 /* Asked before the dictionary's scan opens the camera. */
 "NSCameraUsageDescription" = "hifive dùng camera để đọc chữ tiếng Anh bạn chụp, rồi tra nghĩa từng từ.";
+
+/* Asked before reading aloud, shadowing or speaking practice records the learner. */
+"NSMicrophoneUsageDescription" = "hifive ghi âm khi bạn đọc to câu, để bạn nghe lại giọng mình sau giọng bản xứ. Bản ghi chỉ ở trên điện thoại và bị xoá khi bạn luyện xong.";
+
+/* Asked before the words the learner says are recognised. */
+"NSSpeechRecognitionUsageDescription" = "hifive nhận dạng các từ bạn nói để chấm phát âm, ngay trên điện thoại khi có thể.";

@@ -69,11 +69,11 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 ### Step 1: Microphone foundation, through dictation's "Đọc to"
 
 - [x] Decide: on-device recognition and scoring; feedback in words from the Worker's AI layer (3 December 2026).
-- [ ] `SpeechService` in `lib/core/services/` (record, transcribe with word timings), iOS on-device implementation, a silent stand-in for tests.
-- [ ] Permission flow: ask on first use, explain when refused, link to Settings.
-- [ ] Dictation step 4: read the sentence aloud, score it word by word with the alignment of `checkDictation`, show words missed or misheard, play the learner's recording after the original.
-- [ ] Records: a score per sentence and the words misheard (never the audio), with its record kind and merge rule in `docs/backend-plan.md`; the session's recording deleted when it ends.
-- [ ] Tests, Simulator run, iPhone run (the Simulator has no real microphone input).
+- [x] `SpeechService` in `lib/core/services/speech.dart` (record, transcribe with word timings, loudness, interruptions), iOS implementation `ios/Runner/Speech.swift` (AVAudioEngine to a temporary AAC file, SFSpeechRecognizer on the device when it can, optional echo cancellation for shadowing), `SilentSpeech` for tests.
+- [x] Permission flow: ask on first use, explain when refused, link to Settings (rechecked on return).
+- [x] Dictation step 4: read the sentence aloud, score it word by word with the alignment of `checkDictation` (`checkSpoken`), show words missed or misheard, play the learner's recording after the original.
+- [x] Records: `speech` (one per scored take: score, words missed, seconds, `source`), append-only, in `docs/backend-plan.md` and the Worker's synced kinds; the take is deleted at the next take or sentence.
+- [ ] Tests (done: `read_aloud_test`, `spoken_test`, `spoken_state_test`), Simulator build (done), iPhone run.
 
 ### Step 2: Shadowing on the recorded lessons
 
@@ -122,3 +122,4 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 - 3 December 2026: audit done; plan written.
 - 3 December 2026: order of steps confirmed by the owner; AI goes through a provider layer that can switch between Workers AI, Claude and OpenAI (step 0 added); speech scored on the device. Next: step 0.
 - 3 December 2026: recordings are kept for the session only, never uploaded or synced; only scores and numbers are stored; kept samples on the device come later.
+- 3 December 2026: step 0 shipped (Worker version 7498eeac). Step 1 built: speech service, Đọc to in dictation, `speech` records; awaiting an iPhone run.

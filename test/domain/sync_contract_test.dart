@@ -18,6 +18,7 @@ const _appSynced = {
   RecordKind.listen,
   RecordKind.share,
   RecordKind.journal,
+  RecordKind.speech,
   RecordKind.legacyStats,
   AppKinds.firstUse,
 };

@@ -5276,4 +5276,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dictationAudioReady => 'The lesson is ready!';
+
+  @override
+  String get readAloudStart => 'Read aloud';
+
+  @override
+  String get readAloudStop => 'Stop';
+
+  @override
+  String get readAloudListening => 'Listening… tap stop when you finish';
+
+  @override
+  String get readAloudPerfect => 'Every word came through!';
+
+  @override
+  String get readAloudAgain => 'Read again';
+
+  @override
+  String get readAloudCompare => 'Hear the original, then you';
+
+  @override
+  String get readAloudNothing =>
+      'Nothing was heard. Try reading louder, closer to the microphone.';
+
+  @override
+  String get readAloudFailed => 'Recording couldn\'t start. Try again.';
+
+  @override
+  String get readAloudInterrupted =>
+      'The recording was cut off. Read it again.';
+
+  @override
+  String get readAloudDenied =>
+      'hifive needs the microphone and speech recognition to check your pronunciation. You can allow them in Settings.';
+
+  @override
+  String get readAloudSettings => 'Open Settings';
+
+  @override
+  String get readAloudPrivacy =>
+      'Your recording stays on this phone and is deleted when you move on.';
+
+  @override
+  String readAloudScore(int n) {
+    return '$n% heard right';
+  }
 }

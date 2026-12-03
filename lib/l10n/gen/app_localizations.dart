@@ -9401,6 +9401,84 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã tải xong bài nghe!'**
   String get dictationAudioReady;
+
+  /// No description provided for @readAloudStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc to'**
+  String get readAloudStart;
+
+  /// No description provided for @readAloudStop.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dừng'**
+  String get readAloudStop;
+
+  /// No description provided for @readAloudListening.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang nghe… đọc xong thì bấm dừng'**
+  String get readAloudListening;
+
+  /// No description provided for @readAloudPerfect.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phát âm chuẩn cả câu!'**
+  String get readAloudPerfect;
+
+  /// No description provided for @readAloudAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc lại'**
+  String get readAloudAgain;
+
+  /// No description provided for @readAloudCompare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe giọng bản xứ rồi giọng bạn'**
+  String get readAloudCompare;
+
+  /// No description provided for @readAloudNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nghe thấy gì. Hãy đọc to hơn, gần micro hơn nhé.'**
+  String get readAloudNothing;
+
+  /// No description provided for @readAloudFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không bắt đầu ghi âm được, thử lại nhé.'**
+  String get readAloudFailed;
+
+  /// No description provided for @readAloudInterrupted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản ghi bị ngắt. Đọc lại nhé.'**
+  String get readAloudInterrupted;
+
+  /// No description provided for @readAloudDenied.
+  ///
+  /// In vi, this message translates to:
+  /// **'hifive cần micro và nhận dạng giọng nói để chấm phát âm. Bạn có thể bật trong Cài đặt.'**
+  String get readAloudDenied;
+
+  /// No description provided for @readAloudSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Cài đặt'**
+  String get readAloudSettings;
+
+  /// No description provided for @readAloudPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản ghi chỉ nằm trên máy và được xoá khi bạn sang câu khác.'**
+  String get readAloudPrivacy;
+
+  /// No description provided for @readAloudScore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phát âm đúng {n}%'**
+  String readAloudScore(int n);
 }
 
 class _AppLocalizationsDelegate

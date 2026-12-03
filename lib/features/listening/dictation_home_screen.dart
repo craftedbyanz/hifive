@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -140,9 +142,29 @@ class DictationHome extends StatelessWidget {
   }
 }
 
-/// The steps of a sentence in one line, reading aloud still to come.
-class _Steps extends StatelessWidget {
+/// The steps of a sentence in one line; reading aloud is marked as coming
+/// where the phone can't recognise speech (Android for now).
+class _Steps extends StatefulWidget {
   const _Steps();
+
+  @override
+  State<_Steps> createState() => _StepsState();
+}
+
+class _StepsState extends State<_Steps> {
+  var _speakSoon = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(
+      AppScope.read(context).speechAccess().then((a) {
+        if (mounted && a == SpeechAccess.unsupported) {
+          setState(() => _speakSoon = true);
+        }
+      }),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -186,9 +208,11 @@ class _Steps extends StatelessWidget {
               step(icon, label),
             ],
             arrow,
-            step(CupertinoIcons.mic, t.dictationStepSpeak, soon: true),
-            const SizedBox(width: 6),
-            const SizedBox(height: 18, child: FittedBox(child: SoonBadge())),
+            step(CupertinoIcons.mic, t.dictationStepSpeak, soon: _speakSoon),
+            if (_speakSoon) ...[
+              const SizedBox(width: 6),
+              const SizedBox(height: 18, child: FittedBox(child: SoonBadge())),
+            ],
           ],
         ),
       ),

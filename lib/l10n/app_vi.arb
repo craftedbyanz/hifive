@@ -2996,5 +2996,25 @@
   "choiceTipMissed": "Hết ván, chơi lại các từ bạn chọn sai",
   "helpTryIt": "Chạm vào một đáp án",
   "journalReviewReady": "Đã chấm xong bài viết!",
-  "dictationAudioReady": "Đã tải xong bài nghe!"
+  "dictationAudioReady": "Đã tải xong bài nghe!",
+  "readAloudStart": "Đọc to",
+  "readAloudStop": "Dừng",
+  "readAloudListening": "Đang nghe… đọc xong thì bấm dừng",
+  "readAloudPerfect": "Phát âm chuẩn cả câu!",
+  "readAloudAgain": "Đọc lại",
+  "readAloudCompare": "Nghe giọng bản xứ rồi giọng bạn",
+  "readAloudNothing": "Chưa nghe thấy gì. Hãy đọc to hơn, gần micro hơn nhé.",
+  "readAloudFailed": "Không bắt đầu ghi âm được, thử lại nhé.",
+  "readAloudInterrupted": "Bản ghi bị ngắt. Đọc lại nhé.",
+  "readAloudDenied": "hifive cần micro và nhận dạng giọng nói để chấm phát âm. Bạn có thể bật trong Cài đặt.",
+  "readAloudSettings": "Mở Cài đặt",
+  "readAloudPrivacy": "Bản ghi chỉ nằm trên máy và được xoá khi bạn sang câu khác.",
+  "readAloudScore": "Phát âm đúng {n}%",
+  "@readAloudScore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

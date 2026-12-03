@@ -5208,4 +5208,48 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dictationAudioReady => 'Đã tải xong bài nghe!';
+
+  @override
+  String get readAloudStart => 'Đọc to';
+
+  @override
+  String get readAloudStop => 'Dừng';
+
+  @override
+  String get readAloudListening => 'Đang nghe… đọc xong thì bấm dừng';
+
+  @override
+  String get readAloudPerfect => 'Phát âm chuẩn cả câu!';
+
+  @override
+  String get readAloudAgain => 'Đọc lại';
+
+  @override
+  String get readAloudCompare => 'Nghe giọng bản xứ rồi giọng bạn';
+
+  @override
+  String get readAloudNothing =>
+      'Chưa nghe thấy gì. Hãy đọc to hơn, gần micro hơn nhé.';
+
+  @override
+  String get readAloudFailed => 'Không bắt đầu ghi âm được, thử lại nhé.';
+
+  @override
+  String get readAloudInterrupted => 'Bản ghi bị ngắt. Đọc lại nhé.';
+
+  @override
+  String get readAloudDenied =>
+      'hifive cần micro và nhận dạng giọng nói để chấm phát âm. Bạn có thể bật trong Cài đặt.';
+
+  @override
+  String get readAloudSettings => 'Mở Cài đặt';
+
+  @override
+  String get readAloudPrivacy =>
+      'Bản ghi chỉ nằm trên máy và được xoá khi bạn sang câu khác.';
+
+  @override
+  String readAloudScore(int n) {
+    return 'Phát âm đúng $n%';
+  }
 }

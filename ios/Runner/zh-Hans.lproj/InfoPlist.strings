@@ -1,2 +1,8 @@
 /* Asked before the dictionary's scan opens the camera. */
 "NSCameraUsageDescription" = "hifive 使用相机读取你拍摄的英文文字，方便你查询每个单词。";
+
+/* Asked before reading aloud, shadowing or speaking practice records the learner. */
+"NSMicrophoneUsageDescription" = "hifive 会在你朗读句子时录音，让你在母语者发音之后听听自己的声音。录音只保存在手机上，练习结束后即被删除。";
+
+/* Asked before the words the learner says are recognised. */
+"NSSpeechRecognitionUsageDescription" = "hifive 会识别你说出的单词来检查发音，尽可能在手机上完成。";

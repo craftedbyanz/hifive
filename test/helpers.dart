@@ -41,6 +41,7 @@ AppState fresh({
   RecordedStore? recordedStore,
   RecordedPacks? recordedPacks,
   ClipPlayer? clips,
+  SpeechService? speech,
   bool onboarded = true,
   DateTime Function()? now,
   // Tests read the Vietnamese copy (see flutter_test_config.dart).
@@ -52,6 +53,7 @@ AppState fresh({
         auth: auth,
         feedback: feedback ?? SilentFeedback(),
         clips: clips ?? SilentClipPlayer(),
+        speech: speech ?? SilentSpeech(),
         system: system ?? RecordingSystemActions(),
         includeExamples: includeExamples,
         lessons: lessons ?? MockLessonRepository(latency: Duration.zero),

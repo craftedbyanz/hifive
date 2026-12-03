@@ -60,6 +60,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>hifive records you reading sentences aloud, so you can hear yourself after the native voice. The recording stays on your phone and is deleted when you finish.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>hifive recognises the words you say to check your pronunciation, on your phone when it can.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>hifive uses the camera to read the English text you point it at, so you can look up each word.</string>
 	<key>UIApplicationSceneManifest</key>

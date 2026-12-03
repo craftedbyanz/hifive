@@ -5056,4 +5056,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dictationAudioReady => '听力课已下载完成！';
+
+  @override
+  String get readAloudStart => '朗读';
+
+  @override
+  String get readAloudStop => '停止';
+
+  @override
+  String get readAloudListening => '正在听……读完后点停止';
+
+  @override
+  String get readAloudPerfect => '每个词都读对了！';
+
+  @override
+  String get readAloudAgain => '再读一遍';
+
+  @override
+  String get readAloudCompare => '先听原声，再听你的';
+
+  @override
+  String get readAloudNothing => '没有听到声音。请大声一点，靠近麦克风再试。';
+
+  @override
+  String get readAloudFailed => '无法开始录音，请再试一次。';
+
+  @override
+  String get readAloudInterrupted => '录音被打断了，请再读一遍。';
+
+  @override
+  String get readAloudDenied => 'hifive 需要麦克风和语音识别来检查你的发音。你可以在设置中开启。';
+
+  @override
+  String get readAloudSettings => '打开设置';
+
+  @override
+  String get readAloudPrivacy => '录音只保存在这部手机上，换下一句时即被删除。';
+
+  @override
+  String readAloudScore(int n) {
+    return '读对 $n%';
+  }
 }

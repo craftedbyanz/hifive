@@ -7,16 +7,18 @@ import 'package:flutter/material.dart';
 import '../../core/design/design.dart';
 import '../../domain/dictation/dictation.dart';
 import '../../domain/dictation/recorded.dart';
+import '../../domain/speech/spoken.dart';
 import '../../l10n/l10n.dart';
 import '../../state/state.dart';
 import '../../widgets/common.dart';
 
 part 'dictation_parts.dart';
+part 'dictation_read_aloud.dart';
 
 /// A "Nghe – Chép" lesson (docs/dictation-plan.md): each sentence is heard
 /// (played on arrival, again or slower on a tap), typed, checked word by
-/// word against what was said, fixed and checked again at will; reading it
-/// aloud comes later. The time spent counts as listening. At the end, the
+/// word against what was said, fixed and checked again at will, then read
+/// aloud, recognised on the phone and scored word by word. The time spent counts as listening. At the end, the
 /// lesson's accuracy and the words misheard.
 ///
 /// A [recorded] lesson plays each sentence from its audio, downloaded on
@@ -335,6 +337,12 @@ class _DictationScreenState extends State<DictationScreen>
                         onRetry: _retry,
                         onNext: _next,
                         onSpeak: s.recorded ? _play : () => _app.speak(s.text),
+                        originalLength: s.recorded
+                            ? Duration(milliseconds: s.end! - s.start!)
+                            : Duration(
+                                milliseconds: (dictationSeconds(s.text) * 1000)
+                                    .round(),
+                              ),
                       ),
               ),
             ],

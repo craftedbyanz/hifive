@@ -1549,5 +1549,18 @@
   "choiceTipMissed": "After a round, replay the words you missed",
   "helpTryIt": "Tap an answer",
   "journalReviewReady": "Your entry has been checked!",
-  "dictationAudioReady": "The lesson is ready!"
+  "dictationAudioReady": "The lesson is ready!",
+  "readAloudStart": "Read aloud",
+  "readAloudStop": "Stop",
+  "readAloudListening": "Listening… tap stop when you finish",
+  "readAloudPerfect": "Every word came through!",
+  "readAloudAgain": "Read again",
+  "readAloudCompare": "Hear the original, then you",
+  "readAloudNothing": "Nothing was heard. Try reading louder, closer to the microphone.",
+  "readAloudFailed": "Recording couldn't start. Try again.",
+  "readAloudInterrupted": "The recording was cut off. Read it again.",
+  "readAloudDenied": "hifive needs the microphone and speech recognition to check your pronunciation. You can allow them in Settings.",
+  "readAloudSettings": "Open Settings",
+  "readAloudPrivacy": "Your recording stays on this phone and is deleted when you move on.",
+  "readAloudScore": "{n}% heard right"
 }

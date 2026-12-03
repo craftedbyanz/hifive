@@ -5081,4 +5081,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dictationAudioReady => '강의가 준비됐어요!';
+
+  @override
+  String get readAloudStart => '소리 내어 읽기';
+
+  @override
+  String get readAloudStop => '멈추기';
+
+  @override
+  String get readAloudListening => '듣고 있어요… 다 읽으면 멈추기를 누르세요';
+
+  @override
+  String get readAloudPerfect => '모든 단어를 정확히 읽었어요!';
+
+  @override
+  String get readAloudAgain => '다시 읽기';
+
+  @override
+  String get readAloudCompare => '원어민 발음 다음에 내 목소리 듣기';
+
+  @override
+  String get readAloudNothing => '아무것도 들리지 않았어요. 마이크 가까이에서 더 크게 읽어 보세요.';
+
+  @override
+  String get readAloudFailed => '녹음을 시작할 수 없어요. 다시 시도해 주세요.';
+
+  @override
+  String get readAloudInterrupted => '녹음이 중단됐어요. 다시 읽어 주세요.';
+
+  @override
+  String get readAloudDenied => '발음을 확인하려면 마이크와 음성 인식이 필요해요. 설정에서 허용할 수 있어요.';
+
+  @override
+  String get readAloudSettings => '설정 열기';
+
+  @override
+  String get readAloudPrivacy => '녹음은 이 휴대폰에만 있고 다음 문장으로 넘어가면 삭제돼요.';
+
+  @override
+  String readAloudScore(int n) {
+    return '$n% 정확해요';
+  }
 }

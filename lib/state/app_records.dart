@@ -3,6 +3,7 @@ import '../domain/garden/garden.dart';
 import '../domain/journal/journal.dart';
 import '../domain/listening/listening.dart';
 import '../domain/models/models.dart';
+import '../domain/speech/spoken.dart';
 import '../domain/sync/sync.dart';
 import '../domain/vocab/vocab.dart';
 
@@ -81,6 +82,9 @@ class RestoredState {
   /// Journal entries by record id (`<language>@<yyyy-mm-dd>`).
   final Map<String, JournalEntry> journal;
 
+  /// Scored speaking takes, oldest first.
+  final List<SpokenAttempt> spoken;
+
   /// Codes of the learner's decks shared by link, by deck id.
   final Map<String, String> sharedDecks;
 
@@ -116,6 +120,7 @@ class RestoredState {
     this.focusSessions = const [],
     this.listenDays = const [],
     this.journal = const {},
+    this.spoken = const [],
     this.sharedDecks = const {},
     this.publicDecks = const {},
     this.studyCredits = const [],
@@ -217,6 +222,7 @@ RestoredState restore(
   final reviews = <ReviewEvent>[];
   final sessions = <(Hlc, StudySession)>[];
   final focus = <FocusSession>[];
+  final spoken = <SpokenAttempt>[];
   final listen = <ListenDay>[];
   final journal = <String, JournalEntry>{};
   final games = <GameResult>[];
@@ -312,6 +318,8 @@ RestoredState restore(
         listen.add(ListenDay.fromJson(r.id, d));
       case RecordKind.journal:
         journal[r.id] = JournalEntry.fromJson(d);
+      case RecordKind.speech:
+        spoken.add(SpokenAttempt.fromJson(r.id, d));
       case RecordKind.share:
         shared[r.id] = d['code'] as String;
         if (d['public'] == true) listed.add(r.id);
@@ -391,6 +399,7 @@ RestoredState restore(
     focusSessions: focus,
     listenDays: listen,
     journal: journal,
+    spoken: spoken..sort((a, b) => a.at.compareTo(b.at)),
     sharedDecks: shared,
     publicDecks: listed,
     studyCredits: credits,
