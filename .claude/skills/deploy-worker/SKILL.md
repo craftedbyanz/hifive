@@ -39,6 +39,17 @@ The recorded dictation audio (`catalog/dictation/<lang>/audio/`) is not in git. 
 npx wrangler deploy
 ```
 
+## Switching the AI provider
+
+AI features go through `src/ai/` (worker/CLAUDE.md). To move them to Claude or OpenAI, set the key once, then the provider, and deploy:
+
+```sh
+npx wrangler secret put ANTHROPIC_API_KEY      # or OPENAI_API_KEY
+# wrangler.jsonc "vars": "AI_PROVIDER": "anthropic" (or "openai", plus "OPENAI_MODEL")
+```
+
+Back to Workers AI: `"AI_PROVIDER": "workers-ai"`. One task on another model: a var `AI_MODEL_<TASK>` (`AI_MODEL_DECK_WORDS`). A provider without its key is skipped, and Workers AI answers when the provider is down.
+
 ## 4. Smoke-check
 
 ```sh

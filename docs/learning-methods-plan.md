@@ -60,11 +60,11 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 ### Step 0: AI provider layer on the Worker
 
-- [ ] `worker/src/ai/` as above: interface, tasks, registry, the Workers AI provider and a fake.
-- [ ] Move deck words and journal review onto it with no change in behaviour (same models, same limits); `createHandler` takes a provider factory.
-- [ ] Anthropic and OpenAI providers over `fetch`, chosen by `AI_PROVIDER`, keys as Worker secrets, falling back to Workers AI without a key; tests with recorded bodies.
-- [ ] `worker/CLAUDE.md` and the `deploy-worker` skill: how to switch provider and set keys.
-- [ ] `npm test`, deploy, smoke-check deck generation and a journal review.
+- [x] `worker/src/ai/` as above: interface, tasks, registry, the Workers AI provider and a fake.
+- [x] Move deck words and journal review onto it with no change in behaviour (same models, same limits); `createHandler` takes a provider factory.
+- [x] Anthropic (through `@anthropic-ai/sdk`, `claude-opus-5-5` by default with the server-side default fallback; effort low for deck words, medium for judging) and OpenAI (Chat Completions over fetch, model from `OPENAI_MODEL`) providers, chosen by `AI_PROVIDER`, keys as Worker secrets, Workers AI without a key or when the provider is down; tests with recorded bodies (`worker/test/ai.test.ts`).
+- [x] `worker/CLAUDE.md` and the `deploy-worker` skill: how to switch provider and set keys.
+- [x] `npm test`, deploy, smoke-check.
 
 ### Step 1: Microphone foundation, through dictation's "Đọc to"
 

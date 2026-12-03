@@ -20,6 +20,7 @@ import {
   updateCircle,
 } from "./circles";
 import { lookUp, pairPattern, parseKeys, parseMisses, recordMisses, takeLookups } from "./dictionary";
+import { aiFor, type AiProvider } from "./ai";
 import type { Env } from "./env";
 import {
   countUse,
@@ -28,8 +29,6 @@ import {
   parseWords,
   prompt,
   usesLeft,
-  wordModel,
-  type WordModel,
 } from "./generate";
 import {
   blockOwner,
@@ -48,7 +47,6 @@ import {
 } from "./shares";
 import {
   journalLimits,
-  journalModel,
   journalPrompt,
   parseJournal,
   parseReview,
@@ -61,37 +59,17 @@ import { parseSyncRequest, sync } from "./sync";
 /** Larger bodies are refused before parsing: 500 records of 64 KiB, roughly. */
 const maxBodyBytes = 33 * 1024 * 1024;
 
-/**
- * The text of a Workers AI answer. Some models (Llama 3.3 70B) hand back
- * `response` already parsed when it is JSON, so an object is turned back
- * into its JSON text; an OpenAI-style answer gives its first message.
- */
-export function replyText(out: unknown): string {
-  if (typeof out !== "object" || out === null) return typeof out === "string" ? out : "";
-  const o = out as { response?: unknown; choices?: { message?: { content?: unknown } }[] };
-  if (typeof o.response === "string") return o.response;
-  if (o.response !== undefined && o.response !== null) return JSON.stringify(o.response);
-  const content = o.choices?.[0]?.message?.content;
-  return typeof content === "string" ? content : "";
-}
-
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
-/** The models behind decks and journal reviews, through the Worker's binding. */
-const workersAi =
-  (env: Env): WordModel =>
-  async (messages, maxTokens, name = wordModel) =>
-    replyText(await env.AI.run(name as typeof wordModel, { messages, max_tokens: maxTokens }));
-
 /**
- * Builds the API; tests pass their own signing keys and, for decks made
- * with AI, their own model.
+ * Builds the API; tests pass their own signing keys and their own AI
+ * (`src/ai/fake.ts`).
  */
 export function createHandler(
   keys: JWTVerifyGetKey,
   now: () => Date = () => new Date(),
-  model: (env: Env) => WordModel = workersAi,
+  ai: (env: Env) => AiProvider = aiFor,
 ) {
   /** The signed-in caller, or the response to send instead. */
   async function signedIn(request: Request, env: Env): Promise<Caller | Response> {
@@ -303,9 +281,9 @@ export function createHandler(
     const max = Math.min(generateLimits.maxCount * 2, Math.ceil(parsed.count * 1.5));
     let text: string;
     try {
-      text = await model(env)(prompt(parsed), max * 8 + 32);
+      text = await ai(env).complete({ task: "deckWords", messages: prompt(parsed), maxTokens: max * 8 + 32 });
     } catch (e) {
-      console.error("workers ai failed", e instanceof Error ? e.message : String(e));
+      console.error("ai failed for deck words", e instanceof Error ? e.message : String(e));
       return json({ error: "ai_unavailable" }, 503);
     }
     const words = parseWords(text, parsed.exclude, max, parsed.language);
@@ -327,9 +305,13 @@ export function createHandler(
     if (left < 0) return json({ error: "daily_limit", left: 0 }, 429);
     let reply: string;
     try {
-      reply = await model(env)(journalPrompt(parsed), journalLimits.maxTokens, journalModel);
+      reply = await ai(env).complete({
+        task: "journalReview",
+        messages: journalPrompt(parsed),
+        maxTokens: journalLimits.maxTokens,
+      });
     } catch (e) {
-      console.error("workers ai failed", e instanceof Error ? e.message : String(e));
+      console.error("ai failed for journal review", e instanceof Error ? e.message : String(e));
       await returnReview(env.DB, caller.uid, now());
       return json({ error: "ai_unavailable" }, 503);
     }

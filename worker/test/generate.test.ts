@@ -2,25 +2,19 @@ import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { generateLimits, parseWords, prompt } from "../src/generate";
+import { fakeAi } from "../src/ai/fake";
 import { createHandler } from "../src/index";
 import { keys, token } from "./helpers";
 
 let reply: string | Error = "";
-let asked: { content: string }[][] = [];
 let clock = new Date("2026-11-18T09:00:00Z");
-const api = createHandler(
-  keys,
-  () => clock,
-  () => async (messages) => {
-    asked.push(messages);
-    if (reply instanceof Error) throw reply;
-    return reply;
-  },
-);
+const ai = fakeAi(() => reply);
+const asked = ai.asked;
+const api = createHandler(keys, () => clock, () => ai);
 
 beforeEach(() => {
   reply = "airport\npassport\n3. boarding pass\n- suitcase\nTicket.";
-  asked = [];
+  asked.length = 0;
   clock = new Date("2026-11-18T09:00:00Z");
 });
 
@@ -75,8 +69,9 @@ describe("decks made with AI", () => {
     expect(res.body.words).toEqual(["airport", "boarding pass", "suitcase", "ticket"]);
     expect(res.body.left).toBe(generateLimits.perDay - 1);
     // The learner's topic and level reach the model as the topic.
-    expect(asked[0][1].content).toContain("Topic: Du lịch");
-    expect(asked[0][1].content).toContain("CEFR A2");
+    expect(asked[0].task).toBe("deckWords");
+    expect(asked[0].messages[1].content).toContain("Topic: Du lịch");
+    expect(asked[0].messages[1].content).toContain("CEFR A2");
   });
 
   it("names Korean words in Hangul for a Korean deck", async () => {
@@ -84,8 +79,8 @@ describe("decks made with AI", () => {
     const res = await generate("u1", { ...travel, language: "ko" });
     expect(res.status).toBe(200);
     expect(res.body.words).toEqual(["공항", "여권", "비행기 표", "타다"]);
-    expect(asked[0][0].content).toContain("Korean vocabulary");
-    expect(asked[0][1].content).toContain("common Korean words");
+    expect(asked[0].messages[0].content).toContain("Korean vocabulary");
+    expect(asked[0].messages[1].content).toContain("common Korean words");
   });
 
   it("allows five decks a day per account, counted by UTC day", async () => {

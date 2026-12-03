@@ -4,12 +4,16 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
-  "vars": { "FIREBASE_PROJECT_ID": "hifive-3371b" },
+  // AI_PROVIDER picks the AI behind every AI feature (src/ai/): "workers-ai",
+  // "anthropic" or "openai". Keys are secrets (`npx wrangler secret put
+  // ANTHROPIC_API_KEY`, `OPENAI_API_KEY`); OPENAI_MODEL names OpenAI's model;
+  // AI_MODEL_<TASK> (e.g. AI_MODEL_DECK_WORDS) moves one task to another model.
+  "vars": { "FIREBASE_PROJECT_ID": "hifive-3371b", "AI_PROVIDER": "workers-ai" },
   // The word catalog (docs/memory-plan.md), shipped with the Worker as static
   // assets: `catalog/manifest.json` and one pack per language and version.
   // Only the Worker serves them, under /v1/catalog. Edit and `npm run deploy`.
   "assets": { "directory": "./catalog", "binding": "CATALOG", "run_worker_first": true },
-  // Workers AI picks the words of decks made with AI (src/generate.ts).
+  // Workers AI: the default AI provider and the backup of the others.
   // It always runs on Cloudflare, also under `wrangler dev`; tests fake it.
   "ai": { "binding": "AI", "remote": true },
   "d1_databases": [

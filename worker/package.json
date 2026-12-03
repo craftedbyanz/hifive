@@ -11,6 +11,7 @@
     "misses": "wrangler d1 execute hifive --remote --command \"SELECT pair, query, count(*) AS learners, sum(days) AS days, max(version) AS pack, max(last_day) AS last FROM dictionary_miss GROUP BY pair, query ORDER BY learners DESC, days DESC LIMIT 200\""
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "jose": "^6.2.17"
   },
   "devDependencies": {

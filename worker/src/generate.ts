@@ -1,12 +1,9 @@
 /**
- * Words for a new deck, picked by a Workers AI model (docs/memory-plan.md,
- * "AI decks"). The model only names words (English, or Korean in Hangul); the app fills in their
+ * Words for a new deck, picked by the AI's `deckWords` task (docs/memory-plan.md,
+ * "AI decks"; models in `src/ai/tasks.ts`). The model only names words (English, or Korean in Hangul); the app fills in their
  * meanings, IPA and examples from its own dictionary and drops any word the
  * dictionary doesn't know, so a made-up word or meaning never reaches a card.
  */
-
-/** A small model on the Free plan, about 20 Neurons a deck. */
-export const wordModel = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
 
 export const generateLimits = {
   /** Decks one account may make with AI a day (UTC). */
@@ -31,14 +28,6 @@ export interface GenerateRequest {
   count: number;
   exclude: string[];
 }
-
-/** Asks the model; returns its text. Tests pass their own. */
-export type WordModel = (
-  messages: { role: "system" | "user"; content: string }[],
-  maxTokens: number,
-  /** The Workers AI model; the deck words' by default. */
-  name?: string,
-) => Promise<string>;
 
 /** Checks a request body; a string names what is wrong. */
 export function parseGenerate(value: unknown): GenerateRequest | string {

@@ -1,6 +1,6 @@
 /**
- * Feedback on a learner's journal entry (docs/journal-plan.md), from a
- * Workers AI model: scores for grammar, spelling and naturalness, the
+ * Feedback on a learner's journal entry (docs/journal-plan.md), from the
+ * AI's `journalReview` task (a larger model than deck words', `src/ai/tasks.ts`): scores for grammar, spelling and naturalness, the
  * mistakes with a fix and a note in Vietnamese, and a more natural rewrite.
  *
  * - `POST /v1/journal/review` with `{ language, level, text }` (language
@@ -13,12 +13,6 @@
  * the text, and a reply that isn't the JSON asked for is a 502.
  */
 import { levels, usageDay } from "./generate";
-
-/**
- * A larger model than the deck words', since judging grammar and
- * naturalness needs one; about 50 Neurons a review on the Free plan.
- */
-export const journalModel = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
 export const journalLimits = {
   /** Reviews one account may ask for a day (UTC). */
