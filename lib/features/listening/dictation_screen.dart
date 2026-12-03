@@ -104,7 +104,7 @@ class _DictationScreenState extends State<DictationScreen>
 
   @override
   void dispose() {
-    _record();
+    _record(leaving: true);
     if (widget.recorded != null) unawaited(_app.stopSentence());
     _received.dispose();
     _wave.dispose();
@@ -113,15 +113,18 @@ class _DictationScreenState extends State<DictationScreen>
     super.dispose();
   }
 
-  /// Counts the time on the sentence as listening.
-  void _record() {
+  /// Counts the time on the sentence as listening. [leaving], while the
+  /// tree is locked, it is counted just after, so the state's listeners
+  /// aren't told mid-unmount.
+  void _record({bool leaving = false}) {
     final s = _watch.elapsed.inSeconds;
     _watch
       ..stop()
       ..reset();
     if (s > 0) {
       _seconds += s;
-      _app.dictated(s);
+      final app = _app;
+      leaving ? scheduleMicrotask(() => app.dictated(s)) : app.dictated(s);
     }
   }
 

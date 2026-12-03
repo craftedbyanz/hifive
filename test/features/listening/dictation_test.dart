@@ -122,4 +122,42 @@ void main() {
       );
     }
   });
+
+  testWidgets('leaving a sentence after a while counts its time without '
+      'notifying while the tree is locked', (tester) async {
+    final state = fresh();
+    state.addDeck(
+      Deck(
+        id: 'd1',
+        title: 'Travel',
+        description: '',
+        words: [
+          FlashWord(id: 'w1', word: 'book', meaning: 'đặt', example: sentence),
+        ],
+      ),
+    );
+    final shown = ValueNotifier(true);
+    await mount(
+      tester,
+      state,
+      ValueListenableBuilder<bool>(
+        valueListenable: shown,
+        builder: (_, on, _) => on
+            ? const DictationScreen(title: 'Câu của từ bạn đang học')
+            : const SizedBox(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    // The sentence's stopwatch runs on real time.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 1100)),
+    );
+    // Left while the app, and its state, stay.
+    shown.value = false;
+    await tester.pump();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(state.listenedToday, greaterThanOrEqualTo(1));
+  });
 }
