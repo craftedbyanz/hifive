@@ -3202,5 +3202,27 @@
         "type": "String"
       }
     }
+  },
+  "recallTitle": "Nhớ lại từ",
+  "recallBody": "Xem nghĩa tiếng Việt rồi gõ lại từ tiếng Anh: khó hơn lật thẻ nên nhớ sâu hơn.",
+  "recallAsk": "Từ nào có nghĩa là",
+  "recallTypeHint": "Gõ từ…",
+  "recallHint": "Gợi ý",
+  "recallGiveUp": "Không nhớ",
+  "recallRight": "Chính xác!",
+  "recallWrong": "Từ đúng là",
+  "recallSpeak": "Nghe từ",
+  "recallEmpty": "Chưa có từ đã học để nhớ lại. Học vài từ bằng thẻ lật trước nhé.",
+  "recallPractice": "Hôm nay chưa có từ đến hạn ôn: đây là luyện thêm các từ sắp đến hạn, không đổi lịch ôn.",
+  "recallDone": "Nhớ đúng {right}/{total} từ",
+  "@recallDone": {
+    "placeholders": {
+      "right": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -1661,6 +1661,45 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  /// Words for a recall review: the learned words due now, most forgotten
+  /// first; with none due, the learned words coming due soonest, as
+  /// practice. At most [count].
+  List<FlashWord> recallWords({int count = legSize}) {
+    final at = now();
+    final due = dueWords(at);
+    if (due.isNotEmpty) return due.take(count).toList();
+    return ([
+      for (final w in uniqueWords.values)
+        if (w.status != 'new' && w.due != null) w,
+    ]..sort((a, b) => a.due!.compareTo(b.due!))).take(count).toList();
+  }
+
+  /// A recall answer on [word] (its meaning shown, the word typed): a
+  /// learned word that is due gets a review rated by [recallRating]; any
+  /// other was practice and leaves its schedule alone. Returns whether a
+  /// review was written.
+  bool recalled(
+    FlashWord word, {
+    required bool correct,
+    int hints = 0,
+    int? ms,
+  }) {
+    final live = uniqueWords[wordKey(word.word)];
+    if (live == null || live.status == 'new' || !live.isDue(now())) {
+      return false;
+    }
+    rate(
+      live,
+      recallRating(correct: correct, hints: hints),
+      mode: 'typing',
+      skill: 'recall',
+      source: 'recall',
+      ms: ms,
+      hints: hints,
+    );
+    return true;
+  }
+
   /// Questions for a "Chọn từ" round (docs/choice-game-plan.md) from
   /// [words], at most [count], one a word. The other answers come from the
   /// dictionary: words of the same part of speech and about as common, none

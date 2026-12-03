@@ -9989,6 +9989,78 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ôn lại vào {date}'**
   String readingNextReview(String date);
+
+  /// No description provided for @recallTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ lại từ'**
+  String get recallTitle;
+
+  /// No description provided for @recallBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem nghĩa tiếng Việt rồi gõ lại từ tiếng Anh: khó hơn lật thẻ nên nhớ sâu hơn.'**
+  String get recallBody;
+
+  /// No description provided for @recallAsk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ nào có nghĩa là'**
+  String get recallAsk;
+
+  /// No description provided for @recallTypeHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ từ…'**
+  String get recallTypeHint;
+
+  /// No description provided for @recallHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý'**
+  String get recallHint;
+
+  /// No description provided for @recallGiveUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không nhớ'**
+  String get recallGiveUp;
+
+  /// No description provided for @recallRight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chính xác!'**
+  String get recallRight;
+
+  /// No description provided for @recallWrong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ đúng là'**
+  String get recallWrong;
+
+  /// No description provided for @recallSpeak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe từ'**
+  String get recallSpeak;
+
+  /// No description provided for @recallEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có từ đã học để nhớ lại. Học vài từ bằng thẻ lật trước nhé.'**
+  String get recallEmpty;
+
+  /// No description provided for @recallPractice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay chưa có từ đến hạn ôn: đây là luyện thêm các từ sắp đến hạn, không đổi lịch ôn.'**
+  String get recallPractice;
+
+  /// No description provided for @recallDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ đúng {right}/{total} từ'**
+  String recallDone(int right, int total);
 }
 
 class _AppLocalizationsDelegate

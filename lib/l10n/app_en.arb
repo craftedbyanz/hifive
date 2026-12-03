@@ -1647,5 +1647,17 @@
   "readingTextCount": "{n} texts",
   "readingMinutes": "{n} min read",
   "readingParagraphs": "{n} paragraphs",
-  "readingNextReview": "Review on {date}"
+  "readingNextReview": "Review on {date}",
+  "recallTitle": "Recall the word",
+  "recallBody": "See the Vietnamese meaning and type the word: harder than flipping, so it sticks better.",
+  "recallAsk": "Which word means",
+  "recallTypeHint": "Type the word…",
+  "recallHint": "Hint",
+  "recallGiveUp": "I don't know",
+  "recallRight": "Correct!",
+  "recallWrong": "The word is",
+  "recallSpeak": "Hear the word",
+  "recallEmpty": "No learned words to recall yet. Learn a few with the flip cards first.",
+  "recallPractice": "No words are due today: this is extra practice on words coming due, and it leaves their schedule alone.",
+  "recallDone": "Recalled {right} of {total}"
 }

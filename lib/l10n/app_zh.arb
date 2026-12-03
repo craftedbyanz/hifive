@@ -1647,5 +1647,17 @@
   "readingTextCount": "{n} 篇",
   "readingMinutes": "阅读 {n} 分钟",
   "readingParagraphs": "{n} 段",
-  "readingNextReview": "{date} 复习"
+  "readingNextReview": "{date} 复习",
+  "recallTitle": "回想单词",
+  "recallBody": "看越南语意思，打出单词：比翻卡更难，记得更牢。",
+  "recallAsk": "哪个词的意思是",
+  "recallTypeHint": "输入单词…",
+  "recallHint": "提示",
+  "recallGiveUp": "想不起来",
+  "recallRight": "正确！",
+  "recallWrong": "正确的词是",
+  "recallSpeak": "听单词",
+  "recallEmpty": "还没有学过的单词可回想。先用翻卡学几个词吧。",
+  "recallPractice": "今天没有到期的单词：这是对即将到期单词的额外练习，不会改变复习计划。",
+  "recallDone": "回想对 {right}/{total} 个"
 }

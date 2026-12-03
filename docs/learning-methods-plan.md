@@ -54,7 +54,7 @@ Decision: speech is recognised and scored word by word on the device (free, work
 
 Reading aloud, shadowing and 4-3-2 all need the microphone: recording the learner, playing it back, and on-device speech recognition (iOS Speech framework) giving a transcript with word timings. Built once in step 1, used by steps 2 and 3.
 
-Recordings (decided 3 December 2026): a recording lives only in memory or a temporary file for the session (to hear it after the native voice, and to compare 4-3-2's rounds), then is deleted. What is kept and synced is text and numbers: scores, words per minute, pauses, words misheard, enough to chart progress. Audio is never uploaded or synced, so speech needs no server storage and the App Store privacy answers stay simple. Later, a "Giữ bản ghi này" button may let the learner keep a few samples on the device only (to hear themselves a month apart), deletable, never synced. Needs `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`, and handles permission refused in Settings the way reminders do. Android has no native side yet.
+Recordings (decided 3 December 2026): a recording lives only in memory or a temporary file for the session (to hear it after the native voice, and to compare 4-3-2's rounds), then is deleted. What is kept and synced is text and numbers: scores, words per minute, pauses, words misheard, enough to chart progress. Audio is never uploaded or synced, so speech needs no server storage and the App Store privacy answers stay simple. No recording is ever kept, not even on the device (decided 3 December 2026). Needs `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`, and handles permission refused in Settings the way reminders do. Android has no native side yet.
 
 ## Steps
 
@@ -105,13 +105,10 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 - [x] `reading` records (`<language>:<lesson>`, the text's title and level and each recital `{at, coverage}`); recitals count as study days.
 - [x] Tests (`test/domain/reading/`, `test/features/reading/`, Worker `reading.test.ts`).
 
-### Later: kept voice samples
+### Step 6: recall review
 
-- [ ] "Giữ bản ghi này": the learner keeps chosen recordings on the device only, lists and deletes them, hears day one beside today.
-
-### Later: spaced repetition gap
-
-- [ ] A recall review: the meaning shown, the learner types or says the word (`skill: recall`), feeding the same memory.
+- [x] "Nhớ lại từ" from Trí nhớ (`RecallScreen`, `lib/domain/vocab/recall.dart`): the Vietnamese meaning and the example with the word blanked; the learner types the word (letter hints, "Không nhớ"). Right is Tốt, right after a hint Khó, wrong or given up Học lại; a missed word comes back once. A due word's answer is a review (`AppState.recalled`, `mode: typing`, `skill: recall`, `source: recall`) feeding the same memory; with nothing due it offers the words coming due soonest as practice, which changes no schedule. Typed only; saying the word may come later.
+- [x] Tests (`test/domain/recall_test.dart`, `test/state/recall_state_test.dart`, `test/features/flashcards/recall_test.dart`).
 
 ## Open decisions
 
@@ -121,9 +118,11 @@ Recordings (decided 3 December 2026): a recording lives only in memory or a temp
 
 - 3 December 2026: audit done; plan written.
 - 3 December 2026: order of steps confirmed by the owner; AI goes through a provider layer that can switch between Workers AI, Claude and OpenAI (step 0 added); speech scored on the device. Next: step 0.
-- 3 December 2026: recordings are kept for the session only, never uploaded or synced; only scores and numbers are stored; kept samples on the device come later.
+- 3 December 2026: recordings are kept for the session only, never uploaded or synced; only scores and numbers are stored.
 - 3 December 2026: step 0 shipped (Worker version 7498eeac). Step 1 built: speech service, Đọc to in dictation, `speech` records (Worker 3ab43e58 accepts them); the iPhone install failed ("Attempted to install a Beta profile without the proper entitlement"), so the iPhone run waits for the owner.
 - 3 December 2026: step 2 built: Nói theo on the recorded lessons; awaiting an iPhone run.
 - 3 December 2026: step 3 built: 4-3-2 under Home menu → Luyện nói, with AI feedback (migration 0010); awaiting an iPhone run.
 - 3 December 2026: step 4 built: Ghép câu in Viết, AI checks (migration 0011, Worker 1ece1238). Step 5 waits for the owner's choice of reading texts.
 - 3 December 2026: the daily listening goal raised to 30 minutes. Step 5 built: Đọc hiểu (SQ3R) from the recorded transcripts, chosen by the owner (migration 0012). Steps 1–5 still wait for a run on the iPhone.
+- 3 December 2026: the owner decided no recording is kept, not even on the device; the kept-samples idea is dropped. The recall review is next.
+- 3 December 2026: step 6, the recall review (Nhớ lại từ), built.

@@ -1647,5 +1647,17 @@
   "readingTextCount": "{n}편",
   "readingMinutes": "{n}분 읽기",
   "readingParagraphs": "{n}문단",
-  "readingNextReview": "{date}에 복습"
+  "readingNextReview": "{date}에 복습",
+  "recallTitle": "단어 떠올리기",
+  "recallBody": "베트남어 뜻을 보고 단어를 입력하세요. 카드 넘기기보다 어려워서 더 오래 기억돼요.",
+  "recallAsk": "어떤 단어의 뜻일까요",
+  "recallTypeHint": "단어 입력…",
+  "recallHint": "힌트",
+  "recallGiveUp": "모르겠어요",
+  "recallRight": "정답!",
+  "recallWrong": "정답은",
+  "recallSpeak": "단어 듣기",
+  "recallEmpty": "아직 떠올릴 단어가 없어요. 먼저 카드로 몇 단어를 배워 보세요.",
+  "recallPractice": "오늘 복습할 단어가 없어요. 곧 복습할 단어를 미리 연습하며, 복습 일정은 바뀌지 않아요.",
+  "recallDone": "{total}개 중 {right}개 기억"
 }

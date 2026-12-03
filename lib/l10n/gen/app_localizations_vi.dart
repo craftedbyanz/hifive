@@ -5555,4 +5555,45 @@ class AppLocalizationsVi extends AppLocalizations {
   String readingNextReview(String date) {
     return 'Ôn lại vào $date';
   }
+
+  @override
+  String get recallTitle => 'Nhớ lại từ';
+
+  @override
+  String get recallBody =>
+      'Xem nghĩa tiếng Việt rồi gõ lại từ tiếng Anh: khó hơn lật thẻ nên nhớ sâu hơn.';
+
+  @override
+  String get recallAsk => 'Từ nào có nghĩa là';
+
+  @override
+  String get recallTypeHint => 'Gõ từ…';
+
+  @override
+  String get recallHint => 'Gợi ý';
+
+  @override
+  String get recallGiveUp => 'Không nhớ';
+
+  @override
+  String get recallRight => 'Chính xác!';
+
+  @override
+  String get recallWrong => 'Từ đúng là';
+
+  @override
+  String get recallSpeak => 'Nghe từ';
+
+  @override
+  String get recallEmpty =>
+      'Chưa có từ đã học để nhớ lại. Học vài từ bằng thẻ lật trước nhé.';
+
+  @override
+  String get recallPractice =>
+      'Hôm nay chưa có từ đến hạn ôn: đây là luyện thêm các từ sắp đến hạn, không đổi lịch ôn.';
+
+  @override
+  String recallDone(int right, int total) {
+    return 'Nhớ đúng $right/$total từ';
+  }
 }

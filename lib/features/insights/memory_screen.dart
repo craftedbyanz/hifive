@@ -74,6 +74,40 @@ class MemoryScreen extends StatelessWidget {
               ),
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Surface(
+              key: const ValueKey('memory-recall'),
+              onTap: () => openRecall(context),
+              radius: 24,
+              padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          t.recallTitle,
+                          style: D.text(16, weight: FontWeight.w800),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          t.recallBody,
+                          style: D.text(12.5, color: D.secondary, height: 1.4),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    CupertinoIcons.chevron_right,
+                    size: 18,
+                    color: D.muted,
+                  ),
+                ],
+              ),
+            ),
+          ),
           _Section(
             title: t.memoryLevels,
             child: Column(

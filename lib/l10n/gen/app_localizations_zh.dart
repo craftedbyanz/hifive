@@ -5381,4 +5381,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String readingNextReview(String date) {
     return '$date 复习';
   }
+
+  @override
+  String get recallTitle => '回想单词';
+
+  @override
+  String get recallBody => '看越南语意思，打出单词：比翻卡更难，记得更牢。';
+
+  @override
+  String get recallAsk => '哪个词的意思是';
+
+  @override
+  String get recallTypeHint => '输入单词…';
+
+  @override
+  String get recallHint => '提示';
+
+  @override
+  String get recallGiveUp => '想不起来';
+
+  @override
+  String get recallRight => '正确！';
+
+  @override
+  String get recallWrong => '正确的词是';
+
+  @override
+  String get recallSpeak => '听单词';
+
+  @override
+  String get recallEmpty => '还没有学过的单词可回想。先用翻卡学几个词吧。';
+
+  @override
+  String get recallPractice => '今天没有到期的单词：这是对即将到期单词的额外练习，不会改变复习计划。';
+
+  @override
+  String recallDone(int right, int total) {
+    return '回想对 $right/$total 个';
+  }
 }

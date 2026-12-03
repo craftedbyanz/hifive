@@ -5626,4 +5626,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String readingNextReview(String date) {
     return 'Review on $date';
   }
+
+  @override
+  String get recallTitle => 'Recall the word';
+
+  @override
+  String get recallBody =>
+      'See the Vietnamese meaning and type the word: harder than flipping, so it sticks better.';
+
+  @override
+  String get recallAsk => 'Which word means';
+
+  @override
+  String get recallTypeHint => 'Type the word…';
+
+  @override
+  String get recallHint => 'Hint';
+
+  @override
+  String get recallGiveUp => 'I don\'t know';
+
+  @override
+  String get recallRight => 'Correct!';
+
+  @override
+  String get recallWrong => 'The word is';
+
+  @override
+  String get recallSpeak => 'Hear the word';
+
+  @override
+  String get recallEmpty =>
+      'No learned words to recall yet. Learn a few with the flip cards first.';
+
+  @override
+  String get recallPractice =>
+      'No words are due today: this is extra practice on words coming due, and it leaves their schedule alone.';
+
+  @override
+  String recallDone(int right, int total) {
+    return 'Recalled $right of $total';
+  }
 }

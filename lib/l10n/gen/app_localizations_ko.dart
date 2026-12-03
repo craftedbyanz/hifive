@@ -5411,4 +5411,43 @@ class AppLocalizationsKo extends AppLocalizations {
   String readingNextReview(String date) {
     return '$date에 복습';
   }
+
+  @override
+  String get recallTitle => '단어 떠올리기';
+
+  @override
+  String get recallBody => '베트남어 뜻을 보고 단어를 입력하세요. 카드 넘기기보다 어려워서 더 오래 기억돼요.';
+
+  @override
+  String get recallAsk => '어떤 단어의 뜻일까요';
+
+  @override
+  String get recallTypeHint => '단어 입력…';
+
+  @override
+  String get recallHint => '힌트';
+
+  @override
+  String get recallGiveUp => '모르겠어요';
+
+  @override
+  String get recallRight => '정답!';
+
+  @override
+  String get recallWrong => '정답은';
+
+  @override
+  String get recallSpeak => '단어 듣기';
+
+  @override
+  String get recallEmpty => '아직 떠올릴 단어가 없어요. 먼저 카드로 몇 단어를 배워 보세요.';
+
+  @override
+  String get recallPractice =>
+      '오늘 복습할 단어가 없어요. 곧 복습할 단어를 미리 연습하며, 복습 일정은 바뀌지 않아요.';
+
+  @override
+  String recallDone(int right, int total) {
+    return '$total개 중 $right개 기억';
+  }
 }
