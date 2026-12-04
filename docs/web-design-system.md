@@ -13,7 +13,14 @@ The approach (white paper, tight heavy type, pill controls, soft grey blocks, sh
 
 ## Brand
 
-- **Logo:** the app's five rounded bars on an ink tile (`LogoPainter`, see `docs/design-system.md`). The bars stand for a hand raised for a high five and for a voice's sound wave. On the web the tile is #111827 and the wordmark **hifive** is Hanken Grotesk 750, −0.025em, beside a 24 px tile in the nav. On the closing section it is a 96 px tile, radius 26.
+- **Logo:** five rounded bars on an ink tile, refined on 4 December 2026 (canvas board "Logo"). The bars are a hand raised for a high five after each lesson and a voice's sound wave.
+  - Grid 100: the tile radius is 22.5, and the fill is a radial gradient from `#2A2B33` (top centre) to `#111211`.
+  - The bars are 9.6 wide with fully round ends, centred at 25.8 / 37.9 / 50 / 62.1 / 74.2 and standing on y 76.5. Heights are 28 / 41 / 50 / 38 / 27.
+  - Colours, left to right: `#22C3DD`, `#4C8DF6`, `#6E72F5`, `#8B5CF6`, `#A855F7`. They are more even in lightness than the app's current `Palette.logoBars`, which hasn't been updated yet.
+  - One drawing serves every size down to 16 px.
+  - The wordmark **hifive** is Hanken Grotesk 750, −0.025em, about 0.7× the tile's height and 0.35× the tile away from it.
+  - Don't stretch or tilt the tile, recolour bars, add outlines or shadows, or show the bars without their tile.
+  - While audio plays, sync runs or something loads, the bars may move like a voice (scaleY 1 → 0.55, staggered). At rest the logo is still.
 - **Mầm**, the study buddy, appears inside product moments (the island, suggestions), never as decoration.
 
 ## Colour
@@ -33,11 +40,11 @@ The approach (white paper, tight heavy type, pill controls, soft grey blocks, sh
 
 | Mode | Colour |
 |---|---|
-| Nghe – Chép (listening) | `#06B6D4` |
-| Nói theo (shadowing) | `#3B82F6` |
-| Đọc hiểu (reading) | `#6366F1` |
-| Ghép câu (combining) | `#8A5BF6` |
-| Luyện nói (speaking) | `#A34EF5` |
+| Nghe – Chép (listening) | `#22C3DD` |
+| Nói theo (shadowing) | `#4C8DF6` |
+| Đọc hiểu (reading) | `#6366F1` (the accent, close to the logo's `#6E72F5`) |
+| Ghép câu (combining) | `#8B5CF6` |
+| Luyện nói (speaking) | `#A855F7` |
 
 **State colours.**
 
