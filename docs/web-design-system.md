@@ -180,3 +180,43 @@ The main easing is `cubic-bezier(.16,1,.3,1)`. Spring pops (a popover opening, a
 - The five mode icons orbit the logo (40 s) and counter-rotate to stay upright.
 
 **Reduced motion:** `prefers-reduced-motion: reduce` turns every animation and transition off. Choreographies must therefore read correctly in their resting state.
+
+## Footer
+
+The page ends on a dark card (`#0B0B0C`, radius 32) inset 16 px from the edges.
+
+- **Brand column:** logo and wordmark, two lines about hifive, a light pill "Tải app cho iPhone", and a status line with the green ping dot.
+- **Three link columns:** Học, hifive and Thông tin. Titles are white 14, links 62 % white 14.5, turning white on hover.
+- **Meta row:** under a 8 % white hairline, © and the interface languages.
+- **Wordmark:** a giant **hifive** (800, −0.07em, up to 330 px, line-height 0.74) fills the bottom of the card. It is almost invisible, and a band of the logo gradient sweeps across it every 7 s.
+
+The Review screen is a focus screen and has no footer.
+
+## Patterns learned, and what makes them hifive
+
+The modern direction was learned from a product site whose structure works well. These are the patterns we keep, each written the way hifive uses it. Reuse them so every page feels like one site.
+
+| Pattern | How it works | hifive's version |
+|---|---|---|
+| Floating nav capsule | Fixed pill, logo left, links centre, one action right; hovering a link fades the others | The action is the next study step ("Ôn 24 thẻ"); a sync dot pings beside it |
+| Centred hero | Small label, tight display heading, one muted line, actions, a small requirement line | The greeting uses the learner's name in script, and the hero holds the dictionary search |
+| Demo viewport | A large rounded gradient block showing the product, with tabs above and a caption grid below | Real study moments: a flashcard flipping, a sentence being typed, a journal being marked |
+| Auto-advancing tabs | Each tab's underline fills over its time, then the next tab opens | Today's three steps |
+| Choreographed loops | A fake cursor and key presses act out a feature on a loop | Selecting a word and saving it as a card; Space and 1–4 in review |
+| Expanding capsule | A small black pill grows into a panel | The Mầm island, which mirrors the iOS Live Activity |
+| Feature grid | Soft grey cards with a coloured dot and a short title | Five ways to learn, coloured by the logo bars |
+| Decorated heading words | One script word, a pill word or a marker in a two-line heading | Dancing Script in indigo, mint, lilac or sun markers, the five-colour gradient |
+| Hand notes | A tilted handwritten line with an arrow | Mầm's voice: short, warm, at most one per screen |
+| Marquee | Rows of items drifting under an edge-fade mask | The words learned this week, with their Vietnamese meaning |
+| FAQ | A two-column section with a big title left and soft accordions right | Questions about sync, offline and cost |
+| Dark footer | A black card with columns and a huge faint wordmark | A wordmark that shines in the logo gradient |
+
+**hifive's own marks.** These belong only to hifive and appear on every page:
+
+1. **Five bars that talk.** The logo's bars move like a voice whenever something plays, syncs or loads.
+2. **Mầm.** The study buddy appears in the island, in hand notes and in suggestions, and speaks Vietnamese.
+3. **Five colours, five ways to learn.** The logo colours appear only as mode dots, the gradient text and the footer shine.
+4. **The garden.** Finishing something grows a tree: the finish screen, the "bén rễ" heading and the garden page.
+5. **Study content as decoration.** Real words with their meanings fill marquees, demos and examples, never lorem ipsum.
+
+Don't take the source site's name, logo, handwriting font, illustrations, copy or demos.
