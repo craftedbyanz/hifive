@@ -84,6 +84,19 @@ One family: **Hanken Grotesk** (Google Fonts, full Vietnamese), weights 400–80
 
 Headings use sentence case. Lesson content (English words, example sentences) uses the same family. A phonetic line is plain muted text.
 
+### Decorated type
+
+A large heading usually runs over two lines, and only one short phrase in it is decorated, usually on the second line. Both decorative fonts include Vietnamese.
+
+| Style | How | Example |
+|---|---|---|
+| Script word | Dancing Script 700, 1.16em, `#6366F1`, line-height 0 so the line keeps its height | "Năm cách học, *một* trí nhớ." |
+| Pill word | Ink pill with white text, radius 999, padding .02em .3em .1em | "Thành một **thẻ**." |
+| Marker | A tint block behind the phrase (mint `#B8F2D6`, lilac `#DDD6FE` or sun `#FDE68A`), .62em tall, rotated −2.5°, drawn left to right in 0.7 s | "38 từ mới đã bén rễ." |
+| Five-colour text | The logo gradient `#22C3DD → #6E72F5 → #A855F7` clipped to the text; short phrases only | "Nở ra khi cần." |
+| Rotating word | Three versions of a word (pill, gradient, script) take turns every 2.5 s with a blur | "Ôn tiếp trên iPhone / Android / mọi nơi" |
+| Hand note | Pangolin, `#4338CA`, rotated −4°, with a hand-drawn arrow that draws itself; at most one per screen | "chưa thu phí đâu!" |
+
 ## Shape and depth
 
 - **Pills (999)** for every button, tab, chip, input and the nav capsule.
