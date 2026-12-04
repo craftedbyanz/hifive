@@ -1,0 +1,162 @@
+# Web design system
+
+The look of the hifive website, where learners study in the browser and sync with the app. Approved on 4 December 2026: the **modern** direction. A warmer, serif "editorial" direction was designed and dropped. No web code exists yet. The screens are designed on the canvas https://claude.ai/artifact/Ew7gWr31TBFyhwGakNiddM (boards "Design system" and "Hôm nay"). When a value here changes, update the canvas and this file together.
+
+The approach (white paper, tight heavy type, pill controls, soft grey blocks, short looping demos) was studied from a modern product site. Only the method is borrowed. The colours, logo, mascot, copy and every demo are hifive's own. Don't copy another product's name, artwork, handwriting font or illustrations (CLAUDE.md).
+
+## Principles
+
+1. **White and ink, one accent.** Almost everything is white, a soft grey and near-black ink. Indigo is the only colour for actions. The five logo colours appear only as the dots of the five ways to learn.
+2. **Blocks, not borders.** Layers are told apart by soft grey fills and 6–9 % ink hairlines. Shadows are kept for things that float: menus, popovers and the cards inside demo viewports.
+3. **Show, don't tell.** A feature is explained by a short looping demo of the real thing (a cursor selects a word, a card flips), not by a paragraph.
+4. **One curve.** Motion uses one easing, rises gently and never bounces text. With reduced motion, every demo rests on its final frame and still reads.
+
+## Brand
+
+- **Logo:** the app's five rounded bars on an ink tile (`LogoPainter`, see `docs/design-system.md`). The bars stand for a hand raised for a high five and for a voice's sound wave. On the web the tile is #111827 and the wordmark **hifive** is Hanken Grotesk 750, −0.025em, beside a 24 px tile in the nav. On the closing section it is a 96 px tile, radius 26.
+- **Mầm**, the study buddy, appears inside product moments (the island, suggestions), never as decoration.
+
+## Colour
+
+| Token | Value | Use |
+|---|---|---|
+| `paper` | `#FFFFFF` | Page background |
+| `soft` | `#F4F4F2` | Inputs, secondary buttons, chips; cards at 72 % (`rgba(244,244,242,.72)`), hover `rgba(238,241,245,.86)` |
+| `ink` | `#111211` | Text, primary buttons (hover `#2A2B28`), the island |
+| `muted` | `#696A68` | Secondary text; body copy `#656663`, card copy `#747572`, captions `#858683` |
+| `line` | `rgba(17,18,17,.09)` | Hairlines and the segmented-tab outline; `.06`–`.08` on floating surfaces |
+| `accent` | `#6366F1` | Kicker dots, focus rings, progress |
+| `accent-deep` | `#4338CA` | Accent text and links on white |
+| `accent-tint` | `rgba(99,102,241,.09)` | Tinted buttons, avatar, FAQ toggles; `#EEF0FF` when opaque |
+
+**Five ways to learn.** These are the logo's colours, used only as 26 px dots and orbit icons, white glyph inside.
+
+| Mode | Colour |
+|---|---|
+| Nghe – Chép (listening) | `#06B6D4` |
+| Nói theo (shadowing) | `#3B82F6` |
+| Đọc hiểu (reading) | `#6366F1` |
+| Ghép câu (combining) | `#8A5BF6` |
+| Luyện nói (speaking) | `#A34EF5` |
+
+**State colours.**
+
+| State | Text | Tint |
+|---|---|---|
+| Correct, synced, saved | `#067647` | `rgba(8,185,120,.14)`; solid `#08B978` |
+| Hard, warning | `#B54708` | `rgba(245,184,46,.3)` |
+| Wrong, again | `#B42318` | `rgba(240,95,117,.16)` |
+
+Review ratings use these colours on white pills, and "Tốt" is the ink button.
+
+**Demo viewports.** Gradients run 160° from a saturated tint to almost white, one per kind of moment.
+
+| Moment | Gradient |
+|---|---|
+| Review | `#C9CCFB → #E4E6FE → #F1F2FF` |
+| Listening, capture | `#B4E6F1 → #DDF4F9 → #F0FAFC` |
+| Journal, Mầm | `#DCCDFB → #EDE5FE → #F7F3FF` |
+
+## Typography
+
+One family: **Hanken Grotesk** (Google Fonts, full Vietnamese), weights 400–800, falling back to the system sans.
+
+| Role | Size / weight | Tracking | Line height |
+|---|---|---|---|
+| Display (page hero) | 62 / 760 | −0.058em | 0.98 |
+| Section title | 52 / 760 (46 beside a demo) | −0.048em | 1.02 |
+| Title | 38 / 650 | −0.04em | 1.08 |
+| Card word (flashcard) | 52 / 760 | −0.05em | 1 |
+| Heading | 19 / 720 | −0.02em | 1.3 |
+| Lede | 17 / 400, muted | 0 | 1.52 |
+| Body | 15 / 400, `#656663` | 0 | 1.65 |
+| Card title | 14 / 750 | −0.02em | 1.2 |
+| Small | 12–13 / 500–650 | 0 | 1.5 |
+| Caption label | 10–11 / 750, uppercase | +0.08em | 1 |
+| Section kicker | 13 / 650 with a 17 px coloured dot | −0.015em | 1 |
+
+Headings use sentence case. Lesson content (English words, example sentences) uses the same family. A phonetic line is plain muted text.
+
+## Shape and depth
+
+- **Pills (999)** for every button, tab, chip, input and the nav capsule.
+- **Radii:**
+
+  | Radius | Use |
+  |---|---|
+  | 8 | Key caps, small rows |
+  | 14 | Menus |
+  | 17 | Cards |
+  | 19 | FAQ items |
+  | 24 | Inner panels |
+  | 28 | Demo cards |
+  | 32 | Demo viewports |
+
+- **Shadows:**
+
+  | Shadow | Value |
+  |---|---|
+  | Menu or popover | `0 12px 32px -12px rgba(17,18,17,.18)` |
+  | Demo card | `0 24px 56px -20px` in the viewport's hue at about .3 |
+  | Floating icon | `0 8px 24px rgba(28,58,96,.16)` |
+
+  Nothing else has a shadow.
+- **Glass:** only the nav capsule, `rgba(255,255,255,.82)` with a 16 px backdrop blur, and an 90 px white fade above the page so content slides under it.
+
+## Layout
+
+- Content max width 1180; hero copy 820; section intros 650 centred; feature grids 900.
+- The hero starts 128 px from the top, under the floating nav. Sections are 130 px apart, and the closing section has 140 / 120.
+- Grids have 12 px gaps for cards and 20 px between large blocks. Practice cards sit in 5 columns on desktop.
+
+## Components
+
+- **Nav capsule:** fixed 14 px from the top, a three-column grid: logo, links, controls. Links are 13 / 500, and hovering one fades its siblings to 50 %. On the right are the sync dot with a ping ("Đã đồng bộ"), a small ink pill for the next action ("Ôn 24 thẻ") and a tinted avatar.
+- **Buttons:**
+
+  | Button | Look | Use |
+  |---|---|---|
+  | Primary | Ink, white 14 / 650, height 44 (48 large, 32 small) | |
+  | Secondary | `soft` | |
+  | Ghost | Inset 1 px line | |
+  | Tinted | `accent-tint` with `accent-deep` text | Save, add |
+
+  Hover lifts 2 px.
+- **Search:** a 54 px `soft` pill with a ⌘K key cap. Results drop into a white menu with radius 14 and the menu shadow.
+- **Segmented tabs:** a pill track with a line outline. The active tab is `#EFEFED`, and its 1.5 px underline fills over the tab's time (`progress`).
+- **Demo viewport:** a 32 px radius gradient block, 430–500 px tall, holding one white demo card. Below it sits a caption grid: a 150 px uppercase step label beside a heading and a muted line.
+- **Feature card:** a `soft` card, radius 17, with a mode dot, a 14 / 750 title and 12 px copy. It lifts 2 px on hover and its dot bounces.
+- **Chip:** 38 px `soft` pill, the word at 600 and its meaning in small muted text.
+- **Key cap:** white, 1 px line, radius 8, 12 / 700, with a 2 px bottom shadow that disappears when "pressed".
+- **Island:** a black capsule (210 × 40) at the top of a viewport or page. It expands to a Mầm panel (about 560 × 170, radius 38) for a suggestion or a running focus session, mirroring the iOS Live Activity.
+- **FAQ item:** radius 19 with a near-invisible line. The + turns 45° when open, and the answer opens by animating `grid-template-rows` from 0fr to 1fr.
+- **Toast card:** a white card that slides in from the right with a thumbnail, a title, one muted line and "Hoàn tác".
+
+## Motion
+
+| Name | What | Timing |
+|---|---|---|
+| `rise` | Page and section entrance, translateY 18 → 0, fade in | 0.9 s, `cubic-bezier(.2,.72,.22,1)`; grid items staggered 70 ms |
+| `page-in` | Content swap in a viewport: scale 1.035 → 1, blur 4 → 0, opacity .25 → 1 | 0.7 s |
+| `copy-in` | Captions and suggestions, translateY 8 → 0 | 0.5 s |
+| `drop` | Menus, translateY −8 and scale .97 → none | 0.22 s |
+| `progress` | Tab underline scaleX 0 → 1 | Linear, the tab's time (5.2 s) |
+| Hover | Lift 2 px; nav siblings to 50 % | 0.2–0.24 s |
+
+The main easing is `cubic-bezier(.16,1,.3,1)`. Spring pops (a popover opening, a badge) use `cubic-bezier(.3,1.35,.5,1)` on shape only, never on text.
+
+**Choreographed demos** loop with keyframe percentages on a shared duration.
+
+- **Capture (8 s):** a cursor selects a word, its meaning popover opens from 30 % × 14 %, the cursor presses "Lưu thẻ", the button turns green, a toast card slides in and the saved-word badge bounces.
+- **Review (5.2 s):** the `Space` key cap presses, the card flips in 3D, "Tốt" taps, its tick draws, and the counter slides 15 → 16.
+- **Dictation:** the sentence types out with a caret, then right words tint green and wrong ones red.
+- **Island (7 s):** grows, shows the Mầm suggestion with a blur-in, then shrinks.
+- **Today tabs** advance every 5.6 s until the learner picks one.
+
+**Ambient motion:**
+- The sync dot pings.
+- A scroll cue sits under the hero.
+- Two marquee rows of learned words drift in opposite directions (40 s and 46 s) under an edge-fade mask.
+- The five mode icons orbit the logo (40 s) and counter-rotate to stay upright.
+
+**Reduced motion:** `prefers-reduced-motion: reduce` turns every animation and transition off. Choreographies must therefore read correctly in their resting state.
