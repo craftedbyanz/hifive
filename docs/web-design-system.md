@@ -183,14 +183,13 @@ The main easing is `cubic-bezier(.16,1,.3,1)`. Spring pops (a popover opening, a
 
 ## Footer
 
-The page ends on a dark card (`#0B0B0C`, radius 32) inset 16 px from the edges.
+Only the signed-in Home page ends on the footer: a dark card (`#0B0B0C`, radius 32) inset 16 px from the edges. The landing page, the public pages and every study screen end without one.
 
 - **Brand column:** logo and wordmark, two lines about hifive, a light pill "Tải app cho iPhone", and a status line with the green ping dot.
 - **Three link columns:** Học, hifive and Thông tin. Titles are white 14, links 62 % white 14.5, turning white on hover.
 - **Meta row:** under a 8 % white hairline, © and the interface languages.
 - **Wordmark:** a giant **hifive** (800, −0.07em, up to 330 px, line-height 0.74) fills the bottom of the card. It is almost invisible, and a band of the logo gradient sweeps across it every 7 s.
 
-The Review screen is a focus screen and has no footer.
 
 ## Patterns learned, and what makes them hifive
 
@@ -220,3 +219,36 @@ The modern direction was learned from a product site whose structure works well.
 5. **Study content as decoration.** Real words with their meanings fill marquees, demos and examples, never lorem ipsum.
 
 Don't take the source site's name, logo, handwriting font, illustrations, copy or demos.
+
+## Public pages
+
+The site has four public pages beside the landing page. Signed out, the nav lists them: Tính năng, Có gì mới (with a "Mới" badge), Hướng dẫn and Góp ý, with "Đăng nhập" on the right. The footer links to them from Home.
+
+Each of the first three opens the same way:
+1. A 76 px colour disc with a white line icon pops in, then floats.
+2. The page title is written in Dancing Script at 108 px in the page's colour, revealed left to right over 1.6 s.
+3. One muted line under it.
+
+Every page has its own colour:
+
+| Page | Colour | Body |
+|---|---|---|
+| Tính năng | `#22C3DD` | A search pill and category chips filter a three-column grid of soft cards. Wide cards carry two floating study chips, such as "resilient" and "kiên cường", that spread apart on hover. Each card ends in "Xem cách dùng →". |
+| Có gì mới | `#6366F1` | Builds as rows: build, date, title and summary sit in a sticky left column, and the right column has Mới, Cải tiến and Sửa lỗi lists. A segmented Tất cả / iPhone / Web filter is at the top. |
+| Hướng dẫn | `#A855F7` | An "ask Mầm" field with two suggested questions answers in a black card. Topic sections alternate white and soft grey. Each one pairs a script title, an article list and "Xem cả N bài" with an artwork of tall rounded bars in the topic's colour that grow from the bottom. |
+| Góp ý | ink | A split page. The left side has a large heading with rose and sun markers and a hand note. The right side has three round pickers (Lỗi `#F97066`, Góp ý `#6366F1`, Ý tưởng `#F5B82E`), a text box with a counter, optional email, attachment and device-info pills, and a send button that turns ink once there is text. Sending draws a green ring and tick. |
+
+## Scroll and interaction effects
+
+These were found by scrolling, hovering and clicking through the reference site in a browser.
+
+- **Nav band.** A white fade sits behind the fixed capsule, so content blurs out under it instead of cutting off.
+- **Scroll reveal.** Sections and cards rise 40 px from a 6 px blur as they enter the viewport. Use CSS `animation-timeline: view()`, with `entry 5%` to `cover 28%`, and stagger siblings by later ranges.
+- **Scroll progress.** A 3 px bar of the logo gradient across the top fills as the page scrolls.
+- **Growing art.** Tall rounded bars scale up from their base when their section comes into view.
+- **Script label and grey sentence.** A coloured script word is followed by a grey sentence of the same size, for example "*Nghe – Chép.* Nghe từng câu, gõ lại từng chữ." Use it for section openers inside long pages.
+- **Card rail.** A row of coloured cards that runs off the right edge, each with a title, a short line and a small pill button. It scrolls sideways.
+- **Hover lift.** Cards rise 4 px and gain a soft shadow. Arrows in links slide 4 px.
+- **Selection pop.** A chosen option scales to 1.06 and gains a ring 7 px out in its colour, while the others shrink to 0.94.
+
+Scroll-driven effects only run when the page is shorter than 1300 px of viewport. Design boards rendered at full height therefore show the finished state.
