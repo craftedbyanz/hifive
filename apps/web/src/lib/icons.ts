@@ -107,6 +107,10 @@ export const GLYPHS = {
     fill: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
     line: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   },
+  sparkle: {
+    fill: '<path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+    line: '<path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 2.5v4M17 4.5h4"/>',
+  },
 } satisfies Record<string, Glyph>;
 
 export type GlyphName = keyof typeof GLYPHS;

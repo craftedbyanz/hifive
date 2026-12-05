@@ -1,0 +1,16 @@
+---
+import Footer from "../../components/landing/Footer.astro";
+import PublicNav from "../../components/PublicNav.astro";
+import Changelog from "../../components/pages/Changelog.astro";
+import Base from "../../layouts/Base.astro";
+import { langOf, tr } from "../../lib/i18n";
+
+export { langPaths as getStaticPaths } from "../../lib/paths";
+
+const t = tr(langOf(Astro.url));
+---
+<Base title={t("Có gì mới — hifive", "What’s new — hifive", "새 소식 — hifive")} description={t("Tính năng mới, cải tiến và sửa lỗi của hifive.", "New features, improvements and fixes to hifive.", "hifive의 새 기능, 개선, 수정.")}>
+  <PublicNav active="/changelog" />
+  <Changelog />
+  <Footer />
+</Base>

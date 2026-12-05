@@ -1,0 +1,335 @@
+---
+// Có gì mới (docs/web-design-kit.md §4): page hero, a segmented Tất cả / iPhone / Web filter, then one
+// row per build with a sticky summary on the left and Mới / Cải tiến / Sửa lỗi lists on the right.
+// Entries follow the app's TestFlight builds; add the newest at the top.
+import { langOf, tr } from "../../lib/i18n";
+import PageHero from "../PageHero.astro";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+type Kind = "new" | "imp" | "fix";
+type Entry = { build: string; date: string; title: string; summary: string; groups: [Kind, string[]][] };
+const date = (d: number) => t(`${d} tháng 12, 2026`, `${d} December 2026`, `2026년 12월 ${d}일`);
+
+const LOG: Entry[] = [
+  {
+    build: "Build 31",
+    date: date(3),
+    title: t("Dịch cả câu khi quét chữ", "Translate the whole scanned sentence", "스캔한 문장 통째로 번역"),
+    summary: t(
+      "Chạm một từ trong ảnh quét, hifive dịch luôn cả câu chứa nó: ngay trên máy nếu là iOS 18, không thì nhờ AI.",
+      "Tap a word in a scan and hifive translates its whole sentence: on the phone with iOS 18, otherwise by AI.",
+      "스캔에서 단어를 누르면 문장 전체를 번역해요. iOS 18은 기기에서, 아니면 AI로.",
+    ),
+    groups: [
+      [
+        "new",
+        [
+          t(
+            "Dịch cả câu đã quét: bản dịch của Apple ngay trên máy (iOS 18), hoặc AI của hifive, 30 câu mỗi ngày.",
+            "Translate a scanned sentence: Apple’s on-device translation (iOS 18) or hifive’s AI, 30 a day.",
+            "스캔 문장 번역: Apple 기기 내 번역(iOS 18) 또는 hifive AI, 하루 30문장.",
+          ),
+        ],
+      ],
+      [
+        "imp",
+        [
+          t(
+            "Biểu tượng Nhật ký trong menu chuyển động nhẹ khi hôm nay chưa viết.",
+            "The journal icon in the menu moves gently until you’ve written today.",
+            "오늘 일기를 쓰기 전엔 메뉴의 일기 아이콘이 살짝 움직여요.",
+          ),
+        ],
+      ],
+    ],
+  },
+  {
+    build: "Build 28",
+    date: date(3),
+    title: t("Năm cách học mới", "Five new ways to learn", "다섯 가지 새 학습법"),
+    summary: t(
+      "Trang Hôm nay có thêm thẻ Chế độ học tập: Nói theo, Luyện nói, Đọc hiểu và Ghép câu, bên cạnh Luyện nghe.",
+      "Home gains study cards: Shadowing, Speaking, Reading and Combining, beside Listening.",
+      "홈에 학습 카드가 생겼어요: 따라 말하기, 말하기, 읽기, 문장 합치기, 그리고 듣기.",
+    ),
+    groups: [
+      [
+        "new",
+        [
+          t(
+            "Đọc hiểu 5 bước: khảo sát, đặt câu hỏi, đọc, nhớ lại, ôn lại sau 1, 3, 7, 14 và 30 ngày.",
+            "Reading in 5 steps: survey, question, read, recite, then review after 1, 3, 7, 14 and 30 days.",
+            "5단계 읽기: 훑기, 질문, 읽기, 떠올리기, 1·3·7·14·30일 후 복습.",
+          ),
+          t(
+            "Nhớ lại từ: thấy nghĩa, gõ từ. Gõ đúng một từ đến hạn là một lần ôn.",
+            "Recall: see the meaning, type the word. A due word typed right is a review.",
+            "떠올리기: 뜻을 보고 단어 입력. 맞히면 복습 한 번.",
+          ),
+          t(
+            "Ghép câu: nối các câu ngắn thành câu dài; câu khác đáp án mẫu được AI chấm.",
+            "Combining: join short sentences into one; answers unlike the model are checked by AI.",
+            "문장 합치기: 짧은 문장을 하나로, 모범 답과 다르면 AI 채점.",
+          ),
+          t(
+            "Luyện nói 4 – 3 – 2: ba lượt nói cùng một chủ đề, đo tốc độ và chỗ ngập ngừng, Mầm nhận xét.",
+            "Speaking 4 – 3 – 2: three talks on one topic, pace and pauses measured, Mầm’s feedback.",
+            "말하기 4 – 3 – 2: 한 주제로 세 번, 속도와 멈춤 측정, Mầm의 피드백.",
+          ),
+          t(
+            "Nói theo các bài thu âm, đo nhịp và độ trễ.",
+            "Shadow recorded lessons, with pace and lag measured.",
+            "녹음 수업 따라 말하기, 속도와 지연 측정.",
+          ),
+        ],
+      ],
+      [
+        "imp",
+        [
+          t("Mục tiêu nghe mỗi ngày tăng lên 30 phút.", "The daily listening goal is now 30 minutes.", "하루 듣기 목표가 30분이 됐어요."),
+          t(
+            "Lật thẻ sang mặt từ là nghe đọc từ ngay.",
+            "Turning a card to the word side speaks it at once.",
+            "카드를 단어 쪽으로 뒤집으면 바로 읽어 줘요.",
+          ),
+        ],
+      ],
+      [
+        "fix",
+        [
+          t(
+            "Giữ lại những từ đã nghe được khi iOS trả về kết quả rỗng ở cuối.",
+            "Words already heard are kept when iOS ends with an empty result.",
+            "iOS가 빈 결과로 끝나도 들은 단어를 지켜요.",
+          ),
+          t("Lật thẻ mượt hơn, chỉ đọc khi bật loa.", "Smoother card turns; speaks only on the speaker.", "카드 넘김이 부드러워졌어요."),
+        ],
+      ],
+    ],
+  },
+  {
+    build: "Build 24",
+    date: date(2),
+    title: t("Chơi trong lúc chờ", "Something to play while you wait", "기다리는 동안 한 판"),
+    summary: t(
+      "Những lúc AI đang chọn từ hay bài nghe đang tải, giờ có một ván cờ ca-rô nhỏ.",
+      "While the AI picks words or a long lesson loads, there’s now a small game of tic-tac-toe.",
+      "AI가 단어를 고르거나 수업이 로딩될 때 작은 오목 한 판.",
+    ),
+    groups: [
+      [
+        "new",
+        [
+          t(
+            "Cờ ca-rô trong lúc chờ AI chọn từ, chữa nhật ký hay tải bài nghe dài.",
+            "Tic-tac-toe while the AI picks words, corrects a journal or a long lesson loads.",
+            "AI가 일하는 동안 오목.",
+          ),
+          t(
+            "Tự chọn từ trước khi thêm một bộ thẻ; số từ lăn lên khi thêm.",
+            "Pick the words before adding a deck; the count rolls up as they’re added.",
+            "덱을 추가하기 전에 단어를 골라요.",
+          ),
+        ],
+      ],
+      [
+        "imp",
+        [
+          t(
+            "FlowLetter: kéo chữ tự do, chỉnh cỡ chữ bằng thước.",
+            "FlowLetter: drag letters freely and size them with a slider.",
+            "FlowLetter: 글자를 자유롭게 끌고 크기 조절.",
+          ),
+        ],
+      ],
+    ],
+  },
+  {
+    build: "Build 22",
+    date: date(2),
+    title: t("Nghe – Chép với giọng thật", "Dictation with real voices", "실제 목소리 받아쓰기"),
+    summary: t(
+      "Bài nghe chép giờ là bản thu âm giọng người thật, tải từng bài khi mở.",
+      "Dictation lessons are now recordings of real voices, downloaded as you open them.",
+      "받아쓰기가 실제 사람 목소리 녹음이 됐어요.",
+    ),
+    groups: [
+      [
+        "new",
+        [
+          t(
+            "Bài Nghe – Chép thu âm giọng thật, phát từng câu.",
+            "Recorded dictation lessons, played sentence by sentence.",
+            "녹음된 받아쓰기, 문장별 재생.",
+          ),
+          t(
+            "Trang Luyện nghe tách thành hai tab: Nghe hiểu và Nghe – Chép.",
+            "Listening splits into two tabs: Listening and Dictation.",
+            "듣기가 두 탭으로: 듣기 이해, 받아쓰기.",
+          ),
+        ],
+      ],
+      [
+        "fix",
+        [
+          t(
+            "FlowLetter và Chọn từ về chung một chỗ, sửa luồng chơi giữa hai trò.",
+            "FlowLetter and Pick the word now live together, with the flow between them fixed.",
+            "FlowLetter와 단어 고르기를 한곳에.",
+          ),
+        ],
+      ],
+    ],
+  },
+  {
+    build: "Build 20",
+    date: date(2),
+    title: t("Mầm và bảng xếp hạng", "Mầm and leaderboards", "Mầm과 순위표"),
+    summary: t(
+      "Người bạn học có tên: Mầm, một hạt mầm biết nói. Và bảng xếp hạng cho cả lớp.",
+      "The study buddy has a name: Mầm, a sprout that talks. And leaderboards for your class.",
+      "공부 친구의 이름은 Mầm, 말하는 새싹. 그리고 반 순위표.",
+    ),
+    groups: [
+      [
+        "new",
+        [
+          t("Hỏi Mầm ngay từ trang Hôm nay.", "Ask Mầm right from Home.", "홈에서 바로 Mầm에게 물어요."),
+          t(
+            "Bảng xếp hạng thời gian học và tập trung, theo tuần hoặc tháng, toàn app hoặc theo lớp.",
+            "Leaderboards for study and focus time, weekly or monthly, app-wide or by class.",
+            "공부·집중 시간 순위, 주별·월별, 전체·반별.",
+          ),
+        ],
+      ],
+    ],
+  },
+];
+const GROUP: Record<Kind, [string, string, string]> = {
+  new: [
+    t("Mới", "New", "새 기능"),
+    "#067647",
+    '<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#067647" stroke="none"/>',
+  ],
+  imp: [t("Cải tiến", "Improved", "개선"), "#4338CA", '<path d="M12 19V5M5 12l7-7 7 7"/>'],
+  fix: [
+    t("Sửa lỗi", "Fixed", "수정"),
+    "#B54708",
+    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  ],
+};
+// What the web already has, shown under the Web filter until its first release.
+const WEB = [
+  [t("Trang giới thiệu", "Landing page", "소개 페이지"), true],
+  [t("Đăng nhập bằng Apple, Google hoặc mã QR", "Sign in with Apple, Google or a QR code", "Apple, Google, QR 로그인"), true],
+  [t("Trang Tính năng", "Features page", "기능 페이지"), true],
+  [t("Hôm nay, Ôn tập và ⌘K", "Today, Review and ⌘K", "오늘, 복습, ⌘K"), false],
+  [t("Luyện nghe, Đọc – viết, Từ của tôi, Vườn", "Listening, Read & write, My words, Garden", "듣기, 읽기·쓰기, 내 단어, 정원"), false],
+] as const;
+---
+<main class="log">
+  <PageHero color="#6366F1" icon="sparkle" title={t("Có gì mới", "What’s new", "새 소식")} lede={t("Tính năng mới, cải tiến và sửa lỗi của hifive, trên iPhone và sắp tới là web, ghi ở một chỗ.", "New features, improvements and fixes to hifive, on iPhone and soon on the web, in one place.", "iPhone과 곧 웹까지, hifive의 새 기능과 개선, 수정을 한곳에.")}>
+    <div class="seg rise" role="tablist" style="animation-delay:.7s" data-seg>
+      <button type="button" role="tab" aria-selected="true" data-f="all">{t("Tất cả", "All", "전체")}</button>
+      <button type="button" role="tab" aria-selected="false" data-f="ios">iPhone</button>
+      <button type="button" role="tab" aria-selected="false" data-f="web">Web</button>
+      <i class="pill" aria-hidden="true"></i>
+    </div>
+  </PageHero>
+
+  <section class="web" data-web hidden>
+    <span class="bars" aria-hidden="true">{[10, 16, 22, 15, 10].map((h, i) => <i style={`height:${h}px;animation-delay:${i * 0.1}s`}></i>)}</span>
+    <h2>{t("Bản web đang được dựng.", "The web app is being built.", "웹 버전을 만들고 있어요.")}</h2>
+    <p>{t("Khi có bản đầu tiên, nó sẽ nằm ngay ở đây, và Mầm sẽ báo trong app.", "When the first release is out it will be right here, and Mầm will tell you in the app.", "첫 버전이 나오면 여기에 올리고 Mầm이 앱에서 알려 줘요.")}</p>
+    <ul>{WEB.map(([x, done]) => <li class:list={{ done }}><span>{done ? "✓" : ""}</span>{x}</li>)}</ul>
+    <span class="note">{t("sắp rồi!", "almost there!", "곧이에요!")}</span>
+  </section>
+
+  <div data-ios>
+    {LOG.map((e, n) => (
+      <article class="row">
+        <div class="meta">
+          <div class="stick">
+            <span class="b"><i></i><b>{e.build}</b>{n === 0 && <span class="latest">{t("Mới nhất", "Latest", "최신")}</span>}</span>
+            <span class="d">{e.date} · iPhone</span>
+            <h2>{e.title}</h2>
+            <p>{e.summary}</p>
+          </div>
+        </div>
+        <div class="groups">
+          {e.groups.map(([k, items]) => (
+            <div class="g">
+              <span class="gl" style={`color:${GROUP[k][1]}`}>
+                <svg class:list={{ tw: k === "new" }} width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={GROUP[k][1]} stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={GROUP[k][2]} />
+                {GROUP[k][0]}<span class="rule"></span>
+              </span>
+              <ul>{items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</main>
+
+<script>
+  const seg = document.querySelector<HTMLElement>("[data-seg]")!;
+  const web = document.querySelector<HTMLElement>("[data-web]")!;
+  const ios = document.querySelector<HTMLElement>("[data-ios]")!;
+  for (const b of seg.querySelectorAll<HTMLButtonElement>("button"))
+    b.addEventListener("click", () => {
+      for (const o of seg.querySelectorAll("button")) o.setAttribute("aria-selected", String(o === b));
+      seg.style.setProperty("--x", `${b.offsetLeft - 4}px`);
+      seg.style.setProperty("--w", `${b.offsetWidth}px`);
+      web.hidden = b.dataset.f !== "web";
+      ios.hidden = b.dataset.f === "web";
+    });
+  const first = seg.querySelector<HTMLButtonElement>("button")!;
+  seg.style.setProperty("--w", `${first.offsetWidth}px`);
+</script>
+
+<style>
+  .log { width: min(1130px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 90px; }
+  .seg { position: relative; display: inline-flex; margin: 30px 0 30px; padding: 4px; border-radius: 999px; background: var(--color-soft); }
+  .seg button { position: relative; z-index: 1; height: 38px; padding: 0 20px; border: 0; background: none; border-radius: 999px; font: 600 14px var(--font-sans); color: var(--color-muted); cursor: pointer; transition: color 0.25s; }
+  .seg button[aria-selected="true"] { color: var(--color-ink); }
+  .pill { position: absolute; left: 4px; top: 4px; height: 38px; width: var(--w, 80px); translate: var(--x, 0) 0; border-radius: 999px; background: #fff; box-shadow: 0 4px 12px -6px rgb(17 18 17 / 0.3); transition: translate 0.45s var(--ease-spring-open), width 0.45s var(--ease-spring-open); }
+
+  .row { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 64px; padding: 64px 0; border-top: 1px solid var(--color-line); }
+  .stick { position: sticky; top: 112px; }
+  .b { display: flex; align-items: center; gap: 8px; }
+  .b i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-blue, #4c8df6); }
+  .b b { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .latest { margin-left: 4px; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--color-ink); color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; }
+  .d { display: block; margin-top: 8px; font-size: 14px; color: var(--color-caption); }
+  .meta h2 { margin: 26px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.3; }
+  .meta p { margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: var(--color-muted); }
+  .g { margin-bottom: 26px; }
+  .gl { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .rule { flex: 1; height: 1px; margin-left: 10px; background: linear-gradient(90deg, rgb(17 18 17 / 0.1), transparent); }
+  .tw { animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle { 50% { transform: scale(0.72) rotate(20deg); } }
+  .groups ul { margin: 14px 0 0; padding: 0 0 0 22px; list-style: disc; color: #3a3b39; font-size: 15.5px; line-height: 1.75; }
+  .groups li { margin: 0 0 8px; padding-left: 4px; }
+  .groups li::marker { color: var(--color-caption); }
+
+  .web { position: relative; max-width: 640px; margin: 0 auto; padding: 52px 40px; border-radius: var(--radius-card); background: var(--color-soft); text-align: center; animation: rise 0.5s var(--ease-out) both; }
+  .web[hidden], [data-ios][hidden] { display: none; }
+  .bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+  .bars i { width: 4px; border-radius: 2px; background: var(--color-accent); transform-origin: bottom; animation: talk 0.6s ease-in-out infinite alternate; }
+  @keyframes talk { to { transform: scaleY(0.35); } }
+  .web h2 { margin: 14px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+  .web p { margin: 6px 0 0; font-size: 15px; color: var(--color-muted); }
+  .web ul { list-style: none; margin: 26px auto 0; padding: 0; display: inline-grid; gap: 10px; text-align: left; }
+  .web li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--color-caption); }
+  .web li span { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(17 18 17 / 0.15); display: grid; place-items: center; font-size: 12px; }
+  .web li.done { color: var(--color-ink); }
+  .web li.done span { background: var(--color-ok); color: #fff; box-shadow: none; }
+  .note { position: absolute; right: 34px; bottom: 26px; font-family: var(--font-hand); font-size: 24px; color: var(--color-accent); rotate: -5deg; }
+
+  @media (max-width: 860px) {
+    .row { grid-template-columns: 1fr; gap: 24px; }
+    .stick { position: static; }
+  }
+</style>
