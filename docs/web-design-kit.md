@@ -155,13 +155,13 @@ Everything respects `prefers-reduced-motion`: loops stop and entrances become fa
 | **Changelog row** | A sticky meta column on the left (`top:112px`: version, date, title, summary) and grouped lists on the right (Mới ✦ green, Cải tiến ↑ indigo, Sửa lỗi blue/amber), each with a fading hairline after its label. | Có gì mới. |
 | **Kind picker** | Three round 76 px badges. The chosen one is saturated, scales to 1.06 and gets a ring 7 px out; the others go pale and shrink to 0.94. | Góp ý: Lỗi · Góp ý · Ý tưởng. |
 | **Text area** | 24–26 radius, padding 24, a live counter at the bottom right, and the focus ring. | Góp ý, Nhật ký. |
-| **Footer** | On the signed-in Home page only: the dark card (see the design system). | — |
+| **Footer** | The landing ends with a light footer: logo, a two-line description, a "Học ngay trên web" button and "made in Vietnam" on the left; columns Khám phá, Bắt đầu với hifive and Thông tin pháp lý; a bottom row with ©, the three languages and the tagline. The signed-in Home keeps the dark card. | Landing, Home. |
 
 ## 4. Page templates
 
 | Page | Order |
 |---|---|
-| Landing | The product showcase in §5. No footer. |
+| Landing | The product showcase in §5, ending with the light footer. |
 | Tính năng | Page hero with search → filter chips → bento grid → modal details. |
 | Có gì mới | Page hero → segmented filter → changelog rows. |
 | Hướng dẫn | Page hero with the ask box and suggestions → "Mới dùng?" links → alternating topic sections with drawn bar art. |
@@ -185,9 +185,9 @@ The landing sells the product by showing it working, one idea per section, alter
 | 9 | Mầm | Script kicker, heading, a tinted stage with the dark island, underline tabs with a caption. | Tabs swap what Mầm says. |
 | 10 | Small helpers | Grey band, mini cards with +, prev/next. | Lift on hover. |
 | 11 | Languages | Three cards: English, Korean, more coming. | Takes the place a pricing table would have until there is billing. |
-| 12 | FAQ | Title left, accordion right. | The + turns 45° and the answer opens on the spring. |
+| 12 | FAQ | A sticky title with links to the guide and feedback on the left; six bordered questions on the right (languages, price, sync, install, offline, AI and data), the first one open. | The + turns 45° into × and the answer opens on the spring. |
 | 13 | Story | Logo, script wordmark, a short "made in Vietnam" note, a tilted card. | The card sways; its word rotates học / learn / 배우다. |
-| 14 | End | Logo, heading, sign-in buttons over a field of floating mode icons and words. | Items drift at different speeds; far ones are blurred and faded for depth. |
+| 14 | End | A 112 px app icon, heading, and three dark badges (Web, App Store, Google Play) over a field of gradient app tiles in the mode colours and floating words; then the footer. | Tiles drift at different speeds and tilts; far ones are blurred and faded for depth. |
 
 Rules for demos:
 
