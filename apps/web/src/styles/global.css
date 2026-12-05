@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Tailwind's utilities are generated only from the React app (added with an @source line when it
+   exists); the landing and public pages use the scoped CSS below, so words in their sources such
+   as "ring" or "shadow" never turn into utilities that clash with their class names. */
+@import "tailwindcss" source(none);
 @import "@hifive/tokens/theme.css";
 
 /* Shared look of every page: base, decorated type, buttons, devices, reveal on scroll.
@@ -561,15 +564,17 @@
   }
 }
 @supports (animation-timeline: view()) {
+  /* Finish early: a block is fully shown about a fifth of the way up the screen, so tall screens
+     never show a half-faded section in the middle. */
   .rv {
     animation: rvin linear both;
     animation-timeline: view();
-    animation-range: entry 5% cover 28%;
+    animation-range: entry 0% cover 14%;
   }
   .rv2 {
     animation: rvin linear both;
     animation-timeline: view();
-    animation-range: entry 15% cover 38%;
+    animation-range: entry 8% cover 20%;
   }
   .sprog {
     position: fixed;

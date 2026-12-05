@@ -108,7 +108,7 @@ const week = [
               <ul class="tasks">
                 {tasks.map(([n, d, p]) => (
                   <li class:list={{ done: p === 1 }}>
-                    <span class="ring" style={`--p:${p}`}>{p === 1 && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>}</span>
+                    <span class="pring" style={`--p:${p}`}>{p === 1 && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>}</span>
                     <span class="tx"><b>{n}</b><small>{d}</small></span>
                   </li>
                 ))}
@@ -238,7 +238,7 @@ const week = [
 </script>
 
 <style>
-  .every { text-align: center; overflow: hidden; }
+  .every { text-align: center; overflow: clip; }
   .segx { display: inline-flex; margin-top: 34px; padding: 4px; border-radius: 999px; background: var(--color-soft); gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .segx button { position: relative; overflow: hidden; height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; font: 600 13.5px var(--font-sans); color: var(--color-muted); white-space: nowrap; cursor: pointer; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
   .segx button[aria-selected="true"] { background: #fff; color: var(--color-ink); box-shadow: 0 2px 8px rgb(17 18 17 / 0.1); }
@@ -295,8 +295,8 @@ const week = [
   /* today */
   .tasks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
   .tasks li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #f6f6f4; }
-  .ring { --p: 0; width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1turn), #e2e2df 0); mask: radial-gradient(circle, transparent 8px, #000 8.5px); }
-  .done .ring { background: var(--color-green); mask: none; }
+  .pring { --p: 0; width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1turn), #e2e2df 0); mask: radial-gradient(circle, transparent 8px, #000 8.5px); }
+  .done .pring { background: var(--color-green); mask: none; }
   .tx { display: flex; flex-direction: column; }
   .tx b { font-size: 14.5px; }
   .done .tx b { color: var(--color-caption); text-decoration: line-through; text-decoration-color: rgb(17 18 17 / 0.3); }

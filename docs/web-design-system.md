@@ -238,7 +238,7 @@ Every page has its own colour:
 These were found by scrolling, hovering and clicking through the reference site in a browser.
 
 - **Nav band.** A white fade sits behind the fixed capsule, so content blurs out under it instead of cutting off.
-- **Scroll reveal.** Sections and cards rise 40 px from a 6 px blur as they enter the viewport. Use CSS `animation-timeline: view()`, with `entry 5%` to `cover 28%`, and stagger siblings by later ranges.
+- **Scroll reveal.** Sections and cards rise 40 px from a 6 px blur as they enter the viewport. Use CSS `animation-timeline: view()`, with `entry 0%` to `cover 14%` (the kit has the details), and stagger siblings by later ranges.
 - **Scroll progress.** A 3 px bar of the logo gradient across the top fills as the page scrolls.
 - **Growing art.** Tall rounded bars scale up from their base when their section comes into view.
 - **Script label and grey sentence.** A coloured script word is followed by a grey sentence of the same size, for example "*Nghe – Chép.* Nghe từng câu, gõ lại từng chữ." Use it for section openers inside long pages.
