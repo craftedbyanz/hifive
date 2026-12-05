@@ -161,14 +161,14 @@ Everything respects `prefers-reduced-motion`: loops stop and entrances become fa
 
 | Page | Order |
 |---|---|
-| Landing | The product showcase in §6. No footer. |
+| Landing | The product showcase in §5. No footer. |
 | Tính năng | Page hero with search → filter chips → bento grid → modal details. |
 | Có gì mới | Page hero → segmented filter → changelog rows. |
 | Hướng dẫn | Page hero with the ask box and suggestions → "Mới dùng?" links → alternating topic sections with drawn bar art. |
 | Góp ý | A split page: heading with markers and a hand note on the left; kind picker and form on the right; a drawn tick when sent. |
 | Signed-in Home | App nav → greeting and search → today's steps → practice → garden → footer. |
 
-## 6. Landing as a product showcase
+## 5. Landing as a product showcase
 
 The landing sells the product by showing it working, one idea per section, alternating white and tinted bands. Each section is a two-line heading (statement, then promise), one lead line, then a live demo. Demos are CSS and SVG loops built from real study content, never screenshots or video files, so they stay sharp, translate with the page and weigh nothing.
 
@@ -196,13 +196,13 @@ Rules for demos:
 - Every demo stops under `prefers-reduced-motion` and shows its end state.
 - Each demo uses its mode's accent as the background tint.
 
-## 7. Languages
+## 6. Languages
 
 - The web interface is Vietnamese, English and Korean. The switcher sits first in the nav's right slot: a globe, the current code (VI, EN, KO) and a chevron. It opens on hover or focus and closes once a language is picked. Each option has a radio dot.
 - Korean text uses Noto Sans KR, and Nanum Pen Script where the others use a script face.
 - The course language (what is studied) is separate from the interface language.
 
-## 5. What stays hifive's own
+## 7. What stays hifive's own
 
 The kit gives the structure. These marks keep the site from looking like anyone else's:
 
