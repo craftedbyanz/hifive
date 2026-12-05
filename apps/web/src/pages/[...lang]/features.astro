@@ -1,0 +1,16 @@
+---
+import Footer from "../../components/landing/Footer.astro";
+import PublicNav from "../../components/PublicNav.astro";
+import Features from "../../components/pages/Features.astro";
+import Base from "../../layouts/Base.astro";
+import { langOf, tr } from "../../lib/i18n";
+
+export { langPaths as getStaticPaths } from "../../lib/paths";
+
+const t = tr(langOf(Astro.url));
+---
+<Base title={t("Tính năng — hifive", "Features — hifive", "기능 — hifive")} description={t("Mọi thứ hifive trên web làm được: ôn thẻ bằng phím, nghe – chép, đọc hiểu, nhật ký, từ điển và hơn nữa.", "Everything hifive does on the web: keyboard reviews, dictation, reading, a journal, a dictionary and more.", "웹의 hifive: 키보드 복습, 받아쓰기, 읽기, 일기, 사전 등.")}>
+  <PublicNav active="/features" />
+  <Features />
+  <Footer />
+</Base>

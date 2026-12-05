@@ -1,0 +1,505 @@
+---
+// Tính năng (docs/web-design-kit.md §4): page hero with search, category chips, a bento grid of
+// soft cards (wide ones carry two study chips that spread on hover), and a modal with the details.
+import { href, langOf, tr } from "../../lib/i18n";
+import { type GlyphName, glyph } from "../../lib/icons";
+import PageHero from "../PageHero.astro";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+
+const CATS = [
+  ["all", t("Tất cả", "All", "전체")],
+  ["review", t("Ôn từ", "Review", "복습")],
+  ["listen", t("Nghe", "Listening", "듣기")],
+  ["write", t("Đọc – viết", "Read & write", "읽기·쓰기")],
+  ["vocab", t("Từ vựng", "Vocabulary", "어휘")],
+  ["progress", t("Tiến bộ", "Progress", "성장")],
+  ["web", t("Chỉ trên web", "Web only", "웹 전용")],
+] as const;
+type Cat = (typeof CATS)[number][0];
+
+type Feature = { cat: Cat; g: GlyphName; c: string; title: string; text: string; how: string[]; key?: string; chips?: [string, string] };
+const F: Feature[] = [
+  {
+    cat: "review",
+    g: "flip",
+    c: "#6366F1",
+    title: t("Ôn thẻ bằng phím", "Review with the keyboard", "키보드로 카드 복습"),
+    text: t(
+      "Space để lật, 1 – 4 để chấm. Mỗi lần chấm, điện thoại biết ngay.",
+      "Space flips, 1 – 4 grades. Your phone knows at once.",
+      "Space로 뒤집고 1 – 4로 평가해요. 휴대폰도 바로 알아요.",
+    ),
+    how: [
+      t("Mở Hôm nay, bấm “Bắt đầu ôn”.", "Open Today and press “Start review”.", "오늘에서 “복습 시작”을 눌러요."),
+      t(
+        "Space lật thẻ; 1 Học lại, 2 Khó, 3 Tốt, 4 Dễ.",
+        "Space flips; 1 Again, 2 Hard, 3 Good, 4 Easy.",
+        "Space로 뒤집고 1 다시, 2 어려움, 3 좋음, 4 쉬움.",
+      ),
+      t(
+        "Lịch ôn của từ tính lại ngay sau mỗi lần chấm.",
+        "The word’s schedule updates after every grade.",
+        "평가할 때마다 일정이 다시 계산돼요.",
+      ),
+    ],
+    key: "Space · 1 – 4",
+    chips: ["Space", t("3 · Tốt", "3 · Good", "3 · 좋음")],
+  },
+  {
+    cat: "review",
+    g: "recall",
+    c: "#6366F1",
+    title: t("Nhớ lại từ", "Recall", "떠올리기"),
+    text: t(
+      "Thấy nghĩa, gõ từ. Gõ đúng một từ đến hạn là một lần ôn.",
+      "See the meaning, type the word. A due word typed right is a review.",
+      "뜻을 보고 단어를 입력해요. 맞히면 복습 한 번.",
+    ),
+    how: [
+      t("Trí nhớ → Nhớ lại từ.", "Memory → Recall.", "기억 → 떠올리기."),
+      t("Enter để kiểm tra, Tab để xem gợi ý chữ đầu.", "Enter checks, Tab shows the first letter.", "Enter로 확인, Tab으로 첫 글자 힌트."),
+    ],
+    key: "Enter",
+  },
+  {
+    cat: "review",
+    g: "choice",
+    c: "#6366F1",
+    title: t("Chọn từ", "Pick the word", "단어 고르기"),
+    text: t(
+      "Một nghĩa, bốn từ. Chơi bằng phím 1 đến 4.",
+      "One meaning, four words. Play with keys 1 to 4.",
+      "뜻 하나, 단어 넷. 1 – 4로 골라요.",
+    ),
+    how: [
+      t("Trò chơi → Chọn từ.", "Games → Pick the word.", "게임 → 단어 고르기."),
+      t(
+        "Từ đến hạn mà chọn đúng thì tính là đã ôn.",
+        "A due word answered right counts as reviewed.",
+        "복습할 단어를 맞히면 복습으로 쳐요.",
+      ),
+    ],
+    key: "1 – 4",
+  },
+  {
+    cat: "review",
+    g: "sprout",
+    c: "#6366F1",
+    title: t("Mầm gợi ý", "Mầm suggests", "Mầm의 제안"),
+    text: t(
+      "Xong một việc, Mầm chỉ việc tiếp theo trong viên đen đầu trang.",
+      "Finish one thing and Mầm points to the next in the black pill at the top.",
+      "하나를 끝내면 Mầm이 다음 할 일을 알려 줘요.",
+    ),
+    how: [
+      t(
+        "Mầm xem giờ trong ngày và việc bạn đã làm.",
+        "Mầm looks at the time and what you’ve done today.",
+        "Mầm은 시간과 오늘 한 일을 봐요.",
+      ),
+      t("Ba việc mỗi ngày: từ, nghe, nhật ký.", "Three tasks a day: words, listening, journal.", "하루 세 가지: 단어, 듣기, 일기."),
+    ],
+  },
+  {
+    cat: "listen",
+    g: "headphones",
+    c: "#22C3DD",
+    title: t("Nghe – Chép", "Dictation", "받아쓰기"),
+    text: t(
+      "Nghe từng câu, gõ lại, chấm từng từ. Tai nghe máy tính, bàn phím thật.",
+      "Hear each sentence, type it, every word checked. Real headphones, real keyboard.",
+      "문장을 듣고 입력하면 단어마다 채점돼요.",
+    ),
+    how: [
+      t(
+        "Luyện nghe → Nghe – Chép, chọn bài theo cấp độ.",
+        "Listening → Dictation, pick a lesson by level.",
+        "듣기 → 받아쓰기, 레벨별로 골라요.",
+      ),
+      t("Ctrl + Space nghe lại câu, Enter để chấm.", "Ctrl + Space replays, Enter checks.", "Ctrl + Space 다시 듣기, Enter 채점."),
+      t(
+        "Đúng xanh, sai đỏ, thiếu thì gạch đứt.",
+        "Right in green, wrong in red, missing dashed.",
+        "맞으면 초록, 틀리면 빨강, 빠지면 점선.",
+      ),
+    ],
+    key: "Ctrl + Space",
+    chips: ["She ___ the bus.", "caught ✓"],
+  },
+  {
+    cat: "listen",
+    g: "listen",
+    c: "#22C3DD",
+    title: t("Nghe hiểu", "Listening", "듣기 이해"),
+    text: t(
+      "Bài nghe theo cấp độ, lời thoại nằm bên cạnh trên màn hình rộng.",
+      "Lessons by level, with the transcript beside them on a wide screen.",
+      "레벨별 듣기, 넓은 화면에 대본이 옆에 있어요.",
+    ),
+    how: [
+      t("Chạm một từ trong lời thoại để tra.", "Tap a word in the transcript to look it up.", "대본의 단어를 눌러 찾아요."),
+      t("Tốc độ 0.75× đến 1.25×.", "Speed from 0.75× to 1.25×.", "속도 0.75×–1.25×."),
+    ],
+  },
+  {
+    cat: "write",
+    g: "reading",
+    c: "#8B5CF6",
+    title: t("Đọc hiểu 5 bước", "Reading in 5 steps", "5단계 읽기"),
+    text: t(
+      "Khảo sát, đặt câu hỏi, đọc, nhớ lại, ôn lại. Bôi đen một từ là tra được.",
+      "Survey, question, read, recite, review. Select a word to look it up.",
+      "훑기, 질문, 읽기, 떠올리기, 복습. 단어를 선택하면 찾아요.",
+    ),
+    how: [
+      t("Đọc hiểu → chọn một bài.", "Reading → pick an article.", "읽기 → 글을 골라요."),
+      t(
+        "Tóm tắt từ trí nhớ, Mầm so với bài.",
+        "Summarise from memory; Mầm compares it with the text.",
+        "기억으로 요약하면 Mầm이 비교해요.",
+      ),
+      t("Ôn lại sau 1, 3, 7, 14 và 30 ngày.", "Review after 1, 3, 7, 14 and 30 days.", "1, 3, 7, 14, 30일 후 복습."),
+    ],
+    chips: ["Survey → Question", "Read · Recite · Review"],
+  },
+  {
+    cat: "write",
+    g: "combining",
+    c: "#8B5CF6",
+    title: t("Ghép câu", "Sentence combining", "문장 합치기"),
+    text: t(
+      "Nối câu ngắn thành câu dài. Câu khác đáp án mẫu thì AI chấm.",
+      "Join short sentences into one. Answers unlike the model are checked by AI.",
+      "짧은 문장을 하나로 합쳐요. 모범 답과 다르면 AI가 채점해요.",
+    ),
+    how: [
+      t("Chọn cấp độ và mẫu câu.", "Pick a level and a pattern.", "레벨과 문형을 골라요."),
+      t("Mỗi bộ giữ lại điểm cao nhất.", "Each set keeps your best.", "세트마다 최고 점수를 남겨요."),
+    ],
+  },
+  {
+    cat: "write",
+    g: "pen",
+    c: "#8B5CF6",
+    title: t("Nhật ký", "Journal", "일기"),
+    text: t(
+      "Viết bằng ngôn ngữ đang học, Mầm chữa ba lượt mỗi ngày.",
+      "Write in the language you’re learning; Mầm corrects three a day.",
+      "배우는 언어로 쓰면 Mầm이 하루 세 번 고쳐 줘요.",
+    ),
+    how: [
+      t(
+        "Chữ sai gạch đỏ, chữ thêm tô xanh, kèm lý do bằng tiếng Việt.",
+        "Wrong words struck in red, additions in green, with reasons in Vietnamese.",
+        "틀린 곳은 빨강, 추가는 초록, 이유는 베트남어로.",
+      ),
+    ],
+  },
+  {
+    cat: "vocab",
+    g: "dictionary",
+    c: "#4C8DF6",
+    title: t("Từ điển Anh – Việt", "English – Vietnamese dictionary", "영어 – 베트남어 사전"),
+    text: t(
+      "Nghĩa, ví dụ, từ liên quan, và trí nhớ của chính bạn về từ đó.",
+      "Meanings, examples, related words, and your own memory of the word.",
+      "뜻, 예문, 관련어, 그리고 그 단어에 대한 내 기억.",
+    ),
+    how: [
+      t("⌘K ở bất kỳ trang nào, gõ từ.", "⌘K on any page, then type.", "어느 페이지에서든 ⌘K."),
+      t("Có cả từ điển Hàn – Việt.", "Korean – Vietnamese too.", "한국어 – 베트남어도 있어요."),
+    ],
+    key: "⌘K",
+    chips: ["resilient", "kiên cường"],
+  },
+  {
+    cat: "vocab",
+    g: "save",
+    c: "#4C8DF6",
+    title: t("Lưu từ thành thẻ", "Save words as cards", "단어를 카드로"),
+    text: t("Một chạm là thành thẻ, hoàn tác được.", "One tap makes a card, and you can undo it.", "한 번 누르면 카드, 되돌릴 수 있어요."),
+    how: [
+      t("Bấm S khi đang xem một từ.", "Press S while viewing a word.", "단어를 볼 때 S."),
+      t("Thẻ có trên điện thoại sau vài giây.", "The card is on your phone in seconds.", "몇 초 뒤 휴대폰에도 있어요."),
+    ],
+    key: "S",
+  },
+  {
+    cat: "vocab",
+    g: "topics",
+    c: "#4C8DF6",
+    title: t("Bộ thẻ theo chủ đề", "Topic decks", "주제별 덱"),
+    text: t(
+      "Gõ một chủ đề, Mầm chọn từ, nghĩa lấy từ từ điển.",
+      "Type a topic, Mầm picks the words, meanings come from the dictionary.",
+      "주제를 입력하면 Mầm이 단어를 골라요.",
+    ),
+    how: [
+      t("Từ của tôi → Tạo bộ mới.", "My words → New deck.", "내 단어 → 새 덱."),
+      t("Chủ đề có sẵn thì chọn ngay, không cần chờ AI.", "Built-in topics are instant, no AI needed.", "기본 주제는 AI 없이 바로."),
+    ],
+  },
+  {
+    cat: "progress",
+    g: "tree",
+    c: "#08B978",
+    title: t("Vườn", "Garden", "정원"),
+    text: t(
+      "Mỗi lần ôn xong là một cây. Cây từ web và điện thoại mọc chung.",
+      "Each finished review grows a tree. Trees from web and phone share a garden.",
+      "복습을 마칠 때마다 나무 한 그루. 웹과 휴대폰이 같은 정원.",
+    ),
+    how: [t("Phiên tập trung 25 phút cũng trồng cây.", "A 25-minute focus session plants one too.", "25분 집중으로도 나무를 심어요.")],
+  },
+  {
+    cat: "progress",
+    g: "chart",
+    c: "#08B978",
+    title: t("Thống kê", "Stats", "통계"),
+    text: t(
+      "Thời gian học, số từ đã nhớ, lịch cả tháng.",
+      "Time studied, words remembered, the whole month at a glance.",
+      "공부 시간, 기억한 단어, 한 달 달력.",
+    ),
+    how: [
+      t("Tính từ mọi lần ôn, trên mọi thiết bị.", "Worked out from every review, on every device.", "모든 기기의 모든 복습으로 계산해요."),
+    ],
+  },
+  {
+    cat: "progress",
+    g: "podium",
+    c: "#08B978",
+    title: t("Bảng xếp hạng", "Leaderboards", "순위표"),
+    text: t("Theo tuần, theo tháng, theo lớp.", "By week, by month, by class.", "주별, 월별, 반별."),
+    how: [t("Tính từ thời gian học thật, không ai tự khai.", "From real study time; nobody self-reports.", "실제 공부 시간으로 계산해요.")],
+  },
+  {
+    cat: "web",
+    g: "command",
+    c: "#111211",
+    title: t("Bảng lệnh ⌘K", "⌘K palette", "⌘K 명령"),
+    text: t(
+      "Tra từ, mở bài, chạy lệnh mà không rời bàn phím.",
+      "Look up words, open lessons and run commands without leaving the keyboard.",
+      "키보드에서 손을 떼지 않고 찾고, 열고, 실행해요.",
+    ),
+    how: [t("G rồi H về Hôm nay, G rồi O mở Ôn tập.", "G then H for Today, G then O for Review.", "G 다음 H는 오늘, G 다음 O는 복습.")],
+    key: "⌘K",
+    chips: ["⌘K", t("tra “resilient”", "look up “resilient”", "“resilient” 찾기")],
+  },
+  {
+    cat: "web",
+    g: "paste",
+    c: "#111211",
+    title: t("Thêm hàng loạt", "Add in bulk", "한꺼번에 추가"),
+    text: t(
+      "Dán 50 từ hoặc nhập CSV, xem trước nghĩa rồi thêm một lần.",
+      "Paste 50 words or import a CSV, preview the meanings, add them at once.",
+      "50단어를 붙여 넣거나 CSV로, 뜻을 보고 한 번에.",
+    ),
+    how: [
+      t(
+        "Từ không có trong từ điển được đánh dấu để bạn sửa.",
+        "Words the dictionary doesn’t know are flagged for you.",
+        "사전에 없는 단어는 표시돼요.",
+      ),
+    ],
+  },
+  {
+    cat: "web",
+    g: "offline",
+    c: "#111211",
+    title: t("Học khi mất mạng", "Works offline", "오프라인 학습"),
+    text: t(
+      "Cứ ôn tiếp; có mạng lại thì tự gửi đi.",
+      "Keep reviewing; it sends when you’re back online.",
+      "계속 복습하면 연결될 때 보내요.",
+    ),
+    how: [
+      t(
+        "Chấm màu cạnh avatar cho biết đã đồng bộ chưa.",
+        "The dot by your avatar shows whether it has synced.",
+        "아바타 옆 점이 동기화 상태를 보여요.",
+      ),
+    ],
+  },
+];
+const CAT_NAME = Object.fromEntries(CATS) as Record<Cat, string>;
+// Wide cards alternate sides so the grid doesn't repeat one shape.
+const wideSide = new Map(F.filter((f) => f.chips).map((f, i) => [f, i % 2 === 1]));
+const data = F.map((f) => ({ ...f, cat: CAT_NAME[f.cat], icon: glyph(f.g, "#fff", 22, 0.3, 2.2) }));
+---
+<main class="feat-page">
+  <PageHero color="#22C3DD" icon="grid" title={t("Tính năng", "Features", "기능")} lede={t("Mọi thứ hifive trên web làm được, từ <u>ôn thẻ bằng phím</u> đến <u>nhật ký có Mầm chữa</u>.", "Everything hifive does on the web, from <u>keyboard reviews</u> to <u>a journal Mầm corrects</u>.", "<u>키보드 복습</u>부터 Mầm이 고쳐 주는 <u>일기</u>까지, 웹의 hifive가 하는 모든 것.")}>
+    <div class="tools rise" style="animation-delay:.7s">
+      <label class="search">
+        <span set:html={glyph("search", "#858683", 18, 0, 2)} />
+        <input type="search" data-q placeholder={t("Tìm tính năng…", "Search features…", "기능 검색…")} aria-label={t("Tìm tính năng", "Search features", "기능 검색")} />
+      </label>
+      <div class="chips" role="tablist" aria-label={t("Nhóm", "Category", "분류")}>
+        {CATS.map(([k, name], i) => <button type="button" role="tab" class="chip" data-cat={k} aria-selected={i === 0 ? "true" : "false"}>{name}</button>)}
+      </div>
+    </div>
+  </PageHero>
+
+  <div class="grid" data-grid>
+    {F.map((f, i) => (
+      <button type="button" class:list={["card", { wide: f.chips, right: wideSide.get(f) }]} data-i={i} data-cat={f.cat} data-text={`${f.title} ${f.text}`.toLowerCase()} style={`--c:${f.c}`}>
+        <span class="ic" set:html={glyph(f.g, "#fff", 22, 0.3, 2.2)} />
+        <b class="ti">{f.title}</b>
+        <span class="tx">{f.text}</span>
+        <span class="more">{t("Xem cách dùng", "See how", "사용법 보기")} <i>→</i></span>
+        {f.chips && <><span class="v v1">{f.chips[0]}</span><span class="v v2">{f.chips[1]}</span></>}
+      </button>
+    ))}
+  </div>
+  <div class="none" data-none hidden>
+    <b>{t("Chưa có tính năng nào khớp.", "No feature matches yet.", "맞는 기능이 아직 없어요.")}</b>
+    <a href={href(lang, "/feedback")}>{t("Gợi ý cho chúng mình ở trang Góp ý →", "Suggest it on the Feedback page →", "의견 보내기에서 제안해 주세요 →")}</a>
+  </div>
+
+  <dialog class="modal" data-modal aria-labelledby="mt">
+    <form method="dialog"><button class="x" aria-label={t("Đóng", "Close", "닫기")}>×</button></form>
+    <span class="mic" data-m-icon></span>
+    <span class="mcat" data-m-cat></span>
+    <h2 id="mt" data-m-title></h2>
+    <p data-m-text></p>
+    <ol data-m-how></ol>
+    <div class="mfoot">
+      <span class="key" data-m-key></span>
+      <a class="btn ink" href={href(lang, "/sign-in")}>{t("Thử trên hifive", "Try it in hifive", "hifive에서 해 보기")} →</a>
+    </div>
+  </dialog>
+  <script type="application/json" data-features set:html={JSON.stringify(data)} />
+</main>
+
+<script>
+  type F = { cat: string; c: string; title: string; text: string; how: string[]; key?: string; icon: string };
+  const root = document.querySelector<HTMLElement>(".feat-page")!;
+  const data = JSON.parse(root.querySelector("[data-features]")!.textContent!) as F[];
+  const cards = [...root.querySelectorAll<HTMLButtonElement>(".card")];
+  const chips = [...root.querySelectorAll<HTMLButtonElement>(".chip")];
+  const q = root.querySelector<HTMLInputElement>("[data-q]")!;
+  const none = root.querySelector<HTMLElement>("[data-none]")!;
+  let cat = "all";
+  const filter = () => {
+    const x = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (cat === "all" || c.dataset.cat === cat) && (!x || c.dataset.text!.includes(x));
+      c.hidden = !ok;
+      if (ok) c.style.setProperty("--n", String(shown++));
+    }
+    none.hidden = shown > 0;
+  };
+  for (const b of chips)
+    b.addEventListener("click", () => {
+      cat = b.dataset.cat!;
+      for (const o of chips) o.setAttribute("aria-selected", String(o === b));
+      const go = () => filter();
+      document.startViewTransition ? document.startViewTransition(go) : go();
+    });
+  q.addEventListener("input", filter);
+
+  const modal = root.querySelector<HTMLDialogElement>("[data-modal]")!;
+  const set = (k: string, v: string, html = false) => {
+    const el = modal.querySelector<HTMLElement>(`[data-m-${k}]`)!;
+    if (html) el.innerHTML = v;
+    else el.textContent = v;
+  };
+  for (const c of cards)
+    c.addEventListener("click", () => {
+      const f = data[Number(c.dataset.i)]!;
+      modal.style.setProperty("--c", f.c);
+      set("icon", f.icon, true);
+      set("cat", f.cat);
+      set("title", f.title);
+      set("text", f.text);
+      const ol = modal.querySelector("[data-m-how]")!;
+      ol.replaceChildren(
+        ...f.how.map((h) => {
+          const li = document.createElement("li");
+          li.textContent = h;
+          return li;
+        }),
+      );
+      set("key", f.key ?? "");
+      modal.querySelector<HTMLElement>("[data-m-key]")!.hidden = !f.key;
+      modal.showModal();
+    });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
+</script>
+
+<style>
+  .feat-page { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 100px; }
+  .tools { margin: 30px 0 34px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .search { width: min(440px, 100%); height: 52px; padding: 0 18px; box-sizing: border-box; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(17 18 17 / 0.12); display: flex; align-items: center; gap: 10px; transition: box-shadow 0.2s; }
+  .search:focus-within { box-shadow: inset 0 0 0 2px var(--color-accent), 0 0 0 5px rgb(99 102 241 / 0.12); }
+  .search span { display: grid; }
+  .search input { flex: 1; border: 0; outline: none; background: transparent; font: 500 16px var(--font-sans); color: var(--color-ink); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .chip { height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--color-soft); color: #4a4b49; font: 600 14px var(--font-sans); cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.2s; }
+  .chip:hover { transform: translateY(-1px); }
+  .chip[aria-selected="true"] { background: var(--color-ink); color: #fff; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 16px; }
+  .card {
+    position: relative; overflow: hidden; min-height: 240px; padding: 26px; border: 0; border-radius: var(--radius-card); background: var(--color-soft);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s, background 0.35s;
+    animation: rise 0.5s var(--ease-out) both; animation-delay: calc(var(--n, 0) * 0.035s);
+    view-transition-name: auto;
+  }
+  .card[hidden] { display: none; }
+  .card:hover { transform: translateY(-4px); background: #fff; box-shadow: 0 24px 40px -24px rgb(17 18 17 / 0.3), inset 0 0 0 1px var(--color-line); }
+  .wide { grid-column: span 2; }
+  .wide.right { grid-column: 2 / span 2; }
+  .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--c); box-shadow: 0 10px 20px -10px var(--c); transition: transform 0.5s var(--ease-spring-open); }
+  .card:hover .ic { transform: rotate(-8deg) scale(1.08); }
+  .ti { margin-top: 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+  .tx { font-size: 15px; line-height: 1.6; color: var(--color-muted); }
+  .wide .ti, .wide .tx { max-width: 52%; }
+  .more { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; color: var(--color-accent-deep, #4338ca); }
+  .more i { display: inline-block; font-style: normal; transition: transform 0.25s; }
+  .card:hover .more i { transform: translateX(4px); }
+  .v { position: absolute; right: 30px; padding: 11px 15px; border-radius: 14px; background: #fff; font-size: 15px; font-weight: 650; box-shadow: 0 14px 30px -14px rgb(17 18 17 / 0.35); transition: transform 0.5s var(--ease-out); }
+  .v1 { top: 40px; transform: rotate(-4deg); }
+  .v2 { top: 104px; right: 64px; background: var(--color-ink); color: #fff; transform: rotate(3deg); }
+  .card:hover .v1 { transform: rotate(-7deg) translate(-10px, -6px); }
+  .card:hover .v2 { transform: rotate(6deg) translate(8px, 6px); }
+  .none { padding: 48px; border-radius: var(--radius-card); background: var(--color-soft); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .none[hidden] { display: none; }
+  .none b { font-size: 20px; }
+  .none a { color: var(--color-accent); font-weight: 650; text-decoration: none; }
+
+  .modal { margin: auto; width: min(520px, calc(100% - 32px)); padding: 34px; border: 0; border-radius: 24px; box-shadow: 0 40px 80px -30px rgb(17 18 17 / 0.5); color: var(--color-ink); }
+  .modal[open] { animation: modalin 0.4s var(--ease-spring-open); }
+  .modal::backdrop { background: rgb(17 18 17 / 0.4); backdrop-filter: blur(8px); }
+  @keyframes modalin { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+  .x { position: absolute; right: 18px; top: 18px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--color-soft); font-size: 22px; line-height: 1; cursor: pointer; }
+  .mic { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--c); box-shadow: 0 14px 26px -12px var(--c); }
+  .mcat { display: block; margin-top: 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-caption); }
+  .modal h2 { margin: 6px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+  .modal p { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--color-muted); }
+  .modal ol { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
+  .modal :global(li) { position: relative; padding-left: 36px; font-size: 15px; line-height: 1.55; counter-increment: s; }
+  .modal :global(li)::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .mfoot { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .key { height: 32px; padding: 0 12px; border-radius: 10px; background: var(--color-soft); font: 650 13px var(--font-sans); display: inline-flex; align-items: center; box-shadow: inset 0 -2px 0 rgb(17 18 17 / 0.08); }
+  .mfoot .btn { margin-left: auto; }
+
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wide.right { grid-column: span 2; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide, .wide.right { grid-column: auto; }
+    .v { display: none; }
+    .wide .ti, .wide .tx { max-width: none; }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+// The opening of the public pages (docs/web-design-system.md, Public pages): a colour disc with a
+// white glyph pops in and floats, the title is written in script left to right, then one line.
+import { type GlyphName, glyph } from "../lib/icons";
+
+interface Props {
+  color: string;
+  icon: GlyphName;
+  title: string;
+  lede: string;
+}
+const { color, icon, title, lede } = Astro.props;
+---
+<header class="phero" style={`--c:${color}`}>
+  <span class="disc" set:html={glyph(icon, "#fff", 34, 0.3, 2.2)} />
+  <h1>{title}</h1>
+  <p class="rise" set:html={lede} />
+  <slot />
+</header>
+
+<style>
+  .phero { padding: 150px 0 40px; text-align: center; }
+  .disc { width: 76px; height: 76px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--c); box-shadow: 0 18px 34px -14px var(--c); animation: discpop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both, discfloat 4.5s 1.2s ease-in-out infinite; }
+  h1 { display: inline-block; margin: 10px 0 0; padding: 0 0.14em; font-family: var(--font-script); font-weight: 700; font-size: clamp(72px, 9vw, 108px); line-height: 1.15; color: var(--c); animation: titlewrite 1.6s 0.25s cubic-bezier(0.6, 0, 0.3, 1) both; }
+  p { max-width: 580px; margin: 8px auto 0; font-size: 18px; line-height: 1.6; color: var(--color-muted); animation-delay: 0.5s; }
+  p :global(u) { color: var(--color-ink); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  @keyframes discpop { 0% { transform: scale(0.4) rotate(-14deg); opacity: 0; } 60% { transform: scale(1.08) rotate(3deg); opacity: 1; } }
+  @keyframes discfloat { 50% { translate: 0 -6px; } }
+  @keyframes titlewrite { from { clip-path: inset(-30% 100% -30% 0); } to { clip-path: inset(-30% -5% -30% 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .disc, h1 { animation: none; }
+  }
+</style>
