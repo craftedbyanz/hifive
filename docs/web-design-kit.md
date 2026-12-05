@@ -161,12 +161,46 @@ Everything respects `prefers-reduced-motion`: loops stop and entrances become fa
 
 | Page | Order |
 |---|---|
-| Landing | Nav → promo pill → hero (two-line heading, lead, sign-in, hand note) → demo viewport → lead heading with a card rail → night band with the icon dock → curved carousel → mini-card rail → FAQ → story end → icon field CTA. No footer. |
+| Landing | The product showcase in §6. No footer. |
 | Tính năng | Page hero with search → filter chips → bento grid → modal details. |
 | Có gì mới | Page hero → segmented filter → changelog rows. |
 | Hướng dẫn | Page hero with the ask box and suggestions → "Mới dùng?" links → alternating topic sections with drawn bar art. |
 | Góp ý | A split page: heading with markers and a hand note on the left; kind picker and form on the right; a drawn tick when sent. |
 | Signed-in Home | App nav → greeting and search → today's steps → practice → garden → footer. |
+
+## 6. Landing as a product showcase
+
+The landing sells the product by showing it working, one idea per section, alternating white and tinted bands. Each section is a two-line heading (statement, then promise), one lead line, then a live demo. Demos are CSS and SVG loops built from real study content, never screenshots or video files, so they stay sharp, translate with the page and weigh nothing.
+
+| # | Section | Layout | Demo and effect |
+|---|---|---|---|
+| 1 | Hero | Promo pill, device trio (phone, laptop, phone), script lockup "hifive", 80 px heading with a rotating last word, lead, Apple and Google buttons, hand note, scroll cue. | "xin chào / hello / 안녕" writes itself on each screen (clip-path reveal, 9 s cycle). |
+| 2 | One memory | Heading left, lead right, then a rail of 880 × 500 demo viewports, 32 radius, with a pause pill and a caption on a dark gradient. | Rail steps every 6 s: a card flips and "Tốt" is pressed; a dictation line types itself and words tick green; a grade on the laptop flies to the phone and its count goes 15 → 16. |
+| 3 | Vocabulary | Script kicker in the section colour plus a grey lead, rail of 300 × 460 colour cards with prev/next. | Each card holds a small working mock: a dictionary entry, a "saved" toast, topic chips, a recall field with a caret. |
+| 4 | Select a word | Faded feature tabs with a hand note, heading with the selection frame, an app window (traffic lights, address bar) holding an article. | The word is highlighted, then the dark popover springs in; four auto chips light up one after another. |
+| 5 | Read and write | Script lead left, a button right, a rail of mode cards. | Bars grow in on entry. |
+| 6 | Five ways | Black band with the logo, heading, a masked icon dock and two actions. | The dock slides one tile at a time. |
+| 7 | Devices | Grey band, heading with a pill word, phone · laptop · phone, a "how sync works" pill. | Card 15 on the laptop, 16 on the phones. |
+| 8 | Every day | Script kicker, segmented tabs, a curved carousel (side slides at ±22° rotateY), a floating "all features" pill. | Tabs swap the slide, its colour and caption with the spring curve. |
+| 9 | Mầm | Script kicker, heading, a tinted stage with the dark island, underline tabs with a caption. | Tabs swap what Mầm says. |
+| 10 | Small helpers | Grey band, mini cards with +, prev/next. | Lift on hover. |
+| 11 | Languages | Three cards: English, Korean, more coming. | Takes the place a pricing table would have until there is billing. |
+| 12 | FAQ | Title left, accordion right. | The + turns 45° and the answer opens on the spring. |
+| 13 | Story | Logo, script wordmark, a short "made in Vietnam" note, a tilted card. | The card sways; its word rotates học / learn / 배우다. |
+| 14 | End | Logo, heading, sign-in buttons over a field of floating mode icons and words. | Items drift at different speeds; far ones are blurred and faded for depth. |
+
+Rules for demos:
+
+- Loops last 6–9 s with long holds, so a reader can follow one step before the next.
+- Show one action per demo and caption it in one sentence.
+- Every demo stops under `prefers-reduced-motion` and shows its end state.
+- Each demo uses its mode's accent as the background tint.
+
+## 7. Languages
+
+- The web interface is Vietnamese, English and Korean. The switcher sits first in the nav's right slot: a globe, the current code (VI, EN, KO) and a chevron. It opens on hover or focus and closes once a language is picked. Each option has a radio dot.
+- Korean text uses Noto Sans KR, and Nanum Pen Script where the others use a script face.
+- The course language (what is studied) is separate from the interface language.
 
 ## 5. What stays hifive's own
 
