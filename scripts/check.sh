@@ -34,3 +34,8 @@ flutter test
 # The sync Worker (worker/): its tests run locally on Miniflare with D1.
 [ -d worker/node_modules ] || (cd worker && npm ci)
 (cd worker && npm run typecheck && npm test)
+
+# The website (apps/, packages/): type check, lint and a static build.
+[ -d node_modules ] || pnpm install --frozen-lockfile
+pnpm check
+pnpm build

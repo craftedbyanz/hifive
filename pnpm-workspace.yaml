@@ -1,0 +1,4 @@
+# worker/ keeps its own npm install until the new backend replaces it (docs/web-plan.md).
+packages:
+  - apps/*
+  - packages/*

@@ -1,0 +1,15 @@
+{
+  "name": "hifive",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "dev": "turbo run dev --filter=@hifive/web",
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "turbo": "^2.11.13"
+  }
+}

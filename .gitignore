@@ -49,3 +49,9 @@ app.*.map.json
 
 # Recorded dictation audio (vilex `dictation`), deployed as Worker assets but kept out of git
 worker/catalog/dictation/*/audio/
+
+# Web workspace (apps/, packages/)
+node_modules/
+.turbo/
+apps/*/dist/
+apps/*/.astro/

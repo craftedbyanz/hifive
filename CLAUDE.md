@@ -26,6 +26,7 @@ flutter test test/domain/model_test.dart --plain-name "<test name>"  # single te
 scripts/install_iphone.sh                                     # Release build with sync, installed over the app on the iPhone
 scripts/make_icons.sh                                         # render the app icons and launch images from the logo painter
 (cd worker && npx wrangler dev)                               # run the Worker locally; first `npx wrangler d1 migrations apply hifive --local`
+pnpm install && pnpm dev                                      # the website on http://localhost:4321
 ```
 
 Devices: iOS Simulator `87E929A8-9364-4443-AC07-69345651B181` (393 × 852); Android emulator `Flutter_API_36`. `flutter_tts` Swift Package Manager notices during iOS builds are expected.
@@ -92,6 +93,10 @@ After every Dart change, run `scripts/check.sh` and fix any failures before repo
 - **Check state instead of assuming it:** remotes, git identity, connected devices and whether a tool is running.
 - **Commits:** one commit per concern on `main`, no branches. When a task is done and `scripts/check.sh` passes, commit and push `main` without asking. Never force-push; rebase if `origin/main` moved.
 - **Commit messages:** one line only, Conventional Commits (`type(scope): description`), imperative, under 72 characters, no final period, no body. Never add `Co-Authored-By` or any other attribution.
+
+## Web
+
+The website is a pnpm workspace at the repo root (`apps/web`: Astro for the landing and public pages, React for the study app under `/app`; `packages/tokens` holds the design tokens). `docs/web-plan.md` has the stack, the repo layout and the phases; `docs/web-design-kit.md` and `docs/web-design-system.md` the look. The web holds no learning logic: the backend computes, the web shows. Pages exist in Vietnamese (`/`), English (`/en/`) and Korean (`/ko/`); strings are written in place with `tr(lang)` triplets. `services/api` and `contracts/` are placeholders for the backend rewrite. `pnpm check` type-checks and lints; `scripts/check.sh` runs it and `pnpm build`.
 
 ## Worker
 

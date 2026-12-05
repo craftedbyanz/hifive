@@ -1,0 +1,57 @@
+/* hifive design tokens (docs/web-design-kit.md §1, §2). Imported after `tailwindcss`. */
+@theme {
+  --color-paper: #ffffff;
+  --color-soft: #f4f4f2;
+  --color-soft-2: #ececea;
+  --color-line: rgb(17 18 17 / 0.09);
+  --color-ink: #111211;
+  --color-ink-hover: #2a2b2a;
+  --color-muted: #696a68;
+  --color-body: #656663;
+  --color-caption: #858683;
+  --color-faint: #9a9a97;
+  --color-grey: #86868b;
+
+  --color-accent: #6366f1;
+  --color-accent-deep: #4338ca;
+  --color-accent-tint: rgb(99 102 241 / 0.09);
+  --color-accent-wash: #eef0ff;
+
+  /* The five ways to learn (the logo bars), then the section accents. */
+  --color-cyan: #22c3dd;
+  --color-blue: #4c8df6;
+  --color-indigo: #6366f1;
+  --color-violet: #8b5cf6;
+  --color-purple: #a855f7;
+  --color-coral: #f97066;
+  --color-sun: #f5b82e;
+  --color-green: #08b978;
+
+  --color-ok: #067647;
+  --color-ok-tint: rgb(8 185 120 / 0.14);
+  --color-warn: #b54708;
+  --color-warn-tint: rgb(245 184 46 / 0.3);
+  --color-bad: #b42318;
+  --color-bad-tint: rgb(240 95 117 / 0.16);
+
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+  --font-hand: "Pangolin", cursive;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-key: 8px;
+  --radius-small: 13px;
+  --radius-panel: 24px;
+  --radius-card: 28px;
+  --radius-viewport: 32px;
+
+  --shadow-popover: 0 12px 32px -12px rgb(17 18 17 / 0.18);
+  --shadow-card-hover: 0 16px 34px rgb(28 35 48 / 0.06);
+  --shadow-dark-float: 0 18px 36px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.1);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-open: cubic-bezier(0.26, 1.12, 0.32, 1);
+  --ease-spring-close: cubic-bezier(0.3, 0.9, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
