@@ -78,7 +78,7 @@ With the web holding no logic, Go is the simpler fit; the choice is made at the 
 
 1. Workspace, `apps/web`, tokens and fonts.
 2. Landing (all 14 sections of `docs/web-design-kit.md` §5) in three languages.
-3. Đăng nhập, then the public pages.
+3. Đăng nhập, then the public pages. Done: Đăng nhập, Tính năng, Có gì mới, Hướng dẫn, Góp ý (each page in `apps/web/src/components/pages/`, routed once for all three languages from `src/pages/[...lang]/` with `langPaths`). Still open: Điều khoản, Quyền riêng tư and Xoá tài khoản, which need the real legal text first. Until the backend exists, sign-in links to `/app`, the QR is a demo, and Góp ý only shows its tick.
 4. The app shell (nav, ⌘K, language, sync dot) and Hôm nay on mocks.
 5. Ôn tập, Luyện nghe, Đọc – viết, Từ của tôi, Vườn, Tài khoản.
 6. PWA, Playwright visual tests against the canvas boards.
