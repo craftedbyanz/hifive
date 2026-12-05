@@ -10,7 +10,7 @@ const t = tr(lang);
 const slides = [
   {
     tab: t("Hôm nay", "Today", "오늘"),
-    bg: "linear-gradient(160deg,#C9CCFB,#8E93F5)",
+    bg: "radial-gradient(60% 70% at 18% 12%, #EEF0FF 0%, transparent 60%), radial-gradient(55% 65% at 88% 85%, #4F46E5 0%, transparent 62%), radial-gradient(45% 55% at 75% 18%, #A5B4FC 0%, transparent 60%), linear-gradient(160deg, #C7CBFB, #7C82F2)",
     c: "#6366F1",
     cap: t(
       "Lộ trình ba bước, Mầm xếp theo giờ và việc bạn đã làm.",
@@ -20,7 +20,7 @@ const slides = [
   },
   {
     tab: t("Vườn", "Garden", "정원"),
-    bg: "linear-gradient(160deg,#B8F2D6,#08B978)",
+    bg: "radial-gradient(60% 70% at 15% 10%, #E7FBF1 0%, transparent 60%), radial-gradient(60% 70% at 90% 90%, #047857 0%, transparent 62%), radial-gradient(45% 55% at 80% 15%, #7EE8BC 0%, transparent 60%), linear-gradient(160deg, #A7EFCB, #10B981)",
     c: "#08B978",
     cap: t(
       "Cây từ web và iPhone mọc chung một vườn.",
@@ -30,13 +30,13 @@ const slides = [
   },
   {
     tab: t("Bảng xếp hạng", "Leaderboard", "순위"),
-    bg: "linear-gradient(160deg,#FDE68A,#F5B82E)",
+    bg: "radial-gradient(60% 70% at 15% 10%, #FFF7D6 0%, transparent 60%), radial-gradient(60% 70% at 90% 90%, #E8730C 0%, transparent 62%), radial-gradient(45% 55% at 82% 15%, #FFD873 0%, transparent 60%), linear-gradient(160deg, #FDE68A, #F5A524)",
     c: "#E8930C",
     cap: t("Theo tuần, tháng, toàn app hoặc theo lớp.", "By week or month, app-wide or by class.", "주간, 월간, 전체 또는 반별로."),
   },
   {
     tab: t("Thống kê", "Stats", "통계"),
-    bg: "linear-gradient(160deg,#B4E6F1,#22C3DD)",
+    bg: "radial-gradient(60% 70% at 15% 10%, #E6F8FC 0%, transparent 60%), radial-gradient(60% 70% at 90% 90%, #0E7490 0%, transparent 62%), radial-gradient(45% 55% at 80% 15%, #67E0F0 0%, transparent 60%), linear-gradient(160deg, #A5E3F0, #1AB4CF)",
     c: "#0E9FB8",
     cap: t(
       "Thời gian học, từ đã nhớ, lịch cả tháng.",
@@ -46,7 +46,7 @@ const slides = [
   },
   {
     tab: t("Nhắc ôn", "Reminders", "알림"),
-    bg: "linear-gradient(160deg,#DCCDFB,#A855F7)",
+    bg: "radial-gradient(60% 70% at 15% 10%, #F3ECFF 0%, transparent 60%), radial-gradient(60% 70% at 90% 90%, #6D28D9 0%, transparent 62%), radial-gradient(45% 55% at 80% 15%, #E0A8FF 0%, transparent 60%), linear-gradient(160deg, #D8C6FB, #9D5CF6)",
     c: "#8B5CF6",
     cap: t(
       "Web cho bạn học; điện thoại nhắc bạn quay lại.",
@@ -98,6 +98,9 @@ const week = [
   <div class="curv">
     {slides.map((s, i) => (
       <div class="slide" id={`slide-${i}`} role="tabpanel" data-pos={i === 0 ? 0 : i === 1 ? 1 : i === 4 ? -1 : i < 3 ? 2 : -2} style={`background:${s.bg};--c:${s.c}`}>
+        <svg class="wall" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          {[[70, 230], [170, 300], [270, 360], [370, 280], [470, 210]].map(([x, h], k) => <rect x={x + i * 6} y={430 - h} width="64" height={h + 60} rx="32" fill="#fff" opacity={(0.1 + k * 0.025).toFixed(3)} />)}
+        </svg>
         <div class="panel">
           {i === 0 && (
             <Fragment>
@@ -177,6 +180,8 @@ const week = [
         </div>
       </div>
     ))}
+    <button type="button" class="nav prev" data-prev aria-label={t("Trước", "Previous", "이전")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <button type="button" class="nav next" data-next aria-label={t("Sau", "Next", "다음")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
     <a class="promo all" href={href(lang, "/features")}>{t("Xem tất cả tính năng", "See all features", "모든 기능 보기")}<span class="go" style="width:28px;height:28px">›</span></a>
   </div>
   <p class="capx" data-cap aria-live="polite">{slides[0]!.cap}</p>
@@ -223,6 +228,8 @@ const week = [
       show(i);
     };
     tabs.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+    root.querySelector("[data-prev]")!.addEventListener("click", () => pick(cur - 1));
+    root.querySelector("[data-next]")!.addEventListener("click", () => pick(cur + 1));
     slides.forEach((s, i) => s.addEventListener("click", () => s.dataset.pos !== "0" && pick(i)));
     new MutationObserver(tick).observe(root, { attributes: true, attributeFilter: ["data-play"] });
     show(0);
@@ -239,26 +246,40 @@ const week = [
   [data-auto][data-play] [aria-selected="true"] .fill { opacity: 0.5; animation: progress 5.6s linear both; }
   @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-  /* ---------- the curved stage */
-  .curv { position: relative; height: 470px; margin-top: 40px; perspective: 1500px; }
+  /* ---------- the curved stage: a large centre slide; the side slides bend towards the viewer
+     and run off both edges of the screen, so the band is always full. */
+  .curv { --w: min(960px, calc(100vw - 360px)); --h: calc(var(--w) * 0.625); --gap: 20px; position: relative; height: calc(var(--h) + 60px); margin-top: 44px; perspective: 1800px; perspective-origin: 50% 45%; }
   .slide {
-    --x: 0px; --ry: 0deg; --s: 1;
-    position: absolute; left: 50%; top: 0; width: 640px; height: 420px; margin-left: -320px;
-    border-radius: var(--radius-card); overflow: hidden; display: grid; place-items: center;
-    transform: translateX(var(--x)) rotateY(var(--ry)) scale(var(--s));
-    transition: transform 0.8s var(--ease-spring-open), opacity 0.6s var(--ease-out), filter 0.6s;
+    --x: 0px; --ry: 0deg;
+    position: absolute; left: 50%; top: 0; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
+    border-radius: 30px; overflow: hidden; display: grid; place-items: center; isolation: isolate;
+    transform: translateX(var(--x)) rotateY(var(--ry));
+    transition: transform 0.9s var(--ease-spring-open), opacity 0.6s var(--ease-out), filter 0.6s;
     cursor: pointer;
   }
   .slide[data-pos="0"] { z-index: 3; cursor: default; }
-  .slide[data-pos="-1"] { --x: -560px; --ry: 24deg; --s: 0.86; z-index: 2; opacity: 0.9; transform-origin: right; }
-  .slide[data-pos="1"] { --x: 560px; --ry: -24deg; --s: 0.86; z-index: 2; opacity: 0.9; transform-origin: left; }
-  .slide[data-pos="-2"] { --x: -980px; --ry: 30deg; --s: 0.7; opacity: 0; pointer-events: none; transform-origin: right; }
-  .slide[data-pos="2"] { --x: 980px; --ry: -30deg; --s: 0.7; opacity: 0; pointer-events: none; transform-origin: left; }
-  .slide[data-pos="-1"]:hover, .slide[data-pos="1"]:hover { opacity: 1; }
-  .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 40%); pointer-events: none; }
+  .slide[data-pos="-1"] { --x: calc(-1 * (var(--w) + var(--gap))); --ry: 16deg; z-index: 2; transform-origin: right; filter: saturate(0.9); }
+  .slide[data-pos="1"] { --x: calc(var(--w) + var(--gap)); --ry: -16deg; z-index: 2; transform-origin: left; filter: saturate(0.9); }
+  .slide[data-pos="-2"] { --x: calc(-2 * (var(--w) + var(--gap))); --ry: 24deg; opacity: 0; pointer-events: none; transform-origin: right; }
+  .slide[data-pos="2"] { --x: calc(2 * (var(--w) + var(--gap))); --ry: -24deg; opacity: 0; pointer-events: none; transform-origin: left; }
+  .slide[data-pos="-1"]:hover, .slide[data-pos="1"]:hover { filter: none; }
+  .slide::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(255 255 255 / 0.2), transparent 35%); pointer-events: none; }
+  .wall { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; filter: blur(1px); }
+  .wall rect { transform-box: fill-box; transform-origin: bottom; transition: transform 1.2s var(--ease-out); }
+  .slide[data-pos="0"] .wall rect { animation: barup 1.1s var(--ease-out) both; }
+  .slide[data-pos="0"] .wall rect:nth-child(2) { animation-delay: 0.06s; }
+  .slide[data-pos="0"] .wall rect:nth-child(3) { animation-delay: 0.12s; }
+  .slide[data-pos="0"] .wall rect:nth-child(4) { animation-delay: 0.18s; }
+  .slide[data-pos="0"] .wall rect:nth-child(5) { animation-delay: 0.24s; }
+  .nav { position: absolute; z-index: 5; top: calc(var(--h) / 2 - 24px); width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.85); backdrop-filter: blur(10px); color: var(--color-ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 24px -10px rgb(17 18 17 / 0.35); transition: transform 0.25s var(--ease-spring-open), background 0.2s; }
+  .nav:hover { background: #fff; transform: scale(1.06); }
+  .nav:active { transform: scale(0.94); }
+  .prev { left: 24px; }
+  .next { right: 24px; }
 
   .panel {
-    width: 420px; max-width: calc(100% - 48px); padding: 22px 24px; box-sizing: border-box; border-radius: 24px;
+    position: relative; z-index: 2; zoom: 1.28;
+    width: 440px; max-width: calc(100% - 48px); padding: 22px 24px; box-sizing: border-box; border-radius: 24px;
     background: rgb(255 255 255 / 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 30px 60px -34px rgb(17 18 17 / 0.55); text-align: left; color: var(--color-ink);
   }
@@ -323,11 +344,13 @@ const week = [
   .note b { font-size: 14.5px; margin-top: 2px; }
   .note > span:last-child { font-size: 13px; color: var(--color-muted); }
 
-  .all { position: absolute; left: 50%; bottom: 0; translate: -50% 0; z-index: 4; height: 40px; padding: 0 6px 0 14px; background: #fff; box-shadow: 0 10px 26px -14px rgb(17 18 17 / 0.35); }
+  .all { position: absolute; left: 50%; bottom: 0; z-index: 6; translate: -50% 0; height: 40px; padding: 0 6px 0 14px; background: #fff; box-shadow: 0 10px 26px -14px rgb(17 18 17 / 0.35); }
   .capx { margin: 22px auto 0; max-width: 460px; padding: 0 24px; font-size: 14px; color: var(--color-muted); min-height: 1.5em; }
 
-  @media (max-width: 760px) {
-    .slide { width: calc(100vw - 48px); margin-left: calc((100vw - 48px) / -2); }
+  @media (max-width: 900px) {
+    .curv { --w: calc(100vw - 48px); --h: calc(var(--w) * 1.05); }
+    .panel { zoom: 1; }
     .slide[data-pos="-1"], .slide[data-pos="1"] { opacity: 0; pointer-events: none; }
+    .nav { display: none; }
   }
 </style>
