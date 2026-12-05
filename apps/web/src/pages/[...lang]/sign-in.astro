@@ -1,0 +1,14 @@
+---
+import PublicNav from "../../components/PublicNav.astro";
+import SignIn from "../../components/pages/SignIn.astro";
+import Base from "../../layouts/Base.astro";
+import { langOf, tr } from "../../lib/i18n";
+
+export { langPaths as getStaticPaths } from "../../lib/paths";
+
+const t = tr(langOf(Astro.url));
+---
+<Base title={t("Đăng nhập — hifive", "Sign in — hifive", "로그인 — hifive")} description={t("Đăng nhập hifive trên web bằng Apple, Google hoặc quét mã bằng điện thoại.", "Sign in to hifive on the web with Apple, Google or by scanning with your phone.", "Apple, Google 또는 휴대폰 스캔으로 웹에서 hifive에 로그인해요.")}>
+  <PublicNav />
+  <SignIn />
+</Base>
