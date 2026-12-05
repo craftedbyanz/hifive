@@ -196,6 +196,17 @@ Rules for demos:
 - Every demo stops under `prefers-reduced-motion` and shows its end state.
 - Each demo uses its mode's accent as the background tint.
 
+### Polish
+
+- **Hero stage.** The device trio floats slowly. Moving the pointer across it tilts the group up to 8° towards the pointer (`rotateY`/`rotateX`, 1 s ease-out), and the phones part by 10 px. On the site this follows the pointer smoothly; the canvas uses five hover zones.
+- **Screen glare.** A soft white band sweeps across every device screen every 7 s.
+- **Handwriting.** The laptop writes "hello" as one pen stroke (an SVG path drawn with `stroke-dashoffset`), holds it, fades and writes again.
+- **Rails.** Every card rail has ‹ › buttons that move it one card (316 px) on the ease-out curve and stop flush on the last card; the button at an end fades to 35 % and stops taking clicks. Cards enter one after another as the rail scrolls into view (60 px slide, scale .96 → 1, each 8 % of the range later).
+- **Buttons.** Dark buttons have a light band that sweeps across on hover, rise 2 px with a soft shadow, and press to .97 on the spring. Every control shows a 2 px indigo focus ring 3 px out.
+- **Cards.** Lift 6 px and turn −0.35° on hover; the "Tìm hiểu thêm" pill nudges 4 px right; the + of a mini card turns 90°.
+- **Languages.** Text that changes language fades in from a 6 px blur in .5 s.
+- **On the site, not the canvas.** Demos start only when they scroll into view and pause when they leave (an intersection observer); rails also move by drag and trackpad.
+
 ## 6. Languages
 
 - The web interface is Vietnamese, English and Korean. The switcher sits first in the nav's right slot: a globe, the current code (VI, EN, KO) and a chevron. It opens on hover or focus and closes once a language is picked. Each option has a radio dot.
