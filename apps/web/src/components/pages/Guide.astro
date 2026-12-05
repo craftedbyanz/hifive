@@ -1,0 +1,429 @@
+---
+// Hướng dẫn (docs/web-design-kit.md §4): page hero with the "Hỏi Mầm" box and two suggestions, then
+// alternating topic sections with growing bar art. Articles open in place; asking searches them on
+// the page until the guide has an AI behind it. Content follows the app's Hifive 101
+// (lib/features/information/help_content.dart).
+import { href, langOf, tr } from "../../lib/i18n";
+import PageHero from "../PageHero.astro";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+type Article = { id: string; title: string; body: string };
+type Topic = { name: string; color: string; lede: string; bars: number[]; articles: Article[] };
+
+const TOPICS: Topic[] = [
+  {
+    name: t("Bắt đầu", "Getting started", "시작하기"),
+    color: "#6366F1",
+    lede: t(
+      "Đăng nhập, chọn ngôn ngữ học và đưa hifive lên máy tính.",
+      "Sign in, choose a language and put hifive on your computer.",
+      "로그인하고 언어를 고르고 컴퓨터에 hifive를 두세요.",
+    ),
+    bars: [60, 92, 74],
+    articles: [
+      {
+        id: "sign-in",
+        title: t("Đăng nhập trên web", "Signing in on the web", "웹에서 로그인"),
+        body: t(
+          "Bấm Đăng nhập rồi chọn Apple hoặc Google, đúng tài khoản bạn dùng trên điện thoại. Lần đầu đăng nhập là có tài khoản luôn.",
+          "Press Sign in and choose Apple or Google, the same account as on your phone. Signing in the first time creates your account.",
+          "로그인을 누르고 휴대폰과 같은 Apple이나 Google 계정을 골라요. 처음 로그인하면 계정이 생겨요.",
+        ),
+      },
+      {
+        id: "qr",
+        title: t("Đăng nhập bằng mã QR", "Signing in with a QR code", "QR 코드로 로그인"),
+        body: t(
+          "Trên điện thoại, mở Tài khoản → Đăng nhập trên web, quét mã ở trang Đăng nhập rồi bấm Xác nhận. Mã đổi mỗi 60 giây và chỉ dùng được một lần.",
+          "On your phone, open Account → Sign in on the web, scan the code on the sign-in page and tap Confirm. The code changes every 60 seconds and works once.",
+          "휴대폰에서 계정 → 웹에서 로그인을 열고 코드를 스캔한 뒤 확인을 눌러요. 코드는 60초마다 바뀌고 한 번만 쓸 수 있어요.",
+        ),
+      },
+      {
+        id: "language",
+        title: t("Chọn ngôn ngữ học và trình độ", "Choosing a language and level", "언어와 레벨 고르기"),
+        body: t(
+          "Tiếng Anh có đủ mọi bài; tiếng Hàn có từ điển, thẻ và nhật ký, cấp độ theo TOPIK. Đổi ngôn ngữ học bất cứ lúc nào trong Tài khoản; mỗi ngôn ngữ giữ bộ thẻ riêng.",
+          "English has every lesson; Korean has the dictionary, cards and journal, levelled on TOPIK. Switch any time in Account; each language keeps its own decks.",
+          "영어는 모든 수업이, 한국어는 사전·카드·일기(TOPIK 기준)가 있어요. 계정에서 언제든 바꿀 수 있어요.",
+        ),
+      },
+      {
+        id: "install",
+        title: t("Cài hifive như một ứng dụng", "Installing hifive as an app", "앱처럼 설치하기"),
+        body: t(
+          "Trong Chrome hoặc Edge, bấm biểu tượng cài đặt ở thanh địa chỉ. hifive mở trong cửa sổ riêng, có biểu tượng trên máy và học được cả khi mất mạng.",
+          "In Chrome or Edge, press the install icon in the address bar. hifive opens in its own window, with an icon, and works offline.",
+          "Chrome이나 Edge 주소창의 설치 아이콘을 눌러요. 별도 창에서 열리고 오프라인에서도 돼요.",
+        ),
+      },
+    ],
+  },
+  {
+    name: t("Ôn thẻ", "Reviewing cards", "카드 복습"),
+    color: "#22C3DD",
+    lede: t(
+      "Bốn mức chấm, lịch ôn, phím tắt và vì sao một từ chỉ có một trí nhớ.",
+      "Four grades, the schedule, shortcuts, and why a word has one memory.",
+      "네 단계 평가, 복습 일정, 단축키, 그리고 단어마다 기억이 하나인 이유.",
+    ),
+    bars: [44, 70, 96, 66, 40],
+    articles: [
+      {
+        id: "grades",
+        title: t("Bốn mức chấm và lịch ôn", "The four grades and the schedule", "네 단계 평가와 일정"),
+        body: t(
+          "hifive dùng lặp lại ngắt quãng (FSRS): mỗi từ quay lại đúng lúc bạn sắp quên. Học lại, Khó, Tốt, Dễ; dưới mỗi nút là lúc từ sẽ quay lại. Từ hẹn từ một ngày trở lên đến hạn lúc 4 giờ sáng hôm đó.",
+          "hifive uses spaced repetition (FSRS): each word returns just before you’d forget it. Again, Hard, Good, Easy; under each is when the word comes back. Words due a day or more out arrive at 4 am that day.",
+          "hifive는 간격 반복(FSRS)을 써요. 다시, 어려움, 좋음, 쉬움 아래에 다음 복습 시점이 보여요. 하루 이상 뒤의 단어는 그날 새벽 4시에 와요.",
+        ),
+      },
+      {
+        id: "shortcuts",
+        title: t("Phím tắt khi ôn thẻ", "Review shortcuts", "복습 단축키"),
+        body: t(
+          "Space lật thẻ. 1 Học lại, 2 Khó, 3 Tốt, 4 Dễ. R nghe lại, ⌘Z hoàn tác lần chấm vừa rồi, ⌘K tra từ ở trang nào cũng được.",
+          "Space flips. 1 Again, 2 Hard, 3 Good, 4 Easy. R replays, ⌘Z undoes the last grade, ⌘K looks up a word anywhere.",
+          "Space 뒤집기, 1 다시, 2 어려움, 3 좋음, 4 쉬움. R 다시 듣기, ⌘Z 되돌리기, ⌘K 어디서든 찾기.",
+        ),
+      },
+      {
+        id: "one-memory",
+        title: t("Một từ ở nhiều bộ vẫn là một trí nhớ", "One word in many decks is one memory", "여러 덱의 한 단어는 기억 하나"),
+        body: t(
+          "Trí nhớ của một từ được tính từ mọi lần bạn ôn nó, ở bộ nào, trên máy nào cũng vậy. Ôn ở bộ Du lịch thì bộ IELTS cũng biết.",
+          "A word’s memory comes from every review of it, in any deck, on any device. Review it in Travel and IELTS knows too.",
+          "단어의 기억은 어느 덱, 어느 기기에서든 모든 복습으로 계산돼요.",
+        ),
+      },
+      {
+        id: "recall",
+        title: t("Nhớ lại từ bằng cách gõ", "Recalling words by typing", "입력해서 떠올리기"),
+        body: t(
+          "Xem nghĩa rồi gõ lại từ. Khó hơn lật thẻ nên nhớ sâu hơn; gõ đúng một từ đến hạn là một lần ôn. Cần thì bấm Gợi ý để hiện từng chữ cái.",
+          "See the meaning and type the word. It’s harder than flipping, so it sticks; a due word typed right is a review. Hint reveals a letter at a time.",
+          "뜻을 보고 단어를 입력해요. 더 어렵기 때문에 더 오래 기억해요. 힌트로 글자를 하나씩 봐요.",
+        ),
+      },
+    ],
+  },
+  {
+    name: t("Nghe và nói", "Listening and speaking", "듣기와 말하기"),
+    color: "#4C8DF6",
+    lede: t(
+      "Chọn bài theo cấp độ, nghe từng câu, chép lại và nói theo.",
+      "Pick lessons by level, hear each sentence, type it and say it back.",
+      "레벨별로 골라 듣고, 받아쓰고, 따라 말해요.",
+    ),
+    bars: [80, 52, 96],
+    articles: [
+      {
+        id: "dictation",
+        title: t("Nghe – Chép từng câu", "Dictation, sentence by sentence", "문장별 받아쓰기"),
+        body: t(
+          "Gần 2.000 bài thu âm giọng thật: hội thoại, truyện, tin tức, TOEIC, IELTS, TED-Ed. Nghe một câu, gõ lại, Enter để chấm. Đúng tô xanh, sai tô đỏ, thiếu thì gạch đứt.",
+          "Nearly 2,000 recorded lessons with real voices: conversations, stories, news, TOEIC, IELTS, TED-Ed. Hear a sentence, type it, Enter to check. Right in green, wrong in red, missing dashed.",
+          "실제 목소리 녹음 약 2,000개. 문장을 듣고 입력한 뒤 Enter. 맞으면 초록, 틀리면 빨강, 빠지면 점선.",
+        ),
+      },
+      {
+        id: "slow",
+        title: t("Nghe lại và nghe chậm", "Replaying and slowing down", "다시 듣기와 느리게"),
+        body: t(
+          "Ctrl + Space nghe lại câu vừa rồi. Tốc độ 0.75× hay 0.5× nằm cạnh nút phát; hifive nhớ tốc độ bạn chọn.",
+          "Ctrl + Space replays the sentence. 0.75× or 0.5× sits beside play, and hifive remembers your choice.",
+          "Ctrl + Space로 다시 들어요. 0.75×, 0.5× 속도를 기억해요.",
+        ),
+      },
+      {
+        id: "shadow",
+        title: t("Nói theo và luyện nói 4-3-2", "Shadowing and 4-3-2 talks", "따라 말하기와 4-3-2 말하기"),
+        body: t(
+          "Nói theo: nghe giọng bản xứ rồi nói theo, được chấm từng từ cùng nhịp và độ trễ. Luyện nói: một chủ đề, ba vòng 4, 3 rồi 2 phút. Hiện có trên iPhone.",
+          "Shadowing: hear a native voice and say it back, scored word by word with pace and lag. Speaking: one topic, three rounds of 4, 3 and 2 minutes. On iPhone for now.",
+          "따라 말하기는 단어, 속도, 지연을 채점해요. 말하기는 한 주제로 4, 3, 2분. 지금은 iPhone에서.",
+        ),
+      },
+      {
+        id: "goal",
+        title: t("Mục tiêu 30 phút mỗi ngày", "The 30-minute daily goal", "하루 30분 목표"),
+        body: t(
+          "Nghe đủ 1 phút là ngày đó được tính vào chuỗi. Mục tiêu gợi ý là 30 phút; thời gian nghe trên web và điện thoại cộng chung.",
+          "One minute of listening counts the day for your streak. The suggested goal is 30 minutes; web and phone add up together.",
+          "1분만 들어도 연속 기록에 들어가요. 목표는 30분, 웹과 휴대폰이 합쳐져요.",
+        ),
+      },
+    ],
+  },
+  {
+    name: t("Đọc và viết", "Reading and writing", "읽기와 쓰기"),
+    color: "#8B5CF6",
+    lede: t(
+      "Đọc hiểu 5 bước, ghép câu, và nhật ký có Mầm chữa.",
+      "Reading in five steps, sentence combining, and a journal Mầm corrects.",
+      "5단계 읽기, 문장 합치기, Mầm이 고쳐 주는 일기.",
+    ),
+    bars: [50, 96, 64, 82],
+    articles: [
+      {
+        id: "sq3r",
+        title: t("Năm bước đọc hiểu", "The five reading steps", "다섯 단계 읽기"),
+        body: t(
+          "Xem lướt, đặt câu hỏi, đọc, nhớ lại, ôn lại. Ở bước nhớ lại, gấp bài và tóm tắt bằng lời của bạn; Mầm cho biết ý nào còn sót. Bài quay lại sau 1, 3, 7, 14 và 30 ngày.",
+          "Survey, question, read, recite, review. When reciting, close the text and summarise in your own words; Mầm shows what you missed. It returns after 1, 3, 7, 14 and 30 days.",
+          "훑기, 질문, 읽기, 떠올리기, 복습. 떠올릴 때 내 말로 요약하면 Mầm이 빠진 점을 알려 줘요.",
+        ),
+      },
+      {
+        id: "select",
+        title: t("Tra từ bằng cách bôi đen", "Looking up by selecting", "선택해서 찾기"),
+        body: t(
+          "Bôi đen một từ trong bài đọc, lời thoại hay nhật ký: nghĩa tiếng Việt hiện ngay bên cạnh, kèm nút nghe và nút lưu thành thẻ.",
+          "Select a word in a reading, a transcript or your journal: the Vietnamese meaning appears beside it, with play and save buttons.",
+          "글, 대본, 일기에서 단어를 선택하면 옆에 뜻과 듣기, 저장 버튼이 나와요.",
+        ),
+      },
+      {
+        id: "combine",
+        title: t("Ghép câu và cách AI chấm", "Combining and how AI checks it", "문장 합치기와 AI 채점"),
+        body: t(
+          "Nối hai, ba câu ngắn thành một câu. Câu giống đáp án mẫu được chấm ngay; câu khác do AI chấm, 30 lần mỗi ngày. Mỗi bộ giữ điểm cao nhất của bạn.",
+          "Join two or three short sentences into one. Answers like the model are marked at once; others go to AI, 30 a day. Each set keeps your best.",
+          "짧은 문장 두세 개를 하나로. 모범 답과 같으면 바로, 다르면 AI가 하루 30번 채점해요.",
+        ),
+      },
+      {
+        id: "journal",
+        title: t("Nhật ký và lượt chữa mỗi ngày", "The journal and daily corrections", "일기와 하루 첨삭"),
+        body: t(
+          "Mỗi ngày một trang, kèm gợi ý nên viết gì; bài lưu ngay khi bạn gõ. Bấm Nhờ Mầm chữa để thấy lỗi kèm cách sửa, 3 lượt mỗi ngày.",
+          "One page a day with a prompt; it saves as you type. Press Ask Mầm to correct for mistakes and fixes, 3 times a day.",
+          "하루 한 페이지, 입력하면 바로 저장돼요. Mầm에게 첨삭을 하루 3번 받아요.",
+        ),
+      },
+    ],
+  },
+  {
+    name: t("Đồng bộ và tài khoản", "Sync and your account", "동기화와 계정"),
+    color: "#A855F7",
+    lede: t(
+      "Web và điện thoại giữ chung một trí nhớ thế nào, và dữ liệu của bạn nằm ở đâu.",
+      "How the web and your phone share one memory, and where your data lives.",
+      "웹과 휴대폰이 기억을 공유하는 방법과 데이터가 있는 곳.",
+    ),
+    bars: [70, 96, 58, 84, 46],
+    articles: [
+      {
+        id: "sync",
+        title: t("Web và điện thoại đồng bộ thế nào", "How web and phone stay in sync", "웹과 휴대폰 동기화"),
+        body: t(
+          "Mỗi lần bạn chấm một thẻ, lưu một từ hay viết nhật ký, hifive ghi lại trên máy trước rồi gửi lên. Máy kia nhận về sau vài giây. Chấm cạnh avatar cho biết đã gửi xong chưa.",
+          "Every grade, saved word or journal line is written on the device first, then sent. The other device has it in seconds. The dot by your avatar shows whether it’s sent.",
+          "평가, 저장, 일기는 먼저 기기에 기록되고 전송돼요. 다른 기기는 몇 초 만에 받아요.",
+        ),
+      },
+      {
+        id: "offline",
+        title: t("Học khi mất mạng", "Studying offline", "오프라인 학습"),
+        body: t(
+          "Cứ ôn tiếp: mọi thứ được giữ trong trình duyệt và gửi đi khi có mạng lại. Những việc cần AI (chữa nhật ký, chấm ghép câu) chờ đến lúc có mạng.",
+          "Keep going: everything is kept in the browser and sent when you’re back online. Things that need AI wait until then.",
+          "계속 공부하세요. 브라우저에 저장했다가 연결되면 보내요. AI 기능은 연결을 기다려요.",
+        ),
+      },
+      {
+        id: "devices",
+        title: t("Thiết bị đang đăng nhập", "Signed-in devices", "로그인한 기기"),
+        body: t(
+          "Tài khoản → Thiết bị liệt kê mọi máy đang đăng nhập và lần đồng bộ cuối. Đăng xuất một máy từ xa bằng một nút.",
+          "Account → Devices lists every signed-in device and its last sync. Sign one out remotely with a button.",
+          "계정 → 기기에서 모든 기기와 마지막 동기화를 보고 원격 로그아웃해요.",
+        ),
+      },
+      {
+        id: "delete",
+        title: t("Xoá tài khoản và dữ liệu", "Deleting your account and data", "계정과 데이터 삭제"),
+        body: t(
+          "Tài khoản → Xoá tài khoản xoá mọi thẻ, lần ôn, nhật ký và cây trên máy chủ. Bản ghi âm luyện nói không bao giờ rời điện thoại nên không có gì để xoá ở đó.",
+          "Account → Delete account removes every card, review, journal entry and tree from the server. Speaking recordings never leave your phone, so there’s nothing of them to delete.",
+          "계정 → 계정 삭제는 서버의 모든 카드, 복습, 일기, 나무를 지워요. 녹음은 휴대폰을 떠나지 않아요.",
+        ),
+      },
+    ],
+  },
+];
+const total = TOPICS.reduce((n, x) => n + x.articles.length, 0);
+// The two suggestions answer with the articles they point at.
+const SUGGEST = [
+  [t("Web và điện thoại đồng bộ thế nào?", "How do web and phone sync?", "웹과 휴대폰은 어떻게 동기화돼요?"), "sync offline"],
+  [t("Phím tắt khi ôn thẻ?", "Review shortcuts?", "복습 단축키는?"), "shortcuts grades"],
+] as const;
+const index = TOPICS.flatMap((x) => x.articles.map((a) => ({ id: a.id, title: a.title, text: `${a.title} ${a.body}`.toLowerCase() })));
+---
+<main class="guide">
+  <div class="top">
+    <PageHero color="#A855F7" icon="reading" title={t("Hướng dẫn", "Guide", "가이드")} lede={t(`Mọi thứ hifive làm được, từng bước một. ${total} bài ngắn, chia theo ${TOPICS.length} chủ đề.`, `Everything hifive can do, one step at a time. ${total} short articles in ${TOPICS.length} topics.`, `hifive의 모든 기능을 한 단계씩. ${TOPICS.length}개 주제, ${total}개의 짧은 글.`)}>
+      <div class="askw rise" style="animation-delay:.7s" data-ask>
+        <form class="ask" data-form>
+          <span class="mam" aria-hidden="true"><i></i></span>
+          <input data-q placeholder={t("Hỏi Mầm, hoặc tìm trong hướng dẫn…", "Ask Mầm, or search the guide…", "Mầm에게 묻거나 가이드 검색…")} aria-label={t("Hỏi hoặc tìm trong hướng dẫn", "Ask or search the guide", "묻거나 가이드 검색")} />
+          <button type="submit" class="send" aria-label={t("Hỏi", "Ask", "묻기")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button>
+        </form>
+        <div class="sugs">{SUGGEST.map(([q, ids]) => <button type="button" class="sug" data-sug={ids}>{q}</button>)}</div>
+        <div class="answer" data-answer hidden aria-live="polite">
+          <span class="who"><i></i>{t("Mầm trả lời", "Mầm answers", "Mầm의 답")}</span>
+          <b data-asked></b>
+          <p data-say></p>
+          <div data-links></div>
+        </div>
+        <p class="newbie">{t("Mới dùng?", "New here?", "처음이세요?")} <a href="#sign-in">{t("Đăng nhập trên web", "Signing in on the web", "웹에서 로그인")}</a><a href="#shortcuts">{t("Phím tắt khi ôn thẻ", "Review shortcuts", "복습 단축키")}</a><a href="#sync">{t("Đồng bộ thế nào", "How sync works", "동기화 방법")}</a></p>
+      </div>
+    </PageHero>
+  </div>
+
+  {TOPICS.map((x, n) => (
+    <section class:list={["topic", { alt: n % 2 === 1 }]} style={`--c:${x.color}`}>
+      <div class="in">
+        <div class="art rv2" aria-hidden="true">{x.bars.map((h, j) => <i style={`height:${h}%;opacity:${(1 - 0.12 * j).toFixed(2)};animation-delay:${(0.12 * j).toFixed(2)}s`}></i>)}</div>
+        <div class="txt rv">
+          <h2>{x.name}</h2>
+          <p class="lede">{x.lede}</p>
+          <div class="list">
+            {x.articles.map((a) => (
+              <details id={a.id} name="guide">
+                <summary>{a.title}<span aria-hidden="true">›</span></summary>
+                <p>{a.body}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="still">
+    <b>{t("Vẫn chưa thấy câu trả lời?", "Still stuck?", "답을 못 찾았나요?")}</b>
+    <a class="btn ink" href={href(lang, "/feedback")}>{t("Gửi câu hỏi cho chúng mình", "Send us your question", "질문 보내기")} →</a>
+  </section>
+  <script type="application/json" data-index set:html={JSON.stringify(index)} />
+  <script type="application/json" data-words set:html={JSON.stringify({ found: t("Mầm tìm thấy {n} bài có thể giúp bạn:", "Mầm found {n} articles that may help:", "도움이 될 글 {n}개를 찾았어요:"), none: t("Mầm chưa tìm thấy bài nào. Thử hỏi cách khác, hoặc gửi câu hỏi ở trang Góp ý nhé.", "Mầm found nothing yet. Try other words, or send the question on the Feedback page.", "아직 찾지 못했어요. 다르게 묻거나 의견 보내기로 보내 주세요.") })} />
+</main>
+
+<script>
+  type Item = { id: string; title: string; text: string };
+  const root = document.querySelector<HTMLElement>("[data-ask]")!;
+  const page = root.closest("main")!;
+  const index = JSON.parse(page.querySelector("[data-index]")!.textContent!) as Item[];
+  const words = JSON.parse(page.querySelector("[data-words]")!.textContent!) as { found: string; none: string };
+  const q = root.querySelector<HTMLInputElement>("[data-q]")!;
+  const answer = root.querySelector<HTMLElement>("[data-answer]")!;
+  const open = (id: string) => {
+    const d = document.getElementById(id) as HTMLDetailsElement | null;
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  const show = (asked: string, items: Item[]) => {
+    answer.hidden = false;
+    answer.querySelector("[data-asked]")!.textContent = asked;
+    answer.querySelector("[data-say]")!.textContent = items.length ? words.found.replace("{n}", String(items.length)) : words.none;
+    answer.querySelector("[data-links]")!.replaceChildren(
+      ...items.map((it) => {
+        const a = document.createElement("a");
+        a.href = `#${it.id}`;
+        a.textContent = `→ ${it.title}`;
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          open(it.id);
+        });
+        return a;
+      }),
+    );
+    answer.style.animation = "none";
+    void answer.offsetWidth;
+    answer.style.animation = "";
+  };
+  q.addEventListener("input", () => root.toggleAttribute("data-typed", q.value.trim().length > 0));
+  root.querySelector("[data-form]")!.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = q.value.trim().toLowerCase();
+    if (!text) return;
+    const terms = text.split(/\s+/).filter((w) => w.length > 2);
+    const scored = index
+      .map((it) => ({ it, n: terms.filter((w) => it.text.includes(w)).length }))
+      .filter((x) => x.n > 0)
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 3);
+    show(q.value.trim(), scored.map((x) => x.it));
+  });
+  for (const b of root.querySelectorAll<HTMLButtonElement>("[data-sug]"))
+    b.addEventListener("click", () => {
+      q.value = b.textContent ?? "";
+      root.setAttribute("data-typed", "");
+      const ids = b.dataset.sug!.split(" ");
+      show(q.value, ids.map((id) => index.find((it) => it.id === id)!).filter(Boolean));
+    });
+  for (const a of root.querySelectorAll<HTMLAnchorElement>(".newbie a"))
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      open(a.hash.slice(1));
+    });
+  if (location.hash) open(location.hash.slice(1));
+</script>
+
+<style>
+  .top { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 60px; }
+  .askw { width: min(640px, 100%); margin: 30px auto 0; }
+  .ask { height: 60px; padding: 0 10px 0 14px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px rgb(17 18 17 / 0.12), 0 18px 40px -24px rgb(17 18 17 / 0.25); display: flex; align-items: center; gap: 12px; transition: box-shadow 0.3s; }
+  .ask:focus-within { box-shadow: inset 0 0 0 2px #a855f7, 0 0 0 5px rgb(168 85 247 / 0.12), 0 18px 40px -24px rgb(17 18 17 / 0.25); }
+  .mam { width: 30px; height: 30px; border-radius: 50%; background: #08b978; display: grid; place-items: center; flex: none; }
+  .mam i { width: 12px; height: 14px; border-radius: 12px 0; background: #fff; rotate: 45deg; }
+  .ask input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 500 16px var(--font-sans); color: var(--color-ink); }
+  .send { width: 40px; height: 40px; border: 0; border-radius: 12px; background: #d4d4d1; display: grid; place-items: center; cursor: pointer; transition: background 0.2s, transform 0.3s var(--ease-spring-open); }
+  [data-typed] .send { background: var(--color-ink); }
+  [data-typed] .send:hover { transform: translateY(-2px); }
+  .sugs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+  .sug { height: 38px; padding: 0 15px; border: 0; border-radius: 12px; background: var(--color-soft); font: 600 14px var(--font-sans); color: var(--color-ink); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+  .sug:hover { background: var(--color-soft-2); transform: translateY(-1px); }
+  .answer { margin-top: 18px; padding: 20px 22px; border-radius: 20px; background: var(--color-ink); color: #fff; text-align: left; animation: rise 0.5s var(--ease-out) both; }
+  .who { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: rgb(255 255 255 / 0.6); }
+  .who i { width: 8px; height: 8px; border-radius: 50%; background: #08b978; }
+  .answer b { display: block; margin-top: 10px; font-size: 16px; }
+  .answer p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: rgb(255 255 255 / 0.8); }
+  .answer :global(a) { display: block; margin-top: 10px; color: #c4c7fb; font-size: 14.5px; font-weight: 650; text-decoration: none; }
+  .answer :global(a:hover) { color: #fff; }
+  .newbie { margin: 22px 0 0; font-size: 14px; color: var(--color-caption); }
+  .newbie a { margin-left: 14px; color: var(--color-accent-deep); font-weight: 650; text-decoration: none; }
+
+  .topic { padding: 110px 0; background: #fff; scroll-margin-top: 80px; }
+  .topic.alt { background: var(--color-soft); }
+  .in { width: min(1180px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .alt .art { order: 2; }
+  .art { height: 420px; display: flex; align-items: flex-end; justify-content: center; gap: 22px; }
+  .art i { width: 74px; border-radius: 999px; background: var(--c); transform-origin: bottom; animation: barup 1s var(--ease-out) both; }
+  @keyframes barup { from { transform: scaleY(0); } }
+  @supports (animation-timeline: view()) {
+    .art i { animation-timeline: view(); animation-range: entry 10% cover 40%; animation-duration: auto; }
+  }
+  h2 { margin: 0; font-family: var(--font-script); font-weight: 700; font-size: 64px; line-height: 1.15; color: var(--c); }
+  .lede { margin: 12px 0 26px; max-width: 460px; font-size: 18px; line-height: 1.6; color: var(--color-muted); }
+  .list { border-top: 1px solid var(--color-line); }
+  details { border-bottom: 1px solid var(--color-line); scroll-margin-top: 120px; }
+  summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 2px; font-size: 16.5px; font-weight: 600; cursor: pointer; list-style: none; transition: padding 0.25s, color 0.2s; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: var(--color-caption); font-size: 22px; transition: transform 0.3s var(--ease-out), color 0.2s; }
+  summary:hover { padding-left: 8px; }
+  summary:hover span { color: var(--color-ink); }
+  details[open] summary span { transform: rotate(90deg); color: var(--c); }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 0.35s var(--ease-out), content-visibility 0.35s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+  details p { margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--c) 8%, #fff); font-size: 15px; line-height: 1.7; color: #3a3b39; }
+  .still { padding: 80px 24px 100px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .still b { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
+
+  @media (max-width: 900px) {
+    .in { grid-template-columns: 1fr; gap: 40px; }
+    .art { height: 220px; order: 0 !important; }
+    .art i { width: 48px; }
+  }
+</style>

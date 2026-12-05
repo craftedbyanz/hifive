@@ -1,0 +1,16 @@
+---
+import Footer from "../../components/landing/Footer.astro";
+import PublicNav from "../../components/PublicNav.astro";
+import Guide from "../../components/pages/Guide.astro";
+import Base from "../../layouts/Base.astro";
+import { langOf, tr } from "../../lib/i18n";
+
+export { langPaths as getStaticPaths } from "../../lib/paths";
+
+const t = tr(langOf(Astro.url));
+---
+<Base title={t("Hướng dẫn — hifive", "Guide — hifive", "가이드 — hifive")} description={t("Cách dùng hifive trên web và điện thoại, từng bước một.", "How to use hifive on the web and your phone, step by step.", "웹과 휴대폰에서 hifive 쓰는 법을 한 단계씩.")}>
+  <PublicNav active="/guide" />
+  <Guide />
+  <Footer />
+</Base>
