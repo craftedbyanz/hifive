@@ -1,99 +1,325 @@
 ---
-// §5 Read and write: a script lead, a button and a rail of mode cards whose bars grow in.
+// §5 Read and write: a bento grid where every card plays a small demo of its way to learn.
+// The journal is the large card: Mầm marks an entry inline while fix cards slide in beside it.
 import { href, langOf, tr } from "../../lib/i18n";
-import Rail from "../Rail.astro";
+import { icon, MODES } from "../../lib/modes";
 
 const lang = langOf(Astro.url);
 const t = tr(lang);
-const cards = [
-  [
-    t("Đọc hiểu 5 bước", "5-step reading", "5단계 읽기"),
-    "linear-gradient(165deg,#6366F1,#4338CA)",
-    t(
-      "Khảo sát, đặt câu hỏi, đọc, nhớ lại, ôn lại sau 1, 3, 7, 14, 30 ngày.",
-      "Survey, question, read, recite, then review after 1, 3, 7, 14 and 30 days.",
-      "훑어보기, 질문, 읽기, 떠올리기, 그리고 1·3·7·14·30일 후 복습.",
-    ),
-  ],
-  [
-    t("Ghép câu", "Sentence combining", "문장 합치기"),
-    "linear-gradient(165deg,#8B5CF6,#6D28D9)",
-    t(
-      "Nối câu ngắn thành câu dài; câu khác đáp án thì AI chấm.",
-      "Join short sentences into one; AI checks answers that differ from the model.",
-      "짧은 문장을 하나로. 모범 답과 다르면 AI가 채점해요.",
-    ),
-  ],
-  [
-    t("Nhật ký", "Journal", "일기"),
-    "linear-gradient(165deg,#F5B82E,#E8930C)",
-    t(
-      "Viết bằng tiếng Anh, Mầm chữa ba lượt mỗi ngày.",
-      "Write in English; Mầm corrects three entries a day.",
-      "영어로 쓰면 Mầm이 하루 세 번 고쳐 줘요.",
-    ),
-  ],
-  [
-    t("Luyện nói 4 – 3 – 2", "Speaking 4 – 3 – 2", "말하기 4 – 3 – 2"),
-    "linear-gradient(165deg,#A855F7,#7E22CE)",
-    t(
-      "Ba lượt nói cùng một chủ đề, đo tốc độ và chỗ ngập ngừng.",
-      "Three rounds on one topic, with your pace and pauses measured.",
-      "같은 주제로 세 번 말하고 속도와 망설임을 재요.",
-    ),
-  ],
-  [
-    t("Nghe – Chép", "Dictation", "받아쓰기"),
-    "linear-gradient(165deg,#22C3DD,#0E7490)",
-    t(
-      "Nghe từng câu, gõ lại, được chấm từng từ; rồi đọc to để luyện nói.",
-      "Hear each sentence, type it, get every word checked; then read it aloud.",
-      "한 문장씩 듣고 입력하면 단어마다 채점, 그리고 소리 내 읽기.",
-    ),
-  ],
-  [
-    t("Nói theo", "Shadowing", "따라 말하기"),
-    "linear-gradient(165deg,#4C8DF6,#1D4ED8)",
-    t(
-      "Nói đuổi theo giọng thật, đo nhịp và độ trễ của bạn.",
-      "Speak along with a real voice; your pace and lag are measured.",
-      "실제 목소리를 따라 말하고 속도와 지연을 재요.",
-    ),
-  ],
+const mode = (id: string) => MODES.find((m) => m.id === id)!;
+const steps = [
+  t("Khảo sát", "Survey", "훑기"),
+  t("Đặt câu hỏi", "Question", "질문"),
+  t("Đọc", "Read", "읽기"),
+  t("Nhớ lại", "Recite", "떠올리기"),
+  t("Ôn lại", "Review", "복습"),
 ];
+const rounds = [
+  ["4:00", 112, 100],
+  ["3:00", 126, 75],
+  ["2:00", 138, 50],
+] as const;
+const voice = [10, 18, 26, 14, 30, 22, 12, 24, 34, 20, 14, 28, 18, 10, 22, 30, 16, 12, 26, 20];
+const you = [8, 14, 24, 16, 26, 24, 10, 20, 30, 22, 12, 24, 20, 8, 18, 28, 18, 10, 22, 18];
+const journalIcon = '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>';
 ---
-<section class="sec" style="padding-top:40px">
+<section class="sec rw" data-demo>
   <div class="wrap top">
-    <div class="rv" style="max-width:640px">
+    <div class="rv" style="max-width:660px">
       <span class="scr" style="font-size:44px;color:#8B5CF6;line-height:1">{t("Đọc và viết", "Read & write", "읽기와 쓰기")}</span>
       <p class="say"><span class="grey">{t("Bài đọc dài, câu ghép, nhật ký mỗi tối.", "Long reads, combined sentences, an evening journal.", "긴 글, 문장 합치기, 저녁 일기.")}</span> {t("Màn hình rộng và bàn phím thật làm việc này tốt hơn.", "A wide screen and a real keyboard do this better.", "넓은 화면과 키보드가 더 잘해요.")}</p>
     </div>
     <a class="btn ink" href={href(lang, "/features")}>{t("Khám phá thêm", "Explore more", "더 보기")}</a>
   </div>
-  <Rail>
-    {cards.map(([title, bg, text]) => (
-      <article class="card3 lift" style={`background:${bg}`}>
-        <h3>{title}</h3>
-        <p>{text}</p>
-        <a class="more" href={href(lang, "/features")}>{t("Tìm hiểu thêm", "Learn more", "자세히")}</a>
-        <div class="art">{[40, 66, 82, 58, 36].map((h, j) => <i style={`height:${h}%;animation-delay:${(j * 0.12).toFixed(2)}s`} />)}</div>
-      </article>
-    ))}
-  </Rail>
+
+  <div class="wrap bento">
+    <!-- Journal: the large card -->
+    <article class="bc big rv2" style="--c:#8B5CF6;--bg:linear-gradient(160deg,#EDE5FE,#F7F3FF 55%,#FFFFFF)">
+      <header>
+        <span class="ic" set:html={icon("#fff", journalIcon, 16, 2.2)} />
+        <h3>{t("Nhật ký", "Journal", "일기")}</h3>
+        <span class="pill">{t("Mầm chữa 3 lượt mỗi ngày", "Mầm corrects 3 a day", "Mầm이 하루 3번 첨삭")}</span>
+      </header>
+      <p class="desc">{t("Viết vài dòng bằng tiếng Anh mỗi tối. Mầm sửa ngay trong câu và giải thích bằng tiếng Việt.", "Write a few lines in English each evening. Mầm fixes them in place and explains in Vietnamese.", "매일 저녁 영어로 몇 줄 써요. Mầm이 문장 안에서 고치고 베트남어로 설명해요.")}</p>
+      <div class="journal">
+        <div class="editor">
+          <div class="meta">
+            <span>{t("Thứ Năm, 5 tháng 12", "Thursday, 5 December", "12월 5일 목요일")}</span>
+            <span class="wc">48 {t("từ", "words", "단어")}</span>
+          </div>
+          <b class="prompt">{t("Kể về một việc nhỏ làm bạn vui hôm nay.", "Tell about a small thing that made you happy today.", "오늘 나를 기쁘게 한 작은 일을 써 보세요.")}</b>
+          <p class="entry">This morning I <span class="fx f1"><del>am agree</del><ins>agreed</ins></span> with my sister that we should walk to the park more often. The air <span class="fx f2"><del>make</del><ins>made</ins></span> me feel calm, and I saw a dog <span class="fx f3"><del>who</del><ins>that</ins></span> was chasing leaves.</p>
+          <span class="ask"><i class="spark"></i>{t("Nhờ Mầm chữa", "Ask Mầm", "Mầm에게 첨삭")}</span>
+        </div>
+        <div class="fixes">
+          <span class="fhead"><i></i>{t("Mầm đã chữa 3 chỗ", "Mầm fixed 3 things", "Mầm이 3곳을 고쳤어요")}</span>
+          <div class="fix k1"><span class="n">1</span><b>am agree → agreed</b><span>{t("“Agree” đã là động từ, không cần “am”.", "“Agree” is already a verb, so “am” goes.", "agree는 동사라서 am이 필요 없어요.")}</span></div>
+          <div class="fix k2"><span class="n">2</span><b>make → made</b><span>{t("Chuyện đã qua: dùng quá khứ.", "It happened already: use the past.", "지난 일이라 과거형이에요.")}</span></div>
+          <div class="fix k3"><span class="n">3</span><b>who → that</b><span>{t("“Who” dành cho người; con chó dùng “that”.", "“Who” is for people; a dog takes “that”.", "who는 사람에게, 개에는 that.")}</span></div>
+          <div class="left"><b>{t("Lượt chữa hôm nay", "Corrections today", "오늘 첨삭")}</b><span class="dots"><i class="on"></i><i></i><i></i></span><span>{t("Còn 2 lượt · mai lại có 3", "2 left · 3 more tomorrow", "2회 남음 · 내일 다시 3회")}</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Reading in five steps -->
+    <article class="bc rv2" style={`--c:${mode("reading").color};--bg:linear-gradient(160deg,#E4E6FE,#F3F4FF 60%,#FFFFFF)`}>
+      <header><span class="ic" set:html={icon("#fff", mode("reading").icon, 16, 2.2)} /><h3>{t("Đọc hiểu 5 bước", "5-step reading", "5단계 읽기")}</h3></header>
+      <p class="desc">{t("Khảo sát, hỏi, đọc, nhớ lại, rồi ôn sau 1, 3, 7, 14, 30 ngày.", "Survey, question, read, recite, then review after 1, 3, 7, 14, 30 days.", "훑고, 묻고, 읽고, 떠올리고, 1·3·7·14·30일 후 복습.")}</p>
+      <div class="demo">
+        <ol class="stepper">{steps.map((s, i) => <li style={`--i:${i}`}><i>{i + 1}</i><span>{s}</span></li>)}</ol>
+        <div class="doc">
+          <b>Why pocket parks matter</b>
+          <span class="line" style="--w:92%"></span><span class="line" style="--w:78%"></span><span class="line" style="--w:64%"></span>
+          <span class="prog"><i></i></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sentence combining -->
+    <article class="bc rv2" style={`--c:${mode("combining").color};--bg:linear-gradient(160deg,#EDE5FE,#F6F1FF 60%,#FFFFFF)`}>
+      <header><span class="ic" set:html={icon("#fff", mode("combining").icon, 16, 2.2)} /><h3>{t("Ghép câu", "Sentence combining", "문장 합치기")}</h3></header>
+      <p class="desc">{t("Nối câu ngắn thành một câu dài; câu khác đáp án thì AI chấm.", "Join short sentences into one; AI checks answers that differ.", "짧은 문장을 하나로. 답이 다르면 AI가 채점해요.")}</p>
+      <div class="demo combine">
+        <span class="part p1">The park is small.</span>
+        <span class="part p2">It is full of trees.</span>
+        <span class="joined">The park, <em>which</em> is small, is full of trees.<span class="ok">✓</span></span>
+      </div>
+    </article>
+
+    <!-- Speaking 4-3-2 -->
+    <article class="bc rv2" style={`--c:${mode("speaking").color};--bg:linear-gradient(160deg,#F3E4FE,#FAF3FF 60%,#FFFFFF)`}>
+      <header><span class="ic" set:html={icon("#fff", mode("speaking").icon, 16, 2.2)} /><h3>{t("Luyện nói 4 – 3 – 2", "Speaking 4 – 3 – 2", "말하기 4 – 3 – 2")}</h3></header>
+      <p class="desc">{t("Ba lượt cùng một chủ đề, mỗi lượt ngắn hơn và trôi chảy hơn.", "Three rounds on one topic, each shorter and smoother.", "같은 주제로 세 번, 점점 짧고 유창하게.")}</p>
+      <div class="demo rounds">
+        {rounds.map(([time, wpm, w], i) => (
+          <div class="round" style={`--i:${i};--w:${w}%`}>
+            <span class="tm">{time}</span>
+            <span class="track"><i></i></span>
+            <b class="wpm">{wpm}<small> {t("từ/phút", "wpm", "단어/분")}</small></b>
+          </div>
+        ))}
+        <span class="up">↑ 23 % {t("trôi chảy hơn", "more fluent", "더 유창하게")}</span>
+      </div>
+    </article>
+
+    <!-- Dictation -->
+    <article class="bc rv2" style={`--c:${mode("dictation").color};--bg:linear-gradient(160deg,#D6F3F9,#EEFAFC 60%,#FFFFFF)`}>
+      <header><span class="ic" set:html={icon("#fff", mode("dictation").icon, 16, 2.2)} /><h3>{t("Nghe – Chép", "Dictation", "받아쓰기")}</h3></header>
+      <p class="desc">{t("Nghe từng câu, gõ lại, được chấm từng từ.", "Hear each sentence, type it, get every word checked.", "한 문장씩 듣고 입력하면 단어마다 채점돼요.")}</p>
+      <div class="demo dict">
+        <span class="player"><span class="play">▶</span><span class="eq">{[8, 14, 10, 18, 12, 16, 9, 14].map((h, i) => <i style={`height:${h}px;animation-delay:${(i * 0.08).toFixed(2)}s`} />)}</span><small>0.8×</small></span>
+        <span class="words"><span class="w right">She</span><span class="w bad">cot<s></s></span><span class="w right">the</span><span class="w miss">bus</span></span>
+        <span class="hint">caught <small>{t("— “cot” nghe giống nhưng sai chính tả", "— sounds like “cot”, spelled differently", "— 발음은 비슷하지만 철자가 달라요")}</small></span>
+      </div>
+    </article>
+
+    <!-- Shadowing -->
+    <article class="bc rv2" style={`--c:${mode("shadowing").color};--bg:linear-gradient(160deg,#DCE8FE,#F0F5FF 60%,#FFFFFF)`}>
+      <header><span class="ic" set:html={icon("#fff", mode("shadowing").icon, 16, 2.2)} /><h3>{t("Nói theo", "Shadowing", "따라 말하기")}</h3></header>
+      <p class="desc">{t("Nói đuổi theo giọng thật, đo nhịp và độ trễ của bạn.", "Speak along with a real voice; your pace and lag are measured.", "실제 목소리를 따라 말하고 속도와 지연을 재요.")}</p>
+      <div class="demo shadow">
+        <span class="lane"><small>{t("Giọng mẫu", "Voice", "원어민")}</small><span class="bars a">{voice.map((h, i) => <i style={`height:${h}px;--i:${i}`} />)}</span></span>
+        <span class="lane"><small>{t("Bạn", "You", "나")}</small><span class="bars b">{you.map((h, i) => <i style={`height:${h}px;--i:${i}`} />)}</span></span>
+        <span class="tags"><span>{t("Trễ 0,4 giây", "0.4 s behind", "0.4초 지연")}</span><span class="good">{t("Đúng nhịp", "On pace", "속도 좋음")}</span></span>
+      </div>
+    </article>
+  </div>
 </section>
 
 <style>
   .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
   .say { margin: 18px 0 0; font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
-  .card3 { flex: none; width: 300px; height: 460px; border-radius: var(--radius-card); padding: 24px; box-sizing: border-box; color: #fff; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
-  h3 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.01em; }
-  p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.92; }
-  .art { margin-top: auto; height: 180px; border-radius: 18px; background: rgb(255 255 255 / 0.16); display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-bottom: 20px; box-sizing: border-box; view-timeline: --art block; }
-  .art i { width: 26px; border-radius: 999px; background: rgb(255 255 255 / 0.75); transform-origin: bottom; animation: barup 1.2s var(--ease-out) both; }
-  @supports (animation-timeline: view()) {
-    .art i { animation: barup linear both; animation-timeline: --art; animation-range: entry 10% cover 45%; }
+
+  /* ---------- bento */
+  .bento { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(330px, auto); gap: 16px; }
+  .bc {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px;
+    padding: 22px 22px 24px; border-radius: var(--radius-card); background: var(--bg);
+    box-shadow: inset 0 0 0 1px rgb(17 18 17 / 0.05);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s;
+  }
+  .bc::before { content: ""; position: absolute; right: -80px; top: -80px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 22%, transparent), transparent); pointer-events: none; transition: transform 0.8s var(--ease-out); }
+  .bc:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgb(17 18 17 / 0.05), 0 26px 44px -28px color-mix(in srgb, var(--c) 55%, transparent); }
+  .bc:hover::before { transform: scale(1.25); }
+  .big { grid-column: span 2; grid-row: span 2; padding: 28px; }
+  header { display: flex; align-items: center; gap: 10px; }
+  .ic { width: 30px; height: 30px; border-radius: 10px; background: var(--c); display: grid; place-items: center; flex: none; box-shadow: 0 8px 18px -8px var(--c); }
+  h3 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -0.02em; }
+  .big h3 { font-size: 28px; }
+  .pill { margin-left: auto; height: 28px; padding: 0 12px; border-radius: 999px; background: rgb(255 255 255 / 0.8); color: var(--c); font-size: 12.5px; font-weight: 650; display: inline-flex; align-items: center; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent); }
+  .desc { margin: 0; max-width: 46ch; font-size: 14px; line-height: 1.55; color: var(--color-muted); }
+  .big .desc { font-size: 16px; }
+  .demo { margin-top: auto; padding: 16px; border-radius: 20px; background: #fff; box-shadow: 0 18px 36px -24px color-mix(in srgb, var(--c) 60%, transparent); }
+
+  /* ---------- journal (9 s loop) */
+  .journal { flex: 1; margin-top: 18px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; align-items: stretch; }
+  .editor { position: relative; display: flex; flex-direction: column; padding: 24px 24px 72px; border-radius: 22px; background: #fff; box-shadow: 0 24px 48px -28px rgb(109 40 217 / 0.45); }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-caption); }
+  .wc { font-variant-numeric: tabular-nums; }
+  .prompt { display: block; margin-top: 12px; padding-bottom: 14px; border-bottom: 1px dashed rgb(17 18 17 / 0.12); font-size: 16px; font-weight: 650; }
+  .entry { margin: 14px 0 0; font-size: 19px; line-height: 1.9; letter-spacing: -0.005em; color: #2e2f2d; }
+  .fx { white-space: nowrap; }
+  .fx del { position: relative; text-decoration: none; }
+  .fx del::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; height: 2px; border-radius: 2px; background: var(--color-bad); transform-origin: left; transform: scaleX(0); animation: strike 9s var(--ease-out) infinite; animation-delay: inherit; }
+  .fx ins { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 6px; background: var(--color-ok-tint); color: var(--color-ok); font-weight: 650; text-decoration: none; opacity: 0; transform: translateY(4px) scale(0.9); animation: insin 9s var(--ease-spring-open) infinite; animation-delay: inherit; }
+  .fx del { animation: delfade 9s infinite; animation-delay: inherit; }
+  .f1 { animation-delay: 0s; }
+  .f2 { animation-delay: 0.7s; }
+  .f3 { animation-delay: 1.4s; }
+  @keyframes strike {
+    0%, 18% { transform: scaleX(0); }
+    24%, 92% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+  }
+  @keyframes delfade {
+    0%, 20% { color: inherit; }
+    26%, 92% { color: var(--color-bad); }
+    100% { color: inherit; }
+  }
+  @keyframes insin {
+    0%, 24% { opacity: 0; transform: translateY(4px) scale(0.9); }
+    30%, 92% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  .ask { position: absolute; left: 22px; bottom: 18px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--color-ink); color: #fff; font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; animation: askpress 9s infinite; }
+  .spark { width: 10px; height: 10px; border-radius: 50%; background: conic-gradient(#22c3dd, #6e72f5, #a855f7, #22c3dd); animation: spin 1.6s linear infinite; }
+  @keyframes spin { to { rotate: 1turn; } }
+  @keyframes askpress {
+    0%, 8%, 100% { transform: none; }
+    11% { transform: scale(0.94); }
+    14% { transform: none; }
+  }
+  .fixes { display: flex; flex-direction: column; gap: 10px; }
+  .fhead { display: flex; align-items: center; gap: 8px; padding: 4px 2px 6px; font-size: 13px; font-weight: 650; color: var(--color-muted); }
+  .fhead i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); box-shadow: 0 0 0 4px var(--color-ok-tint); }
+  .left { margin-top: auto; padding: 14px; border-radius: 18px; background: var(--color-ink); color: #fff; display: grid; gap: 8px; }
+  .left span { font-size: 12.5px; color: rgb(255 255 255 / 0.65); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { flex: 1; height: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.18); }
+  .dots i.on { background: linear-gradient(90deg, #22c3dd, #a855f7); }
+  .fix { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 3px; padding: 14px; border-radius: 18px; background: rgb(255 255 255 / 0.9); box-shadow: 0 12px 26px -18px rgb(17 18 17 / 0.35); opacity: 0; transform: translateX(18px); animation: fixin 9s var(--ease-spring-open) infinite; }
+  .fix .n { grid-row: span 2; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11px; font-weight: 750; display: grid; place-items: center; }
+  .fix b { font-size: 13.5px; }
+  .fix span:last-child { font-size: 12.5px; line-height: 1.45; color: var(--color-muted); }
+  .k2 { animation-delay: 0.7s; }
+  .k3 { animation-delay: 1.4s; }
+  @keyframes fixin {
+    0%, 26% { opacity: 0; transform: translateX(18px); }
+    32%, 92% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateX(-6px); }
+  }
+
+  /* ---------- reading: the active step walks 1 → 5 over 8 s */
+  .stepper { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; position: relative; }
+  .stepper::before { content: ""; position: absolute; left: 12px; right: 12px; top: 11px; height: 2px; background: #ececea; }
+  .stepper li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 650; color: var(--color-faint); }
+  .stepper i { width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px #dcdcd9; display: grid; place-items: center; font-style: normal; font-size: 11px; color: var(--color-faint); animation: stepon 8s infinite; animation-delay: calc(var(--i) * 1.4s); }
+  .stepper span { animation: steptx 8s infinite; animation-delay: calc(var(--i) * 1.4s); }
+  @keyframes stepon {
+    0% { background: #fff; color: var(--color-faint); box-shadow: inset 0 0 0 1.5px #dcdcd9; transform: none; }
+    4%, 80% { background: var(--c); color: #fff; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 18%, transparent); transform: scale(1.08); }
+    90%, 100% { background: #fff; color: var(--color-faint); box-shadow: inset 0 0 0 1.5px #dcdcd9; transform: none; }
+  }
+  @keyframes steptx {
+    0%, 2% { color: var(--color-faint); }
+    4%, 80% { color: var(--color-ink); }
+    90%, 100% { color: var(--color-faint); }
+  }
+  .doc { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #f8f8f6; display: grid; gap: 7px; }
+  .doc b { font-size: 13.5px; }
+  .line { display: block; width: var(--w); height: 6px; border-radius: 999px; background: #e6e6e3; }
+  .prog { display: block; height: 4px; border-radius: 999px; background: #e6e6e3; overflow: hidden; margin-top: 4px; }
+  .prog i { display: block; height: 100%; background: var(--c); transform-origin: left; animation: readprog 8s linear infinite; }
+  @keyframes readprog { from { transform: scaleX(0.05); } to { transform: scaleX(1); } }
+
+  /* ---------- combining (7 s) */
+  .combine { position: relative; height: 128px; padding: 0; overflow: hidden; }
+  .part { position: absolute; left: 16px; height: 34px; padding: 0 12px; border-radius: 12px; background: color-mix(in srgb, var(--c) 10%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; animation: partgo 7s var(--ease-in-out) infinite; }
+  .p1 { top: 18px; }
+  .p2 { top: 60px; left: 60px; animation-name: partgo2; }
+  @keyframes partgo {
+    0%, 30% { opacity: 1; transform: none; filter: none; }
+    42%, 90% { opacity: 0; transform: translateY(22px) scale(0.9); filter: blur(3px); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes partgo2 {
+    0%, 30% { opacity: 1; transform: none; filter: none; }
+    42%, 90% { opacity: 0; transform: translateY(-18px) scale(0.9); filter: blur(3px); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  .joined { position: absolute; left: 16px; right: 16px; top: 34px; padding: 12px 14px; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px -14px rgb(17 18 17 / 0.35), inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, transparent); font-size: 14.5px; font-weight: 600; line-height: 1.4; opacity: 0; transform: scale(0.96); animation: joinin 7s var(--ease-spring-open) infinite; }
+  .joined em { font-style: normal; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: 0 4px; border-radius: 5px; }
+  .ok { position: absolute; right: -8px; top: -10px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-green); color: #fff; font-size: 12px; display: grid; place-items: center; box-shadow: 0 6px 14px -6px var(--color-green); }
+  @keyframes joinin {
+    0%, 40% { opacity: 0; transform: scale(0.96); }
+    48%, 90% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+
+  /* ---------- speaking rounds (bars fill one after another) */
+  .rounds { display: grid; gap: 10px; }
+  .round { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; }
+  .tm { font-size: 12px; font-weight: 700; color: var(--color-caption); font-variant-numeric: tabular-nums; }
+  .track { height: 10px; border-radius: 999px; background: #efefed; overflow: hidden; }
+  .track i { display: block; width: var(--w); height: 100%; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c)); transform-origin: left; animation: roundfill 8s var(--ease-out) infinite; animation-delay: calc(var(--i) * 1.3s); }
+  @keyframes roundfill {
+    0% { transform: scaleX(0); }
+    16%, 86% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+  }
+  .wpm { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .wpm small { font-size: 11px; font-weight: 500; color: var(--color-caption); }
+  .up { justify-self: start; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--color-ok-tint); color: var(--color-ok); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }
+
+  /* ---------- dictation */
+  .dict { display: grid; gap: 12px; }
+  .player { display: flex; align-items: center; gap: 10px; }
+  .play { width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font-size: 11px; display: grid; place-items: center; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; flex: 1; }
+  .eq i { width: 3px; border-radius: 2px; background: var(--c); transform-origin: bottom; animation: wave 0.5s ease-in-out infinite alternate; }
+  .player small { font-size: 11.5px; font-weight: 700; color: var(--color-caption); }
+  .words { display: flex; flex-wrap: wrap; gap: 6px; }
+  .w { height: 30px; padding: 0 10px; border-radius: 10px; font-size: 14px; font-weight: 650; display: inline-flex; align-items: center; }
+  .w.right { background: var(--color-ok-tint); color: var(--color-ok); }
+  .w.bad { background: var(--color-bad-tint); color: var(--color-bad); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .w.miss { box-shadow: inset 0 0 0 1.5px var(--color-faint); outline: 1.5px dashed transparent; color: var(--color-faint); background: repeating-linear-gradient(90deg, transparent 0 4px, rgb(17 18 17 / 0.04) 4px 8px); animation: missfill 7s infinite; }
+  @keyframes missfill {
+    0%, 45% { color: transparent; }
+    55%, 92% { color: var(--color-faint); }
+    100% { color: transparent; }
+  }
+  .hint { font-size: 13.5px; font-weight: 650; color: var(--color-ok); }
+  .hint small { font-weight: 500; color: var(--color-caption); }
+
+  /* ---------- shadowing: two lanes, the learner's bars light up a beat behind */
+  .shadow { display: grid; gap: 8px; }
+  .lane { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; }
+  .lane small { font-size: 11.5px; font-weight: 650; color: var(--color-caption); }
+  .bars { display: flex; align-items: center; gap: 3px; height: 36px; }
+  .bars i { flex: 1; border-radius: 999px; background: #e4e4e2; animation: lit 4s infinite; animation-delay: calc(var(--i) * 0.12s); }
+  .bars.a i { --on: var(--c); }
+  .bars.b i { --on: color-mix(in srgb, var(--c) 55%, #fff); animation-delay: calc(var(--i) * 0.12s + 0.4s); }
+  @keyframes lit {
+    0%, 4% { background: #e4e4e2; }
+    8%, 60% { background: var(--on); }
+    70%, 100% { background: #e4e4e2; }
+  }
+  .tags { display: flex; gap: 6px; margin-top: 2px; }
+  .tags span { height: 26px; padding: 0 10px; border-radius: 999px; background: #f4f4f2; font-size: 12px; font-weight: 650; display: inline-flex; align-items: center; }
+  .tags .good { background: var(--color-ok-tint); color: var(--color-ok); }
+
+  @media (max-width: 1040px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journal { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
     .top { flex-direction: column; align-items: flex-start; }
+    .bento { grid-template-columns: 1fr; }
+    .big { grid-column: auto; grid-row: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx ins, .fix, .joined { opacity: 1; transform: none; animation: none; }
+    .fx del::after { transform: scaleX(1); animation: none; }
+    .part { display: none; }
   }
 </style>
