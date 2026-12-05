@@ -40,6 +40,8 @@ The approach (white paper, tight heavy type, pill controls, soft grey blocks, sh
 
 **Five ways to learn.** These are the logo's colours, used only as 26 px dots and orbit icons, white glyph inside.
 
+**Icons.** One duotone set in `apps/web/src/lib/icons.ts`: a soft filled shape (22 % of the colour) under a 2 px round line, on a 24 grid. Each idea has its own drawing (dictionary, save, topics, recall, listen, memory, ⌘K, offline, paste, install, keys, interface language, and the five ways), and a generic shape never stands in for different things. On a colour card the icon is white in a translucent 40 px tile; on white it takes its colour on a 12 % tint of it. A tile tilts −8° and grows 8 % with a spring when its card is hovered. Languages show their own script on the tile (Aa, 한 글, 中 あ) instead of a flag.
+
 | Mode | Colour |
 |---|---|
 | Nghe – Chép (listening) | `#22C3DD` |

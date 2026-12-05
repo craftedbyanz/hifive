@@ -1,7 +1,7 @@
 ---
 // §3 Vocabulary: a rail of colour cards, each holding a small working mock.
 import { href, langOf, tr } from "../../lib/i18n";
-import { icon } from "../../lib/modes";
+import { type GlyphName, glyph } from "../../lib/icons";
 import Rail from "../Rail.astro";
 
 const lang = langOf(Astro.url);
@@ -11,6 +11,7 @@ const wave = (c: string, hs: number[]) =>
 const cards = [
   {
     bg: "linear-gradient(165deg,#4C8DF6,#2F6FE0)",
+    glyph: "dictionary" as GlyphName,
     title: t("Từ điển", "Dictionary", "사전"),
     text: t(
       "Gõ là ra: nghĩa tiếng Việt, ví dụ, từ liên quan và trí nhớ của bạn.",
@@ -22,6 +23,7 @@ const cards = [
   },
   {
     bg: "linear-gradient(165deg,#22C3DD,#0E9FB8)",
+    glyph: "save" as GlyphName,
     title: t("Lưu từ", "Save words", "단어 저장"),
     text: t(
       "Một chạm là thành thẻ. Hoàn tác được, đồng bộ ngay.",
@@ -33,6 +35,7 @@ const cards = [
   },
   {
     bg: "linear-gradient(165deg,#A855F7,#8B5CF6)",
+    glyph: "topics" as GlyphName,
     title: t("Bộ theo chủ đề", "Topic decks", "주제별 덱"),
     text: t(
       "Gõ “du lịch”, Mầm chọn từ, nghĩa lấy từ từ điển.",
@@ -45,6 +48,7 @@ const cards = [
   {
     bg: "#F4F4F2",
     dark: false,
+    glyph: "recall" as GlyphName,
     title: t("Nhớ lại từ", "Recall", "떠올리기"),
     text: t(
       "Thấy nghĩa, gõ từ. Gõ đúng là một lần ôn.",
@@ -56,6 +60,7 @@ const cards = [
   },
   {
     bg: "linear-gradient(165deg,#F5B82E,#E8930C)",
+    glyph: "listen" as GlyphName,
     title: t("Nghe phát âm", "Hear it", "발음 듣기"),
     text: t(
       "Giọng Mỹ hay giọng Anh, nghe từ và cả câu ví dụ.",
@@ -67,6 +72,7 @@ const cards = [
   },
   {
     bg: "linear-gradient(165deg,#08B978,#047857)",
+    glyph: "memory" as GlyphName,
     title: t("Trí nhớ của từ", "Word memory", "단어 기억"),
     text: t(
       "Mỗi từ có một mức nhớ, tính từ mọi lần bạn ôn.",
@@ -90,7 +96,7 @@ const cards = [
       const fg = c.dark === false ? "#111211" : "#fff";
       return (
         <article class="card3 lift" style={`background:${c.bg};color:${fg}`}>
-          <h3><Fragment set:html={icon(fg, "<circle cx='12' cy='12' r='8'/>", 22)} />{c.title}</h3>
+          <h3><span class="gi" set:html={glyph(c.glyph, fg, 22, c.dark === false ? 0.14 : 0.35)} />{c.title}</h3>
           <p>{c.text}</p>
           <a class="more" href={href(lang, "/features")} style={c.dark === false ? "background:#111211;color:#fff" : ""}>{t("Tìm hiểu thêm", "Learn more", "자세히")}</a>
           <div class="mock" set:html={c.mock} />
@@ -104,6 +110,9 @@ const cards = [
 <style>
   .card3 { flex: none; width: 300px; height: 460px; border-radius: var(--radius-card); padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden; }
   h3 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+  .gi { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: rgb(255 255 255 / 0.2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); transition: transform 0.5s var(--ease-spring-open); }
+  .card3[style*="#F4F4F2"] .gi { background: #fff; box-shadow: 0 6px 14px -8px rgb(17 18 17 / 0.3); }
+  .card3:hover .gi { transform: rotate(-8deg) scale(1.08); }
   p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.92; }
   .mock { margin-top: 22px; }
   .foot3 { margin-top: auto; font-size: 11.5px; opacity: 0.85; line-height: 1.45; }

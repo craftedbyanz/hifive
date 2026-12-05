@@ -3,6 +3,8 @@
 import { langOf, tr } from "../../lib/i18n";
 
 const t = tr(langOf(Astro.url));
+// The letters on each card's tile, in the language's own script.
+const GLYPH_TEXT = [["Aa"], ["한", "글"], ["中", "あ"]];
 const langs = [
   [
     t("Tiếng Anh", "English", "영어"),
@@ -41,9 +43,12 @@ const langs = [
     <h2 class="h2x rv" style="margin-top:12px" set:html={t("Học tiếng Anh, tiếng Hàn.<br><span style=\"color:#6366F1\">Giải thích bằng tiếng Việt</span>.", "Learn English or Korean.<br><span style=\"color:#6366F1\">Explained in Vietnamese</span>.", "영어와 한국어를<br><span style=\"color:#6366F1\">베트남어로</span> 배워요.")} />
     <p class="ui">{t("Giao diện web: Tiếng Việt · English · 한국어", "Web interface: Tiếng Việt · English · 한국어", "웹 언어: Tiếng Việt · English · 한국어")}</p>
     <div class="grid rv2">
-      {langs.map(([a, b, d, c, tag]) => (
+      {langs.map(([a, b, d, c, tag], i) => (
         <div class="lc lift">
-          <span class="tag" style={`background:${c}1A;color:${c}`}>{tag}</span>
+          <span class="top">
+            <span class={`glyphs g${i}`} style={`--c:${c}`} aria-hidden="true">{GLYPH_TEXT[i]!.map((x) => <span>{x}</span>)}</span>
+            <span class="tag" style={`background:${c}1A;color:${c}`}>{tag}</span>
+          </span>
           <b class="n">{a}</b>
           <span class="native" style={`color:${c}`}>{b}</span>
           <span class="d">{d}</span>
@@ -58,6 +63,16 @@ const langs = [
   .ui { margin: 18px 0 0; font-size: 13.5px; color: var(--color-caption); }
   .grid { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .lc { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 17px; background: #fff; box-shadow: inset 0 0 0 1px rgb(17 18 17 / 0.08); text-align: left; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+  .glyphs { position: relative; width: 84px; height: 64px; }
+  .glyphs span { position: absolute; left: 0; top: 0; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; font-weight: 700; color: #fff; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); box-shadow: 0 14px 26px -16px var(--c); transition: transform 0.5s var(--ease-spring-open); }
+  .g0 span { letter-spacing: -0.03em; }
+  .g1 span:first-child, .g2 span:first-child { transform: rotate(-6deg); }
+  .g1 span:last-child, .g2 span:last-child { left: 44px; top: 26px; width: 38px; height: 38px; border-radius: 12px; font-size: 19px; background: #fff; color: var(--c); transform: rotate(8deg); box-shadow: 0 10px 22px -12px rgb(17 18 17 / 0.35), inset 0 0 0 1.5px color-mix(in srgb, var(--c) 30%, transparent); }
+  .g2 span:first-child { filter: saturate(0.4); }
+  .lc:hover .g0 span { transform: rotate(-8deg) scale(1.06); }
+  .lc:hover .g1 span:first-child, .lc:hover .g2 span:first-child { transform: rotate(-12deg) scale(1.04); }
+  .lc:hover .g1 span:last-child, .lc:hover .g2 span:last-child { transform: translate(4px, 2px) rotate(14deg) scale(1.08); }
   .tag { align-self: flex-start; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }
   .n { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; }
   .native { font-size: 18px; font-weight: 600; }

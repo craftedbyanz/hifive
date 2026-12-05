@@ -1,37 +1,43 @@
 ---
 // §10 Small helpers: white mini cards on a grey band.
 import { langOf, tr } from "../../lib/i18n";
-import { icon } from "../../lib/modes";
+import { type GlyphName, glyph } from "../../lib/icons";
 import Rail from "../Rail.astro";
 
 const t = tr(langOf(Astro.url));
 const minis = [
   [
+    "command",
     "#8B5CF6",
     t("Bấm ⌘K ở trang nào cũng được, ", "Press ⌘K on any page ", "어느 페이지에서든 ⌘K를 누르면 "),
     t("tra từ và mở bài ngay.", "to look up a word or open a lesson.", "단어를 찾고 바로 열어요."),
   ],
   [
+    "cloud",
     "#22C3DD",
     t("Mạng chập chờn? ", "Flaky connection? ", "연결이 불안정해도 "),
     t("Cứ ôn tiếp, lát tự gửi.", "Keep reviewing; it sends later.", "계속 복습하면 나중에 보내요."),
   ],
   [
+    "paste",
     "#F5B82E",
     t("Dán 50 từ một lần, ", "Paste 50 words at once, ", "단어 50개를 한 번에 붙여 넣고 "),
     t("xem trước nghĩa rồi thêm.", "preview the meanings, then add.", "뜻을 확인한 뒤 추가해요."),
   ],
   [
+    "install",
     "#08B978",
     t("Cài hifive như ứng dụng, ", "Install hifive as an app ", "hifive를 앱처럼 설치하면 "),
     t("có biểu tượng trên máy tính.", "with its own icon on your computer.", "컴퓨터에 아이콘이 생겨요."),
   ],
   [
+    "keys",
     "#F97066",
     t("Nhấn 1 – 4 để chấm thẻ, ", "Press 1 – 4 to grade a card, ", "1 – 4로 카드를 평가해요. "),
     t("không cần chạm chuột.", "no mouse needed.", "마우스가 필요 없어요."),
   ],
   [
+    "globe",
     "#4C8DF6",
     t("Đổi giao diện sang English, ", "Switch the interface to Tiếng Việt ", "인터페이스를 English나 "),
     t("hoặc 한국어 bất cứ lúc nào.", "or 한국어 any time.", "Tiếng Việt로 언제든."),
@@ -41,9 +47,9 @@ const minis = [
 <section class="sec band">
   <div class="wrap"><h2 class="h2x rv" style="font-size:40px">{t("Những tiện ích nhỏ, dùng mỗi ngày.", "Small helpers, every day.", "매일 쓰는 작은 도구들.")}</h2></div>
   <Rail>
-    {minis.map(([c, a, b]) => (
+    {minis.map(([g, c, a, b]) => (
       <div class="mini">
-        <Fragment set:html={icon(c!, "<rect x='4' y='4' width='16' height='16' rx='4'/>", 26)} />
+        <span class="gi" style={`--c:${c}`} set:html={glyph(g as GlyphName, c!, 26, 0.22)} />
         <p>{a}<span style={`color:${c}`}>{b}</span></p>
         <span class="plus" aria-hidden="true">+</span>
       </div>
@@ -55,6 +61,8 @@ const minis = [
   .band { background: var(--color-soft); padding: 100px 0; }
   .mini { flex: none; width: 300px; min-height: 150px; padding: 22px; border-radius: var(--radius-card); background: #fff; box-sizing: border-box; position: relative; transition: transform 0.35s var(--ease-out), box-shadow 0.35s; }
   .mini:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+  .gi { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 12%, #fff); transition: transform 0.5s var(--ease-spring-open), background 0.3s; }
+  .mini:hover .gi { transform: rotate(-8deg) scale(1.08); background: color-mix(in srgb, var(--c) 20%, #fff); }
   .mini p { margin: 14px 0 0; padding-right: 20px; font-size: 17px; font-weight: 600; line-height: 1.4; }
   .plus { position: absolute; right: 16px; bottom: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); color: #fff; display: grid; place-items: center; font-size: 18px; transition: transform 0.4s var(--ease-spring-open); }
   .mini:hover .plus { transform: rotate(90deg) scale(1.1); }
