@@ -1,0 +1,201 @@
+---
+// Góp ý (docs/web-design-kit.md §4): a split page. Left: a heading with rose and sun markers and a
+// hand note. Right: three round kind pickers, the message with a counter, optional email, image
+// attachments and device info, and a send button that turns ink once there is text. Until the
+// backend exists, sending only shows the drawn tick; nothing leaves the browser.
+import { langOf, tr } from "../../lib/i18n";
+import HandArrow from "../HandArrow.astro";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const KINDS = [
+  {
+    id: "bug",
+    name: t("Lỗi", "Bug", "오류"),
+    c: "#F97066",
+    icon: '<path d="M8 8a4 4 0 0 1 8 0v1H8zM6 10h12v4a6 6 0 0 1-12 0z"/><path d="M12 10v10M3 13h3M18 13h3M4 7l2.5 2M20 7l-2.5 2M4 19l2.5-2M20 19l-2.5-2"/>',
+    ph: t(
+      "Chuyện gì xảy ra, ở trang nào? Bạn đã bấm gì ngay trước đó?",
+      "What happened, on which page? What did you press just before?",
+      "어느 페이지에서 무슨 일이 있었나요? 직전에 무엇을 눌렀나요?",
+    ),
+  },
+  {
+    id: "note",
+    name: t("Góp ý", "Feedback", "의견"),
+    c: "#6366F1",
+    icon: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    ph: t("Điều gì đang tốt, điều gì chưa ổn?", "What works well, and what doesn’t?", "무엇이 좋고 무엇이 아쉬운가요?"),
+  },
+  {
+    id: "idea",
+    name: t("Ý tưởng", "Idea", "아이디어"),
+    c: "#F5B82E",
+    icon: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    ph: t("Bạn muốn hifive làm thêm điều gì?", "What would you like hifive to do?", "hifive가 무엇을 더 했으면 하나요?"),
+  },
+];
+const sendLabel = t("Gửi", "Send", "보내기");
+---
+<main class="fb" data-fb>
+  <div class="left rise">
+    <span class="cap">{t("Góp ý cho hifive", "Feedback for hifive", "hifive에 의견 보내기")}</span>
+    <h1 set:html={t("Gặp <span class=\"mk rose\">lỗi</span>?<br>Có <span class=\"mk sun\">ý tưởng</span> hay?", "Found a <span class=\"mk rose\">bug</span>?<br>Got an <span class=\"mk sun\">idea</span>?", "<span class=\"mk rose\">오류</span>를 찾았나요?<br>좋은 <span class=\"mk sun\">아이디어</span>가 있나요?")} />
+    <p>{t("Chọn một loại. Viết vài dòng. Thư đi thẳng tới người làm hifive.", "Pick a kind. Write a few lines. It goes straight to the people who make hifive.", "종류를 고르고 몇 줄 쓰면 hifive를 만드는 사람에게 바로 가요.")}</p>
+    <span class="note"><span class="hand">{t("mình đọc hết đó!", "we read every one!", "전부 읽어요!")}</span><HandArrow w={60} h={44} d="M4 40C22 40 40 30 52 8M52 8L40 10M52 8L55 20" /></span>
+  </div>
+
+  <div class="right">
+    <form class="form" data-form>
+      <div class="kinds" role="radiogroup" aria-label={t("Loại thư", "Kind", "종류")}>
+        {KINDS.map((k, i) => (
+          <label class="kind" style={`--c:${k.c}`}>
+            <input type="radio" name="kind" value={k.id} checked={i === 1} data-ph={k.ph} data-name={k.name.toLowerCase()} />
+            <span class="disc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={k.icon} /></span>
+            <span class="kn">{k.name}</span>
+          </label>
+        ))}
+      </div>
+      <div class="ta">
+        <textarea name="message" maxlength="2000" required placeholder={KINDS[1]!.ph} aria-label={t("Nội dung", "Message", "내용")} data-text></textarea>
+        <span class="count"><b data-n>0</b>/2000</span>
+      </div>
+      <input class="email" type="email" name="email" autocomplete="email" placeholder={t("Email để nhận trả lời (không bắt buộc)", "Email for a reply (optional)", "답장받을 이메일 (선택)")} aria-label="Email" />
+      <div class="opts">
+        <label class="opt file">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7" /></svg>
+          <span data-files>{t("Đính kèm ảnh", "Attach images", "이미지 첨부")}</span>
+          <input type="file" accept="image/*" multiple data-file />
+        </label>
+        <label class="opt dev">
+          <input type="checkbox" name="device" checked />
+          <span class="tick">✓</span>
+          <span>{t("Kèm thông tin máy", "Include device info", "기기 정보 포함")} <span class="muted" data-device></span></span>
+        </label>
+      </div>
+      <div class="go">
+        <button type="submit" class="send" data-send>{sendLabel} <span data-kind>{KINDS[1]!.name.toLowerCase()}</span></button>
+        <span class="small" set:html={t("Không cần tài khoản hifive.<br>Email của bạn chỉ dùng để trả lời thư này.", "No hifive account needed.<br>Your email is only used to reply to this.", "hifive 계정이 없어도 돼요.<br>이메일은 답장에만 써요.")} />
+      </div>
+    </form>
+
+    <div class="sent" data-sent role="status">
+      <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#08B978" stroke-width="6" pathLength="1" /><path class="chk" d="M38 62l15 15 30-32" fill="none" stroke="#08B978" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" /></svg>
+      <b>{t("Đã nhận. Cảm ơn bạn!", "Got it. Thank you!", "받았어요. 고마워요!")}</b>
+      <span>{t("Thư của bạn đã tới hộp thư của hifive.", "Your note is in hifive’s inbox.", "보낸 내용이 hifive에 도착했어요.")}</span>
+      <span class="hand">{t("Mầm chuyển đi rồi!", "Mầm passed it on!", "Mầm이 전달했어요!")}</span>
+      <button type="button" class="opt again" data-again>{t("Gửi thêm", "Send another", "더 보내기")}</button>
+    </div>
+  </div>
+</main>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-fb]")!;
+  const form = root.querySelector<HTMLFormElement>("[data-form]")!;
+  const text = root.querySelector<HTMLTextAreaElement>("[data-text]")!;
+  const n = root.querySelector<HTMLElement>("[data-n]")!;
+  const kind = root.querySelector<HTMLElement>("[data-kind]")!;
+  const sync = () => {
+    n.textContent = String(text.value.length);
+    root.toggleAttribute("data-typed", text.value.trim().length > 0);
+  };
+  text.addEventListener("input", sync);
+  for (const r of root.querySelectorAll<HTMLInputElement>('input[name="kind"]'))
+    r.addEventListener("change", () => {
+      text.placeholder = r.dataset.ph!;
+      kind.textContent = r.dataset.name!;
+    });
+
+  // Shown so the learner knows what "device info" means before sending it.
+  const ua = navigator.userAgent;
+  const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "";
+  const os = /Mac OS X/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Linux/.test(ua) ? "Linux" : "";
+  root.querySelector("[data-device]")!.textContent = [browser, os].filter(Boolean).map((x) => `· ${x}`).join(" ");
+
+  const fileIn = root.querySelector<HTMLInputElement>("[data-file]")!;
+  const files = root.querySelector<HTMLElement>("[data-files]")!;
+  const attachLabel = files.textContent;
+  fileIn.addEventListener("change", () => {
+    const k = fileIn.files?.length ?? 0;
+    files.textContent = k ? `${attachLabel} · ${k}` : attachLabel;
+    fileIn.closest(".opt")!.toggleAttribute("data-on", k > 0);
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!text.value.trim()) return text.focus();
+    root.setAttribute("data-done", "");
+  });
+  root.querySelector("[data-again]")!.addEventListener("click", () => {
+    form.reset();
+    fileIn.dispatchEvent(new Event("change"));
+    sync();
+    root.removeAttribute("data-done");
+    text.focus();
+  });
+</script>
+
+<style>
+  .fb { width: min(1280px, calc(100% - 48px)); min-height: 100vh; margin: 0 auto; padding: 120px 0 70px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .left { position: relative; }
+  .cap { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-deep); }
+  h1 { margin: 18px 0 0; font-size: clamp(52px, 6vw, 80px); font-weight: 650; letter-spacing: -0.035em; line-height: 1.05; }
+  h1 :global(.mk.rose)::before { background: #fecdd3; }
+  .left p { margin: 22px 0 0; max-width: 440px; font-size: 19px; line-height: 1.55; color: var(--color-muted); }
+  .note { position: absolute; right: 20px; bottom: -110px; display: flex; align-items: flex-start; gap: 4px; }
+  .note .hand { font-size: 24px; }
+
+  .right { position: relative; animation: rise 0.7s 0.2s var(--ease-out) both; }
+  .kinds { display: flex; justify-content: center; gap: 56px; margin-bottom: 34px; }
+  .kind { display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: pointer; font-size: 14px; font-weight: 650; color: #4a4b49; }
+  .kind input { position: absolute; opacity: 0; pointer-events: none; }
+  .disc { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--c); display: grid; place-items: center; transform: scale(0.94); opacity: 0.55; filter: saturate(0.7); transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.3s, filter 0.3s; }
+  .disc::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid var(--c); opacity: 0; transform: scale(0.85); transition: opacity 0.3s, transform 0.35s var(--ease-out); }
+  .kind:hover .disc { opacity: 0.8; }
+  .kind:has(input:checked) { color: var(--c); }
+  .kind:has(input:checked) .disc { transform: scale(1.06); opacity: 1; filter: none; }
+  .kind:has(input:checked) .disc::after { opacity: 1; transform: none; }
+  .kind:has(input:focus-visible) .disc { outline: 2px solid var(--color-accent); outline-offset: 10px; }
+
+  .ta { position: relative; }
+  textarea, .email { width: 100%; box-sizing: border-box; border: 1px solid rgb(17 18 17 / 0.12); background: #fff; font: 500 16px var(--font-sans); color: var(--color-ink); outline: none; transition: border-color 0.25s, box-shadow 0.25s; }
+  textarea { height: 230px; padding: 24px 28px; border-radius: 26px; resize: none; line-height: 1.6; display: block; }
+  textarea:focus, .email:focus { border-color: var(--color-accent); box-shadow: 0 0 0 4px rgb(99 102 241 / 0.1); }
+  .count { position: absolute; right: 24px; bottom: 16px; font-size: 13px; color: var(--color-caption); }
+  .count b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .email { height: 64px; margin-top: 16px; padding: 0 28px; border-radius: 999px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .opt { position: relative; height: 48px; padding: 0 18px; border: 1px solid rgb(17 18 17 / 0.12); border-radius: 999px; background: #f7f7f5; font: 650 14px var(--font-sans); color: var(--color-ink); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .opt:hover { transform: translateY(-1px); }
+  .opt input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .opt[data-on], .dev:has(input:checked) { background: var(--color-accent-wash); border-color: rgb(99 102 241 / 0.35); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .tick { width: 18px; height: 18px; border-radius: 6px; background: #d4d4d1; color: #fff; font-size: 12px; display: grid; place-items: center; transition: background 0.2s; }
+  .dev:has(input:checked) .tick { background: var(--color-accent); }
+  .muted { color: var(--color-muted); font-weight: 500; }
+  .go { display: flex; flex-direction: column; align-items: center; margin-top: 34px; }
+  .send { width: 300px; height: 68px; border: 0; border-radius: 999px; background: #e6e6e4; color: #9a9a97; font: 700 18px var(--font-sans); cursor: pointer; transition: background 0.3s, color 0.3s, transform 0.3s var(--ease-spring-open); }
+  [data-typed] .send { background: var(--color-ink); color: #fff; }
+  [data-typed] .send:hover { transform: translateY(-2px); }
+  .send:active { transform: scale(0.97); }
+  .small { margin-top: 14px; font-size: 13px; line-height: 1.6; text-align: center; color: var(--color-caption); }
+
+  .sent { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; visibility: hidden; }
+  [data-done] .form { visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0s 0.2s; }
+  [data-done] .sent { opacity: 1; visibility: visible; animation: rise 0.5s var(--ease-out) both; }
+  .ring, .chk { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .ring { rotate: -90deg; transform-origin: center; }
+  [data-done] .ring { animation: drawon 0.8s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+  [data-done] .chk { animation: drawon 0.5s 0.7s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+  @keyframes drawon { to { stroke-dashoffset: 0; } }
+  .sent b { margin-top: 26px; font-size: 34px; font-weight: 650; letter-spacing: -0.025em; }
+  .sent > span:not(.hand) { margin-top: 8px; font-size: 16px; color: var(--color-muted); }
+  .sent .hand { margin-top: 20px; font-size: 24px; }
+  .again { margin-top: 26px; }
+
+  @media (max-width: 960px) {
+    .fb { grid-template-columns: 1fr; gap: 48px; min-height: 0; }
+    .note { position: static; margin-top: 20px; }
+    .kinds { gap: 28px; }
+  }
+</style>

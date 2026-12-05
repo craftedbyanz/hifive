@@ -1,0 +1,16 @@
+---
+import Footer from "../../components/landing/Footer.astro";
+import PublicNav from "../../components/PublicNav.astro";
+import Feedback from "../../components/pages/Feedback.astro";
+import Base from "../../layouts/Base.astro";
+import { langOf, tr } from "../../lib/i18n";
+
+export { langPaths as getStaticPaths } from "../../lib/paths";
+
+const t = tr(langOf(Astro.url));
+---
+<Base title={t("Góp ý — hifive", "Feedback — hifive", "의견 보내기 — hifive")} description={t("Báo lỗi, góp ý hay gửi ý tưởng cho người làm hifive.", "Report a bug, share feedback or send an idea to the people who make hifive.", "오류, 의견, 아이디어를 hifive에 보내요.")}>
+  <PublicNav active="/feedback" />
+  <Feedback />
+  <Footer />
+</Base>
