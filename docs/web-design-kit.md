@@ -1,0 +1,179 @@
+# hifive web design kit
+
+This kit lists the building blocks of the hifive website: tokens, components, motion and page templates. Each entry says what it is, the values to build it with, and how hifive uses it. `docs/web-design-system.md` holds the brand (logo, colours, decorated type, the public pages). Where a size or timing here differs from that file, this kit wins.
+
+The kit was put together on 2026-12-05 by browsing a reference product site in Chrome. We scrolled every section, hovered and pressed controls, used the search, the guide's question box and the feedback form, and read the computed styles. Only proportions, timings and patterns were taken. The colours, fonts for decoration, copy, artwork and demos are hifive's own. The kit board on the canvas (`Kit`) shows each component live.
+
+## 1. Tokens
+
+### Neutrals
+
+| Token | Value | Use |
+|---|---|---|
+| `paper` | `#FFFFFF` | Page |
+| `soft` | `#F4F4F2` | Cards, alternating sections, chips |
+| `soft-2` | `#ECECEA` | Hovered chip, pressed row |
+| `line` | `rgba(17,18,17,.09)` | Hairlines, card borders |
+| `ink` | `#111211` | Text, primary buttons, dark bands |
+| `ink-hover` | `#2A2B2A` | Primary button hover |
+| `muted` | `#696A68` | Secondary text |
+| `faint` | `#9A9A97` | Captions, disabled text |
+| `night` | `#000000` | Full-bleed dark band (one per page at most) |
+
+Grey continuation text (the second half of a lead sentence) is `#86868B`.
+
+### Accents
+
+The accent is indigo `#6366F1` (`deep` `#4338CA`, `tint` `rgba(99,102,241,.09)`).
+
+Each section of a long page may take one of these colours for its script kicker and its accent phrase:
+
+| Colour | Hex | Typical section |
+|---|---|---|
+| Cyan | `#22C3DD` | Nghe |
+| Blue | `#4C8DF6` | Từ vựng |
+| Indigo | `#6366F1` | Ôn, Tính năng, Có gì mới |
+| Violet | `#8B5CF6` | Đọc, viết |
+| Purple | `#A855F7` | Hướng dẫn, đồng bộ |
+| Coral | `#F97066` | Lỗi, warnings |
+| Sun | `#F5B82E` | Ý tưởng, garden highlights |
+| Green | `#08B978` | Success, sync, garden |
+
+### Type: Hanken Grotesk
+
+| Role | Size / weight | Tracking | Line height |
+|---|---|---|---|
+| Hero | 80 / 650 | −0.03em | 1.05 |
+| Section | 56 / 650 | −0.035em | 1.07 |
+| Lead heading | 44–48 / 650 | −0.02em | 1.1 |
+| Card title | 26–28 / 650 | −0.01em | 1.15 |
+| Lead text | 19 / 400 | 0 | 1.55 |
+| Body | 16 / 400 | 0 | 1.6 |
+| Small | 14 / 500 | 0 | 1.5 |
+| Caption | 12–13 / 500 | 0 | 1.45 |
+| Kicker caps | 11 / 700 | 0.14em | 1 |
+
+A **lead heading** has a coloured script word followed by a grey sentence of the same size, for example "*Nghe – Chép.* Nghe từng câu, gõ lại từng chữ." In **lead text**, the first clause is ink and semibold and the rest is muted.
+
+### Decorative fonts
+
+- **Dancing Script 700:** kickers, page titles and one word in a heading.
+- **Pangolin:** hand notes.
+- **SF Mono / ui-monospace:** codes and shortcuts.
+
+### Radius
+
+| Value | Use |
+|---|---|
+| 999 | Pills, buttons, chips, segmented controls |
+| 50% | Icon discs, round buttons |
+| 32 | Demo viewports, dark footer card |
+| 28 | Feature and bento cards |
+| 24 | Inputs, text areas, modals |
+| 13 | Small cards inside demos |
+| 8–10 | Keys, tags |
+
+### Shadow
+
+| Name | Value |
+|---|---|
+| Rest | none (cards are flat soft grey) |
+| Card hover | `0 16px 34px rgba(28,35,48,.06)` with background changing to white |
+| Popover | `0 12px 32px -12px rgba(17,18,17,.18)` |
+| Dark float | `0 18px 36px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1)` |
+| Colour glow | `0 10px 26px <accent at 32%>`, for coloured buttons and discs |
+| Focus | `0 0 0 3px #fff, 0 0 0 5px #6366F1`. Outline elsewhere: `2px solid #6366F1`, offset 2. |
+
+### Layout
+
+- Content is 1180 px wide with 24 px gutters. Wide grids and rails can reach 1320 px.
+- Section padding is 110–140 px top and bottom, and the hero has 150 px above it.
+- Alternate `paper` and `soft` full-bleed sections. Use at most one `night` band per page.
+
+## 2. Motion
+
+| Token | Value | Use |
+|---|---|---|
+| `fast` | 0.14–0.2 s ease | Hover colours and backgrounds |
+| `out` | `cubic-bezier(.16,1,.3,1)` | Entrances, card lifts |
+| `out-soft` | `cubic-bezier(.22,1,.36,1)` | Captions, tab panels |
+| `spring-open` | `cubic-bezier(.26,1.12,.32,1)` | Panels, the island, the ask box opening |
+| `spring-close` | `cubic-bezier(.3,.9,.32,1)` | Closing them |
+| `in-out` | `cubic-bezier(.65,0,.35,1)` | Width changes, progress |
+
+**Press and hover:**
+
+| Element | Hover | Press |
+|---|---|---|
+| Button | rises 2 px | scales to 0.97 |
+| Header "Ôn" button | scales to 1.03 | scales to 0.97 |
+| Icon button | — | scales to 0.92–0.95 |
+| Card | rises 4 px and gains the hover shadow | — |
+| Link arrow | slides 4 px | — |
+
+**Entrances:**
+- `page-in`: from `translateY(8px) scale(.985)` with blur 4 px, over 0.5 s with `out`.
+- `surface-in`: from `translateY(10px) scale(.975)` with blur 5 px.
+- `popover-in`: from `translateY(-5px) scale(.97)`.
+- `caption-in`: from `translateY(10px)`.
+- `ping`: scale 2.5 while fading, for live dots.
+
+**Scroll:**
+- Sections rise from blur as they enter (CSS `view()` timeline).
+- Sticky side columns sit at `top: 112px`.
+- Rails scroll sideways with round previous and next buttons.
+
+Everything respects `prefers-reduced-motion`: loops stop and entrances become fades.
+
+## 3. Components
+
+| Component | Build | hifive use |
+|---|---|---|
+| **Nav capsule** | Fixed, 1180 wide, white at 82 % with 16 px blur and a hairline. A white fade band sits under it. Hovering a link dims the other links. | Signed out: Tính năng · Có gì mới (Mới badge) · Hướng dẫn · Góp ý, with "Đăng nhập". Signed in: Hôm nay · Ôn tập · Luyện nghe · Nhật ký · Bộ thẻ · Vườn, with the sync dot and "Ôn 24 thẻ". |
+| **Promo pill** | A white pill with a hairline: coloured label chip, short text, an optional mono code and an arrow. Hover darkens the border, adds a shadow and darkens the arrow. | "Mới · Đọc hiểu 5 bước →" above the landing hero. |
+| **Primary button** | Ink pill 48–56 px tall with weight-600 text; hover `ink-hover` and 2 px rise; press 0.97. | "Đăng nhập", "Bắt đầu ôn". |
+| **Secondary button** | A white or `soft` pill with a hairline. | "Tìm hiểu thêm". |
+| **Accent link** | Accent text with a › that slides on hover. | "Xem cả 9 bài ›". |
+| **Kicker** | A small script word in the section colour, above the heading. Alternatively, caps at 11 px with 0.14em tracking. | "*Mỗi ngày*", "TRƯỚC KHI BẮT ĐẦU". |
+| **Two-line heading** | The first line is plain. The second carries one decoration: an accent colour, a pill, a marker, or the selection frame. | "Năm cách học, *một* trí nhớ." |
+| **Selection frame** | An italic accent phrase inside a tinted box with a 1 px border and four square handles, like text being selected. | Reads as "select a word to look it up": "Bôi *một từ*. Thành một thẻ." |
+| **Segmented tabs** | A `soft` pill track with a white active pill and a soft shadow; the pill slides. | Choosing a demo; the changelog's Tất cả / iPhone / Web filter. |
+| **Underline tabs** | Muted labels; the active one is ink with a 2 px underline, and a caption under the row changes with the tab. | Steps of a demo (Survey · Question · Read · Recite · Review). |
+| **Auto chips** | A row of chips that light up one by one as a demo plays, with a coloured dot, a bold name and a muted description. | Steps of the review demo (Lật · Chấm · Lịch ôn). |
+| **Feature card (colour)** | 28 radius, a full colour or gradient fill, an icon and white title, two lines of text, a small white "Tìm hiểu thêm" pill, a demo inside, and a "Phím tắt" footer label. Laid out in a rail. | The five ways to learn, each in its mode colour. |
+| **Mini card** | White, 28 radius. An icon in the accent colour, then a sentence whose second half is in the accent colour. A black round + at the bottom right opens a modal. | "Bôi đen một từ, *thấy ngay nghĩa tiếng Việt*." |
+| **Bento card** | `soft`, 28 radius, in a 3–5 column grid with some cards spanning two. An icon disc, title, text and "Xem cách dùng →". Hover turns it white with a hairline and the hover shadow. Wide cards hold a small demo. | The Tính năng page. |
+| **Modal** | The backdrop dims to 40 % ink with an 8 px blur; a white card (24 radius) holds the icon, a small label, the title and the text; × or Esc closes it. | Card details, ⌘K. |
+| **Rail controls** | Two round buttons (36 px, `soft`) under the rail's right edge; the disabled one fades. | Every sideways rail. |
+| **Curved carousel** | The centre slide is flat and the side slides bend away, with round arrows on the far edges and segmented tabs above. | Today's three steps on the landing page. |
+| **Icon dock** | Square dark tiles 64 px wide; the centre one is larger, has a coloured edge glow and shows its label below. Moves every 2.5 s. | The five modes on a night band. |
+| **FAQ** | Two columns: a caps kicker with a large title on the left; on the right, cards with a hairline and a round + that turns into × when open. | Landing FAQ. |
+| **Story end** | Logo, a script wordmark, three lines of who makes it and why, and a softly tilted card showing a demo. | "hifive, made in Vietnam for Vietnamese learners." |
+| **Icon field CTA** | The last call to action, surrounded by floating mode icons at different depths. The far ones are blurred and slow, and they drift. | "Học một chút, mỗi ngày." with Apple / Google sign-in. |
+| **Page hero** | A 76 px colour disc with a white icon that pops in and floats, a Dancing Script title at 108 px written left to right, one muted line, then a search or ask field. | Tính năng, Có gì mới, Hướng dẫn. |
+| **Ask box** | An 18-radius field with a round send button that turns ink once there is text. Asking opens it into a panel: the question in bold, then the answer written in with bullets and "Đọc bài: …" links, with the field moved to the bottom. | Hướng dẫn: "Hỏi Mầm". |
+| **Changelog row** | A sticky meta column on the left (`top:112px`: version, date, title, summary) and grouped lists on the right (Mới ✦ green, Cải tiến ↑ indigo, Sửa lỗi blue/amber), each with a fading hairline after its label. | Có gì mới. |
+| **Kind picker** | Three round 76 px badges. The chosen one is saturated, scales to 1.06 and gets a ring 7 px out; the others go pale and shrink to 0.94. | Góp ý: Lỗi · Góp ý · Ý tưởng. |
+| **Text area** | 24–26 radius, padding 24, a live counter at the bottom right, and the focus ring. | Góp ý, Nhật ký. |
+| **Footer** | On the signed-in Home page only: the dark card (see the design system). | — |
+
+## 4. Page templates
+
+| Page | Order |
+|---|---|
+| Landing | Nav → promo pill → hero (two-line heading, lead, sign-in, hand note) → demo viewport → lead heading with a card rail → night band with the icon dock → curved carousel → mini-card rail → FAQ → story end → icon field CTA. No footer. |
+| Tính năng | Page hero with search → filter chips → bento grid → modal details. |
+| Có gì mới | Page hero → segmented filter → changelog rows. |
+| Hướng dẫn | Page hero with the ask box and suggestions → "Mới dùng?" links → alternating topic sections with drawn bar art. |
+| Góp ý | A split page: heading with markers and a hand note on the left; kind picker and form on the right; a drawn tick when sent. |
+| Signed-in Home | App nav → greeting and search → today's steps → practice → garden → footer. |
+
+## 5. What stays hifive's own
+
+The kit gives the structure. These marks keep the site from looking like anyone else's:
+
+- **The five bars.** They talk while audio plays, sync runs or something loads, and they become the art in the guide.
+- **Mầm.** It speaks in hand notes, answers in the ask box and suggests the next step in the island.
+- **Study content as decoration.** Real words and meanings fill cards and demos.
+- **The garden.** Finishing anything grows a tree.
+- **The selection frame.** Selecting a word is how you learn it on the web.

@@ -1,5 +1,7 @@
 # Web design system
 
+The component kit (tokens, components, motion, page templates) is in `docs/web-design-kit.md`; where sizes differ, the kit wins.
+
 The look of the hifive website, where learners study in the browser and sync with the app. Approved on 4 December 2026: the **modern** direction. A warmer, serif "editorial" direction was designed and dropped. No web code exists yet. The screens are designed on the canvas https://claude.ai/artifact/Ew7gWr31TBFyhwGakNiddM (boards "Design system" and "Hôm nay"). When a value here changes, update the canvas and this file together.
 
 The approach (white paper, tight heavy type, pill controls, soft grey blocks, short looping demos) was studied from a modern product site. Only the method is borrowed. The colours, logo, mascot, copy and every demo are hifive's own. Don't copy another product's name, artwork, handwriting font or illustrations (CLAUDE.md).
