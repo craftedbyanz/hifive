@@ -182,7 +182,7 @@ The landing sells the product by showing it working, one idea per section, alter
 
 | # | Section | Layout | Demo and effect |
 |---|---|---|---|
-| 1 | Hero | Promo pill, device trio (phone, laptop, phone), script lockup "hifive", 80 px heading with a rotating last word, lead, Apple and Google buttons, hand note, scroll cue. | "xin chào / hello / 안녕" writes itself on each screen (clip-path reveal, 9 s cycle). |
+| 1 | Hero | Promo pill, device trio (iPad, laptop, iPhone), script lockup "hifive", 80 px heading with a rotating last word, lead, Apple and Google buttons, hand note, scroll cue. | Each screen greets in one language, in turn over a 9 s cycle: the laptop writes "hello" as one pen stroke, the iPad 你好 (Ma Shan Zheng), the iPhone 안녕 / 하세요 (Nanum Pen Script). The two greetings are revealed as an outline behind a soft moving edge, then inked; their faces are cut to these glyphs (`apps/web/scripts/hello-fonts.sh`, about 6 KB, inlined). |
 | 2 | One memory | Heading left, lead right, then a full-width rail of 880 × 500 demo viewports, 32 radius, with a pause pill and a caption on a dark gradient. The active demo is centred with its neighbours cut by both screen edges; the strip repeats (C A B C A B) so it never shows an empty edge and loops without a jump. | Rail steps every 6 s: a card flips and "Tốt" is pressed; a dictation line types itself and words tick green; a grade on the laptop flies to the phone and its count goes 15 → 16. |
 | 3 | Vocabulary | Script kicker in the section colour plus a grey lead, rail of 300 × 460 colour cards with prev/next. | Each card holds a small working mock: a dictionary entry, a "saved" toast, topic chips, a recall field with a caret. |
 | 4 | Select a word | Faded feature tabs with a hand note, heading with the selection frame, an app window (traffic lights, address bar) holding an article. | The word is highlighted, then the dark popover springs in; four auto chips light up one after another. |
@@ -208,7 +208,7 @@ Rules for demos:
 
 - **Hero stage.** The device trio floats slowly. Moving the pointer across it tilts the group up to 8° towards the pointer (`rotateY`/`rotateX`, 1 s ease-out), and the phones part by 10 px. On the site this follows the pointer smoothly; the canvas uses five hover zones.
 - **Screen glare.** A soft white band sweeps across every device screen every 7 s.
-- **Handwriting.** The laptop writes "hello" as one pen stroke (an SVG path drawn with `stroke-dashoffset`), holds it, fades and writes again.
+- **Handwriting.** The laptop writes "hello" as one pen stroke (an SVG path drawn with `stroke-dashoffset`), then the iPad and the iPhone write their greetings; all three hold, fade and write again.
 - **Rails.** Every card rail has ‹ › buttons that move it one card (316 px) on the ease-out curve and stop flush on the last card; the button at an end fades to 35 % and stops taking clicks. Cards enter one after another as the rail scrolls into view (60 px slide, scale .96 → 1, each 8 % of the range later).
 - **Buttons.** Dark buttons have a light band that sweeps across on hover, rise 2 px with a soft shadow, and press to .97 on the spring. Every control shows a 2 px indigo focus ring 3 px out.
 - **Cards.** Lift 6 px and turn −0.35° on hover; the "Tìm hiểu thêm" pill nudges 4 px right; the + of a mini card turns 90°.

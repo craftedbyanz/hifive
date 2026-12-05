@@ -4,9 +4,23 @@ import HandArrow from "../HandArrow.astro";
 
 const lang = langOf(Astro.url);
 const t = tr(lang);
-const hello = (s: number, s2: number) =>
-  `<div class="hl"><span style="font-size:${s}px">xin chào</span><span style="font-size:${s}px">hello</span><span class="ko" style="font-size:${s2}px">안녕</span></div>`;
+
+// Each screen greets in one language, one after another: the laptop writes "hello" in one pen
+// stroke, then the iPad writes 你好 and the iPhone 안녕하세요. The two faces are cut down to
+// these glyphs (scripts/hello-fonts.sh), about 6 KB together.
+import ko1 from "../../assets/fonts/hello-ko-1.woff2?url";
+import ko2 from "../../assets/fonts/hello-ko-2.woff2?url";
+import ko3 from "../../assets/fonts/hello-ko-3.woff2?url";
+import zh from "../../assets/fonts/hello-zh.woff2?url";
+
+const faces = `<style>
+@font-face{font-family:"hifive hello zh";src:url(${zh}) format("woff2");font-display:block;unicode-range:U+4F60,U+597D}
+@font-face{font-family:"hifive hello ko";src:url(${ko1}) format("woff2");font-display:block;unicode-range:U+B155}
+@font-face{font-family:"hifive hello ko";src:url(${ko2}) format("woff2");font-display:block;unicode-range:U+C548,U+C138,U+C694}
+@font-face{font-family:"hifive hello ko";src:url(${ko3}) format("woff2");font-display:block;unicode-range:U+D558}
+</style>`;
 ---
+<Fragment set:html={faces} />
 <section class="hero" data-demo>
   <a class="promo" href={href(lang, "/changelog")}>
     <span class="tag">{t("Mới", "New", "새")}</span>
@@ -16,14 +30,14 @@ const hello = (s: number, s2: number) =>
 
   <div class="rise stage" data-tilt>
     <div class="devs">
-      <div class="ph" style="width:132px;height:270px;background:linear-gradient(160deg,#DCCDFB,#8B5CF6)" set:html={hello(34, 40)} />
+      <div class="pad"><span class="cam"></span><div class="scr2"><span class="wr zh" lang="zh">你好</span></div></div>
       <div class="lap">
         <div class="sc">
           <svg width="300" height="156" viewBox="0 0 135 70" fill="none" aria-hidden="true" class="pen"><path d="M6 58C16 40 26 14 21 8C15 4 11 34 11 60C15 47 24 39 30 43C34 47 32 57 35 61C41 61 46 57 52 53C59 48 59 41 53 41C45 41 45 59 55 61C64 62 70 54 74 43C79 28 83 10 77 8C71 8 69 40 72 59C74 64 80 62 84 55C90 43 94 27 92 12C90 6 84 10 84 30C84 48 86 62 94 62C100 62 103 55 104 49C105 40 112 40 114 48C116 57 108 64 102 60C97 56 101 44 111 44C117 44 123 47 129 41" pathLength="1" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </div>
         <div class="base"></div>
       </div>
-      <div class="ph" style="width:150px;height:306px" set:html={hello(38, 44)} />
+      <div class="ph"><span class="wr ko" lang="ko">안녕<br />하세요</span></div>
     </div>
   </div>
 
@@ -78,26 +92,43 @@ const hello = (s: number, s2: number) =>
 <style>
   .hero { padding: 120px 24px 40px; text-align: center; }
   .tag { height: 28px; padding: 0 10px; border-radius: 999px; background: var(--color-accent); color: #fff; font-size: 12px; font-weight: 650; display: inline-flex; align-items: center; }
-  .stage { position: relative; perspective: 1800px; width: min(900px, 100%); margin: 34px auto 0; animation-delay: 0.15s; }
-  .devs { display: flex; justify-content: center; align-items: flex-end; gap: 26px; transform-style: preserve-3d; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform 1s var(--ease-out); animation: drift 9s ease-in-out infinite; }
-  .ph { transition: translate 1s var(--ease-out); }
-  .stage[data-on] .ph:first-child { translate: -10px 0; }
-  .stage[data-on] .ph:last-child { translate: 10px 0; }
+  .stage { position: relative; perspective: 1800px; width: min(1000px, 100%); margin: 34px auto 0; animation-delay: 0.15s; }
+  .devs { display: flex; justify-content: center; align-items: flex-end; gap: 24px; transform-style: preserve-3d; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform 1s var(--ease-out); animation: drift 9s ease-in-out infinite; }
+  .pad, .ph { transition: translate 1s var(--ease-out); }
+  .stage[data-on] .pad { translate: -10px 0; }
+  .stage[data-on] .ph { translate: 10px 0; }
+
+  /* iPad, portrait: a thin even bezel and a front camera */
+  .pad { position: relative; flex: none; width: 232px; height: 304px; padding: 11px; box-sizing: border-box; border-radius: 26px; background: #151615; box-shadow: 0 30px 50px -30px rgb(17 18 17 / 0.5), inset 0 0 0 1.5px #2a2b2a; }
+  .cam { position: absolute; left: 50%; top: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #2f3a4a; }
+  .scr2 { position: relative; height: 100%; border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: radial-gradient(80% 60% at 20% 10%, #f1e9ff, transparent 60%), radial-gradient(70% 70% at 90% 95%, #7c3aed, transparent 60%), linear-gradient(160deg, #dccdfb, #a78bfa); }
+  .scr2::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.38) 50%, transparent 62%); background-size: 260% 100%; animation: glare 7s var(--ease-in-out) infinite; animation-delay: 0.2s; }
+  .ph { width: 150px; height: 306px; }
+
+  /* the laptop: "hello" in one pen stroke */
   .pen { filter: drop-shadow(0 3px 12px rgb(30 27 120 / 0.25)); }
-  .pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pen 6s cubic-bezier(0.55, 0.1, 0.35, 1) infinite; }
+  .pen path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pen 9s cubic-bezier(0.55, 0.1, 0.35, 1) infinite; }
   @keyframes pen {
-    0%, 6% { stroke-dashoffset: 1; opacity: 1; }
-    46%, 82% { stroke-dashoffset: 0; opacity: 1; }
-    92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    0%, 3% { stroke-dashoffset: 1; opacity: 1; }
+    28%, 86% { stroke-dashoffset: 0; opacity: 1; }
+    94%, 100% { stroke-dashoffset: 0; opacity: 0; }
   }
-  .ph :global(.hl) { position: relative; display: grid; place-items: center; }
-  .ph :global(.hl > span) { grid-area: 1 / 1; font-family: "Dancing Script", cursive; font-weight: 700; color: #fff; text-shadow: 0 2px 14px rgb(0 0 0 / 0.15); opacity: 0; animation: hello 9s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
-  .ph :global(.hl > span:nth-child(2)) { animation-delay: 3s; }
-  .ph :global(.hl > span:nth-child(3)) { animation-delay: 6s; font-family: "Nanum Pen Script", "Dancing Script", cursive; }
-  @keyframes hello {
-    0%, 4% { clip-path: inset(-20% 100% -20% 0); opacity: 1; }
-    18%, 30% { clip-path: inset(-20% -5% -20% 0); opacity: 1; }
-    33%, 100% { clip-path: inset(-20% -5% -20% 0); opacity: 0; }
+
+  /* 你好 and 안녕하세요: the outline is revealed left to right behind a soft edge, then inked */
+  .wr { position: relative; z-index: 1; color: rgb(255 255 255 / 0); -webkit-text-stroke: 1.2px #fff; text-shadow: 0 3px 16px rgb(40 20 120 / 0.18); white-space: nowrap; mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-size: 250% 100%; mask-position: 100% 0; }
+  .zh { font-family: "hifive hello zh", "Dancing Script", cursive; font-size: 76px; line-height: 1; animation: wzh 9s var(--ease-in-out) infinite; }
+  .ko { font-family: "hifive hello ko", "Dancing Script", cursive; font-size: 54px; line-height: 0.98; text-align: center; letter-spacing: -0.01em; -webkit-text-stroke-width: 1px; animation: wko 9s var(--ease-in-out) infinite; }
+  @keyframes wzh {
+    0%, 26% { mask-position: 100% 0; color: rgb(255 255 255 / 0); opacity: 1; }
+    40% { mask-position: 0 0; color: rgb(255 255 255 / 0); }
+    47%, 86% { mask-position: 0 0; color: #fff; opacity: 1; }
+    94%, 100% { mask-position: 0 0; color: #fff; opacity: 0; }
+  }
+  @keyframes wko {
+    0%, 44% { mask-position: 100% 0; color: rgb(255 255 255 / 0); opacity: 1; }
+    60% { mask-position: 0 0; color: rgb(255 255 255 / 0); }
+    67%, 86% { mask-position: 0 0; color: #fff; opacity: 1; }
+    94%, 100% { mask-position: 0 0; color: #fff; opacity: 0; }
   }
   .lockw { margin-top: 34px; }
   .lock { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--color-ink); color: #fff; font-family: "Dancing Script", cursive; font-weight: 700; font-size: 26px; box-shadow: 0 10px 24px -10px rgb(17 18 17 / 0.6); }
@@ -113,6 +144,10 @@ const hello = (s: number, s2: number) =>
     0% { opacity: 1; transform: none; }
     100% { opacity: 0.2; transform: translateY(10px); }
   }
+  @media (max-width: 1060px) {
+    .lap { width: 460px; }
+    .lap .sc { height: 280px; }
+  }
   @media (max-width: 900px) {
     .lap { width: 420px; }
     .lap .sc { height: 255px; }
@@ -123,7 +158,7 @@ const hello = (s: number, s2: number) =>
     .lap { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ph :global(.hl > span:first-child) { opacity: 1; clip-path: none; animation: none; }
+    .wr { mask-image: none; color: #fff; animation: none; }
     .pen path { stroke-dashoffset: 0; opacity: 1; animation: none; }
   }
 </style>
