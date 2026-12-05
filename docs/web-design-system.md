@@ -185,13 +185,7 @@ The main easing is `cubic-bezier(.16,1,.3,1)`. Spring pops (a popover opening, a
 
 ## Footer
 
-Only the signed-in Home page ends on the footer: a dark card (`#0B0B0C`, radius 32) inset 16 px from the edges. The landing page, the public pages and every study screen end without one.
-
-- **Brand column:** logo and wordmark, two lines about hifive, a light pill "Tải app cho iPhone", and a status line with the green ping dot.
-- **Three link columns:** Học, hifive and Thông tin. Titles are white 14, links 62 % white 14.5, turning white on hover.
-- **Meta row:** under a 8 % white hairline, © and the interface languages.
-- **Wordmark:** a giant **hifive** (800, −0.07em, up to 330 px, line-height 0.74) fills the bottom of the card. It is almost invisible, and a band of the logo gradient sweeps across it every 7 s.
-
+"Home" means the landing page, the product showcase a visitor sees before signing in. Only it ends on a footer, a light one (see the design kit). Once signed in, hifive is the study app: the signed-in pages, the public pages and every study screen end without a footer.
 
 ## Patterns learned, and what makes them hifive
 
@@ -210,13 +204,12 @@ The modern direction was learned from a product site whose structure works well.
 | Hand notes | A tilted handwritten line with an arrow | Mầm's voice: short, warm, at most one per screen |
 | Marquee | Rows of items drifting under an edge-fade mask | The words learned this week, with their Vietnamese meaning |
 | FAQ | A two-column section with a big title left and soft accordions right | Questions about sync, offline and cost |
-| Dark footer | A black card with columns and a huge faint wordmark | A wordmark that shines in the logo gradient |
 
 **hifive's own marks.** These belong only to hifive and appear on every page:
 
 1. **Five bars that talk.** The logo's bars move like a voice whenever something plays, syncs or loads.
 2. **Mầm.** The study buddy appears in the island, in hand notes and in suggestions, and speaks Vietnamese.
-3. **Five colours, five ways to learn.** The logo colours appear only as mode dots, the gradient text and the footer shine.
+3. **Five colours, five ways to learn.** The logo colours appear only as mode dots and the gradient text.
 4. **The garden.** Finishing something grows a tree: the finish screen, the "bén rễ" heading and the garden page.
 5. **Study content as decoration.** Real words with their meanings fill marquees, demos and examples, never lorem ipsum.
 
@@ -224,7 +217,7 @@ Don't take the source site's name, logo, handwriting font, illustrations, copy o
 
 ## Public pages
 
-The site has four public pages beside the landing page. Signed out, the nav lists them: Tính năng, Có gì mới (with a "Mới" badge), Hướng dẫn and Góp ý, with "Đăng nhập" on the right. The footer links to them from Home.
+The site has four public pages beside the landing page. Signed out, the nav lists them: Tính năng, Có gì mới (with a "Mới" badge), Hướng dẫn and Góp ý, with "Đăng nhập" on the right. The landing's footer links to them too.
 
 Each of the first three opens the same way:
 1. A 76 px colour disc with a white line icon pops in, then floats.

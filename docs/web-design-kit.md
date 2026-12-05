@@ -67,7 +67,7 @@ A **lead heading** has a coloured script word followed by a grey sentence of the
 |---|---|
 | 999 | Pills, buttons, chips, segmented controls |
 | 50% | Icon discs, round buttons |
-| 32 | Demo viewports, dark footer card |
+| 32 | Demo viewports |
 | 28 | Feature and bento cards |
 | 24 | Inputs, text areas, modals |
 | 13 | Small cards inside demos |
@@ -155,7 +155,7 @@ Everything respects `prefers-reduced-motion`: loops stop and entrances become fa
 | **Changelog row** | A sticky meta column on the left (`top:112px`: version, date, title, summary) and grouped lists on the right (Mới ✦ green, Cải tiến ↑ indigo, Sửa lỗi blue/amber), each with a fading hairline after its label. | Có gì mới. |
 | **Kind picker** | Three round 76 px badges. The chosen one is saturated, scales to 1.06 and gets a ring 7 px out; the others go pale and shrink to 0.94. | Góp ý: Lỗi · Góp ý · Ý tưởng. |
 | **Text area** | 24–26 radius, padding 24, a live counter at the bottom right, and the focus ring. | Góp ý, Nhật ký. |
-| **Footer** | The landing ends with a light footer: logo, a two-line description, a "Học ngay trên web" button and "made in Vietnam" on the left; columns Khám phá, Bắt đầu với hifive and Thông tin pháp lý; a bottom row with ©, the three languages and the tagline. The signed-in Home keeps the dark card. | Landing, Home. |
+| **Footer** | The landing ends with a light footer: logo, a two-line description, a "Học ngay trên web" button and "made in Vietnam" on the left; columns Khám phá, Bắt đầu với hifive and Thông tin pháp lý; a bottom row with ©, the three languages and the tagline. Signed-in pages have no footer. | Landing only. |
 
 ## 4. Page templates
 
@@ -166,7 +166,7 @@ Everything respects `prefers-reduced-motion`: loops stop and entrances become fa
 | Có gì mới | Page hero → segmented filter → changelog rows. |
 | Hướng dẫn | Page hero with the ask box and suggestions → "Mới dùng?" links → alternating topic sections with drawn bar art. |
 | Góp ý | A split page: heading with markers and a hand note on the left; kind picker and form on the right; a drawn tick when sent. |
-| Signed-in Home | App nav → greeting and search → today's steps → practice → garden → footer. |
+| Signed-in Hôm nay | App nav → greeting and search → today's steps → practice → garden. No footer: after sign-in the site is the study app. |
 
 ## 5. Landing as a product showcase
 
