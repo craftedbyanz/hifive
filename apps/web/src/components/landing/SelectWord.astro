@@ -1,0 +1,96 @@
+---
+// §4 Select a word: an app window where a word is selected and its popover springs in.
+import { langOf, tr } from "../../lib/i18n";
+import HandArrow from "../HandArrow.astro";
+
+const t = tr(langOf(Astro.url));
+const SEL = "<i></i><i></i><i></i><i></i>";
+const tabs = [
+  t("Phím tắt", "Shortcuts", "단축키"),
+  t("Học khi mất mạng", "Offline", "오프라인"),
+  t("Bôi đen để tra", "Select to look up", "선택해서 찾기"),
+  t("Đọc to", "Read aloud", "소리 내 읽기"),
+  t("Dịch cả câu", "Translate a sentence", "문장 번역"),
+];
+const chips = [
+  [t("Tra nghĩa", "Look up", "뜻 찾기"), t("Anh – Việt", "English – Vietnamese", "영어 – 베트남어"), "#6366F1"],
+  [t("Nghe", "Listen", "듣기"), "US, UK", "#22C3DD"],
+  [t("Lưu thẻ", "Save card", "카드 저장"), t("một chạm", "one tap", "한 번에"), "#08B978"],
+  [t("Dịch câu", "Translate", "문장 번역"), t("trên máy hoặc AI", "on device or AI", "기기 또는 AI"), "#8B5CF6"],
+];
+---
+<section class="sec" style="padding-top:40px;text-align:center" data-demo>
+  <div class="wrap">
+    <div class="tabs">{tabs.map((x, i) => <span class:list={{ on: i === 2 }}>{x}</span>)}</div>
+    <span class="note"><HandArrow w={40} h={30} d="M30 4C18 6 10 12 6 24M6 24L4 14M6 24L15 21" /><span class="hand">{t("Những việc nhỏ. Mỗi ngày một chút.", "Small things. A little every day.", "작은 것부터. 매일 조금씩.")}</span></span>
+    <h2 class="h2x rv" style="margin-top:50px" set:html={t(
+      `Bôi <span class="sel">${SEL}một từ.</span><br><span style="color:#4C8DF6">Hiểu</span> trong <span class="mk">nháy mắt</span>.`,
+      `Select <span class="sel">${SEL}a word.</span><br><span style="color:#4C8DF6">Get it</span> in a <span class="mk">blink</span>.`,
+      `<span class="sel">${SEL}단어를</span> 선택하면<br><span class="mk">바로</span> <span style="color:#4C8DF6">이해</span>돼요.`,
+    )} />
+    <p class="lead rv2" set:html={t(
+      "Đang đọc bài, đang viết nhật ký hay đang chép — bôi đen một từ là có nghĩa, phát âm và nút lưu, <b>không cần mở thêm tab nào.</b>",
+      "Reading, journaling or taking dictation — select a word for its meaning, sound and a save button, <b>no extra tab.</b>",
+      "읽거나 쓰는 중에 단어를 선택하면 뜻, 발음, 저장 버튼이 나와요. <b>새 탭 없이.</b>",
+    )} />
+    <div class="win rv2">
+      <div class="bar"><i style="background:#F97066"></i><i style="background:#F5B82E"></i><i style="background:#08B978"></i><span>hifive.app/app/read</span></div>
+      <div class="doc">
+        <span class="kc">{t("ĐỌC HIỂU · BƯỚC 3", "READING · STEP 3", "읽기 · 3단계")}</span>
+        <h3>Why pocket parks matter</h3>
+        <p>Small green spaces make cities more <span class="hit"><span class="hl"></span><span class="w">resilient</span><span class="pop"><b>resilient</b> <span class="ipa">/rɪˈzɪliənt/ ▶</span><br /><span class="vn">kiên cường, mau phục hồi</span><span class="acts"><span class="save">+ {t("Lưu thẻ", "Save card", "카드 저장")}</span><span>{t("Dịch cả câu", "Translate sentence", "문장 번역")}</span></span></span></span> to summer heat. They give neighbours a place to meet, and children somewhere to play close to home.</p>
+      </div>
+    </div>
+    <div class="ach">{chips.map(([n, d, c], i) => <span style={`animation-delay:${-8 + i * 2}s`}><i style={`background:${c}`}></i><b>{n}</b><span>{d}</span></span>)}</div>
+    <p class="fine">{t("Một từ lạ, tra, nghe và lưu ngay trong bài đang đọc.", "One new word: look it up, hear it and save it inside the article.", "모르는 단어를 읽던 글 안에서 찾고, 듣고, 저장해요.")}</p>
+  </div>
+</section>
+
+<style>
+  .tabs { display: flex; justify-content: center; gap: 34px; -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); white-space: nowrap; }
+  .tabs span { font-size: 17px; font-weight: 600; color: #b0b0ad; }
+  .tabs .on { color: var(--color-ink); }
+  .note { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; }
+  .note .hand { font-size: 18px; }
+  .win { position: relative; margin: 50px auto 0; width: min(960px, 100%); border-radius: 22px; background: var(--color-soft); box-shadow: 0 40px 80px -50px rgb(17 18 17 / 0.5); text-align: left; }
+  .bar { height: 46px; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: var(--color-soft-2); border-radius: 22px 22px 0 0; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; }
+  .bar span { margin: 0 auto; height: 26px; padding: 0 60px; border-radius: 8px; background: #fff; font-size: 12px; color: var(--color-caption); line-height: 26px; }
+  .doc { position: relative; padding: 44px clamp(24px, 10vw, 120px) 120px; margin: 0 24px 24px; background: #fff; border-radius: 14px; }
+  .kc { font-size: 12px; font-weight: 700; color: var(--color-accent); letter-spacing: 0.1em; }
+  h3 { margin: 10px 0 16px; font-size: 30px; font-weight: 650; letter-spacing: -0.02em; }
+  .doc p { margin: 0; font-size: 18px; line-height: 1.8; color: #3a3b39; }
+  .hit { position: relative; display: inline-block; }
+  .hl { position: absolute; inset: -2px -3px; background: rgb(99 102 241 / 0.22); border-radius: 4px; transform-origin: left; animation: selin 7s infinite; }
+  .w { position: relative; }
+  @keyframes selin {
+    0%, 15% { opacity: 0; transform: scaleX(0.2); }
+    22%, 100% { opacity: 1; transform: none; }
+  }
+  .pop { position: absolute; z-index: 2; left: -40px; top: calc(100% + 12px); width: 290px; padding: 16px; border-radius: 16px; background: var(--color-ink); color: #fff; box-shadow: var(--shadow-dark-float); line-height: 1.5; text-align: left; transform-origin: 30% 0; animation: popov 7s var(--ease-spring-open) infinite; }
+  .pop b { font-size: 18px; }
+  .ipa { color: rgb(255 255 255 / 0.55); font-size: 13px; }
+  .vn { font-size: 14px; color: rgb(255 255 255 / 0.85); }
+  .acts { display: flex; gap: 6px; margin-top: 12px; }
+  .acts span { height: 28px; padding: 0 10px; border-radius: 999px; background: rgb(255 255 255 / 0.12); font-size: 12px; font-weight: 650; display: inline-flex; align-items: center; }
+  .acts .save { background: var(--color-accent); }
+  @keyframes popov {
+    0%, 25% { opacity: 0; transform: translateY(8px) scale(0.96); }
+    32%, 92% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  .ach { margin-top: 26px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  .ach > span { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px; border-radius: 999px; background: var(--color-soft); font-size: 13.5px; animation: chip4 8s infinite; }
+  .ach i { width: 8px; height: 8px; border-radius: 50%; }
+  .ach b { font-weight: 700; }
+  .ach span span { color: var(--color-faint); }
+  @keyframes chip4 {
+    0%, 6% { background: var(--color-soft); color: var(--color-faint); }
+    10%, 24% { background: #fff; color: var(--color-ink); box-shadow: 0 6px 16px -8px rgb(17 18 17 / 0.3); }
+    28%, 100% { background: var(--color-soft); color: #3a3b39; }
+  }
+  .fine { margin: 14px 0 0; font-size: 12.5px; color: var(--color-faint); }
+  @media (prefers-reduced-motion: reduce) {
+    .pop { opacity: 1; animation: none; }
+  }
+</style>

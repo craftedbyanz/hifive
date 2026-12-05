@@ -1,0 +1,10 @@
+---
+import Landing from "../components/landing/Landing.astro";
+import Base from "../layouts/Base.astro";
+import { tr } from "../lib/i18n";
+
+const t = tr("vi");
+---
+<Base title={t("hifive — Học ngoại ngữ trên web và điện thoại", "hifive — Learn languages on the web and your phone", "hifive — 웹과 휴대폰에서 외국어 공부")} description={t("Học trên máy tính, ôn tiếp trên iPhone hay Android. Cùng một tài khoản, cùng một trí nhớ.", "Learn on your computer, review on iPhone or Android. One account, one memory.", "컴퓨터에서 배우고 iPhone이나 Android에서 복습해요. 계정 하나, 기억 하나.")}>
+  <Landing />
+</Base>

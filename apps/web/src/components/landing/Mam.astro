@@ -1,0 +1,121 @@
+---
+// §9 Mầm: the dark island on a tinted stage; underline tabs swap what Mầm says.
+import { langOf, tr } from "../../lib/i18n";
+
+const t = tr(langOf(Astro.url));
+const items = [
+  {
+    tab: t("Gợi ý", "Suggestions", "제안"),
+    k: t("Gợi ý · 20:14", "Suggestion · 20:14", "제안 · 20:14"),
+    t: t(
+      "Bạn đã ôn xong 24 thẻ. Nghe thêm 6 phút là đủ mục tiêu hôm nay.",
+      "You finished 24 cards. Six more minutes of listening and today’s goal is done.",
+      "카드 24장을 마쳤어요. 6분만 더 들으면 오늘 목표 달성!",
+    ),
+    a: t("Nghe ngay", "Listen now", "지금 듣기"),
+    c: t("Xong một việc, Mầm chỉ việc tiếp theo.", "Finish one thing and Mầm points to the next.", "하나를 마치면 Mầm이 다음을 알려줘요."),
+  },
+  {
+    tab: t("Chữa nhật ký", "Journal fixes", "일기 첨삭"),
+    k: t("Chữa nhật ký", "Journal fix", "일기 첨삭"),
+    t: t(
+      "“I am agree” → “I agree”. Agree đã là động từ, không cần “am”.",
+      "“I am agree” → “I agree”. Agree is already a verb, so “am” goes.",
+      "“I am agree” → “I agree”. agree는 이미 동사라서 am이 필요 없어요.",
+    ),
+    a: t("Xem cả bài", "See the entry", "전체 보기"),
+    c: t(
+      "Ba lượt chữa mỗi ngày, giải thích bằng tiếng Việt.",
+      "Three corrections a day, explained in Vietnamese.",
+      "하루 세 번, 베트남어로 설명해요.",
+    ),
+  },
+  {
+    tab: t("Nhận xét bài nói", "Speaking notes", "말하기 피드백"),
+    k: t("Nhận xét bài nói", "Speaking notes", "말하기 피드백"),
+    t: t(
+      "Lượt 3 nhanh hơn lượt 1: 112 → 138 từ/phút, ít ngập ngừng hơn hẳn.",
+      "Round 3 beat round 1: 112 → 138 words a minute, with far fewer pauses.",
+      "3회차가 1회차보다 빨라요: 분당 112 → 138단어, 망설임도 줄었어요.",
+    ),
+    a: t("Nghe lại", "Play back", "다시 듣기"),
+    c: t(
+      "Đo trên máy, chỉ gửi chữ, không gửi giọng.",
+      "Measured on your device; only text is sent, never your voice.",
+      "기기에서 측정하고, 목소리는 보내지 않아요.",
+    ),
+  },
+  {
+    tab: t("Hỏi đáp", "Questions", "질문"),
+    k: t("Hỏi đáp", "Questions", "질문"),
+    t: t(
+      "“Make” và “do” khác nhau thế nào? Make là tạo ra cái mới; do là làm một việc.",
+      "“Make” or “do”? Make creates something new; do carries out a task.",
+      "make와 do의 차이? make는 새로 만들고, do는 일을 해요.",
+    ),
+    a: t("Thêm ví dụ", "More examples", "예문 더 보기"),
+    c: t("Hỏi gì về bài học cũng được.", "Ask anything about your lessons.", "공부에 관한 건 뭐든 물어보세요."),
+  },
+];
+const first = items[0]!;
+---
+<section class="sec" style="padding-top:40px;text-align:center" data-mam data-items={JSON.stringify(items)}>
+  <div class="wrap">
+    <span class="scr" style="font-size:30px;color:#08B978;line-height:1">Mầm</span>
+    <h2 class="h2x rv" style="margin-top:16px" set:html={t("Bạn cứ học.<br>Mầm <span style=\"color:#08B978\">lo bước tiếp theo</span>.", "You learn.<br>Mầm <span style=\"color:#08B978\">plans the next step</span>.", "공부만 하세요.<br>다음 단계는 <span style=\"color:#08B978\">Mầm이</span>.")} />
+    <p class="lead rv2" set:html={t("Mầm biết hôm nay bạn đã ôn gì, nghe bao lâu, viết chưa. <b>Cần chữa bài thì chữa ngay tại chỗ.</b>", "Mầm knows what you reviewed, how long you listened and whether you wrote. <b>Corrections happen right there.</b>", "Mầm은 오늘의 공부를 알고 있어요. <b>첨삭도 바로 그 자리에서.</b>")} />
+    <div class="stage rv2">
+      <div class="island" data-island>
+        <span class="k"><i></i><span data-k>{first.k}</span></span>
+        <p data-t>{first.t}</p>
+        <span class="acts"><span class="a" data-a>{first.a}</span><span>{t("Để sau", "Later", "나중에")}</span></span>
+      </div>
+    </div>
+    <div class="ulx" role="tablist">{items.map((it, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"}>{it.tab}</button>)}</div>
+    <p class="mc" data-c>{first.c}</p>
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-mam]")) {
+    const items = JSON.parse(root.dataset.items!) as { k: string; t: string; a: string; c: string }[];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const island = root.querySelector<HTMLElement>("[data-island]")!;
+    const set = (sel: string, text: string) => {
+      root.querySelector(sel)!.textContent = text;
+    };
+    tabs.forEach((b, i) =>
+      b.addEventListener("click", () => {
+        tabs.forEach((x, j) => x.setAttribute("aria-selected", String(i === j)));
+        const it = items[i]!;
+        set("[data-k]", it.k);
+        set("[data-t]", it.t);
+        set("[data-a]", it.a);
+        set("[data-c]", it.c);
+        island.getAnimations().forEach((a) => a.cancel());
+        island.animate(
+          [
+            { transform: "scale(.94)", opacity: 0.4, filter: "blur(4px)" },
+            { transform: "none", opacity: 1, filter: "none" },
+          ],
+          { duration: 520, easing: "cubic-bezier(.26,1.12,.32,1)" },
+        );
+      }),
+    );
+  }
+</script>
+
+<style>
+  .stage { position: relative; margin: 46px auto 0; width: min(900px, 100%); height: 420px; border-radius: var(--radius-viewport); overflow: hidden; background: linear-gradient(170deg, #dccdfb, #ede5fe 60%, #f7f3ff); }
+  .island { position: absolute; left: 50%; top: 26px; width: min(560px, calc(100% - 32px)); translate: -50% 0; padding: 22px 24px; box-sizing: border-box; border-radius: 30px; background: var(--color-ink); color: #fff; text-align: left; box-shadow: 0 18px 36px rgb(0 0 0 / 0.35); }
+  .k { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgb(255 255 255 / 0.6); }
+  .k i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
+  .island p { margin: 10px 0 0; font-size: 18px; line-height: 1.55; }
+  .acts { display: flex; gap: 8px; margin-top: 16px; }
+  .acts span { height: 32px; padding: 0 14px; border-radius: 999px; background: rgb(255 255 255 / 0.12); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; }
+  .acts .a { background: #fff; color: var(--color-ink); }
+  .ulx { margin-top: 26px; display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; }
+  .ulx button { padding: 0 0 10px; border: 0; background: none; font: 500 15px var(--font-sans); color: var(--color-caption); cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .ulx button[aria-selected="true"] { color: var(--color-ink); border-color: var(--color-ink); }
+  .mc { margin: 16px auto 0; max-width: 480px; font-size: 14.5px; font-weight: 600; }
+</style>

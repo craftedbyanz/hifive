@@ -1,0 +1,136 @@
+---
+// §2 One memory: a rail of three demo viewports that steps every 6 s.
+import { langOf, tr } from "../../lib/i18n";
+
+const t = tr(langOf(Astro.url));
+const grades = [
+  [t("Học lại", "Again", "다시"), "1"],
+  [t("Khó", "Hard", "어려움"), "2"],
+  [t("Tốt", "Good", "좋음"), "3"],
+  [t("Dễ", "Easy", "쉬움"), "4"],
+];
+const good = grades[2]![0];
+---
+<section class="sec" style="padding-top:60px" data-demo>
+  <div class="wrap head">
+    <h2 class="h2x rv" set:html={t("Mọi từ bạn học.<br>Nằm trong <span class=\"scr\">một</span> trí nhớ.", "Every word you learn.<br>In <span class=\"scr\">one</span> memory.", "배운 모든 단어가<br><span class=\"scr\">하나의</span> 기억에.")} />
+    <p class="rv2 side" set:html={t("Ôn, nghe, đọc hay viết ở đâu cũng vậy. <b>Học trên web, nhớ trên điện thoại.</b>", "Review, listen, read or write anywhere. <b>Learn on the web, remember on your phone.</b>", "어디서 복습하든 마찬가지예요. <b>웹에서 배우고 휴대폰에서 기억해요.</b>")} />
+  </div>
+  <div class="viewport">
+    <div class="strip">
+      <div class="vp" style="background:linear-gradient(170deg,#C9CCFB,#E4E6FE 60%,#F1F2FF)">
+        <span class="pp">{t("Ôn thẻ", "Review", "복습")}</span>
+        <div class="flipw"><div class="flip">
+          <div class="face"><b class="word">thrive</b></div>
+          <div class="face back"><span><b class="mean">{t("phát triển mạnh", "to grow strongly", "번성하다")}</b><br /><span class="ex">Plants thrive in the sun.</span></span></div>
+        </div></div>
+        <div class="grades">
+          {grades.map(([n, k]) => <span class:list={["g", { good: n === good }]}>{n}<span>{k}</span></span>)}
+        </div>
+        <div class="cap">{t("Space để lật, 1–4 để chấm. Thẻ khó quay lại sớm, thẻ dễ đi xa.", "Space to flip, 1–4 to grade. Hard cards return soon, easy ones go far.", "Space로 뒤집고 1–4로 평가해요. 어려운 카드는 곧, 쉬운 카드는 나중에.")}</div>
+      </div>
+
+      <div class="vp" style="background:linear-gradient(170deg,#B4E6F1,#DDF4F9 60%,#F0FAFC)">
+        <span class="pp">{t("Nghe – Chép", "Dictation", "받아쓰기")}</span>
+        <div class="dict">
+          <span class="lbl"><span class="eq">{[8, 14, 10, 16, 9].map((h, i) => <i style={`height:${h}px;animation-delay:${[0, 0.1, 0.2, 0.05, 0.15][i]}s`} />)}</span>{t("Câu 3 / 12", "Sentence 3 / 12", "문장 3 / 12")}</span>
+          <div class="typed">She caught the bus</div>
+          <div class="oks">{["She", "caught", "the", "bus"].map((w, i) => <span style={`animation-delay:${i * 0.15}s`}>✓ {w}</span>)}</div>
+        </div>
+        <div class="cap">{t("Nghe từng câu, gõ lại, được chấm từng từ.", "Hear each sentence, type it, get every word checked.", "한 문장씩 듣고 입력하면 단어마다 채점돼요.")}</div>
+      </div>
+
+      <div class="vp" style="background:linear-gradient(170deg,#DCCDFB,#EDE5FE 60%,#F7F3FF)">
+        <span class="pp">{t("Đồng bộ", "Sync", "동기화")}</span>
+        <div class="laptop"><span><b>resilient</b><br /><span class="tick">✓ {good}</span></span></div>
+        <span class="flyer"></span>
+        <div class="ph phone"><span><span class="small">{t("Đã nhớ", "Remembered", "기억함")}</span><br /><b class="cnt"></b></span></div>
+        <div class="cap">{t("Bấm “Tốt” trên web, iPhone đã biết.", "Grade on the web, your iPhone already knows.", "웹에서 평가하면 iPhone도 바로 알아요.")}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: end; }
+  .side { margin: 0; color: var(--color-muted); font-size: 17px; line-height: 1.6; }
+  .side :global(b) { color: var(--color-ink); font-weight: 600; }
+  .viewport { margin-top: 50px; overflow: hidden; padding-left: max(24px, calc((100% - 1180px) / 2)); }
+  .strip { --step: 900px; display: flex; gap: 20px; animation: rail 18s var(--ease-in-out) infinite; }
+  @keyframes rail {
+    0%, 28% { transform: none; }
+    33%, 61% { transform: translateX(calc(-1 * var(--step))); }
+    66%, 95% { transform: translateX(calc(-2 * var(--step))); }
+    100% { transform: none; }
+  }
+  .vp { position: relative; flex: none; width: 880px; height: 500px; border-radius: var(--radius-viewport); overflow: hidden; }
+  .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 40px 30px; background: linear-gradient(transparent, rgb(17 18 17 / 0.55)); color: #fff; font-size: 17px; font-weight: 600; text-align: center; }
+  .pp { position: absolute; left: 24px; top: 22px; height: 30px; padding: 0 12px; border-radius: 999px; background: rgb(255 255 255 / 0.75); backdrop-filter: blur(10px); font-size: 12px; font-weight: 650; display: flex; align-items: center; gap: 6px; }
+  .pp::before { content: ""; width: 7px; height: 9px; border-left: 2.5px solid currentColor; border-right: 2.5px solid currentColor; box-sizing: border-box; }
+
+  .flipw { position: absolute; left: 50%; top: 70px; width: 340px; height: 220px; margin-left: -170px; perspective: 1200px; }
+  .flip { position: absolute; inset: 0; transform-style: preserve-3d; animation: flip 6s var(--ease-in-out) infinite; }
+  @keyframes flip {
+    0%, 22% { transform: rotateY(0); }
+    30%, 62% { transform: rotateY(180deg); }
+    70%, 100% { transform: rotateY(0); }
+  }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -30px rgb(67 56 202 / 0.5); display: grid; place-items: center; text-align: center; }
+  .back { transform: rotateY(180deg); }
+  .word { font-size: 46px; font-weight: 650; letter-spacing: -0.03em; }
+  .mean { font-size: 34px; font-weight: 650; }
+  .ex { color: var(--color-caption); font-size: 15px; }
+  .grades { position: absolute; left: 0; right: 0; top: 318px; display: flex; justify-content: center; gap: 8px; }
+  .g { height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
+  .g span { color: var(--color-faint); font-weight: 500; }
+  .g.good { animation: press 6s infinite; }
+  @keyframes press {
+    0%, 40%, 100% { transform: none; background: #fff; color: var(--color-ink); }
+    44%, 52% { transform: scale(0.94); background: var(--color-green); color: #fff; }
+  }
+
+  .dict { position: absolute; left: 50%; top: 90px; width: 600px; margin-left: -300px; padding: 28px; border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -30px rgb(14 116 144 / 0.45); }
+  .lbl { display: flex; align-items: center; gap: 10px; color: #0e7490; font-size: 13px; font-weight: 700; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .eq i { width: 3px; border-radius: 2px; background: var(--color-cyan); animation: wave 0.5s ease-in-out infinite alternate; transform-origin: bottom; }
+  .typed { margin-top: 18px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; width: 15ch; border-right: 2px solid var(--color-cyan); animation: type 6s steps(15) infinite; }
+  @keyframes type {
+    0%, 10% { width: 0; }
+    45%, 100% { width: 15ch; }
+  }
+  .oks { margin-top: 16px; display: flex; gap: 8px; }
+  .oks span { height: 30px; padding: 0 10px; border-radius: 999px; background: rgb(8 185 120 / 0.12); color: var(--color-ok); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; animation: okin 6s infinite; }
+  @keyframes okin {
+    0%, 48% { opacity: 0; transform: scale(0.6); }
+    55%, 90% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+
+  .laptop { position: absolute; left: 90px; top: 80px; width: 420px; height: 270px; border-radius: 14px; border: 8px solid #151615; background: #fff; display: grid; place-items: center; text-align: center; }
+  .laptop b { font-size: 34px; font-weight: 650; }
+  .tick { display: inline-block; margin-top: 10px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 650; line-height: 34px; animation: press 6s infinite; }
+  .flyer { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-violet); box-shadow: 0 0 0 6px rgb(139 92 246 / 0.2); offset-path: path("M440 200 C 560 90, 640 120, 690 200"); animation: fly 6s var(--ease-in-out) infinite; }
+  @keyframes fly {
+    0%, 30% { offset-distance: 0%; opacity: 0; }
+    35% { opacity: 1; }
+    65% { offset-distance: 100%; opacity: 1; }
+    70%, 100% { offset-distance: 100%; opacity: 0; }
+  }
+  .phone { position: absolute; right: 110px; top: 70px; width: 150px; height: 300px; background: #fff; text-align: center; color: var(--color-ink); }
+  .small { font-size: 12px; color: var(--color-caption); }
+  .cnt { font-size: 44px; font-weight: 650; }
+  .cnt::after { content: "15"; animation: cnt 6s infinite; }
+  @keyframes cnt {
+    0%, 64% { content: "15"; }
+    66%, 100% { content: "16"; }
+  }
+  @media (max-width: 900px) {
+    .head { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip { animation: none; overflow-x: auto; }
+    .typed { width: 15ch; }
+    .oks span { opacity: 1; animation: none; }
+    .flyer { display: none; }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import "@fontsource-variable/hanken-grotesk/wght.css";
+import "@fontsource/dancing-script/700.css";
+import "@fontsource/pangolin/400.css";
+import "../styles/global.css";
+import { LANGS, langOf, switchLang } from "../lib/i18n";
+import koFonts from "../styles/ko-fonts.css?url";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const lang = langOf(Astro.url);
+const site = Astro.site ?? new URL("https://hifive.app");
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    {lang === "ko" && <link rel="stylesheet" href={koFonts} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchLang(Astro.url, l), site)} />)}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Start a section's looping demos only while it is on screen.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) e.target.toggleAttribute("data-play", e.isIntersecting);
+        },
+        { rootMargin: "10% 0px" },
+      );
+      for (const el of document.querySelectorAll("[data-demo]")) io.observe(el);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+---
+import { LANG_NAMES, LANGS, langOf, switchLang } from "../lib/i18n";
+
+const lang = langOf(Astro.url);
+---
+<div class="lsw">
+  <button type="button" class="lbtn" aria-label="Ngôn ngữ / Language" aria-haspopup="menu">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
+    {lang.toUpperCase()}
+    <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+  </button>
+  <div class="lmenu" role="menu">
+    {LANGS.map((l) => (
+      <a role="menuitemradio" aria-checked={l === lang ? "true" : "false"} href={switchLang(Astro.url, l)} hreflang={l} lang={l}>
+        <span class="ck" />{LANG_NAMES[l]}<small>{l.toUpperCase()}</small>
+      </a>
+    ))}
+  </div>
+</div>
+<style>
+  .lsw { position: relative; padding-bottom: 8px; margin-bottom: -8px; }
+  .lbtn { height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--font-sans); color: #3a3b39; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+  .lbtn:hover, .lsw:hover .lbtn, .lsw:focus-within .lbtn { background: var(--color-soft); }
+  .lbtn:active { transform: scale(0.97); }
+  .chev { transition: transform 0.25s var(--ease-spring-open); }
+  .lsw:hover .chev, .lsw:focus-within .chev { transform: rotate(180deg); }
+  .lmenu { display: none; position: absolute; right: 0; top: 36px; z-index: 30; width: 210px; padding: 6px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgb(17 18 17 / 0.07), 0 12px 32px -12px rgb(17 18 17 / 0.25); animation: popin 0.22s var(--ease-spring-open) both; }
+  .lsw:hover .lmenu, .lsw:focus-within .lmenu { display: block; }
+  .lmenu a { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; font-size: 14px; font-weight: 550; color: var(--color-ink); text-decoration: none; transition: background 0.15s; }
+  .lmenu a:hover { background: var(--color-soft); }
+  .lmenu small { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--color-faint); letter-spacing: 0.06em; }
+  .ck { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #d4d4d1; display: grid; place-items: center; }
+  [aria-checked="true"] .ck { background: var(--color-accent); box-shadow: none; }
+  [aria-checked="true"] .ck::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+</style>

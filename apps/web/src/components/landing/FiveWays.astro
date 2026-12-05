@@ -1,0 +1,43 @@
+---
+// §6 Five ways: the night band with a dock of mode tiles that slides one tile at a time.
+import { href, langOf, tr } from "../../lib/i18n";
+import { icon, MODES } from "../../lib/modes";
+import Logo from "../Logo.astro";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const tiles = [...MODES, ...MODES];
+---
+<section class="night" data-demo>
+  <span class="kick"><Logo size={30} />{t("Năm cách học", "Five ways to learn", "다섯 가지 학습법")}</span>
+  <h2 class="h2x">{t("Nghe. Nói. Đọc. Viết.", "Listen. Speak. Read. Write.", "듣고. 말하고. 읽고. 써요.")}</h2>
+  <div class="dockw">
+    <div class="dock">{tiles.map((m) => <span class="tile" title={m[lang]} set:html={icon(m.color, m.icon, 28)} />)}</div>
+  </div>
+  <p class="say"><b>{t("Mỗi cách học một màu, chung một trí nhớ.", "Each way has its colour; all share one memory.", "방법마다 색이 있고, 기억은 하나예요.")}</b> {t("Từ bạn gặp khi nghe sẽ quay lại khi đọc, khi viết, và trong thẻ ôn ngày mai.", "A word you hear comes back when you read, write, and in tomorrow's review.", "들은 단어가 읽기, 쓰기, 내일의 복습에서 다시 나와요.")}</p>
+  <div class="acts">
+    <a class="btn" href={href(lang, "/features")} style="background:#F5F5F7;color:#111211">{t("Tìm hiểu thêm", "Learn more", "자세히")}</a>
+    <a class="go" href={href(lang, "/app")}>{t("Bắt đầu miễn phí", "Start free", "무료로 시작")} ›</a>
+  </div>
+</section>
+
+<style>
+  .night { background: #000; color: #fff; padding: 120px 24px; text-align: center; }
+  .kick { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; }
+  .h2x { margin-top: 14px; color: #fff; }
+  .dockw { width: 420px; max-width: 100%; margin: 30px auto 0; overflow: hidden; padding: 20px 0 6px; -webkit-mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); }
+  .dock { display: flex; gap: 16px; padding-left: 178px; animation: dock 10s var(--ease-in-out) infinite; }
+  @keyframes dock {
+    0%, 18% { transform: none; }
+    25%, 43% { transform: translateX(-80px); }
+    50%, 68% { transform: translateX(-160px); }
+    75%, 93% { transform: translateX(-240px); }
+    100% { transform: none; }
+  }
+  .tile { flex: none; width: 64px; height: 64px; border-radius: 16px; background: #151615; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+  .say { margin: 24px auto 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: rgb(255 255 255 / 0.6); }
+  .say b { color: #fff; font-weight: 600; }
+  .acts { margin-top: 28px; display: flex; justify-content: center; gap: 14px; align-items: center; }
+  .go { color: #a5b4fc; font-size: 15px; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+  .go:hover { color: #fff; }
+</style>

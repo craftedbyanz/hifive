@@ -1,0 +1,131 @@
+---
+// §8 Every day: segmented tabs over a curved carousel; the side slides bend away.
+import { href, langOf, tr } from "../../lib/i18n";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const slides = [
+  {
+    tab: t("Hôm nay", "Today", "오늘"),
+    v: t("3 việc · 15 phút", "3 steps · 15 min", "3가지 · 15분"),
+    d: t("Ôn 24 thẻ, nghe 6 phút, viết nhật ký", "Review 24 cards, listen 6 min, write a journal", "카드 24장, 듣기 6분, 일기 쓰기"),
+    bg: "linear-gradient(160deg,#C9CCFB,#8E93F5)",
+    cap: t(
+      "Lộ trình ba bước, Mầm xếp theo giờ và việc bạn đã làm.",
+      "Three steps, ordered by Mầm from the time and what you have done.",
+      "Mầm이 시간과 한 일에 맞춰 세 단계를 정해요.",
+    ),
+  },
+  {
+    tab: t("Vườn", "Garden", "정원"),
+    v: t("38 cây", "38 trees", "나무 38그루"),
+    d: t("Mỗi lần ôn xong là một cây mới", "Each finished review grows a tree", "복습을 마칠 때마다 나무 한 그루"),
+    bg: "linear-gradient(160deg,#B8F2D6,#08B978)",
+    cap: t(
+      "Cây từ web và iPhone mọc chung một vườn.",
+      "Trees from the web and your iPhone grow in one garden.",
+      "웹과 iPhone의 나무가 한 정원에서 자라요.",
+    ),
+  },
+  {
+    tab: t("Bảng xếp hạng", "Leaderboard", "순위"),
+    v: t("Hạng 4 lớp", "4th in class", "반 4위"),
+    d: t("6 giờ 20 phút tuần này", "6 h 20 min this week", "이번 주 6시간 20분"),
+    bg: "linear-gradient(160deg,#FDE68A,#F5B82E)",
+    cap: t("Theo tuần, tháng, toàn app hoặc theo lớp.", "By week or month, app-wide or by class.", "주간, 월간, 전체 또는 반별로."),
+  },
+  {
+    tab: t("Thống kê", "Stats", "통계"),
+    v: t("1.204 từ", "1,204 words", "1,204단어"),
+    d: t("đã nhớ · 41 ngày liên tiếp", "remembered · 41-day streak", "기억함 · 41일 연속"),
+    bg: "linear-gradient(160deg,#B4E6F1,#22C3DD)",
+    cap: t(
+      "Thời gian học, từ đã nhớ, lịch cả tháng.",
+      "Time studied, words remembered, the whole month.",
+      "공부 시간, 기억한 단어, 한 달 달력.",
+    ),
+  },
+  {
+    tab: t("Nhắc ôn", "Reminders", "알림"),
+    v: "20:30",
+    d: t("iPhone nhắc khi có thẻ đến hạn", "Your iPhone reminds you when cards are due", "복습할 카드가 있으면 iPhone이 알려요"),
+    bg: "linear-gradient(160deg,#DCCDFB,#A855F7)",
+    cap: t(
+      "Web cho bạn học; điện thoại nhắc bạn quay lại.",
+      "The web is for study; your phone calls you back.",
+      "웹에서 공부하고, 휴대폰이 다시 불러요.",
+    ),
+  },
+];
+---
+<section class="sec every" data-carousel data-slides={JSON.stringify(slides)}>
+  <div class="wrap">
+    <span class="scr" style="font-size:30px;color:#F97066;line-height:1">{t("Mỗi ngày", "Every day", "매일")}</span>
+    <h2 class="h2x rv" style="margin-top:16px" set:html={t("Ôn, nghe, viết.<br>Chỉ <span style=\"color:#F97066\">mười lăm phút</span>.", "Review, listen, write.<br>Just <span style=\"color:#F97066\">fifteen minutes</span>.", "복습, 듣기, 쓰기.<br><span style=\"color:#F97066\">15분</span>이면 돼요.")} />
+    <div class="segx" role="tablist">
+      {slides.map((s, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-i={i}>{s.tab}</button>)}
+    </div>
+  </div>
+  <div class="curv">
+    <div class="side l" data-l style={`background:${slides[4]!.bg}`}></div>
+    <div class="mid" data-c style={`background:${slides[0]!.bg}`}>
+      <span class="card" data-card><b class="k">{slides[0]!.tab}</b><b class="v">{slides[0]!.v}</b><span class="d">{slides[0]!.d}</span></span>
+      <a class="promo" href={href(lang, "/features")} style="height:40px;padding:0 6px 0 14px;background:rgba(255,255,255,.8)">{t("Xem tất cả tính năng", "See all features", "모든 기능 보기")}<span class="go" style="width:28px;height:28px">›</span></a>
+    </div>
+    <div class="side r" data-r style={`background:${slides[1]!.bg}`}></div>
+  </div>
+  <p class="capx" data-cap>{slides[0]!.cap}</p>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-carousel]")) {
+    const slides = JSON.parse(root.dataset.slides!) as { tab: string; v: string; d: string; bg: string; cap: string }[];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const show = (i: number) => {
+      const n = slides.length;
+      const s = slides[i]!;
+      tabs.forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+      const swap = () => {
+        $("[data-c]").style.background = s.bg;
+        $("[data-l]").style.background = slides[(i + n - 1) % n]!.bg;
+        $("[data-r]").style.background = slides[(i + 1) % n]!.bg;
+        $("[data-card]").innerHTML = "";
+        const card = $("[data-card]");
+        card.append(Object.assign(document.createElement("b"), { className: "k", textContent: s.tab }));
+        card.append(Object.assign(document.createElement("b"), { className: "v", textContent: s.v }));
+        card.append(Object.assign(document.createElement("span"), { className: "d", textContent: s.d }));
+        $("[data-cap]").textContent = s.cap;
+      };
+      if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(swap);
+      else swap();
+    };
+    tabs.forEach((b, i) => b.addEventListener("click", () => show(i)));
+  }
+</script>
+
+<style>
+  .every { text-align: center; overflow: hidden; }
+  .segx { display: inline-flex; margin-top: 34px; padding: 4px; border-radius: 999px; background: var(--color-soft); gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .segx button { height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; font: 600 13.5px var(--font-sans); color: var(--color-muted); white-space: nowrap; cursor: pointer; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+  .segx button[aria-selected="true"] { background: #fff; color: var(--color-ink); box-shadow: 0 2px 8px rgb(17 18 17 / 0.1); }
+  .curv { display: flex; justify-content: center; gap: 14px; perspective: 1400px; margin-top: 40px; }
+  .curv > div { flex: none; height: 420px; border-radius: var(--radius-card); overflow: hidden; position: relative; }
+  .side { width: 380px; opacity: 0.85; view-transition-name: none; }
+  .side.l { transform: rotateY(22deg) scale(0.92); transform-origin: right; view-transition-name: slide-l; }
+  .side.r { transform: rotateY(-22deg) scale(0.92); transform-origin: left; view-transition-name: slide-r; }
+  .mid { width: min(640px, calc(100vw - 48px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--color-ink); view-transition-name: slide-c; }
+  .card { padding: 20px 26px; border-radius: 22px; background: rgb(255 255 255 / 0.88); backdrop-filter: blur(10px); min-width: 340px; box-shadow: 0 24px 50px -30px rgb(17 18 17 / 0.5); view-transition-name: slide-card; }
+  .card :global(.k) { display: block; font-size: 13px; color: var(--color-caption); }
+  .card :global(.v) { display: block; margin-top: 6px; font-size: 34px; font-weight: 650; letter-spacing: -0.02em; }
+  .card :global(.d) { display: block; margin-top: 4px; font-size: 14px; color: var(--color-muted); }
+  .capx { margin: 26px auto 0; max-width: 460px; padding: 0 24px; font-size: 14px; color: var(--color-muted); view-transition-name: slide-cap; }
+  ::view-transition-group(slide-l), ::view-transition-group(slide-r), ::view-transition-group(slide-c) { animation-duration: 0.6s; animation-timing-function: var(--ease-spring-open); }
+  ::view-transition-old(slide-card) { animation: 0.25s ease both vt-out; }
+  ::view-transition-new(slide-card) { animation: 0.5s var(--ease-spring-open) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); filter: blur(4px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(4px); } }
+  @media (max-width: 1100px) {
+    .side { display: none; }
+  }
+</style>

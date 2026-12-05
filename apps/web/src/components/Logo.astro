@@ -1,0 +1,23 @@
+---
+// The five-bar logo on its ink tile (docs/web-design-system.md, Brand).
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 24, class: cls } = Astro.props;
+const id = `lg${Math.random().toString(36).slice(2, 8)}`;
+const bars = [
+  [25.8, 28, "#22C3DD"],
+  [37.9, 41, "#4C8DF6"],
+  [50, 50, "#6E72F5"],
+  [62.1, 38, "#8B5CF6"],
+  [74.2, 27, "#A855F7"],
+] as const;
+---
+<svg class={cls} aria-hidden="true" width={size} height={size} viewBox="0 0 100 100" style="flex:none;display:block">
+  <defs>
+    <radialGradient id={id} cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#2A2B33" /><stop offset="1" stop-color="#111211" /></radialGradient>
+  </defs>
+  <rect width="100" height="100" rx="22.5" fill={`url(#${id})`} />
+  {bars.map(([x, h, c]) => <rect class="bar" x={(x - 4.8).toFixed(1)} y={(76.5 - h).toFixed(1)} width="9.6" height={h} rx="4.8" fill={c} />)}
+</svg>

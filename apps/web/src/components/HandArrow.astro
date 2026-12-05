@@ -1,0 +1,10 @@
+---
+interface Props {
+  w?: number;
+  h?: number;
+  d?: string;
+  color?: string;
+}
+const { w = 60, h = 40, d = "M4 6C20 4 40 10 52 32M52 32L40 30M52 32L54 20", color = "#4338CA" } = Astro.props;
+---
+<svg aria-hidden="true" width={w} height={h} viewBox="0 0 60 40" fill="none" stroke={color} stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="arrow" pathLength="1" d={d} /></svg>

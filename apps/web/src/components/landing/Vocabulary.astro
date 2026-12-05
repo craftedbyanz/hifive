@@ -1,0 +1,129 @@
+---
+// §3 Vocabulary: a rail of colour cards, each holding a small working mock.
+import { href, langOf, tr } from "../../lib/i18n";
+import { icon } from "../../lib/modes";
+import Rail from "../Rail.astro";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const wave = (c: string, hs: number[]) =>
+  `<span class="eq">${hs.map((h, i) => `<i style="height:${h}px;background:${c};animation-delay:${(i * 0.07).toFixed(2)}s"></i>`).join("")}</span>`;
+const cards = [
+  {
+    bg: "linear-gradient(165deg,#4C8DF6,#2F6FE0)",
+    title: t("Từ điển", "Dictionary", "사전"),
+    text: t(
+      "Gõ là ra: nghĩa tiếng Việt, ví dụ, từ liên quan và trí nhớ của bạn.",
+      "Type and it’s there: the Vietnamese meaning, examples, related words and your memory of it.",
+      "입력하면 바로: 베트남어 뜻, 예문, 관련어, 내 기억까지.",
+    ),
+    mock: `<div class="m white"><b>resilient</b> <span class="ipa">/rɪˈzɪliənt/</span><br><span>kiên cường, mau phục hồi</span></div>`,
+    foot: [t("Phím tắt", "Shortcut", "단축키"), t("⌘K tra ở mọi trang", "⌘K looks up on any page", "어느 페이지에서든 ⌘K")],
+  },
+  {
+    bg: "linear-gradient(165deg,#22C3DD,#0E9FB8)",
+    title: t("Lưu từ", "Save words", "단어 저장"),
+    text: t(
+      "Một chạm là thành thẻ. Hoàn tác được, đồng bộ ngay.",
+      "One tap makes a card. Undo any time; it syncs at once.",
+      "한 번 누르면 카드가 돼요. 되돌리기 가능, 바로 동기화.",
+    ),
+    mock: `<div class="m glass"><span class="okp">✓ ${t("Đã thêm vào Từ đã lưu", "Added to Saved words", "저장한 단어에 추가됨")}</span></div>`,
+    foot: [t("Đồng bộ", "Sync", "동기화"), t("iPhone có ngay sau vài giây", "On your iPhone in seconds", "몇 초 만에 iPhone에")],
+  },
+  {
+    bg: "linear-gradient(165deg,#A855F7,#8B5CF6)",
+    title: t("Bộ theo chủ đề", "Topic decks", "주제별 덱"),
+    text: t(
+      "Gõ “du lịch”, Mầm chọn từ, nghĩa lấy từ từ điển.",
+      "Type “travel”, Mầm picks the words, meanings come from the dictionary.",
+      "“여행”을 입력하면 Mầm이 단어를 골라요.",
+    ),
+    mock: `<div class="chips">${["passport", "itinerary", "check in", "luggage", "souvenir"].map((w) => `<span>${w}</span>`).join("")}</div>`,
+    foot: [t("Chủ đề", "Topics", "주제"), t("Du lịch, công việc, IELTS…", "Travel, work, IELTS…", "여행, 업무, IELTS…")],
+  },
+  {
+    bg: "#F4F4F2",
+    dark: false,
+    title: t("Nhớ lại từ", "Recall", "떠올리기"),
+    text: t(
+      "Thấy nghĩa, gõ từ. Gõ đúng là một lần ôn.",
+      "See the meaning, type the word. Getting it right counts as a review.",
+      "뜻을 보고 단어를 입력해요. 맞히면 복습 한 번.",
+    ),
+    mock: `<div class="m white shadow"><span class="ipa">kiên cường</span><br><b class="big">resil<span class="caret">i</span></b></div>`,
+    foot: [t("Bàn phím", "Keyboard", "키보드"), t("Enter để kiểm tra", "Enter to check", "Enter로 확인")],
+  },
+  {
+    bg: "linear-gradient(165deg,#F5B82E,#E8930C)",
+    title: t("Nghe phát âm", "Hear it", "발음 듣기"),
+    text: t(
+      "Giọng Mỹ hay giọng Anh, nghe từ và cả câu ví dụ.",
+      "American or British voice, for the word and its example.",
+      "미국식, 영국식으로 단어와 예문을 들어요.",
+    ),
+    mock: `<div class="m white row"><span class="play">▶</span>${wave("#E8930C", [8, 16, 11, 18, 9, 14])}<b class="sm">US · UK</b></div>`,
+    foot: [t("Phím tắt", "Shortcut", "단축키"), t("R để nghe lại", "R to replay", "R로 다시 듣기")],
+  },
+  {
+    bg: "linear-gradient(165deg,#08B978,#047857)",
+    title: t("Trí nhớ của từ", "Word memory", "단어 기억"),
+    text: t(
+      "Mỗi từ có một mức nhớ, tính từ mọi lần bạn ôn.",
+      "Every word has a memory level, worked out from all your reviews.",
+      "모든 복습으로 단어마다 기억 수준을 계산해요.",
+    ),
+    mock: `<div class="m white"><b class="sm">resilient</b><span class="bars">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < 3 ? "on" : ""}"></i>`).join("")}</span><span class="ipa">${t("Ôn lại sau 9 ngày", "Next review in 9 days", "9일 후 복습")}</span></div>`,
+    foot: [
+      t("Một trí nhớ", "One memory", "하나의 기억"),
+      t("Một từ trong nhiều bộ vẫn là một", "One word in many decks is still one", "여러 덱에 있어도 한 단어"),
+    ],
+  },
+];
+---
+<section class="sec" style="padding-top:40px" data-demo>
+  <div class="wrap">
+    <h2 class="leadx rv"><span class="scr" style="color:#4C8DF6">{t("Từ vựng.", "Vocabulary.", "어휘.")}</span> <span class="grey">{t("Mỗi từ có chỗ của nó.", "Every word has its place.", "모든 단어에 자리가 있어요.")}</span></h2>
+  </div>
+  <Rail>
+    {cards.map((c) => {
+      const fg = c.dark === false ? "#111211" : "#fff";
+      return (
+        <article class="card3 lift" style={`background:${c.bg};color:${fg}`}>
+          <h3><Fragment set:html={icon(fg, "<circle cx='12' cy='12' r='8'/>", 22)} />{c.title}</h3>
+          <p>{c.text}</p>
+          <a class="more" href={href(lang, "/features")} style={c.dark === false ? "background:#111211;color:#fff" : ""}>{t("Tìm hiểu thêm", "Learn more", "자세히")}</a>
+          <div class="mock" set:html={c.mock} />
+          <span class="foot3"><b>{c.foot[0]}</b><br />{c.foot[1]}</span>
+        </article>
+      );
+    })}
+  </Rail>
+</section>
+
+<style>
+  .card3 { flex: none; width: 300px; height: 460px; border-radius: var(--radius-card); padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden; }
+  h3 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+  p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.92; }
+  .mock { margin-top: 22px; }
+  .foot3 { margin-top: auto; font-size: 11.5px; opacity: 0.85; line-height: 1.45; }
+  .mock :global(.m) { padding: 14px; border-radius: 16px; color: var(--color-ink); }
+  .mock :global(.white) { background: #fff; }
+  .mock :global(.glass) { background: rgb(255 255 255 / 0.18); }
+  .mock :global(.shadow) { box-shadow: 0 10px 24px -14px rgb(17 18 17 / 0.3); }
+  .mock :global(.row) { display: flex; align-items: center; gap: 10px; }
+  .mock :global(.ipa) { color: var(--color-caption); font-size: 13px; }
+  .mock :global(.big) { font-size: 22px; }
+  .mock :global(.sm) { font-size: 13px; }
+  .mock :global(.caret) { border-right: 2px solid var(--color-accent); animation: blink 1s steps(1) infinite; }
+  .mock :global(.okp) { display: inline-flex; height: 30px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--color-ok); font-weight: 650; font-size: 13px; align-items: center; }
+  .mock :global(.chips) { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mock :global(.chips span) { height: 28px; padding: 0 10px; border-radius: 999px; background: #fff; color: var(--color-ink); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; }
+  .mock :global(.play) { width: 34px; height: 34px; border-radius: 50%; background: var(--color-sun); color: #fff; display: grid; place-items: center; font-size: 12px; }
+  .mock :global(.eq) { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .mock :global(.eq i) { width: 3px; border-radius: 2px; transform-origin: bottom; animation: wave 0.5s ease-in-out infinite alternate; }
+  .mock :global(.bars) { display: flex; gap: 4px; margin: 8px 0 6px; }
+  .mock :global(.bars i) { flex: 1; height: 8px; border-radius: 999px; background: #e4e4e2; }
+  .mock :global(.bars i.on) { background: var(--color-green); }
+  @keyframes blink { 50% { border-color: transparent; } }
+</style>

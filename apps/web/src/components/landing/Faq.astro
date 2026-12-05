@@ -1,0 +1,99 @@
+---
+// §12 FAQ: a sticky title and an exclusive accordion built on <details name>.
+import { href, langOf, tr } from "../../lib/i18n";
+
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const faqs = [
+  [
+    t("Tôi học được những ngôn ngữ nào?", "Which languages can I learn?", "어떤 언어를 배울 수 있나요?"),
+    t(
+      "Tiếng Anh có đủ khoá: từ điển, thẻ, Nghe – Chép, đọc hiểu, nhật ký. Tiếng Hàn đã có từ điển, thẻ và nhật ký, cấp độ theo TOPIK. Tiếng Trung và tiếng Nhật đang được chuẩn bị.",
+      "English has the full course: dictionary, cards, dictation, reading and journal. Korean has the dictionary, cards and journal, levelled on TOPIK. Chinese and Japanese are coming.",
+      "영어는 전체 과정이 있고, 한국어는 사전·카드·일기가 있어요(TOPIK 기준). 중국어와 일본어는 준비 중이에요.",
+    ),
+  ],
+  [
+    t("hifive có mất phí không?", "Does hifive cost anything?", "hifive는 유료인가요?"),
+    t(
+      "Hiện tại miễn phí, không giới hạn thời gian. Khi có gói trả phí, những gì bạn đang dùng vẫn dùng được.",
+      "It is free for now, with no time limit. When a paid plan comes, what you use today stays usable.",
+      "지금은 기간 제한 없이 무료예요. 유료 요금제가 생겨도 지금 쓰는 기능은 계속 쓸 수 있어요.",
+    ),
+  ],
+  [
+    t("Web và điện thoại có dùng chung dữ liệu không?", "Do the web and my phone share data?", "웹과 휴대폰이 데이터를 공유하나요?"),
+    t(
+      "Có. Cùng một tài khoản, cùng một trí nhớ: chấm thẻ trên web thì iPhone hay Android biết sau vài giây.",
+      "Yes. One account, one memory: grade a card on the web and your iPhone or Android knows within seconds.",
+      "네. 계정 하나, 기억 하나예요. 웹에서 평가하면 몇 초 만에 휴대폰도 알아요.",
+    ),
+  ],
+  [
+    t("Có cần cài gì không?", "Do I need to install anything?", "설치가 필요한가요?"),
+    t(
+      "Không. Mở trình duyệt là học được. Muốn có biểu tượng riêng thì cài hifive như một ứng dụng từ Chrome, Edge hoặc Safari.",
+      "No. Open a browser and learn. For an icon of its own, install hifive as an app from Chrome, Edge or Safari.",
+      "아니요. 브라우저만 있으면 돼요. Chrome, Edge, Safari에서 앱처럼 설치할 수도 있어요.",
+    ),
+  ],
+  [
+    t("Mất mạng thì sao?", "What if I lose the connection?", "인터넷이 끊기면요?"),
+    t(
+      "Trên điện thoại, hifive học được hoàn toàn không cần mạng. Trên web, mạng chập chờn giữa buổi ôn cũng không sao: các lần chấm chờ sẵn và tự gửi khi có mạng lại.",
+      "On your phone, hifive works fully offline. On the web, a dropped connection mid-review is fine: your grades wait and send themselves when you are back.",
+      "휴대폰에서는 오프라인으로 모두 쓸 수 있어요. 웹에서 복습 중 끊겨도 평가가 기다렸다가 다시 연결되면 전송돼요.",
+    ),
+  ],
+  [
+    t("AI dùng dữ liệu của tôi thế nào?", "How does AI use my data?", "AI는 내 데이터를 어떻게 쓰나요?"),
+    t(
+      "AI chỉ đọc đúng phần bạn nhờ: bài nhật ký cần chữa, câu ghép cần chấm, lời nói đã chuyển thành chữ. Bản ghi âm không bao giờ rời máy của bạn.",
+      "AI reads only what you ask it to: the journal to correct, the sentence to check, a transcript. Recordings never leave your device.",
+      "AI는 요청한 부분만 읽어요: 첨삭할 일기, 채점할 문장, 받아 적은 말. 녹음은 기기를 떠나지 않아요.",
+    ),
+  ],
+];
+---
+<section class="sec" id="faq">
+  <div class="wrap cols">
+    <div class="side">
+      <span class="kcaps">{t("Trước khi bắt đầu", "Before you start", "시작하기 전에")}</span>
+      <h2 class="h2x" style="margin-top:14px" set:html={t("Yên tâm<br>bắt đầu <span class=\"scr\">học</span>.", "Start learning<br>with <span class=\"scr\">peace of mind</span>.", "안심하고<br><span class=\"scr\">시작하세요</span>.")} />
+      <p class="more2">
+        {t("Còn thắc mắc?", "More questions?", "궁금한 점이 더 있나요?")} <a href={href(lang, "/guide")}>{t("Hỏi Mầm trong Hướng dẫn", "Ask Mầm in the guide", "가이드에서 Mầm에게 물어보기")}</a> {t("hoặc", "or", "또는")} <a href={href(lang, "/feedback")}>{t("gửi góp ý", "send feedback", "의견 보내기")}</a>.
+      </p>
+    </div>
+    <div class="list">
+      {faqs.map(([q, a], i) => (
+        <details class="q" name="faq" open={i === 0}>
+          <summary>{q}<span class="pl" aria-hidden="true">+</span></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+  .side { position: sticky; top: 112px; }
+  .more2 { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-muted); }
+  .more2 a { color: var(--color-accent-deep); font-weight: 600; text-decoration: none; }
+  .more2 a:hover { text-decoration: underline; }
+  .list { display: grid; gap: 12px; }
+  .q { border-radius: var(--radius-panel); box-shadow: inset 0 0 0 1px rgb(17 18 17 / 0.08); background: #fff; transition: box-shadow 0.3s; }
+  .q:hover { box-shadow: inset 0 0 0 1px rgb(99 102 241 / 0.35); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 22px; font-size: 16px; font-weight: 650; cursor: pointer; list-style: none; border-radius: var(--radius-panel); }
+  summary::-webkit-details-marker { display: none; }
+  .pl { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--color-accent-wash); color: var(--color-accent-deep); display: grid; place-items: center; font-size: 18px; transition: transform 0.35s var(--ease-spring-open); }
+  .q[open] .pl { transform: rotate(45deg); }
+  .q::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease-spring-open), content-visibility 0.45s allow-discrete; }
+  .q[open]::details-content { block-size: auto; }
+  .q p { margin: 0; padding: 0 80px 24px 22px; font-size: 15px; line-height: 1.65; color: var(--color-muted); }
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: 1fr; gap: 40px; }
+    .side { position: static; }
+    .q p { padding-right: 22px; }
+  }
+</style>
