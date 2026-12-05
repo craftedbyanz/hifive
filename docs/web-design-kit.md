@@ -129,7 +129,7 @@ Everything respects `prefers-reduced-motion`: loops stop and entrances become fa
 
 | Component | Build | hifive use |
 |---|---|---|
-| **Nav capsule** | Fixed, 1180 wide, white at 82 % with 16 px blur and a hairline. A white fade band sits under it. Hovering a link dims the other links. | Signed out: Tính năng · Có gì mới (Mới badge) · Hướng dẫn · Góp ý, with "Đăng nhập". Signed in: Hôm nay · Ôn tập · Luyện nghe · Nhật ký · Bộ thẻ · Vườn, with the sync dot and "Ôn 24 thẻ". |
+| **Nav capsule** | Fixed, 1180 wide, white at 82 % with 16 px blur and a hairline. A white fade band sits under it. Hovering a link dims the other links. | Signed out: Tính năng · Có gì mới (Mới badge) · Hướng dẫn · Góp ý, with "Đăng nhập". Signed in: Hôm nay · Ôn tập · Luyện nghe · Đọc, viết · Từ của tôi · Vườn, then ⌘K, the language switch, the sync dot, "Ôn 24 thẻ" and the avatar (account). "Đăng nhập" opens the sign-in page. |
 | **Promo pill** | A white pill with a hairline: coloured label chip, short text, an optional mono code and an arrow. Hover darkens the border, adds a shadow and darkens the arrow. | "Mới · Đọc hiểu 5 bước →" above the landing hero. |
 | **Primary button** | Ink pill 48–56 px tall with weight-600 text; hover `ink-hover` and 2 px rise; press 0.97. | "Đăng nhập", "Bắt đầu ôn". |
 | **Secondary button** | A white or `soft` pill with a hairline. | "Tìm hiểu thêm". |
@@ -167,6 +167,14 @@ Everything respects `prefers-reduced-motion`: loops stop and entrances become fa
 | Hướng dẫn | Page hero with the ask box and suggestions → "Mới dùng?" links → alternating topic sections with drawn bar art. |
 | Góp ý | A split page: heading with markers and a hand note on the left; kind picker and form on the right; a drawn tick when sent. |
 | Signed-in Hôm nay | App nav → greeting and search → today's steps → practice → garden. No footer: after sign-in the site is the study app. |
+| Đăng nhập | Script lockup, two-line heading. Left panel: Apple and Google. Right panel: a QR (scan line, 60 s countdown) and three numbered steps; once the phone confirms, a drawn tick and "Vào học". |
+| Luyện nghe | Kicker and heading left, segmented Nghe hiểu · Nghe – Chép · Nói theo right. Main: a tinted player (sentence progress, waveform, speed, shortcuts), the typing field, then word-by-word results (green right, red wrong, dashed missing), one explanation and actions. Side: today's minutes, next lessons, a Mầm note. |
+| Đọc, viết | One page with three tabs. Nhật ký: the editor card (date, prompt, word count, "Nhờ Mầm chữa") with corrections inline (struck red, added green), and correction cards in the side. Đọc hiểu: a five-step stepper, the article card and the learner's questions. Ghép câu: sentence chips, the answer field, the verdict card. |
+| Từ của tôi | A big count of remembered words, deck tiles in their colours (the chosen one ringed), then the chosen deck's word table: word, meaning, five memory bars, next review. "Tạo bộ mới" opens a sheet with topic chips, "Mầm chọn 20 từ" or "Dán danh sách". |
+| Vườn | An illustrated garden of trees in the mode colours that grow in one by one, three stat tiles and a dark focus card with a 25-minute ring. |
+| Tài khoản | Sync panel (status, "Đồng bộ ngay", devices) beside settings rows: interface language, study language, daily goal, voice, review shortcuts (toggle), browser extension, reminders (on the phone). A quiet row for data export, sign-out and deleting the account. |
+| ⌘K | A centred glass palette over the blurred page: search field, grouped results (Từ điển, Từ của tôi, Đi tới with G-key shortcuts, Hành động), a hint bar. |
+| Tiện ích trình duyệt | On any article a selected word gets the dark bubble (meaning, save, translate sentence, which deck has it). The toolbar icon shows the due count and opens a popup: due cards, "Ôn ngay", words saved from the page. |
 
 ## 5. Landing as a product showcase
 
