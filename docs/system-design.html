@@ -67,7 +67,7 @@
 <div class="wrap">
 <nav>
   <div class="brand">hifive</div>
-  <div class="sub">System design · bản nháp v0.2 · 16/12/2026</div>
+  <div class="sub">System design · bản nháp v0.3 · 16/12/2026</div>
   <ol>
     <li><a href="#status">0. Trạng thái và cách review</a></li>
     <li><a href="#product">1. Sản phẩm và kinh doanh</a>
@@ -108,6 +108,9 @@
         <li><a href="#d-heavy">File nặng</a></li>
         <li><a href="#d-search">Tìm từ điển</a></li>
         <li><a href="#d-leader">Leaderboard</a></li>
+        <li><a href="#d-mistakes">Mistake Log</a></li>
+        <li><a href="#d-ipa">Phát âm (IPA)</a></li>
+        <li><a href="#d-music">Nhạc khi tập trung</a></li>
       </ol>
     </li>
     <li><a href="#bottlenecks">8. Bottleneck và trade-off</a></li>
@@ -153,6 +156,7 @@
   <tr><td>v1 chỉ dùng Postgres (chưa cần Redis, NoSQL)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a>, <a href="#bottlenecks">8</a></td></tr>
   <tr><td>Bảng riêng theo từng loại dữ liệu thay cho bảng <code>records</code> chung</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a></td></tr>
   <tr><td>Giữ Firebase Authentication (Apple, Google)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#hld">6</a></td></tr>
+  <tr><td>Thêm ba tính năng: Phát âm (IPA), Mistake Log (sổ lỗi sai), nhạc khi tập trung</td><td><span class="tag proposed">Proposed</span></td><td><a href="#d-mistakes">7.9</a>, <a href="#d-ipa">7.10</a>, <a href="#d-music">7.11</a></td></tr>
   <tr><td>Mục tiêu quy mô (DAU)</td><td><span class="tag open">Open</span></td><td><a href="#users">2.2</a></td></tr>
 </table>
 <div class="box note">
@@ -177,13 +181,15 @@
   <tr><td>Memory core</td><td>Ôn thẻ đến hạn với 4 mức (Học lại, Khó, Tốt, Dễ), học từ mới, "Nhớ lại từ" (gõ từ từ nghĩa), xem mức nhớ và dự báo 7 ngày</td><td>Server: review log, card state (FSRS), kế hoạch Hôm nay. Cached: một lô thẻ đến hạn để ôn được khi offline</td><td>Có</td></tr>
   <tr><td>Bộ thẻ</td><td>Tạo, đổi tên, xoá bộ; thêm, sửa, xoá từ; lưu từ từ từ điển; tạo bộ bằng AI; bộ theo chủ đề</td><td>Server</td><td>Có</td></tr>
   <tr><td>Từ điển</td><td>Tìm từ, mở mục từ (định nghĩa, giải thích tiếng Việt, ví dụ), dịch câu</td><td>Device: gói lite để tra offline. Server: mục từ đầy đủ, tìm kiếm cho web, dịch</td><td>Có (tìm qua server)</td></tr>
+  <tr><td>Phát âm (IPA) <span class="tag proposed">Mới</span></td><td>Học bảng IPA (44 âm tiếng Anh): mỗi âm có audio, hình khẩu hình, từ ví dụ; luyện cặp tối thiểu (ship / sheep) bằng tai; đọc to để được chấm; bấm vào phiên âm ở bất kỳ thẻ nào để mở bài của âm đó; âm hay nhầm được đưa vào ôn</td><td>Server: tiến độ từng âm (là thẻ trong memory core), kết quả luyện. CDN: audio âm và ví dụ. Device: thu âm, nhận giọng nói</td><td>Có (chấm đọc to làm sau)</td></tr>
+  <tr><td>Mistake Log (sổ lỗi sai) <span class="tag proposed">Mới</span></td><td>Tự gom mọi lỗi từ mọi tính năng: thẻ chấm Học lại, đáp án game sai, từ chép sai, từ bị bỏ khi đọc to, âm IPA nhầm, lỗi AI sửa trong nhật ký và ghép câu. Xem theo loại lỗi, luyện lại nhanh các lỗi, lỗi tự "đã khắc phục" khi làm đúng nhiều lần, xem lỗi hay gặp nhất</td><td>Server: ghi lỗi ngay trong transaction của Push và của kết quả AI, tính trạng thái từng lỗi</td><td>Có</td></tr>
   <tr><td>Luyện nghe</td><td>Nghe hiểu (playlist YouTube), Nghe – Chép (chấm từng từ), Nói theo (shadowing)</td><td>Server: tiến độ, điểm. CDN: audio bài học. Device: thu âm và nhận giọng nói (chỉ gửi điểm lên)</td><td>Nghe và chép; nói làm sau</td></tr>
   <tr><td>Luyện nói 4-3-2</td><td>Ba vòng thu âm theo chủ đề, AI nhận xét transcript</td><td>Device: thu âm, chỉ số. Server: chỉ số, AI feedback</td><td>Sau</td></tr>
   <tr><td>Đọc hiểu (SQ3R)</td><td>Năm bước; tóm tắt được AI chấm; đọc lại sau 1, 3, 7, 14, 30 ngày</td><td>Server: các lần recital, hạn đọc lại, AI chấm</td><td>Có</td></tr>
   <tr><td>Ghép câu</td><td>Ghép các câu ngắn; đáp án mẫu chấm ngay, câu khác nhờ AI</td><td>Server: điểm cao nhất, AI chấm. Cached: bộ câu và đáp án mẫu</td><td>Có</td></tr>
   <tr><td>Nhật ký</td><td>Mỗi ngày một bài bằng ngôn ngữ đang học, AI nhận xét khi yêu cầu, nhắc buổi tối</td><td>Server: bài viết, AI review</td><td>Có</td></tr>
   <tr><td>Game</td><td>Chọn từ (nghĩa → 4 từ), FlowLetter</td><td>Server: kết quả, XP; trả lời một từ đến hạn được tính là một lượt ôn</td><td>Có</td></tr>
-  <tr><td>Vườn và tập trung</td><td>Phiên tập trung làm cây lớn; rời điện thoại thì cây héo; Live Activity; chặn ứng dụng</td><td>Server: phiên tập trung, khu vườn. Device: Live Activity, Family Controls, phát hiện khoá máy</td><td>Chỉ xem vườn</td></tr>
+  <tr><td>Vườn và tập trung</td><td>Phiên tập trung làm cây lớn; rời điện thoại thì cây héo; Live Activity; chặn ứng dụng; <b>nhạc khi tập trung</b> <span class="tag proposed">Mới</span>: chọn nhạc nền hoặc âm thanh thiên nhiên (mưa, rừng, sóng, lofi, tiếng ồn trắng), trộn nhiều lớp, chỉnh âm lượng từng lớp, phát tiếp khi khoá máy, tải về để nghe offline</td><td>Server: phiên tập trung, khu vườn, danh mục nhạc. CDN: file nhạc. Device: Live Activity, Family Controls, phát hiện khoá máy, phát nhạc nền và cache</td><td>Chỉ xem vườn</td></tr>
   <tr><td>Tiến bộ</td><td>Thống kê, chuỗi ngày, ngày học, Mầm (coach) gợi ý việc tiếp theo</td><td>Server (tổng theo ngày tính sẵn)</td><td>Có</td></tr>
   <tr><td>Cộng đồng</td><td>Chia sẻ bộ thẻ bằng link hoặc mã, Khám phá bộ công khai, báo cáo, chặn; nhóm học và lớp học với mục tiêu tuần và bài giao; leaderboard</td><td>Server</td><td>Có</td></tr>
   <tr><td>Nhắc nhở</td><td>Nhắc ôn hằng ngày, nhắc viết nhật ký, mười từ mỗi ngày trên màn hình khoá</td><td>Hiện tại: điện thoại tự đặt lịch. Đề xuất: push từ server (<a href="#d-push">7.5</a>); từ trên màn hình khoá vẫn ở máy</td><td>Web push sau</td></tr>
@@ -216,7 +222,7 @@
   <tr><th>Tần suất</th><th>Hành vi</th><th>Read hay write</th></tr>
   <tr><td>Nhiều lần mỗi phiên</td><td>Chấm một thẻ; trả lời một câu game; xong một câu chép chính tả</td><td>Write (nhỏ, append-only)</td></tr>
   <tr><td>Mỗi lần mở app</td><td>Mở Home (kế hoạch hôm nay, coach, vườn); nhận thay đổi từ thiết bị khác</td><td>Read</td></tr>
-  <tr><td>Hằng ngày</td><td>Nghe một bài; xong một phiên tập trung; viết nhật ký; tra từ</td><td>Read (audio, mục từ), write (tiến độ)</td></tr>
+  <tr><td>Hằng ngày</td><td>Nghe một bài; xong một phiên tập trung (có nhạc); viết nhật ký; tra từ; luyện vài âm IPA; xem và luyện lại sổ lỗi</td><td>Read (audio, mục từ), write (tiến độ)</td></tr>
   <tr><td>Thỉnh thoảng</td><td>Hỏi AI (tạo bộ, nhật ký, đọc, ghép câu, nói, dịch); tạo hoặc sửa bộ thẻ; chia sẻ bộ; mở Khám phá; mở lớp; mở leaderboard</td><td>Read và write; AI chậm và tốn tiền</td></tr>
   <tr><td>Hiếm</td><td>Đăng nhập trên máy mới; xoá tài khoản; xuất dữ liệu; gửi góp ý</td><td>Write</td></tr>
 </table>
@@ -236,6 +242,8 @@
   <li><b>Văn bản ngắn</b>: nhật ký, AI feedback, tóm tắt đọc hiểu (gửi cho AI, không lưu).</li>
   <li><b>Audio</b>: bài nghe thu sẵn, trung bình khoảng 1,2 MB mỗi file (1.958 file, 2,4 GB cho tiếng Anh hiện nay). Chỉ đọc, phục vụ từ object storage qua CDN.</li>
   <li><b>Pack</b>: catalog từ (vài chục KB), gói từ điển lite (en-vi 4,7 MB, ko-vi 8,6 MB), gói chữ bài nghe (2,8 MB đã nén). Có version, bất biến, qua CDN.</li>
+  <li><b>Audio phát âm (IPA)</b>: 44 âm cộng khoảng 500 từ và cặp tối thiểu, file ngắn, tổng vài MB đến vài chục MB. Bất biến, qua CDN, app tải trọn gói để luyện offline.</li>
+  <li><b>Nhạc khi tập trung</b>: track loop dài 3–10 phút, AAC 96–128 kbps, khoảng 3–8 MB mỗi track; 30–50 track ≈ 200–300 MB. Bất biến, qua CDN, app chỉ tải track người học chọn rồi giữ lại.</li>
   <li><b>Ảnh</b>: chỉ ảnh chụp màn hình kèm góp ý (tuỳ chọn, nhỏ). Không có ảnh hay video người dùng.</li>
   <li><b>Không bao giờ upload</b>: bản thu âm và khung hình camera ở lại trên điện thoại (cam kết riêng tư).</li>
 </ul>
@@ -312,15 +320,18 @@ dung lượng review/năm          ~44 GB            ~440 GB
 card_state (số đăng ký × ~500 từ)            25 M (~4 GB)    500 M (~75 GB)
 row hoạt động khác (≈20/DAU/ngày, 150 B)     ~11 GB/năm      ~110 GB/năm
 nhật ký (0,3/DAU/ngày, 1 KB)                 ~1 GB/năm       ~11 GB/năm
+mistake log (~10 lỗi mới hoặc cập nhật/DAU/ngày, 200 B; gộp lỗi trùng)
+                                              ~3 GB/năm       ~30 GB/năm
 mục từ điển đầy đủ                            ~2 GB (cần đo; tăng theo số ngôn ngữ)
 -------------------------------------------------------------------
 Postgres, cuối năm 1                          ~60 GB          ~640 GB
-object storage (audio, pack, backup)          ~200 GB         ~1–2 TB</div>
+object storage (audio, IPA, nhạc, pack, backup) ~200 GB       ~1–2 TB</div>
 <p><b>Kết luận:</b> review log chiếm 70% database và tăng mãi. Nó append-only và chủ yếu được đọc theo ngày gần đây, nên đây là bảng duy nhất cần partition theo thời gian (<a href="#d-partition">7.3</a>). Phần còn lại vừa thoải mái trên một primary với ổ NVMe.</p>
 
 <h3 id="bandwidth">3.4 Bandwidth</h3>
 <div class="math">egress API   ≈ 50 req × ~8 KB = 400 KB mỗi DAU/ngày → 4 GB/ngày ở 10k DAU, 40 GB/ngày ở 100k
-egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB/ngày ở 10k, 500 GB/ngày ở 100k</div>
+egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB/ngày ở 10k, 500 GB/ngày ở 100k
+egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB × vài track), sau đó phát từ cache → nhỏ</div>
 <p>Audio chiếm băng thông gấp hơn mười lần, nên nó ở lại R2 sau Cloudflare (egress miễn phí) và không bao giờ đi qua cluster. Traffic của chính cluster vẫn nhỏ.</p>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>Giữ mọi lượt ôn mãi mãi, hay archive lượt ôn cũ hơn hai năm ra object storage? (<code>card_state</code> đã được tính sẵn, nên lượt ôn cũ chỉ cần khi tính lại và xem lịch sử.)</li></ul></div>
@@ -349,6 +360,7 @@ egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB
     CreateDeck create_deck; UpdateDeck update_deck; DeleteDeck delete_deck;
     FinishFocus finish_focus; SaveListenProgress listen; SaveSpeechScore speech; FinishDictation dictation;
     SaveReading reading; SaveCombine combine; SaveJournal journal; FinishGame game; FinishLesson lesson;
+    FinishIpaDrill ipa_drill; DismissMistake dismiss_mistake;
     SetSetting setting; ClearHistory clear_history;
   }
 }</code></pre>
@@ -365,7 +377,11 @@ egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB
   <tr><td>ContentService</td><td><code>GetManifest(language) → packs[]{ kind, version, url, sha256 }</code> · <code>ListLessons(language, level) → lessons[]</code> · <code>GetLesson(id) → lesson, audio_url</code></td></tr>
   <tr><td>DictionaryService</td><td><code>Search(pair, query, limit) → hits[]</code> (web) · <code>GetEntry(pair, word) → entry</code> (giới hạn mỗi ngày)</td></tr>
   <tr><td>JournalService</td><td><code>ListEntries(language, month) → entries[]</code> · <code>GetEntry(language, day) → entry, review?</code></td></tr>
+  <tr><td>MistakeService <span class="tag proposed">Mới</span></td><td><code>ListMistakes(language, kind?, status?, cursor) → mistakes[]{ kind, item, wrong, correct, context, count, last_at, status }</code> · <code>GetMistakeSummary(language, range) → by_kind[], top[], fixed_count</code> · <code>GetMistakeDrill(language, kind?, limit) → items[]</code></td></tr>
+  <tr><td>PronunciationService <span class="tag proposed">Mới</span></td><td><code>GetIpaChart(language, accent) → sounds[]{ id, symbol, kind, audio_url, progress }</code> · <code>GetSound(id) → lesson{ how_to, mouth_image, examples[], pairs[] }</code> · <code>GetPairDrill(language, sound_ids?, limit) → items[]{ audio_url, choices[2], answer }</code></td></tr>
+  <tr><td>FocusService <span class="tag proposed">Mới</span></td><td><code>ListSoundscapes() → tracks[]{ id, title, kind, url, sha256, duration_s, loop, license }</code>. Mix người học chọn lưu bằng <code>SetSetting("focusMix")</code>; <code>FinishFocus</code> ghi kèm track đã dùng</td></tr>
 </table>
+<p>Lỗi không có RPC "tạo" riêng: server tự ghi lỗi từ các mutation đã có (<code>RateCard</code> Học lại, <code>FinishGame</code> và <code>FinishDictation</code> kèm danh sách câu sai, <code>SaveSpeechScore</code> kèm từ bị bỏ, <code>FinishIpaDrill</code>) và từ kết quả AI đã parse (<a href="#d-mistakes">7.9</a>).</p>
 
 <h3>4.3 AI (chậm, có định mức)</h3>
 <table>
@@ -438,7 +454,14 @@ egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB
 <span class="k">journal</span>       (user_id, language, day date, text text, review jsonb null, updated_at, hlc, pk(user_id, language, day))
 <span class="k">daily_totals</span>  (user_id, day date, minutes int, reviews int, new_words int, lessons int, focus_min int,
                listen_s int, xp int, pk(user_id, day))  <span class="c">-- tính sẵn; dùng cho thống kê, chuỗi ngày, leaderboard</span>
-<span class="k">garden_trees</span>  (id uuid pk, user_id, species text, stage smallint, planted_at, withered bool, source text)</code></pre>
+<span class="k">garden_trees</span>  (id uuid pk, user_id, species text, stage smallint, planted_at, withered bool, source text)
+<span class="k">mistakes</span>      (id uuid pk, user_id, language, kind text,   <span class="c">-- meaning | spelling | listening | pronunciation | ipa | grammar | word_choice</span>
+               source text,                              <span class="c">-- review | game | dictation | speech | journal | combining | ipa</span>
+               item_key text, wrong text, correct text, context text null,   <span class="c">-- context: một câu ngắn, không lưu cả bài viết</span>
+               count int, right_streak smallint, first_at, last_at, status text,   <span class="c">-- open | fixed | dismissed</span>
+               unique(user_id, language, kind, item_key, correct)),
+               index (user_id, language, status, last_at)
+<span class="k">ipa_drills</span>    (id uuid pk, user_id, language, sound_id text, mode text, right int, total int, at)   <span class="c">-- tiến độ âm nằm trong card_state với word_key "ipa:&lt;sound&gt;"</span></code></pre>
 
 <h3>5.4 Cộng đồng</h3>
 <pre><code><span class="k">shares</span>        (code char(6) pk, deck_id uuid, owner_id fk, public bool, title, description, icon, language,
@@ -456,6 +479,10 @@ egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB
 <span class="k">dict_entries</span>  (pair text, word text, entry jsonb, pk(pair, word)), trigram index trên word
 <span class="k">ai_usage</span>      (user_id, task text, day date, count int, tokens int, cost_micros bigint, pk(user_id, task, day))
 <span class="k">feedback</span>      (id uuid pk, user_id null, kind, text, email null, attachments text[], device jsonb, created_at)
+<span class="k">ipa_sounds</span>    (language, id text, accent text, symbol text, kind text, audio_url, mouth_image_url, examples jsonb,
+               pairs jsonb, pk(language, accent, id))
+<span class="k">soundscapes</span>   (id text pk, title jsonb, kind text, url text, sha256 text, duration_s int, loop bool,
+               license text, source text, added_at)   <span class="c">-- license bắt buộc: không có giấy phép thì không lên</span>
 <span class="k">river_job</span>     (do River job queue quản lý)</code></pre>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>Bảng riêng theo loại dữ liệu (đề xuất) hay giữ bảng <code>records</code> chung? Bảng riêng nghĩa là mỗi tính năng mới cần một migration, đổi lại có constraint, index thật và SQL đơn giản cho thống kê, leaderboard.</li>
@@ -650,6 +677,33 @@ egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB
 
 <h3 id="d-leader">7.8 Leaderboard và hot read</h3>
 <p>Leaderboard là màn hình mọi người học đọc cùng lúc (sáng thứ Hai). Nó là bảng tính sẵn, làm mới 10 phút một lần và cache trong mỗi pod api 60 giây, nên read không bao giờ phải aggregate. Tiến độ tuần của nhóm đọc <code>daily_totals</code> của tối đa 60 thành viên.</p>
+
+<h3 id="d-mistakes">7.9 Mistake Log <span class="tag proposed">Proposed</span></h3>
+<p><b>Vì sao đáng làm:</b> người học hay sai lặp lại cùng một chỗ (một từ, một âm, một cấu trúc). Gom lỗi từ mọi tính năng vào một chỗ cho thấy điểm yếu thật, và biến mỗi lỗi thành một bài luyện ngắn.</p>
+<ul class="tight">
+  <li><b>Ghi tự động, không bắt người học làm gì:</b> server ghi lỗi trong cùng transaction với mutation sinh ra nó. Các mutation <code>FinishGame</code>, <code>FinishDictation</code>, <code>SaveSpeechScore</code>, <code>FinishIpaDrill</code> mang thêm danh sách câu sai (cái người học trả lời và đáp án đúng). Kết quả AI (nhật ký, ghép câu) đã được parse thành <code>corrections[]</code> có kiểu, mỗi correction là một lỗi loại <code>grammar</code> hoặc <code>word_choice</code>.</li>
+  <li><b>Gộp lỗi trùng:</b> khoá <code>(kind, item_key, correct)</code>: sai lại cùng chỗ thì tăng <code>count</code> và cập nhật <code>last_at</code>, không tạo row mới. Nhờ vậy bảng tăng chậm (<a href="#storage">3.3</a>).</li>
+  <li><b>Tự khắc phục:</b> làm đúng chỗ đó 3 lần ở 3 ngày khác nhau (trong luyện lỗi hay ở bất kỳ tính năng nào) thì chuyển <code>fixed</code>; sai lại thì mở lại. Người học có thể bỏ qua một lỗi (<code>DismissMistake</code>).</li>
+  <li><b>Nối với memory core:</b> lỗi về từ (<code>meaning</code>, <code>spelling</code>, <code>listening</code>) cũng là một lượt ôn của từ đó, nên lịch FSRS đã tự đưa từ quay lại sớm; sổ lỗi thêm góc nhìn "sai kiểu gì". Luyện lỗi (<code>GetMistakeDrill</code>) chọn lỗi đang mở, hay gặp và gần đây nhất, trộn nhiều loại.</li>
+  <li><b>Riêng tư:</b> chỉ lưu một câu ngắn làm ngữ cảnh, không lưu cả bài nhật ký trong sổ lỗi; xoá tài khoản xoá luôn sổ lỗi.</li>
+</ul>
+
+<h3 id="d-ipa">7.10 Phát âm (IPA) <span class="tag proposed">Proposed</span></h3>
+<ul class="tight">
+  <li><b>Nội dung:</b> bảng 44 âm tiếng Anh (nguyên âm, nguyên âm đôi, phụ âm), giọng Anh và Mỹ, mỗi âm có cách đặt lưỡi và môi bằng tiếng Việt, hình khẩu hình vẽ bằng vector (của hifive), 5–10 từ ví dụ và các cặp tối thiểu. Phiên âm của từ đã có sẵn trong từ điển (UK, US). Biên soạn trong vilex, xuất thành pack có version như các nội dung khác.</li>
+  <li><b>Audio:</b> phải là của hifive: thu giọng người đọc có hợp đồng, hoặc TTS chất lượng cao có giấy phép thương mại cho phép đưa file vào app. Không lấy audio từ từ điển hay app khác.</li>
+  <li><b>Luyện:</b> (1) nghe và chọn đúng từ trong cặp tối thiểu, (2) nhìn IPA chọn từ, (3) đọc to. Mỗi âm là một thẻ trong memory core (<code>word_key = "ipa:&lt;âm&gt;"</code>), nên âm hay nhầm tự quay lại theo FSRS và hiện trong sổ lỗi.</li>
+  <li><b>Chấm đọc to:</b> v1 dùng nhận giọng nói trên máy như Nói theo: biết người học nói ra "ship" hay "sheep", không chấm được từng âm vị. Chấm theo âm vị (phoneme-level) cần model riêng; để sau và chỉ làm nếu không phải gửi bản thu lên server, hoặc người học đồng ý rõ ràng.</li>
+  <li><b>Tiếng Hàn:</b> bảng Hangul và quy tắc biến âm là một pack khác cùng cấu trúc, làm sau.</li>
+</ul>
+
+<h3 id="d-music">7.11 Nhạc khi tập trung <span class="tag proposed">Proposed</span></h3>
+<ul class="tight">
+  <li><b>Danh mục:</b> bảng <code>soundscapes</code>, chia loại (thiên nhiên, lofi, tiếng ồn trắng, nhạc không lời). Mỗi track có cột <code>license</code> và <code>source</code> bắt buộc; nguồn hợp lệ: tự sản xuất, đặt làm, hoặc thư viện có giấy phép thương mại cho phép phát trong app. Không lấy nhạc từ YouTube, app khác hay nguồn không rõ giấy phép.</li>
+  <li><b>Phát:</b> file loop liền mạch (gapless) trên CDN, app tải track được chọn và giữ trong cache, nên phát offline và không tốn băng thông lần sau. Trộn tối đa 3 lớp (ví dụ mưa + lofi), âm lượng từng lớp, tự nhỏ dần khi phiên kết thúc.</li>
+  <li><b>iOS:</b> audio session ở chế độ playback để phát tiếp khi khoá máy và chạy cùng Live Activity; nhạc tự giảm âm lượng khi app đọc từ (TTS). Cần kiểm tra kỹ: phát hiện khoá máy để làm cây héo không được nhầm với việc nhạc đang phát nền. <b>Android:</b> foreground service. <b>Web:</b> Web Audio API để trộn.</li>
+  <li><b>Dữ liệu:</b> mix đang chọn là một setting (<code>focusMix</code>) nên theo người học sang máy khác; <code>FinishFocus</code> ghi track đã dùng để biết nhạc nào giúp tập trung lâu hơn.</li>
+</ul>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>River (job nằm trong Postgres) hay một queue riêng (NATS, Redis)? Đề xuất: River, bớt một hệ thống phải vận hành, job commit cùng transaction với dữ liệu.</li>
 <li>Postgres LISTEN/NOTIFY cho Watch hay NATS? Đề xuất: LISTEN/NOTIFY cho đến khi thấy quá tải.</li></ul></div>
@@ -667,6 +721,7 @@ egress audio ≈ 10 MB mỗi DAU có nghe/ngày (một nửa DAU nghe) → 50 GB
   <tr><td>Đổi thuật toán</td><td>Lịch của mọi thẻ phải tính lại</td><td>Job tính lại theo từng người, có throttle, từ review log</td><td>Mất vài giờ để rollout; lịch lệch một lần, có thông báo</td></tr>
   <tr><td>Watch stream</td><td>Tốn bộ nhớ mỗi kết nối; proxy cắt stream rảnh</td><td>Heartbeat; stream là tuỳ chọn (Pull vẫn chạy); giới hạn mỗi pod</td><td>Lỡ một tín hiệu chỉ làm sync chậm đến lần Pull sau</td></tr>
   <tr><td>Đồng hồ thiết bị lệch</td><td>Lượt ôn offline bị xếp sai thứ tự</td><td>HLC từ app; server chặn các mốc thời gian ở tương lai</td><td></td></tr>
+  <tr><td>Bản quyền nhạc và audio IPA</td><td>Bị yêu cầu gỡ, phải gỡ app</td><td>Chỉ dùng nội dung có giấy phép; lưu giấy phép trong <code>soundscapes.license</code> và hồ sơ nguồn; review trước khi publish pack</td><td>Thư viện nhạc nhỏ hơn lúc đầu</td></tr>
   <tr><td>Xoá dữ liệu</td><td>Xoá tài khoản phải tới mọi bảng và mọi backup</td><td>Cascade từ <code>users</code>; job xoá; backup hết hạn trong 30 ngày</td><td>Dữ liệu đã xoá còn trong backup đến khi hết hạn (ghi trong chính sách riêng tư)</td></tr>
 </table>
 <p><b>Quy tắc zero-downtime:</b> rolling deploy với readiness probe; migration database theo kiểu expand-then-contract (thêm cột, deploy, backfill, chuyển, xoá sau); thay đổi protobuf chỉ được thêm (<code>buf breaking</code> trong CI); PodDisruptionBudget giữ quorum của api và Postgres khi bảo trì node.</p>
@@ -820,6 +875,9 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <li>River và LISTEN/NOTIFY thay cho Redis/NATS ở v1? (<a href="#detail">7</a>)</li>
   <li>Nhà cung cấp VPS, region, ngân sách mỗi tháng; staging là cluster riêng hay namespace? (<a href="#infra">9</a>)</li>
   <li>k3s trước, Talos sau? (<a href="#i-cluster">9.2</a>)</li>
+  <li>IPA: chỉ tiếng Anh trước (giọng Anh, Mỹ hay cả hai)? Audio từ người đọc thật hay TTS có giấy phép? (<a href="#d-ipa">7.10</a>)</li>
+  <li>Mistake Log: những loại lỗi nào vào sổ ở v1, và "đã khắc phục" là 3 lần đúng ở 3 ngày khác nhau? (<a href="#d-mistakes">7.9</a>)</li>
+  <li>Nhạc tập trung: tự sản xuất, đặt làm hay mua thư viện có giấy phép? Bao nhiêu track lúc ra mắt? (<a href="#d-music">7.11</a>)</li>
 </ol>
 </main>
 </div>
