@@ -43,8 +43,8 @@ hifive/
     extension/    WXT (after the app)
     mobile/       Flutter, moved here in phase 4
   services/
-    api/          the new backend, Go or Rust (phase 3)
-  contracts/      the API contract: OpenAPI 3.1 (written in TypeSpec) and JSON test vectors
+    api/          the new backend in Go (phase 3)
+  contracts/      the API contract: protobuf services (buf, Connect) and JSON test vectors
   packages/       TypeScript only: tokens, ui, i18n, api-client (generated)
   worker/         the current backend, removed in phase 5
   lib/ ios/ android/ test/ tool/   the Flutter app until phase 4
@@ -58,7 +58,7 @@ Rule: anything new goes straight to its final place; old code moves only when it
 | Phase | Work | Moves |
 |---|---|---|
 | 1. Web frontend (now) | Workspace at the root, `apps/web`, `packages/tokens`. The landing and public pages, then the app screens on MSW mocks shaped as "the backend computes, the web shows" | None |
-| 2. Backend design | Choose Go or Rust. Write `contracts/` first: endpoints, the sync protocol (records, HLC, merge rules), JSON test vectors | None |
+| 2. Backend design | Review `docs/system-design.html`, then write `contracts/`: the services, the sync protocol, JSON test vectors | None |
 | 3. Backend rewrite | `services/api` implements the contract; the web swaps MSW for the real API through a generated client | None |
 | 4. Mobile on the new backend | Generate the Dart client from the contract in place of the hand-written `http_*.dart`; move Flutter to `apps/mobile` in one commit with its scripts, skills and CLAUDE.md | Flutter |
 | 5. Retire the old backend | When every app uses `services/api`, remove `worker/` and point vilex's exports at the new home | `worker/` |
@@ -69,7 +69,7 @@ Rule: anything new goes straight to its final place; old code moves only when it
 - **Apps keep a local store to feel fast, not to own data.** The mobile app (and later the web) keeps what the server returned in a local store, shows it at once and refreshes it in the background, so most screens need no request. Writes go to a queue and are sent in the background. A review session downloads a batch of due cards and can run offline; the app grades with a small FSRS step of its own, and the server replays the review log on sync and its result wins.
 - **What stays on the device:** reminders and lock-screen word notes until server push exists, the Live Activity, Family Controls, widgets, the camera scan, recording and speech recognition (only scores are sent), and the dictionary pack for offline lookup.
 - **A long-running backend, not serverless.** An API server and a background worker (AI calls, leaderboard totals, push, scheduled jobs) next to the database, so it can hold connections, stream changes to a learner's other devices and run jobs without per-request CPU limits.
-- **Still open:** the language (Go is the better fit now that the logic lives on the server; Rust's main advantage was sharing that logic with the app), RPC with protobuf and Connect/gRPC in place of OpenAPI, and the hosting (a self-managed VPS or a managed container platform with a managed Postgres).
+- **Go and Connect (decided 16 December 2026).** One language, Go, for the API server and the worker; RPC with protobuf and connect-go (gRPC for the app, gRPC-Web or Connect for the web) in place of OpenAPI. Self-built Kubernetes with HA Postgres, as a learning project that also runs the product. The full design, with the estimates, the API, the data model and the infrastructure, is `docs/system-design.html`, open for review before any backend code is written.
 
 ## Phase 1 order
 
