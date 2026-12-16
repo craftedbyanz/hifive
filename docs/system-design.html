@@ -67,7 +67,7 @@
 <div class="wrap">
 <nav>
   <div class="brand">hifive</div>
-  <div class="sub">System design · bản nháp v0.4 · 17/12/2026</div>
+  <div class="sub">System design · bản nháp v0.5 · 17/12/2026</div>
   <ol>
     <li><a href="#status">0. Trạng thái và cách review</a></li>
     <li><a href="#product">1. Sản phẩm và kinh doanh</a>
@@ -116,6 +116,7 @@
         <li><a href="#d-roleplay">Roleplay với AI</a></li>
         <li><a href="#d-level">Xếp trình độ</a></li>
         <li><a href="#d-context">Lưu từ kèm ngữ cảnh</a></li>
+        <li><a href="#d-widgets">Widget iOS</a></li>
       </ol>
     </li>
     <li><a href="#bottlenecks">8. Bottleneck và trade-off</a></li>
@@ -161,6 +162,7 @@
   <tr><td>v1 chỉ dùng Postgres (chưa cần Redis, NoSQL)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a>, <a href="#bottlenecks">8</a></td></tr>
   <tr><td>Bảng riêng theo từng loại dữ liệu thay cho bảng <code>records</code> chung</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a></td></tr>
   <tr><td>Giữ Firebase Authentication (Apple, Google)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#hld">6</a></td></tr>
+  <tr><td>Bộ widget iOS: màn hình chính, màn hình khoá, StandBy, Control Center; widget tương tác (ôn từ, nghe lại) ngay ngoài app</td><td><span class="tag decided">Decided</span> · danh sách <span class="tag proposed">Proposed</span></td><td><a href="#d-widgets">7.16</a></td></tr>
   <tr><td><b>Học sâu một bài</b> là tính năng trung tâm cho kỹ năng nói, đặt nổi bật ở Home; nội dung (cụm, bản dịch, câu hỏi) do AI soạn và người duyệt</td><td><span class="tag decided">Decided</span></td><td><a href="#d-deep">7.12</a></td></tr>
   <tr><td>Thêm: roleplay với AI (tính năng chính của gói Plus), xếp trình độ và điểm trình độ, "Vì sao sai?" trong Mistake Log, lưu từ kèm câu gốc từ bất cứ đâu, cloze khi nghe</td><td><span class="tag decided">Decided</span></td><td><a href="#d-roleplay">7.13</a>, <a href="#d-level">7.14</a>, <a href="#d-mistakes">7.9</a>, <a href="#d-context">7.15</a>, <a href="#d-deep">7.12</a></td></tr>
   <tr><td>Giai đoạn sau: luyện thi IELTS/TOEIC, lộ trình theo tuần, nhập nội dung riêng. Không làm: sửa bài chéo, chat cộng đồng, nhiệm vụ bạn bè, năng lượng/"tim"</td><td><span class="tag decided">Decided</span></td><td><a href="#later">1.3</a></td></tr>
@@ -204,6 +206,7 @@
   <tr><td>Tiến bộ</td><td>Thống kê, chuỗi ngày, ngày học, Mầm (coach) gợi ý việc tiếp theo</td><td>Server (tổng theo ngày tính sẵn)</td><td>Có</td></tr>
   <tr><td>Cộng đồng</td><td>Chia sẻ bộ thẻ bằng link hoặc mã, Khám phá bộ công khai, báo cáo, chặn; nhóm học và lớp học với mục tiêu tuần và bài giao; leaderboard</td><td>Server</td><td>Có</td></tr>
   <tr><td>Nhắc nhở</td><td>Nhắc ôn hằng ngày, nhắc viết nhật ký, mười từ mỗi ngày trên màn hình khoá</td><td>Hiện tại: điện thoại tự đặt lịch. Đề xuất: push từ server (<a href="#d-push">7.5</a>); từ trên màn hình khoá vẫn ở máy</td><td>Web push sau</td></tr>
+  <tr><td>Widget iOS <span class="tag decided">Mới</span></td><td>Widget đẹp ở màn hình chính, màn hình khoá, StandBy và Control Center: việc hôm nay và chuỗi ngày, từ của giờ này kèm IPA, ôn nhanh bằng một chạm, vườn, bài Học sâu đang học (nghe lại ngay trên widget), lỗi cần luyện, nút bắt đầu tập trung</td><td>Device: WidgetKit đọc ảnh chụp dữ liệu (snapshot) app để trong App Group; thao tác trên widget vào hàng đợi rồi sync. Server: silent push khi dữ liệu đổi ở thiết bị khác</td><td>Không (Android làm sau)</td></tr>
   <tr><td>Lưu từ kèm ngữ cảnh <span class="tag decided">Mới</span></td><td>Lưu từ khi đọc web hay xem phụ đề (browser extension) hoặc từ app khác (nút Chia sẻ của iOS); câu chứa từ và nguồn được giữ làm ví dụ trên thẻ</td><td>Server: từ kèm câu gốc, URL nguồn</td><td>Có (qua extension)</td></tr>
   <tr><td>Tài khoản</td><td>Đăng nhập, liên kết thiết bị mới bằng QR, hồ sơ, xoá tài khoản, xuất dữ liệu</td><td>Server (Firebase lo danh tính)</td><td>Có</td></tr>
 </table>
@@ -795,6 +798,30 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <li><b>Trên thẻ:</b> câu gốc là ví dụ đầu tiên, có link về nguồn; ôn bằng FSRS như mọi từ khác.</li>
   <li><b>Riêng tư:</b> extension chỉ gửi đoạn người học chọn, không đọc cả trang hay lịch sử duyệt web.</li>
 </ul>
+
+<h3 id="d-widgets">7.16 Widget iOS <span class="tag decided">Decided</span></h3>
+<p><b>Mục tiêu:</b> người học thấy và làm được việc học <b>mà không cần mở app</b>: nhìn màn hình khoá là thấy từ, chạm một cái là ôn xong một thẻ. Widget là chỗ hifive xuất hiện nhiều lần nhất mỗi ngày, nên phải đẹp như chính app. Hiện đã có widget "Hôm nay" (cỡ nhỏ và vừa) và Live Activity của phiên tập trung trong <code>ios/FocusActivity</code>; phần này mở rộng thành một bộ widget.</p>
+<table>
+  <tr><th>Widget</th><th>Ở đâu, cỡ nào</th><th>Hiện gì, làm được gì</th></tr>
+  <tr><td>Hôm nay (đã có, làm lại)</td><td>Màn hình chính S, M; màn hình khoá tròn, chữ nhật, một dòng</td><td>Số thẻ đến hạn, chuỗi ngày, ba việc của Mầm, vòng tiến độ ngày</td></tr>
+  <tr><td>Từ của giờ này</td><td>Màn hình khoá chữ nhật; màn hình chính S, M</td><td>Một từ kèm IPA và nghĩa, đổi mỗi giờ theo timeline đã tính sẵn (lấy từ thẻ đến hạn hoặc từ mới); chạm loa để nghe; chạm để mở thẻ. Nối tiếp tính năng word notes hiện có</td></tr>
+  <tr><td>Ôn nhanh (tương tác)</td><td>Màn hình chính M, L</td><td>Thẻ lật bằng App Intent: chạm để lật, rồi bấm <i>Học lại / Khó / Tốt / Dễ</i> ngay trên widget; thẻ tiếp theo hiện ra. Ôn hết thẻ đến hạn mà không mở app</td></tr>
+  <tr><td>Vườn</td><td>Màn hình chính M, L; StandBy</td><td>Khu vườn hiện tại, cây đang lớn, phút tập trung tuần này; chạm để bắt đầu tập trung</td></tr>
+  <tr><td>Học sâu một bài</td><td>Màn hình chính M</td><td>Bài đang học, chặng hiện tại, số lần nghe và nhại; nút <b>nghe lại</b> phát audio ngay từ widget (AudioPlaybackIntent), mỗi lần nghe tự cộng vào bộ đếm</td></tr>
+  <tr><td>Lỗi cần luyện</td><td>Màn hình chính S, M</td><td>Một lỗi trong Mistake Log: sai → đúng, chạm để luyện lại</td></tr>
+  <tr><td>Control Center và nút Action</td><td>Control (iOS 18)</td><td>Bắt đầu tập trung, mở ôn hôm nay, quét chữ bằng camera để tra từ</td></tr>
+  <tr><td>Live Activity (đã có)</td><td>Màn hình khoá, Dynamic Island</td><td>Phiên tập trung đang chạy; thêm nhạc đang phát và nút tạm dừng</td></tr>
+</table>
+<ul class="tight">
+  <li><b>Luồng dữ liệu:</b> widget <b>không tự gọi server</b>. Sau mỗi <code>commit()</code> và mỗi lần sync, app ghi một snapshot gọn (JSON vài KB: số liệu hôm nay, danh sách từ cho timeline vài giờ tới, bài đang học, một lỗi) và ảnh cây do Flutter vẽ sẵn vào App Group <code>group.com.anznguyen.hifive</code>, rồi gọi <code>WidgetCenter.reloadTimelines</code>. Widget dựng timeline từ snapshot đó, nên mở là có ngay, cả khi offline.</li>
+  <li><b>Thao tác trên widget:</b> App Intent chạy trong extension, không có Flutter. Nó ghi thao tác (đánh giá thẻ, lần nghe) vào hàng đợi trong App Group với id UUIDv7 và thời điểm, cập nhật snapshot để widget đổi ngay, rồi lần sau app chạy thì đưa hàng đợi vào store và Push lên server như mọi mutation khác. Vì server replay lịch sử ôn tập, một đánh giá làm trên widget không khác gì làm trong app. Lịch của thẻ tiếp theo trên widget là tạm tính; server tính lại khi sync.</li>
+  <li><b>Giữ widget mới khi học ở thiết bị khác:</b> khi dữ liệu đổi ở web hay iPad, server gửi silent push; app thức dậy ở nền, Pull, ghi snapshot mới, reload widget. iOS giới hạn số lần reload mỗi ngày, nên timeline tính sẵn cho cả ngày (từ đổi mỗi giờ, thẻ đến hạn lúc 04:00) và chỉ reload khi có thay đổi thật.</li>
+  <li><b>Đẹp và đúng hệ thống thiết kế:</b> widget viết bằng SwiftUI, dùng token màu và chữ từ <code>docs/design-system.md</code> (xuất ra một file Swift), minh hoạ là vector hoặc ảnh do app vẽ. Hỗ trợ dark mode, kiểu tinted và clear của màn hình chính, kiểu vibrant của màn hình khoá (ảnh có bản một màu), và Smart Stack (báo độ liên quan: buổi sáng ưu tiên Ôn nhanh, buổi tối ưu tiên nhật ký).</li>
+  <li><b>Riêng tư:</b> màn hình khoá ai cũng nhìn thấy, nên có cài đặt ẩn nội dung khi máy đang khoá (<code>privacySensitive</code>): chỉ hiện số thẻ, không hiện từ hay lỗi.</li>
+  <li><b>Ngôn ngữ:</b> chữ trên widget theo ngôn ngữ giao diện; nội dung học theo ngôn ngữ đang học.</li>
+  <li><b>Android:</b> làm sau bằng Glance, dùng cùng snapshot.</li>
+  <li><b>Server:</b> không cần API mới. Chỉ thêm loại silent push "dữ liệu đổi" cho thiết bị iOS và trường <code>source = widget</code> trong mutation để thống kê.</li>
+</ul>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>River (job nằm trong Postgres) hay một queue riêng (NATS, Redis)? Đề xuất: River, bớt một hệ thống phải vận hành, job commit cùng transaction với dữ liệu.</li>
 <li>Postgres LISTEN/NOTIFY cho Watch hay NATS? Đề xuất: LISTEN/NOTIFY cho đến khi thấy quá tải.</li></ul></div>
@@ -812,6 +839,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td>Đổi thuật toán</td><td>Lịch của mọi thẻ phải tính lại</td><td>Job tính lại theo từng người, có throttle, từ review log</td><td>Mất vài giờ để rollout; lịch lệch một lần, có thông báo</td></tr>
   <tr><td>Watch stream</td><td>Tốn bộ nhớ mỗi kết nối; proxy cắt stream rảnh</td><td>Heartbeat; stream là tuỳ chọn (Pull vẫn chạy); giới hạn mỗi pod</td><td>Lỡ một tín hiệu chỉ làm sync chậm đến lần Pull sau</td></tr>
   <tr><td>Đồng hồ thiết bị lệch</td><td>Lượt ôn offline bị xếp sai thứ tự</td><td>HLC từ app; server chặn các mốc thời gian ở tương lai</td><td></td></tr>
+  <tr><td>Widget cũ dữ liệu</td><td>iOS giới hạn số lần reload; extension không chạy Flutter</td><td>Timeline tính sẵn cả ngày; reload khi có thay đổi thật; silent push khi đổi ở thiết bị khác; thao tác trên widget vào hàng đợi</td><td>Có lúc widget chậm vài phút so với app</td></tr>
   <tr><td>Chi phí AI tăng vì roleplay</td><td>Mỗi lượt hội thoại là một call</td><td>Giới hạn theo lượt; tóm tắt lịch sử; model rẻ cho hội thoại; roleplay thuộc Plus; cache lời giải thích lỗi dùng chung</td><td>Bản Free chỉ thử được roleplay ngắn</td></tr>
   <tr><td>Công soạn nội dung Học sâu một bài</td><td>Mỗi bài cần chia cụm, dịch, câu hỏi, người duyệt</td><td>AI soạn trong pipeline vilex, người duyệt theo lô; ra mắt với ít bài được duyệt kỹ</td><td>Số bài lúc đầu ít</td></tr>
   <tr><td>Bản quyền nhạc và audio IPA</td><td>Bị yêu cầu gỡ, phải gỡ app</td><td>Chỉ dùng nội dung có giấy phép; lưu giấy phép trong <code>soundscapes.license</code> và hồ sơ nguồn; review trước khi publish pack</td><td>Thư viện nhạc nhỏ hơn lúc đầu</td></tr>
@@ -953,7 +981,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <tr><td>4</td><td>Hạ tầng nấc 2–3 (cluster, GitOps, CloudNativePG, observability, backup, diễn tập)</td><td>Qua diễn tập failover và restore</td></tr>
   <tr><td>5</td><td>App dùng client và sync mới; importer; cut-over (nấc 4)</td><td>Bản TestFlight được kiểm tra trên iPhone</td></tr>
   <tr><td>6</td><td>Gỡ Worker</td><td>—</td></tr>
-  <tr><td>7</td><td>Tính năng mới trên backend mới, theo thứ tự đề xuất: Học sâu một bài (MVP) → xếp trình độ → Mistake Log và "Vì sao sai?" → roleplay (cùng gói Plus) → IPA → lưu từ kèm ngữ cảnh và extension → nhạc tập trung → cloze và dịch ngược</td><td>Mỗi tính năng có plan riêng trong <code>docs/</code> trước khi làm</td></tr>
+  <tr><td>7</td><td>Tính năng mới trên backend mới, theo thứ tự đề xuất: Học sâu một bài (MVP) → xếp trình độ → Mistake Log và "Vì sao sai?" → roleplay (cùng gói Plus) → IPA → lưu từ kèm ngữ cảnh và extension → nhạc tập trung → cloze và dịch ngược. Widget làm song song, có thể bắt đầu ngay trên app hiện tại vì không cần backend mới</td><td>Mỗi tính năng có plan riêng trong <code>docs/</code> trước khi làm</td></tr>
 </table>
 
 <!-- ============================================================ -->
@@ -975,6 +1003,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <li>Học sâu một bài: ra mắt với bao nhiêu bài đã duyệt, ở những trình độ nào? Ai duyệt bản dịch theo cụm? (<a href="#d-deep">7.12</a>)</li>
   <li>Roleplay: bản Free được bao nhiêu lượt; bao nhiêu tình huống lúc ra mắt? (<a href="#d-roleplay">7.13</a>)</li>
   <li>Bài xếp trình độ: bắt buộc trong onboarding hay cho bỏ qua? (<a href="#d-level">7.14</a>)</li>
+  <li>Widget: làm những widget nào trước? Widget tương tác (Ôn nhanh, nghe lại) có thuộc Plus không? (<a href="#d-widgets">7.16</a>)</li>
 </ol>
 </main>
 </div>
