@@ -6,7 +6,7 @@ How the hifive website is built: the stack, where code lives in the repo, the or
 
 - **Signed out:** the landing page (a product showcase) and the public pages (Tính năng, Có gì mới, Hướng dẫn, Góp ý, Đăng nhập). Static, fast, indexed, in Vietnamese, English and Korean.
 - **Signed in:** the study app under `/app` (Hôm nay, Ôn tập, Luyện nghe, Đọc – viết, Từ của tôi, Vườn, Tài khoản, ⌘K).
-- **The web shows, the backend decides.** The web holds no learning logic: FSRS, schedules, memory levels, today's plan and the garden are worked out by the backend and returned ready to draw. The web keeps only a short queue of answers waiting to be sent. Only the mobile app stays offline-first and keeps its own copy of the logic (`docs/backend-plan.md`).
+- **The web shows, the backend decides.** The web holds no learning logic: FSRS, schedules, memory levels, today's plan and the garden are worked out by the backend and returned ready to draw. The web keeps only a short queue of answers waiting to be sent. The mobile app follows the same rule once it moves to the new backend (see Backend architecture below).
 - **Instant without logic.** A review session loads a batch of due cards, each with its four outcomes already computed (when Học lại, Khó, Tốt and Dễ would bring it back). Grading moves to the next card at once and sends the review in the background; if the network drops, reviews wait in the queue and go when it returns. Other screens are cached by TanStack Query and prefetched on hover.
 
 ## Stack
@@ -63,16 +63,13 @@ Rule: anything new goes straight to its final place; old code moves only when it
 | 4. Mobile on the new backend | Generate the Dart client from the contract in place of the hand-written `http_*.dart`; move Flutter to `apps/mobile` in one commit with its scripts, skills and CLAUDE.md | Flutter |
 | 5. Retire the old backend | When every app uses `services/api`, remove `worker/` and point vilex's exports at the new home | `worker/` |
 
-### Backend choice (phase 2, open)
+### Backend architecture (decided 16 December 2026)
 
-| | Go | Rust |
-|---|---|---|
-| Speed of writing | Fast, simple | Slower, harder |
-| Runs on | Containers (Cloudflare Containers, Fly.io, Cloud Run) | Workers through WASM, or containers |
-| Contract tooling | oapi-codegen or Connect, both mature | progenitor or tonic; fine |
-| Learning logic | Written again in Go, kept in step with Dart by the test vectors | Could be one crate shared with Flutter (flutter_rust_bridge); fsrs-rs exists |
-
-With the web holding no logic, Go is the simpler fit; the choice is made at the start of phase 2.
+- **The server is the source of truth.** Every learner's data lives in the backend database, and the backend works out everything derived from it: schedules, memory levels, today's plan, the garden, statistics, streaks, the coach, leaderboards. One place to read, fix, export or delete a learner's data; every device sees the same numbers; an algorithm change (for example FSRS-5 to FSRS-6) ships without an app update.
+- **Apps keep a local store to feel fast, not to own data.** The mobile app (and later the web) keeps what the server returned in a local store, shows it at once and refreshes it in the background, so most screens need no request. Writes go to a queue and are sent in the background. A review session downloads a batch of due cards and can run offline; the app grades with a small FSRS step of its own, and the server replays the review log on sync and its result wins.
+- **What stays on the device:** reminders and lock-screen word notes until server push exists, the Live Activity, Family Controls, widgets, the camera scan, recording and speech recognition (only scores are sent), and the dictionary pack for offline lookup.
+- **A long-running backend, not serverless.** An API server and a background worker (AI calls, leaderboard totals, push, scheduled jobs) next to the database, so it can hold connections, stream changes to a learner's other devices and run jobs without per-request CPU limits.
+- **Still open:** the language (Go is the better fit now that the logic lives on the server; Rust's main advantage was sharing that logic with the app), RPC with protobuf and Connect/gRPC in place of OpenAPI, and the hosting (a self-managed VPS or a managed container platform with a managed Postgres).
 
 ## Phase 1 order
 
