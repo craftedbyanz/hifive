@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hifive — system design (draft for review)</title>
+<style>
+  :root {
+    --ink: #111211; --muted: #5b605c; --line: #e4e6e3; --soft: #f6f7f5; --paper: #fff;
+    --accent: #4f46e5; --accent-wash: #eef0ff; --ok: #138a52; --ok-wash: #e7f6ee;
+    --warn: #b45309; --warn-wash: #fff5e6; --open: #be185d; --open-wash: #fdecf4;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin: 0; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+  .wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 28px 18px 40px 24px; border-right: 1px solid var(--line); font-size: 13.5px; }
+  nav .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  nav .sub { color: var(--muted); margin: 2px 0 18px; }
+  nav ol { list-style: none; padding: 0; margin: 0; }
+  nav li { margin: 2px 0; }
+  nav a { color: var(--ink); text-decoration: none; display: block; padding: 3px 8px; border-radius: 6px; }
+  nav a:hover { background: var(--soft); }
+  nav ol ol { padding-left: 12px; }
+  nav ol ol a { color: var(--muted); }
+  main { padding: 36px 48px 120px; min-width: 0; }
+  h1 { font-size: 34px; letter-spacing: -0.02em; margin: 0 0 6px; }
+  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 56px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 30px 0 8px; }
+  h4 { font-size: 15px; margin: 20px 0 6px; }
+  p, li { max-width: 860px; }
+  .lede { color: var(--muted); font-size: 16.5px; max-width: 860px; }
+  code, pre { font-family: var(--mono); font-size: 12.8px; }
+  code { background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  pre { background: #0f1115; color: #e6e8ee; padding: 14px 16px; border-radius: 10px; overflow: auto; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  pre .c { color: #8b93a7; }
+  pre .k { color: #a5b4fc; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 650; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; white-space: nowrap; }
+  .decided { background: var(--ok-wash); color: var(--ok); }
+  .proposed { background: var(--accent-wash); color: var(--accent); }
+  .open { background: var(--open-wash); color: var(--open); }
+  .assume { background: var(--warn-wash); color: var(--warn); }
+  .box { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 14px 0; background: var(--paper); max-width: 900px; }
+  .box.review { border-color: #f5c2da; background: #fffafc; }
+  .box.review h4 { margin-top: 0; color: var(--open); }
+  .box.note { background: var(--soft); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .card h4 { margin-top: 2px; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--muted); align-items: center; }
+  figure { margin: 16px 0 22px; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .diagram { border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: #fcfcfb; overflow: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 860px; height: auto; }
+  .math { font-family: var(--mono); font-size: 13px; background: var(--soft); border-radius: 8px; padding: 10px 14px; white-space: pre; overflow: auto; max-width: 900px; }
+  ul.tight li { margin: 2px 0; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); } main { padding: 24px 18px 80px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">hifive</div>
+  <div class="sub">System design · draft v0.1 · 16 Dec 2026</div>
+  <ol>
+    <li><a href="#status">0. Status and how to review</a></li>
+    <li><a href="#product">1. Product and business</a>
+      <ol>
+        <li><a href="#positioning">Positioning</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#business">Business model</a></li>
+      </ol>
+    </li>
+    <li><a href="#requirements">2. Clarify requirements</a>
+      <ol>
+        <li><a href="#behaviors">User behaviours</a></li>
+        <li><a href="#users">Users and DAU</a></li>
+        <li><a href="#datatypes">Data types</a></li>
+        <li><a href="#nfr">Latency, availability</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#rw">Reads and writes per user</a></li>
+      </ol>
+    </li>
+    <li><a href="#estimation">3. Back-of-the-envelope</a>
+      <ol>
+        <li><a href="#qps">QPS</a></li>
+        <li><a href="#payload">Payload</a></li>
+        <li><a href="#storage">Storage</a></li>
+        <li><a href="#bandwidth">Bandwidth</a></li>
+      </ol>
+    </li>
+    <li><a href="#api">4. API design</a></li>
+    <li><a href="#data">5. Data model</a></li>
+    <li><a href="#hld">6. High-level design</a></li>
+    <li><a href="#detail">7. Detailed design</a>
+      <ol>
+        <li><a href="#d-sync">Sync and local store</a></li>
+        <li><a href="#d-precompute">Pre-computation</a></li>
+        <li><a href="#d-partition">Partitioning reviews</a></li>
+        <li><a href="#d-ai">AI calls</a></li>
+        <li><a href="#d-push">Reminders by push</a></li>
+        <li><a href="#d-heavy">Heavy downloads</a></li>
+        <li><a href="#d-search">Dictionary search</a></li>
+        <li><a href="#d-leader">Leaderboards</a></li>
+      </ol>
+    </li>
+    <li><a href="#bottlenecks">8. Bottlenecks and trade-offs</a></li>
+    <li><a href="#infra">9. Infrastructure</a>
+      <ol>
+        <li><a href="#i-env">Environments</a></li>
+        <li><a href="#i-cluster">Cluster</a></li>
+        <li><a href="#i-db">Postgres HA</a></li>
+        <li><a href="#i-delivery">Delivery (GitOps)</a></li>
+        <li><a href="#i-obs">Observability</a></li>
+        <li><a href="#i-dr">Backup and DR</a></li>
+        <li><a href="#i-sec">Security</a></li>
+        <li><a href="#i-ladder">Learning ladder</a></li>
+      </ol>
+    </li>
+    <li><a href="#code">10. Code layout and stack</a></li>
+    <li><a href="#migration">11. Migration from the Worker</a></li>
+    <li><a href="#roadmap">12. Roadmap</a></li>
+    <li><a href="#questions">13. Open questions</a></li>
+  </ol>
+</nav>
+
+<main>
+<h1>hifive — system design</h1>
+<p class="lede">The high-level design of the new hifive backend and the platform it runs on: what the product does, how big it must be, the API, the data model, the architecture, the infrastructure and the order of work. Written to be reviewed and argued with before any code is written.</p>
+
+<!-- ============================================================ -->
+<h2 id="status">0. Status and how to review</h2>
+<div class="legend">
+  <span class="tag decided">Decided</span> agreed in discussion
+  <span class="tag proposed">Proposed</span> the author's recommendation, open to change
+  <span class="tag assume">Assumption</span> a number to confirm or replace
+  <span class="tag open">Open</span> needs a decision
+</div>
+<table>
+  <tr><th>Decision</th><th>Status</th><th>Where it is argued</th></tr>
+  <tr><td>The server is the source of truth for learner data and computes everything derived from it</td><td><span class="tag decided">Decided</span></td><td><code>docs/web-plan.md</code>, Backend architecture</td></tr>
+  <tr><td>Apps keep a local store to feel fast and survive bad networks, not to own data</td><td><span class="tag decided">Decided</span></td><td><a href="#d-sync">7.1</a></td></tr>
+  <tr><td>A long-running backend (API and worker), not serverless</td><td><span class="tag decided">Decided</span></td><td><a href="#hld">6</a></td></tr>
+  <tr><td>Go for the backend, one language only</td><td><span class="tag decided">Decided</span></td><td><a href="#code">10</a></td></tr>
+  <tr><td>RPC with protobuf and Connect (gRPC, gRPC-Web and Connect on one handler) in place of REST/OpenAPI</td><td><span class="tag decided">Decided</span></td><td><a href="#api">4</a></td></tr>
+  <tr><td>Self-built Kubernetes on VPS with HA Postgres, as a learning project that also runs the product</td><td><span class="tag decided">Decided</span></td><td><a href="#infra">9</a></td></tr>
+  <tr><td>Postgres as the only database for v1 (no Redis, no NoSQL)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a>, <a href="#bottlenecks">8</a></td></tr>
+  <tr><td>Typed tables per kind of data in place of the generic <code>records</code> table</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a></td></tr>
+  <tr><td>Keep Firebase Authentication (Apple, Google)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#hld">6</a></td></tr>
+  <tr><td>Size targets (DAU)</td><td><span class="tag open">Open</span></td><td><a href="#users">2.2</a></td></tr>
+</table>
+<div class="box note">
+  <b>How to review.</b> Each section ends with a pink "For review" box listing what the author is least sure of. Comment on anything; numbers marked <span class="tag assume">Assumption</span> are placeholders until real usage data exists. The current backend (<code>worker/</code>, Cloudflare Workers + D1) stays live until <a href="#migration">section 11</a> is done.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="product">1. Product and business</h2>
+
+<h3 id="positioning">1.1 Positioning</h3>
+<p><b>hifive: learn words and phrases every day, as calmly as tending a garden.</b> Every word a learner meets anywhere in hifive is tracked until they can use it. Behind every feature sits one memory core (spaced repetition with FSRS, active recall); the garden and focus mode bring learners back daily even on days they don't study.</p>
+<ul class="tight">
+  <li><b>Learners:</b> Vietnamese speakers learning English first, then Korean (dictionary, flashcards and journal ready; lessons later). Interface in Vietnamese, English, Simplified Chinese and Korean.</li>
+  <li><b>Platforms:</b> iPhone today (TestFlight), Android next, the web app under <code>/app</code>, a browser extension later.</li>
+  <li><b>Accounts are required</b> (Apple or Google sign-in); a learner's data follows them to every device.</li>
+</ul>
+
+<h3 id="features">1.2 Features</h3>
+<p>Where each feature runs after the rewrite. <b>Server</b>: the backend owns the data and computes. <b>Cached</b>: the app keeps the server's answer locally and refreshes it. <b>Device</b>: only possible on the phone.</p>
+<table>
+  <tr><th>Area</th><th>What the learner does</th><th>Data and logic</th><th>Web</th></tr>
+  <tr><td>Vocabulary core</td><td>Review due cards with four ratings (Học lại, Khó, Tốt, Dễ), learn new words, "Nhớ lại từ" (type the word from its meaning), see memory levels and the 7-day forecast</td><td>Server: review log, card state (FSRS), today's plan. Cached: a batch of due cards so a session runs offline</td><td>Yes</td></tr>
+  <tr><td>Decks</td><td>Create, rename, delete decks; add, edit, delete words; save words from the dictionary; AI deck from a name; topic decks</td><td>Server</td><td>Yes</td></tr>
+  <tr><td>Dictionary</td><td>Search, open an entry (definitions, Vietnamese explanations, examples), translate a sentence</td><td>Device: lite pack for offline search. Server: full entries, search for the web, translation</td><td>Yes (server search)</td></tr>
+  <tr><td>Listening</td><td>Nghe hiểu (YouTube playlists), Nghe – Chép (dictation, word-by-word check), Nói theo (shadowing)</td><td>Server: progress, scores. CDN: lesson audio. Device: recording and speech recognition (only scores leave the phone)</td><td>Listening and dictation; speaking later</td></tr>
+  <tr><td>Speaking 4-3-2</td><td>Three recorded rounds on a topic, AI feedback on transcripts</td><td>Device: recording, stats. Server: stats, AI feedback</td><td>Later</td></tr>
+  <tr><td>Reading (SQ3R)</td><td>Five steps; summary checked by AI; re-reads at 1, 3, 7, 14, 30 days</td><td>Server: recitals, due dates, AI check</td><td>Yes</td></tr>
+  <tr><td>Sentence combining</td><td>Combine short sentences; model answers checked locally, others by AI</td><td>Server: best scores, AI check. Cached: sets and model answers</td><td>Yes</td></tr>
+  <tr><td>Journal</td><td>A daily entry in the studied language, AI review on request, evening reminder</td><td>Server: entries, AI review</td><td>Yes</td></tr>
+  <tr><td>Games</td><td>Chọn từ (meaning → four words), FlowLetter</td><td>Server: results, XP; a due word's answer is its review</td><td>Yes</td></tr>
+  <tr><td>Garden and focus</td><td>Focus sessions grow trees; leaving the phone withers them; Live Activity; block chosen apps</td><td>Server: sessions, the garden. Device: Live Activity, Family Controls, lock detection</td><td>Garden view only</td></tr>
+  <tr><td>Progress</td><td>Statistics, streaks, study days, Mầm (the coach) suggests what to do next</td><td>Server (pre-computed daily totals)</td><td>Yes</td></tr>
+  <tr><td>Community</td><td>Share a deck by link or code, Explore public decks, report, block; study groups and classes with weekly goals and assignments; leaderboards</td><td>Server</td><td>Yes</td></tr>
+  <tr><td>Reminders</td><td>Daily review reminder, journal reminder, ten words a day on the lock screen</td><td>Today: device-scheduled. Proposed: push from the server (<a href="#d-push">7.5</a>); word notes stay on the device</td><td>Web push later</td></tr>
+  <tr><td>Account</td><td>Sign in, link a new device by QR, profile, delete account, export data</td><td>Server (Firebase for identity)</td><td>Yes</td></tr>
+</table>
+
+<h3 id="business">1.3 Business model <span class="tag open">Open</span></h3>
+<p>There is no billing yet (the local Plus screen must not start a purchase). The design keeps the doors open without building anything for them now:</p>
+<div class="grid2">
+  <div class="card"><h4>Costs that grow with use</h4>
+    <ul class="tight"><li><b>AI calls</b>: the only per-request cost that matters. Already capped per learner per day (deck 3, journal 3, speaking 3, reading 10, combining 30, translate 30).</li>
+    <li><b>Audio egress</b>: served from R2 behind Cloudflare, where egress is free.</li>
+    <li><b>Infrastructure</b>: fixed monthly (three VPS, object storage, backups), roughly flat until tens of thousands of DAU.</li></ul></div>
+  <div class="card"><h4>A likely model (later)</h4>
+    <ul class="tight"><li><b>Free</b>: the whole memory core, garden, listening, community.</li>
+    <li><b>Plus</b> (subscription through the App Store and Google Play): higher AI limits, more AI decks, speaking feedback, advanced statistics.</li>
+    <li><b>Classes</b>: teacher tools for groups (more members, assignment reports).</li></ul></div>
+</div>
+<p>Metrics the backend should be able to answer from day one: DAU / WAU / MAU, D1 / D7 / D30 retention, reviews per DAU, minutes studied, streak distribution, AI calls and cost per DAU, crash-free sessions. These come from the pre-computed daily totals (<a href="#d-precompute">7.2</a>), not from a separate analytics pipeline, in v1.</p>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>Is Plus the direction, and when? It changes whether entitlements belong in the v1 schema (proposed: a nullable <code>plan</code> column on <code>users</code>, nothing else).</li>
+<li>Is Android in scope for the first release on the new backend?</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="requirements">2. Clarify requirements</h2>
+
+<h3 id="behaviors">2.1 What can a user do?</h3>
+<p>The behaviours that create load, grouped by how often they happen:</p>
+<table>
+  <tr><th>Frequency</th><th>Behaviour</th><th>Read or write</th></tr>
+  <tr><td>Many times a session</td><td>Rate a card; answer a game question; finish a dictation sentence</td><td>Write (small, append-only)</td></tr>
+  <tr><td>Each app open</td><td>Open Home (today's plan, coach, garden); sync changes from other devices</td><td>Read</td></tr>
+  <tr><td>Daily</td><td>Listen to a lesson; finish a focus session; write the journal; look up words</td><td>Read (audio, entries), write (progress)</td></tr>
+  <tr><td>Occasionally</td><td>Ask AI (deck, journal, reading, combining, speaking, translate); create or edit a deck; share a deck; open Explore; open a class; open the leaderboard</td><td>Read and write; AI is slow and costly</td></tr>
+  <tr><td>Rarely</td><td>Sign in on a new device; delete the account; export data; send feedback</td><td>Write</td></tr>
+</table>
+
+<h3 id="users">2.2 Total users and DAU <span class="tag assume">Assumption</span></h3>
+<table>
+  <tr><th>Stage</th><th class="n">Registered</th><th class="n">DAU</th><th>Meaning</th></tr>
+  <tr><td>Launch (first 3 months)</td><td class="n">5,000</td><td class="n">1,000</td><td>One small cluster is far more than enough</td></tr>
+  <tr><td><b>Target (year 1)</b></td><td class="n">50,000</td><td class="n">10,000</td><td>What v1 is sized for</td></tr>
+  <tr><td><b>Ceiling (design limit)</b></td><td class="n">1,000,000</td><td class="n">100,000</td><td>The design must reach this without a rewrite: only bigger nodes, more replicas and partitions</td></tr>
+</table>
+<p>DAU / registered = 20 % is optimistic for a learning app; it is used on purpose so the estimates err high.</p>
+
+<h3 id="datatypes">2.3 Data types</h3>
+<ul class="tight">
+  <li><b>Small structured rows</b> (almost all traffic): reviews, sessions, progress, settings, decks and words. Text and numbers, a few hundred bytes each.</li>
+  <li><b>Short text</b>: journal entries, AI feedback, reading summaries (sent to AI, never stored).</li>
+  <li><b>Audio</b>: recorded lessons, about 1.2 MB a file on average (1,958 files, 2.4 GB for English today). Read-only, served from object storage through the CDN.</li>
+  <li><b>Packs</b>: the word catalog (tens of KB), dictionary lite packs (4.7 MB en-vi, 8.6 MB ko-vi), dictation text packs (2.8 MB gzipped). Versioned, immutable, CDN.</li>
+  <li><b>Images</b>: only feedback screenshots (optional, small). No user photos or videos.</li>
+  <li><b>Never uploaded</b>: voice recordings and camera frames stay on the phone (privacy promise).</li>
+</ul>
+
+<h3 id="nfr">2.4 Latency and downtime <span class="tag proposed">Proposed</span></h3>
+<table>
+  <tr><th>Target</th><th>Value</th><th>Why</th></tr>
+  <tr><td>Interactive RPC, server time</td><td>p95 &lt; 50 ms, p99 &lt; 150 ms</td><td>Home must feel instant; the local store hides the network for most screens</td></tr>
+  <tr><td>Interactive RPC, from Vietnam</td><td>p95 &lt; 200 ms</td><td>Region choice (<a href="#i-cluster">9.2</a>)</td></tr>
+  <tr><td>AI RPCs</td><td>p95 &lt; 8 s, hard timeout 30 s</td><td>Bound by the AI provider</td></tr>
+  <tr><td>Availability of the API</td><td>99.9 % a month (about 43 minutes of downtime)</td><td>Apps keep working from their local store, so short outages degrade gracefully</td></tr>
+  <tr><td>Data loss (RPO)</td><td>0 for a node failure; ≤ 5 min if the whole cluster is lost</td><td>Synchronous replica in the cluster; WAL archived off-site</td></tr>
+  <tr><td>Recovery time (RTO)</td><td>Minutes for a node; ≤ 1 hour to rebuild the cluster from scratch</td><td>Everything is code (<a href="#i-delivery">9.4</a>)</td></tr>
+  <tr><td>Change visible on another device</td><td>&lt; 2 s while both are online</td><td>Watch stream (<a href="#d-sync">7.1</a>)</td></tr>
+</table>
+
+<h3 id="clients">2.5 Clients</h3>
+<p>Anything that sends requests: the Flutter app (iOS, Android), the web app (<code>apps/web</code>, React under <code>/app</code>), the browser extension (later), and an admin console (later, internal). Public pages (landing, deck link <code>/s/&lt;code&gt;</code>, invite link <code>/c/&lt;code&gt;</code>) are plain HTTP. Frontend design is in <code>docs/web-design-kit.md</code> and <code>docs/design-system.md</code>; this document covers only what the frontends need from the backend.</p>
+
+<h3 id="rw">2.6 Reads and writes per user per day <span class="tag assume">Assumption</span></h3>
+<table>
+  <tr><th>Per DAU per day</th><th class="n">Amount</th><th>Requests it causes</th></tr>
+  <tr><td>App opens</td><td class="n">4</td><td>Each open: Pull changes, GetToday, plus about 6 screen reads (most served from the local store) → ~8 reads</td></tr>
+  <tr><td>Card reviews</td><td class="n">60</td><td>Batched: one Push per ~10 actions or when the app goes to the background → ~6 writes</td></tr>
+  <tr><td>Other actions (games, dictation, focus, listening progress, settings)</td><td class="n">~60</td><td>Batched in the same Pushes → ~6 writes</td></tr>
+  <tr><td>Dictionary entries opened</td><td class="n">10</td><td>Lite pack on the phone; ~3 full-entry reads (cached after the first)</td></tr>
+  <tr><td>Content (catalog, lessons, manifest)</td><td class="n">—</td><td>~2 reads; audio from the CDN, not the API</td></tr>
+  <tr><td>AI calls</td><td class="n">~1</td><td>1 slow request</td></tr>
+  <tr><td><b>Total</b></td><td class="n"></td><td><b>~37 reads + ~12 writes + ~1 AI ≈ 50 requests</b></td></tr>
+</table>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>Are 10k DAU (year 1) and 100k DAU (ceiling) the right orders of magnitude?</li>
+<li>Is 60 reviews a day per active learner realistic? The current app's data could answer this once the Worker's D1 is queried.</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="estimation">3. Back-of-the-envelope estimation</h2>
+
+<h3 id="qps">3.1 QPS</h3>
+<div class="math">requests/day   = DAU × 50
+average QPS    = requests/day ÷ 86,400
+peak QPS       = average × 5   (evening peak, 20:00–22:00 in Vietnam)
+
+                         10k DAU (target)      100k DAU (ceiling)
+requests/day                   500,000              5,000,000
+average QPS                        5.8                     58
+peak QPS                           ~30                   ~290
+  of which reads (74 %)            ~22                   ~215
+  of which writes (24 %)            ~7                    ~70   (each Push ≈ 10 mutations → ~700 rows/s)
+  of which AI (2 %)                ~0.6                    ~6   (each 1–10 s; concurrency ≈ QPS × latency ≈ 60)
+open Watch streams (10 % of DAU)  1,000                 10,000</div>
+<p><b>Conclusion:</b> even at the ceiling this is a small system by request rate. One Go process handles thousands of RPCs a second; the load that needs design is <b>write volume into Postgres</b> (rows, not requests), <b>AI concurrency and cost</b>, and <b>long-lived Watch streams</b>.</p>
+
+<h3 id="payload">3.2 Request payload</h3>
+<table>
+  <tr><th>Request</th><th class="n">Size</th><th>Note</th></tr>
+  <tr><td>Typical read (Home, stats, garden)</td><td class="n">1–20 KB</td><td>Protobuf binary from the app, JSON or binary from the web</td></tr>
+  <tr><td>Review batch download (100 due cards with their four outcomes)</td><td class="n">~30 KB</td><td></td></tr>
+  <tr><td>Push (10 mutations)</td><td class="n">~2 KB</td><td>Up to 500 mutations after a long offline period → ~100 KB, accepted in pages</td></tr>
+  <tr><td>Journal AI review</td><td class="n">~2 KB in, ~4 KB out</td><td></td></tr>
+  <tr><td>Lesson audio</td><td class="n">~1.2 MB</td><td>CDN only, never through the API</td></tr>
+  <tr><td>Dictionary pack</td><td class="n">5–9 MB</td><td>CDN, once per version</td></tr>
+  <tr><td>Feedback screenshot</td><td class="n">≤ 2 MB</td><td>Rare; direct upload to object storage with a pre-signed URL</td></tr>
+</table>
+<p>No heavy uploads exist: nothing on the write path needs special handling for size.</p>
+
+<h3 id="storage">3.3 Data storage</h3>
+<div class="math">review row ≈ 200 B on disk (row + indexes)
+reviews/day = DAU × 60
+
+                              10k DAU            100k DAU
+reviews/day                   600,000           6,000,000
+reviews/year                    219 M             2.19 B
+review storage/year            ~44 GB            ~440 GB
+card_state rows (registered × ~500 words)   25 M (~4 GB)    500 M (~75 GB)
+other activity rows (≈20/DAU/day, 150 B)    ~11 GB/yr       ~110 GB/yr
+journals (0.3/DAU/day, 1 KB)                ~1 GB/yr        ~11 GB/yr
+dictionary full entries                      ~2 GB (measure; grows per language)
+-------------------------------------------------------------------
+Postgres, end of year 1                      ~60 GB          ~640 GB
+object storage (audio, packs, backups)       ~200 GB         ~1–2 TB</div>
+<p><b>Conclusion:</b> the review log is 70 % of the database and grows forever. It is append-only and read mostly by recent date, which makes it the one table to partition by time (<a href="#d-partition">7.3</a>). Everything else fits comfortably on one primary with NVMe disks.</p>
+
+<h3 id="bandwidth">3.4 Bandwidth</h3>
+<div class="math">API egress     ≈ 50 req × ~8 KB = 400 KB per DAU/day → 4 GB/day at 10k DAU, 40 GB/day at 100k
+audio egress   ≈ 10 MB per listening DAU/day (half of DAU listen) → 50 GB/day at 10k, 500 GB/day at 100k</div>
+<p>Audio dominates bandwidth by an order of magnitude, which is why it stays on R2 behind Cloudflare (free egress) and never touches the cluster. The cluster's own traffic stays small.</p>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>Keep every review forever, or archive reviews older than two years to object storage (card state is already materialized, so old reviews matter only for recomputes and history)?</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="api">4. API design</h2>
+<p>Protobuf services in <code>contracts/proto/hifive/v1/</code>, linted and checked for breaking changes by <code>buf</code>. The server is <code>connect-go</code>, which answers gRPC (the app), gRPC-Web and the Connect protocol (the web, and <code>curl</code> with JSON for debugging) on the same port. Side-effect-free reads are marked <code>idempotency_level = NO_SIDE_EFFECTS</code> so they can be sent as cacheable GETs. Every call carries a Firebase ID token; the server maps it to <code>user_id</code>.</p>
+<p>Design rule: <b>writes are commands, not row edits.</b> The client says what happened ("rated this card Tốt at 20:14"), the server decides what changes. Reads return screens ready to draw.</p>
+
+<h3>4.1 Sync (the write path for everything the learner does)</h3>
+<pre><code><span class="k">service</span> SyncService {
+  <span class="c">// Send queued actions. Each has a client-made UUIDv7 id, so a retried Push never applies twice.</span>
+  rpc Push(PushRequest{ device_id, repeated Mutation mutations }) returns (PushResponse{ repeated Ack acks, int64 seq });
+  <span class="c">// Everything that changed for this learner since seq, paged.</span>
+  rpc Pull(PullRequest{ since_seq, limit }) returns (PullResponse{ repeated Change changes, int64 seq, bool more });
+  <span class="c">// Server stream: a ping with the newest seq whenever another device changes something.</span>
+  rpc Watch(WatchRequest{ device_id }) returns (stream WatchEvent{ int64 seq });
+}
+
+<span class="k">message</span> Mutation {
+  string id = 1;              <span class="c">// UUIDv7, idempotency key</span>
+  Timestamp happened_at = 2;  <span class="c">// device time</span>
+  string hlc = 3;             <span class="c">// orders actions made offline on several devices</span>
+  oneof action {
+    RateCard rate_card; RecallWord recall_word; AddWord add_word; EditWord edit_word; DeleteWord delete_word;
+    CreateDeck create_deck; UpdateDeck update_deck; DeleteDeck delete_deck;
+    FinishFocus finish_focus; SaveListenProgress listen; SaveSpeechScore speech; FinishDictation dictation;
+    SaveReading reading; SaveCombine combine; SaveJournal journal; FinishGame game; FinishLesson lesson;
+    SetSetting setting; ClearHistory clear_history;
+  }
+}</code></pre>
+
+<h3>4.2 Reads (screens)</h3>
+<table>
+  <tr><th>Service</th><th>RPC (request → response)</th></tr>
+  <tr><td>TodayService</td><td><code>GetToday(language, tz) → TodayPlan{ due_count, new_count, tasks[3], coach_message, assignments[], garden_summary }</code></td></tr>
+  <tr><td>ReviewService</td><td><code>GetReviewBatch(language, deck_id?, limit) → cards[]{ card, word, outcomes{again, hard, good, easy → due_at, stability, difficulty} }</code><br><code>GetRecallBatch(language, limit) → cards[]</code></td></tr>
+  <tr><td>DeckService</td><td><code>ListDecks(language) → decks[]{ id, title, icon, counts by level }</code> · <code>GetDeck(id, page) → deck, words[]</code></td></tr>
+  <tr><td>MemoryService</td><td><code>GetInsight(language) → levels, retention, forecast_7d, skills, hard_words[]</code> · <code>GetWord(word_key) → memory, history[]</code></td></tr>
+  <tr><td>StatsService</td><td><code>GetStats(range) → days[]{ date, minutes, reviews, lessons, focus }, streak, totals</code></td></tr>
+  <tr><td>GardenService</td><td><code>GetGarden(range) → trees[]{ species, stage, planted_at, withered }</code></td></tr>
+  <tr><td>ContentService</td><td><code>GetManifest(language) → packs[]{ kind, version, url, sha256 }</code> · <code>ListLessons(language, level) → lessons[]</code> · <code>GetLesson(id) → lesson, audio_url</code></td></tr>
+  <tr><td>DictionaryService</td><td><code>Search(pair, query, limit) → hits[]</code> (web) · <code>GetEntry(pair, word) → entry</code> (daily limit)</td></tr>
+  <tr><td>JournalService</td><td><code>ListEntries(language, month) → entries[]</code> · <code>GetEntry(language, day) → entry, review?</code></td></tr>
+</table>
+
+<h3>4.3 AI (slow, metered)</h3>
+<table>
+  <tr><th>RPC</th><th>Daily limit</th></tr>
+  <tr><td><code>GenerateDeck(language, name, level) → stream Progress{ words_so_far } … Deck</code></td><td>3</td></tr>
+  <tr><td><code>ReviewJournal(language, day) → JournalReview{ corrections[], score, comment }</code></td><td>3</td></tr>
+  <tr><td><code>CheckRecall(lesson_id, summary) → { coverage, missed_points[] }</code></td><td>10</td></tr>
+  <tr><td><code>CheckCombination(set_id, item, answer) → { ok, better, explanation }</code></td><td>30</td></tr>
+  <tr><td><code>SpeakingFeedback(topic, transcripts[3]) → feedback</code></td><td>3</td></tr>
+  <tr><td><code>Translate(text, from, to) → text</code></td><td>30</td></tr>
+</table>
+<p>Every AI response carries <code>remaining_today</code>; going over returns <code>RESOURCE_EXHAUSTED</code>.</p>
+
+<h3>4.4 Community, circles, account</h3>
+<table>
+  <tr><th>Service</th><th>RPCs</th></tr>
+  <tr><td>ShareService</td><td><code>ShareDeck(deck_id, public) → code</code> · <code>Unshare(code)</code> · <code>GetShared(code)</code> (no sign-in needed) · <code>AddShared(code) → deck_id</code> · <code>Explore(language, sort, query, cursor)</code> · <code>Report(code, reason)</code> · <code>BlockOwner(code)</code> · <code>UnblockAll()</code></td></tr>
+  <tr><td>CircleService</td><td><code>List</code> · <code>Create(kind, name, goal)</code> · <code>Join(code)</code> · <code>Get(id, week)</code> · <code>Update</code> · <code>Leave</code> · <code>RemoveMember</code> · <code>Assign(id, share_code, due)</code> · <code>Unassign</code> · <code>NewAssignments() → assignments[]</code></td></tr>
+  <tr><td>LeaderboardService</td><td><code>Get(scope{app|circle}, metric{study|focus}, period{week|month}) → rows[], me</code> · <code>SetJoined(bool)</code></td></tr>
+  <tr><td>AccountService</td><td><code>GetMe</code> · <code>UpdateProfile</code> · <code>ListDevices</code> · <code>RemoveDevice</code> · <code>ExportData → url</code> · <code>DeleteAccount</code> · <code>RegisterPushToken(device_id, token)</code></td></tr>
+  <tr><td>LinkService (QR sign-in on the web)</td><td><code>StartLink() → { link_id, qr_payload, expires_at }</code> · <code>WatchLink(link_id) → stream { state, custom_token? }</code> · <code>ApproveLink(link_id)</code> (from the signed-in phone)</td></tr>
+  <tr><td>FeedbackService</td><td><code>UploadUrl(content_type) → put_url</code> · <code>Send(kind, text, email?, attachments[], device_info?)</code></td></tr>
+</table>
+
+<h3>4.5 Plain HTTP</h3>
+<ul class="tight">
+  <li><code>GET /s/{code}</code>, <code>GET /c/{code}</code>: server-rendered share and invite pages with link previews.</li>
+  <li><code>GET /healthz</code>, <code>/readyz</code>, <code>/metrics</code> (internal only).</li>
+  <li><code>POST /hooks/apple</code>: Sign in with Apple server-to-server notifications (account deleted, consent revoked).</li>
+  <li>Audio and packs: <code>https://cdn…/</code> on R2, never the API.</li>
+</ul>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>One <code>Push</code> with a <code>oneof</code> of every action, or one RPC per action (<code>RateCard</code>, <code>AddWord</code>…)? Proposed: one Push, because the app's offline queue is one list, retries are one code path, and ordering inside a batch is kept.</li>
+<li>Should GetReviewBatch's precomputed outcomes stay, now that the app has its own FSRS step? Proposed: keep them for the web, which has none.</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="data">5. Data model</h2>
+<p>Postgres 17, one database, one schema per area later if needed. Proposed change from today: the generic <code>records(kind, id, data JSON)</code> table becomes <b>typed tables</b>, because the server now computes from the data (it needs columns, indexes and constraints, not opaque JSON). The sync protocol is kept by a per-user change feed (<code>changes</code>) instead.</p>
+<p><b>Ids:</b> UUIDv7 for every row the learner creates. Made on the device, so offline actions have ids and retries are idempotent; time-ordered, so B-tree inserts stay at the end of the index; opaque, so nothing public leaks counts. Public share and invite codes stay six-character codes. <b>Metadata vs main data:</b> everything here is small structured metadata, so SQL fits; the only "main data" (audio, packs) lives in object storage, referenced by URL and hash.</p>
+
+<h3>5.1 Accounts and devices</h3>
+<pre><code><span class="k">users</span>         (id uuid pk, firebase_uid text unique, email text, name text, interface_language text,
+               study_language text, timezone text, plan text null, created_at, last_seen_at, deleted_at null,
+               seq bigint)                       <span class="c">-- seq: the learner's latest change number</span>
+<span class="k">devices</span>       (id uuid pk, user_id fk, platform text, app_version text, push_token text null,
+               first_seen_at, last_sync_at)
+<span class="k">settings</span>      (user_id fk, key text, value jsonb, hlc text, updated_at, pk(user_id, key))
+<span class="k">mutations_seen</span>(user_id, mutation_id uuid, applied_at, pk(user_id, mutation_id))   <span class="c">-- idempotency, pruned after 30 days</span>
+<span class="k">changes</span>       (user_id, seq bigint, entity text, entity_id uuid, op text, pk(user_id, seq))  <span class="c">-- the change feed for Pull</span></code></pre>
+
+<h3>5.2 Vocabulary</h3>
+<pre><code><span class="k">decks</span>         (id uuid pk, user_id fk, language text, title text, icon text, source text, <span class="c">-- own | topic | ai | shared | saved</span>
+               created_at, updated_at, deleted_at null, hlc text)
+<span class="k">words</span>         (id uuid pk, user_id fk, deck_id fk, language text, word_key text, <span class="c">-- normalized text: one memory per word</span>
+               text text, meaning text, example text null, created_at, updated_at, deleted_at null, hlc text)
+<span class="k">reviews</span>       (id uuid, user_id, language text, word_key text, rating smallint, <span class="c">-- -1 reset, 1..4</span>
+               skill text, source text, reviewed_at timestamptz, hlc text, elapsed_ms int null,
+               pk(reviewed_at, id))  <span class="c">PARTITION BY RANGE (reviewed_at)</span>, index (user_id, word_key, reviewed_at)
+<span class="k">card_state</span>    (user_id, language, word_key, stability real, difficulty real, due_at timestamptz,
+               level smallint, reps int, lapses int, last_review_at, pk(user_id, language, word_key)),
+               index (user_id, language, due_at)            <span class="c">-- "what is due" is one index range scan</span></code></pre>
+
+<h3>5.3 Activity</h3>
+<pre><code><span class="k">focus_sessions</span>(id uuid pk, user_id, started_at, minutes int, outcome text, tree text, bloomed_at null, hlc)
+<span class="k">listen_days</span>   (user_id, video_id text, day date, position_s int, heard_s int, done bool, hlc, pk(user_id, video_id, day))
+<span class="k">lessons_done</span>  (id uuid pk, user_id, kind text, ref text, score real, at timestamptz)   <span class="c">-- sessions, dictation, games</span>
+<span class="k">speech_scores</span> (id uuid pk, user_id, language, source text, text text, score real null, metrics jsonb, at)
+<span class="k">readings</span>      (user_id, language, lesson_id text, title text, level text, recitals jsonb, next_due_at, pk(user_id, language, lesson_id))
+<span class="k">combine_best</span>  (user_id, set_id text, best real, at, pk(user_id, set_id))
+<span class="k">journal</span>       (user_id, language, day date, text text, review jsonb null, updated_at, hlc, pk(user_id, language, day))
+<span class="k">daily_totals</span>  (user_id, day date, minutes int, reviews int, new_words int, lessons int, focus_min int,
+               listen_s int, xp int, pk(user_id, day))  <span class="c">-- pre-computed; feeds stats, streaks, leaderboards</span>
+<span class="k">garden_trees</span>  (id uuid pk, user_id, species text, stage smallint, planted_at, withered bool, source text)</code></pre>
+
+<h3>5.4 Community</h3>
+<pre><code><span class="k">shares</span>        (code char(6) pk, deck_id uuid, owner_id fk, public bool, title, description, icon, language,
+               author text, words jsonb, adds int, reports int, hidden bool, created_at, updated_at)
+<span class="k">share_adds</span> / <span class="k">share_reports</span> / <span class="k">blocks</span>   (one row per account, as today)
+<span class="k">circles</span>       (id uuid pk, code char(6) unique, kind text, name, goal smallint, owner_id, created_at)
+<span class="k">circle_members</span>(circle_id, user_id, alias uuid, joined_at, pk(circle_id, user_id))
+<span class="k">assignments</span>   (id uuid pk, circle_id, share_code, due date, created_at)
+<span class="k">leaderboard</span>   (period text, scope text, scope_id uuid null, metric text, user_id, value int, rank int,
+               pk(period, scope, scope_id, metric, user_id))   <span class="c">-- refreshed by a job</span></code></pre>
+
+<h3>5.5 Content, AI and operations</h3>
+<pre><code><span class="k">content_packs</span> (kind text, language text, version int, url text, sha256 text, published_at, pk(kind, language, version))
+<span class="k">lessons</span>       (id text pk, language, level, title, kind, transcript jsonb, audio_url, duration_s)
+<span class="k">dict_entries</span>  (pair text, word text, entry jsonb, pk(pair, word)), trigram index on word
+<span class="k">ai_usage</span>      (user_id, task text, day date, count int, tokens int, cost_micros bigint, pk(user_id, task, day))
+<span class="k">feedback</span>      (id uuid pk, user_id null, kind, text, email null, attachments text[], device jsonb, created_at)
+<span class="k">river_job</span>     (managed by the River job queue)</code></pre>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>Typed tables (proposed) vs keeping the generic <code>records</code> table. Typed tables mean a migration per new feature but real constraints, indexes and simple SQL for stats and leaderboards.</li>
+<li><code>word_key</code> as the memory identity (one memory per word across decks) is kept from the app; confirm.</li>
+<li>Shared deck words as <code>jsonb</code> snapshot (as today) vs rows.</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="hld">6. High-level design</h2>
+<figure>
+<div class="diagram">
+<svg viewBox="0 0 1120 640" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b605c"/></marker>
+  </defs>
+  <!-- clients -->
+  <text x="20" y="28" font-weight="700" fill="#5b605c" font-size="12" letter-spacing="1">CLIENTS</text>
+  <g>
+    <rect x="20" y="40" width="160" height="56" rx="10" fill="#eef0ff" stroke="#4f46e5"/>
+    <text x="100" y="64" text-anchor="middle" font-weight="700">Flutter app</text>
+    <text x="100" y="82" text-anchor="middle" fill="#5b605c" font-size="12">iOS, Android · local store</text>
+    <rect x="20" y="110" width="160" height="56" rx="10" fill="#eef0ff" stroke="#4f46e5"/>
+    <text x="100" y="134" text-anchor="middle" font-weight="700">Web app</text>
+    <text x="100" y="152" text-anchor="middle" fill="#5b605c" font-size="12">React /app · TanStack Query</text>
+    <rect x="20" y="180" width="160" height="56" rx="10" fill="#eef0ff" stroke="#4f46e5"/>
+    <text x="100" y="204" text-anchor="middle" font-weight="700">Extension, admin</text>
+    <text x="100" y="222" text-anchor="middle" fill="#5b605c" font-size="12">later</text>
+  </g>
+  <!-- edge -->
+  <rect x="240" y="40" width="200" height="196" rx="12" fill="#fff5e6" stroke="#b45309"/>
+  <text x="340" y="64" text-anchor="middle" font-weight="700">Cloudflare</text>
+  <text x="340" y="86" text-anchor="middle" fill="#5b605c" font-size="12">DNS · TLS · WAF · DDoS</text>
+  <text x="340" y="104" text-anchor="middle" fill="#5b605c" font-size="12">CDN for static web</text>
+  <rect x="258" y="118" width="164" height="44" rx="8" fill="#fff" stroke="#b45309"/>
+  <text x="340" y="138" text-anchor="middle" font-weight="600">R2 object storage</text>
+  <text x="340" y="154" text-anchor="middle" fill="#5b605c" font-size="11.5">audio · packs · uploads</text>
+  <rect x="258" y="176" width="164" height="44" rx="8" fill="#fff" stroke="#b45309"/>
+  <text x="340" y="196" text-anchor="middle" font-weight="600">Tunnel (cloudflared)</text>
+  <text x="340" y="212" text-anchor="middle" fill="#5b605c" font-size="11.5">no public node ports</text>
+  <!-- arrows clients to edge -->
+  <line x1="180" y1="68" x2="238" y2="100" stroke="#5b605c" marker-end="url(#ar)"/>
+  <line x1="180" y1="138" x2="238" y2="138" stroke="#5b605c" marker-end="url(#ar)"/>
+  <line x1="180" y1="208" x2="238" y2="180" stroke="#5b605c" marker-end="url(#ar)"/>
+  <text x="196" y="258" fill="#5b605c" font-size="11.5">gRPC · Connect · HTTPS</text>
+  <!-- cluster -->
+  <rect x="490" y="20" width="410" height="600" rx="16" fill="#fcfcfb" stroke="#111211" stroke-dasharray="6 4"/>
+  <text x="510" y="44" font-weight="700" fill="#5b605c" font-size="12" letter-spacing="1">KUBERNETES (k3s, 3 nodes)</text>
+  <rect x="510" y="60" width="370" height="40" rx="8" fill="#fff" stroke="#111211"/>
+  <text x="695" y="85" text-anchor="middle" font-weight="600">Ingress (Traefik) · cert-manager</text>
+  <line x1="422" y1="198" x2="508" y2="82" stroke="#5b605c" marker-end="url(#ar)"/>
+  <rect x="510" y="118" width="175" height="96" rx="10" fill="#e7f6ee" stroke="#138a52"/>
+  <text x="597" y="142" text-anchor="middle" font-weight="700">api (Go)</text>
+  <text x="597" y="160" text-anchor="middle" fill="#5b605c" font-size="12">connect-go · 2–N pods</text>
+  <text x="597" y="178" text-anchor="middle" fill="#5b605c" font-size="12">RPCs, Watch streams</text>
+  <text x="597" y="196" text-anchor="middle" fill="#5b605c" font-size="12">/s /c pages · hooks</text>
+  <rect x="705" y="118" width="175" height="96" rx="10" fill="#e7f6ee" stroke="#138a52"/>
+  <text x="792" y="142" text-anchor="middle" font-weight="700">worker (Go)</text>
+  <text x="792" y="160" text-anchor="middle" fill="#5b605c" font-size="12">River jobs on Postgres</text>
+  <text x="792" y="178" text-anchor="middle" fill="#5b605c" font-size="12">AI · push · leaderboards</text>
+  <text x="792" y="196" text-anchor="middle" fill="#5b605c" font-size="12">recompute · exports</text>
+  <line x1="597" y1="100" x2="597" y2="116" stroke="#5b605c" marker-end="url(#ar)"/>
+  <rect x="510" y="236" width="370" height="40" rx="8" fill="#fff" stroke="#111211"/>
+  <text x="695" y="261" text-anchor="middle" font-weight="600">PgBouncer (CloudNativePG Pooler)</text>
+  <line x1="597" y1="214" x2="597" y2="234" stroke="#5b605c" marker-end="url(#ar)"/>
+  <line x1="792" y1="214" x2="792" y2="234" stroke="#5b605c" marker-end="url(#ar)"/>
+  <rect x="510" y="296" width="370" height="120" rx="12" fill="#eef0ff" stroke="#4f46e5"/>
+  <text x="695" y="320" text-anchor="middle" font-weight="700">Postgres 17 (CloudNativePG)</text>
+  <rect x="528" y="334" width="104" height="64" rx="8" fill="#fff" stroke="#4f46e5"/>
+  <text x="580" y="362" text-anchor="middle" font-weight="600">primary</text>
+  <text x="580" y="380" text-anchor="middle" fill="#5b605c" font-size="11.5">node 1</text>
+  <rect x="643" y="334" width="104" height="64" rx="8" fill="#fff" stroke="#4f46e5"/>
+  <text x="695" y="362" text-anchor="middle" font-weight="600">sync replica</text>
+  <text x="695" y="380" text-anchor="middle" fill="#5b605c" font-size="11.5">node 2</text>
+  <rect x="758" y="334" width="104" height="64" rx="8" fill="#fff" stroke="#4f46e5"/>
+  <text x="810" y="362" text-anchor="middle" font-weight="600">async replica</text>
+  <text x="810" y="380" text-anchor="middle" fill="#5b605c" font-size="11.5">node 3 · reads</text>
+  <line x1="695" y1="276" x2="695" y2="294" stroke="#5b605c" marker-end="url(#ar)"/>
+  <rect x="510" y="436" width="370" height="76" rx="10" fill="#fff" stroke="#111211"/>
+  <text x="695" y="460" text-anchor="middle" font-weight="700">Observability</text>
+  <text x="695" y="480" text-anchor="middle" fill="#5b605c" font-size="12">Prometheus · Grafana · Loki · Tempo · Alertmanager</text>
+  <text x="695" y="498" text-anchor="middle" fill="#5b605c" font-size="12">OpenTelemetry from api and worker</text>
+  <rect x="510" y="530" width="370" height="70" rx="10" fill="#fff" stroke="#111211"/>
+  <text x="695" y="555" text-anchor="middle" font-weight="700">Platform</text>
+  <text x="695" y="575" text-anchor="middle" fill="#5b605c" font-size="12">Argo CD (GitOps) · SOPS secrets · NetworkPolicies</text>
+  <text x="695" y="591" text-anchor="middle" fill="#5b605c" font-size="12">Longhorn or local NVMe volumes</text>
+  <!-- external -->
+  <text x="940" y="28" font-weight="700" fill="#5b605c" font-size="12" letter-spacing="1">EXTERNAL</text>
+  <rect x="940" y="40" width="160" height="50" rx="10" fill="#fdecf4" stroke="#be185d"/>
+  <text x="1020" y="62" text-anchor="middle" font-weight="700">Firebase Auth</text>
+  <text x="1020" y="79" text-anchor="middle" fill="#5b605c" font-size="12">Apple, Google sign-in</text>
+  <rect x="940" y="104" width="160" height="50" rx="10" fill="#fdecf4" stroke="#be185d"/>
+  <text x="1020" y="126" text-anchor="middle" font-weight="700">AI providers</text>
+  <text x="1020" y="143" text-anchor="middle" fill="#5b605c" font-size="11">Workers AI, Claude, OpenAI</text>
+  <rect x="940" y="168" width="160" height="50" rx="10" fill="#fdecf4" stroke="#be185d"/>
+  <text x="1020" y="190" text-anchor="middle" font-weight="700">FCM / APNs</text>
+  <text x="1020" y="207" text-anchor="middle" fill="#5b605c" font-size="12">push reminders</text>
+  <rect x="940" y="232" width="160" height="50" rx="10" fill="#fdecf4" stroke="#be185d"/>
+  <text x="1020" y="254" text-anchor="middle" font-weight="700">Sentry</text>
+  <text x="1020" y="271" text-anchor="middle" fill="#5b605c" font-size="12">errors (app, web, api)</text>
+  <rect x="940" y="330" width="160" height="70" rx="10" fill="#fff5e6" stroke="#b45309"/>
+  <text x="1020" y="354" text-anchor="middle" font-weight="700">Off-site backups</text>
+  <text x="1020" y="372" text-anchor="middle" fill="#5b605c" font-size="12">WAL + base backups</text>
+  <text x="1020" y="388" text-anchor="middle" fill="#5b605c" font-size="12">R2 + a second provider</text>
+  <line x1="880" y1="160" x2="938" y2="129" stroke="#5b605c" marker-end="url(#ar)"/>
+  <line x1="880" y1="180" x2="938" y2="193" stroke="#5b605c" marker-end="url(#ar)"/>
+  <line x1="880" y1="80" x2="938" y2="66" stroke="#5b605c" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <line x1="880" y1="366" x2="938" y2="366" stroke="#5b605c" marker-end="url(#ar)"/>
+  <line x1="510" y1="140" x2="424" y2="140" stroke="#5b605c" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text x="430" y="290" fill="#5b605c" font-size="11.5">api signs R2 URLs</text>
+</svg>
+</div>
+<figcaption>Figure 1. Clients talk RPC through Cloudflare and a tunnel to the cluster; audio and packs go straight from R2. The worker runs everything slow or scheduled. Postgres is the only state inside the cluster.</figcaption>
+</figure>
+
+<h3>6.1 Request flows</h3>
+<div class="grid2">
+  <div class="card"><h4>Open Home</h4>
+  <ol class="tight"><li>App draws Home from its local store at once.</li>
+  <li><code>Pull(since_seq)</code>: changes from other devices, if any.</li>
+  <li><code>GetToday</code>: server reads <code>card_state</code> (due count by index), <code>daily_totals</code> (streak, minutes), new assignments; returns the plan.</li>
+  <li>App updates the screen and keeps the result.</li></ol></div>
+  <div class="card"><h4>Rate a card</h4>
+  <ol class="tight"><li>App applies its own FSRS step, shows the next card, queues <code>RateCard</code>.</li>
+  <li><code>Push</code>: in one transaction the server inserts the review, recomputes that card's <code>card_state</code> from its log, bumps <code>daily_totals</code>, appends to <code>changes</code>, increments <code>users.seq</code>.</li>
+  <li><code>NOTIFY user_&lt;id&gt;</code> → other devices' <code>Watch</code> streams ping → they <code>Pull</code>.</li></ol></div>
+  <div class="card"><h4>Ask AI</h4>
+  <ol class="tight"><li><code>ReviewJournal</code>: api checks and reserves quota in <code>ai_usage</code>.</li>
+  <li>api calls the provider with a 30 s timeout; on failure, the next provider.</li>
+  <li>Result saved on the journal row and returned; quota released on failure.</li></ol></div>
+  <div class="card"><h4>Evening reminder</h4>
+  <ol class="tight"><li>Worker job every 5 minutes picks learners whose reminder time (their timezone) falls in the window.</li>
+  <li>Due count from <code>card_state</code>; skip if zero or already studied.</li>
+  <li>Send through FCM with jitter; record it to avoid duplicates.</li></ol></div>
+</div>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>Firebase Auth stays (proposed): no passwords to store, Apple/Google flows already work in the app. The alternative is our own OIDC (for example Zitadel or Ory) on the cluster: more to learn and run.</li>
+<li>Cloudflare Tunnel (proposed) vs a public load balancer with node ports.</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="detail">7. Detailed design</h2>
+
+<h3 id="d-sync">7.1 Sync and the local store</h3>
+<p><b>Why it matters:</b> it is the contract between every client and the server, and the part that is hardest to change once apps are in people's hands.</p>
+<ul>
+  <li><b>Change feed:</b> each learner has a counter <code>users.seq</code>. Every write that changes something takes the next number and appends <code>(seq, entity, entity_id, op)</code> to <code>changes</code>. <code>Pull(since_seq)</code> returns the current state of every entity changed after <code>since_seq</code>, paged. Contention on <code>users.seq</code> is per learner only, so it never limits the whole system.</li>
+  <li><b>Idempotency:</b> every mutation id is a client UUIDv7, recorded in <code>mutations_seen</code> in the same transaction. A retried Push acknowledges without applying again.</li>
+  <li><b>Offline:</b> the app keeps its queue in SQLite and sends it when online. Reviews are append-only, so reviews made offline on two devices both count; the card's state is recomputed from its whole log ordered by <code>(reviewed_at, hlc)</code>, so late arrivals land in the right place. Edits (deck title, settings) are last-writer-wins by HLC, as today. A delete wins over an edit.</li>
+  <li><b>What the app stores:</b> the server's answers (today, decks, words, card states for the next batch, stats, garden) plus the queue. Nothing in it is authoritative; it can always be rebuilt with <code>Pull(0)</code>.</li>
+  <li><b>Watch:</b> a server stream per online device. api pods <code>LISTEN</code> on Postgres; a write <code>NOTIFY</code>s the learner's channel. At 10k streams per pod this is fine for Go; ingress and Cloudflare idle timeouts are handled by a 25 s heartbeat.</li>
+  <li><b>Versioning:</b> every request sends <code>app_version</code>; the server can answer <code>FAILED_PRECONDITION: upgrade_required</code> for builds too old to sync safely.</li>
+</ul>
+
+<h3 id="d-precompute">7.2 Data pre-computation</h3>
+<p><b>Why:</b> Home, statistics and leaderboards would otherwise replay a learner's whole history on every open.</p>
+<table>
+  <tr><th>Derived data</th><th>Updated when</th><th>Read by</th></tr>
+  <tr><td><code>card_state</code></td><td>In the Push transaction, for the cards touched</td><td>GetToday, GetReviewBatch, insight</td></tr>
+  <tr><td><code>daily_totals</code></td><td>In the Push transaction (upsert the learner's local day)</td><td>Stats, streak, coach, leaderboards, business metrics</td></tr>
+  <tr><td><code>garden_trees</code></td><td>When a focus session or a counted review arrives</td><td>Garden</td></tr>
+  <tr><td><code>leaderboard</code></td><td>Worker job every 10 minutes from <code>daily_totals</code></td><td>Leaderboards</td></tr>
+  <tr><td>Everything, from scratch</td><td>A <code>Recompute(user)</code> job, after an algorithm change (FSRS-5 → FSRS-6) or a bug fix</td><td>—</td></tr>
+</table>
+<p>The learning logic (FSRS, levels, today's plan, garden growth, study-day rules) lives in one Go package, <code>internal/learn</code>, with no I/O, tested against JSON vectors generated from today's Dart code so behaviour does not change during the move.</p>
+
+<h3 id="d-partition">7.3 Partitioning the review log</h3>
+<p><b>Why:</b> it is 70 % of the data and grows without end (<a href="#storage">3.3</a>).</p>
+<ul class="tight">
+  <li>Declarative range partitions on <code>reviewed_at</code>, one per month, created ahead by a job (or <code>pg_partman</code>).</li>
+  <li>Hot queries ("this card's log", "today's reviews") touch the newest partitions; indexes stay small enough for memory.</li>
+  <li>Old partitions can be detached, exported to Parquet on object storage and dropped, without a long <code>DELETE</code>.</li>
+  <li>Partition by user hash is not needed below the ceiling; if one primary is ever too small, the first step is a bigger node, the second is moving reads to replicas, the third (beyond this design) is sharding by user id with Citus.</li>
+</ul>
+
+<h3 id="d-ai">7.4 AI calls</h3>
+<ul class="tight">
+  <li><b>Provider layer</b> as in the Worker: an interface per task (deck words, journal review, recall check, combining check, speaking feedback, translate), a registry choosing the provider and model by configuration, and a fallback order. Official Go SDKs exist for Anthropic and OpenAI; Workers AI is called over its REST API.</li>
+  <li><b>Quota</b> reserved before the call, released on failure, in <code>ai_usage</code> with tokens and cost, so cost per learner and per task is a query.</li>
+  <li><b>Interactive calls</b> run inline in api with a timeout; <b>long ones</b> (deck generation) stream progress. A global concurrency limit per provider protects the bill and the provider's rate limits.</li>
+  <li><b>Prompt injection:</b> learner text is always data inside the prompt, outputs are parsed into typed fields and validated (a deck's words are checked against the dictionary, as today).</li>
+</ul>
+
+<h3 id="d-push">7.5 Reminders by push <span class="tag proposed">Proposed</span></h3>
+<p>Today the phone schedules 30 days of local notifications. With the server as the source of truth, a reminder can know the real due count across devices and come to Android and the web too. Proposed: daily review and journal reminders move to server push (FCM, which also reaches iOS through APNs); the lock-screen word notes stay on the device, because they need no network and run every day. The app keeps its local schedule as a fallback when push permission is off.</p>
+
+<h3 id="d-heavy">7.6 Heavy downloads</h3>
+<ul class="tight">
+  <li>Audio, dictionary packs and dictation packs are immutable files named by version and hash on R2, served by Cloudflare with <code>Cache-Control: immutable</code>. The API only returns their URLs (<code>GetManifest</code>, <code>GetLesson</code>).</li>
+  <li>Public content needs no signing; uploads (feedback screenshots, data exports) use short-lived pre-signed URLs.</li>
+</ul>
+
+<h3 id="d-search">7.7 Dictionary search</h3>
+<p>The app searches its lite pack offline. The web needs server search: <code>dict_entries</code> with a <code>pg_trgm</code> index for fuzzy matches and a prefix index for typing, ranked like the app's <code>DictionaryLookup</code> (the learner's own words first). Vietnamese meanings are searched through <code>unaccent</code>. A search engine (Meilisearch, OpenSearch) is not needed at this size.</p>
+
+<h3 id="d-leader">7.8 Leaderboards and hot reads</h3>
+<p>The leaderboard is the one screen every learner reads at once (Monday mornings). It is a precomputed table refreshed every 10 minutes and cached in each api pod for 60 seconds, so reads never aggregate. Circles' weekly progress reads <code>daily_totals</code> of at most 60 members.</p>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>River (jobs in Postgres) vs a separate queue (NATS, Redis). Proposed: River, one less system to run, jobs commit in the same transaction as the data.</li>
+<li>Postgres LISTEN/NOTIFY for Watch vs NATS. Proposed: LISTEN/NOTIFY until it shows strain.</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="bottlenecks">8. Bottlenecks and trade-offs</h2>
+<table>
+  <tr><th>Risk</th><th>Effect</th><th>Mitigation</th><th>Trade-off accepted</th></tr>
+  <tr><td>Single Postgres primary</td><td>All writes go to one node</td><td>Sync replica with automatic failover (CloudNativePG); read replicas for stats and leaderboards; partitions; bigger node first</td><td>A failover takes ~10–30 s; Push retries cover it</td></tr>
+  <tr><td>One region</td><td>A data-centre outage stops the API</td><td>Apps run from their local store; off-site WAL lets the cluster be rebuilt elsewhere in ≤ 1 h</td><td>No multi-region until DAU justifies it</td></tr>
+  <tr><td>Self-run Kubernetes and Postgres</td><td>Operator mistakes, upgrades, 3 a.m. pages</td><td>Everything as code; staging cluster; restore drills; runbooks; escape hatch to a managed Postgres without code changes</td><td>More operations work, chosen on purpose for learning</td></tr>
+  <tr><td>AI provider slow, down or expensive</td><td>AI features fail or cost spikes</td><td>Provider fallback; per-learner daily caps; global concurrency limit; cost per day alert</td><td>Some answers come from a weaker model during outages</td></tr>
+  <tr><td>Evening peak and reminder burst</td><td>5× load at 20:00–22:00</td><td>Jitter push sends over the window; HPA on api pods; pooled connections</td><td>Reminders arrive within minutes, not to the second</td></tr>
+  <tr><td>Long offline periods</td><td>Huge Push after weeks offline</td><td>Paged Push (≤ 500 mutations); server applies in order</td><td>First sync after a long trip takes a few seconds</td></tr>
+  <tr><td>Algorithm change</td><td>Every card's schedule must be recomputed</td><td>Recompute job per learner, throttled, from the review log</td><td>Hours to roll out; schedules shift once, announced</td></tr>
+  <tr><td>Watch streams</td><td>Memory per connection; proxies drop idle streams</td><td>Heartbeats; streams optional (Pull still works); cap per pod</td><td>A missed ping only delays sync until the next Pull</td></tr>
+  <tr><td>Clock skew on devices</td><td>Offline reviews ordered wrongly</td><td>HLC from the app; server clamps times in the future</td><td></td></tr>
+  <tr><td>Data deletion</td><td>Account deletion must reach every table and backup</td><td>Cascades from <code>users</code>; deletion job; backups expire within 30 days</td><td>Deleted data lives in backups until they expire (stated in the privacy policy)</td></tr>
+</table>
+<p><b>Zero-downtime rules:</b> rolling deploys with readiness probes; database migrations are expand-then-contract (add column, deploy, backfill, switch, drop later); protobuf changes are additive only (<code>buf breaking</code> in CI); PodDisruptionBudgets keep api and Postgres quorum during node maintenance.</p>
+
+<!-- ============================================================ -->
+<h2 id="infra">9. Infrastructure</h2>
+
+<h3 id="i-env">9.1 Environments</h3>
+<table>
+  <tr><th>Environment</th><th>Runs on</th><th>Purpose</th></tr>
+  <tr><td>local</td><td>Docker Compose (api, worker, Postgres, fake AI)</td><td>Daily development; <code>make dev</code></td></tr>
+  <tr><td>staging</td><td>The same cluster type, smaller nodes (or a namespace on prod at first)</td><td>Every merge to <code>main</code> deploys here; failure drills</td></tr>
+  <tr><td>production</td><td>3-node k3s</td><td>Releases promoted from staging by a git tag</td></tr>
+</table>
+
+<h3 id="i-cluster">9.2 Cluster <span class="tag proposed">Proposed</span></h3>
+<ul class="tight">
+  <li>Three VPS, each a k3s server node (embedded etcd quorum) that also runs workloads; 4–8 vCPU, 16 GB RAM, NVMe each to start. Workers added later.</li>
+  <li>Region close to Vietnam (Singapore or nearby) for latency; check which providers offer it and price it before choosing.</li>
+  <li>Nodes built by OpenTofu (servers, firewall, DNS) and Ansible (OS hardening, k3s install); no hand-made changes.</li>
+  <li>Private network between nodes; only the tunnel goes out, SSH via a bastion or Tailscale.</li>
+  <li>Storage: local NVMe volumes for Postgres (CloudNativePG replicates itself, so no replicated block storage under it); Longhorn only for the few other stateful pieces.</li>
+</ul>
+
+<h3 id="i-db">9.3 Postgres HA</h3>
+<ul class="tight">
+  <li>CloudNativePG cluster: 1 primary, 1 synchronous replica, 1 asynchronous replica (reads), spread over the three nodes by anti-affinity.</li>
+  <li>Automatic failover; the <code>-rw</code> service always points at the primary, <code>-ro</code> at replicas.</li>
+  <li>PgBouncer (CloudNativePG Pooler) in transaction mode in front of the primary.</li>
+  <li>Continuous WAL archiving and daily base backups to object storage through the Barman Cloud plugin; point-in-time recovery.</li>
+  <li>Migrations with <code>goose</code> run as a Kubernetes Job before each api rollout.</li>
+</ul>
+
+<h3 id="i-delivery">9.4 Delivery (GitOps)</h3>
+<pre><code>push to main ─▶ GitHub Actions: buf lint + breaking, go test, golangci-lint, govulncheck,
+                build image (ko or Docker), scan (Trivy), push to GHCR, update the staging tag in infra/
+            ─▶ Argo CD sees infra/ change ─▶ syncs staging ─▶ smoke tests
+git tag v* ─▶ Actions bumps the production tag in infra/ ─▶ Argo CD syncs production (rolling)</code></pre>
+<p>Cluster add-ons (Traefik, cert-manager, CloudNativePG, Prometheus stack, Loki, Tempo, Argo CD itself) are Argo CD applications too, pinned by version. Secrets are encrypted in git with SOPS (age keys).</p>
+
+<h3 id="i-obs">9.5 Observability</h3>
+<table>
+  <tr><th>Signal</th><th>Tool</th><th>Key alerts</th></tr>
+  <tr><td>Metrics</td><td>Prometheus, Grafana; RED metrics per RPC from Connect interceptors</td><td>p99 &gt; 300 ms for 10 min; error rate &gt; 1 %; pod restarts</td></tr>
+  <tr><td>Logs</td><td>Loki; JSON <code>slog</code> with trace ids, no learner content</td><td>Error bursts</td></tr>
+  <tr><td>Traces</td><td>OpenTelemetry → Tempo</td><td>—</td></tr>
+  <tr><td>Database</td><td>CloudNativePG metrics</td><td>Replication lag &gt; 30 s; WAL archive failing; disk &gt; 75 %; failover happened</td></tr>
+  <tr><td>Errors</td><td>Sentry (app, web, api)</td><td>New issue in a release</td></tr>
+  <tr><td>Business</td><td>Grafana on <code>daily_totals</code>, <code>ai_usage</code></td><td>AI cost per day above budget</td></tr>
+  <tr><td>Uptime</td><td>An external checker hitting <code>/healthz</code> through Cloudflare</td><td>Down for 2 min</td></tr>
+</table>
+<p>SLOs: availability 99.9 %, interactive p95 &lt; 200 ms, with error-budget burn alerts rather than raw thresholds once the basics work.</p>
+
+<h3 id="i-dr">9.6 Backup and disaster recovery</h3>
+<ul class="tight">
+  <li>WAL archived continuously; base backup daily; kept 30 days; a copy in a second provider for a provider-wide failure.</li>
+  <li><b>Restore drill every month</b>: a fresh CloudNativePG cluster recovers to a point in time in staging and a script compares row counts. A backup that has never been restored does not count.</li>
+  <li>Cluster rebuild drill every quarter: new VPS → OpenTofu → Ansible → Argo CD → restore → switch the tunnel.</li>
+  <li>Runbooks in <code>infra/runbooks/</code>: failover, restore, node replacement, certificate expiry, AI provider outage, full rebuild.</li>
+</ul>
+
+<h3 id="i-sec">9.7 Security</h3>
+<ul class="tight">
+  <li>No public node ports: Cloudflare Tunnel in, firewall default deny, SSH only over the private network.</li>
+  <li>Kubernetes NetworkPolicies: only api and worker reach Postgres; only the tunnel reaches the ingress.</li>
+  <li>Pods run as non-root with read-only file systems; images are distroless; Trivy and <code>govulncheck</code> in CI; Renovate for updates.</li>
+  <li>Secrets in SOPS; database passwords managed by CloudNativePG; AI and Firebase keys mounted, never in images.</li>
+  <li>Every RPC authorizes by <code>user_id</code> from the verified token; row ownership is checked in queries (no learner can name another's ids). Rate limits per user and per IP at the edge (Cloudflare) and in an interceptor.</li>
+  <li>Privacy: no voice or camera data on the server; learner text is not logged; data export and deletion RPCs.</li>
+</ul>
+
+<h3 id="i-ladder">9.8 Learning ladder</h3>
+<p>The infrastructure is also a learning project. Each rung is a working state; production users move over only after rung 4.</p>
+<table>
+  <tr><th>Rung</th><th>Build</th><th>Done when</th></tr>
+  <tr><td>1. Local</td><td>api and worker in Go on Docker Compose; contracts; learn package with vectors</td><td>Web app runs against it locally</td></tr>
+  <tr><td>2. First cluster</td><td>OpenTofu + Ansible + k3s; Argo CD; CloudNativePG; tunnel</td><td>Staging reachable; a node can be killed without downtime</td></tr>
+  <tr><td>3. Operate</td><td>Observability, alerts, backups, runbooks</td><td>A primary is killed, failover is seen on a dashboard, and a point-in-time restore succeeds</td></tr>
+  <tr><td>4. Production</td><td>Production cluster, data migration from the Worker</td><td>The quarterly rebuild drill passes; error budget holds for 30 days on staging traffic</td></tr>
+  <tr><td>5. Advanced (optional)</td><td>Talos Linux, zero-downtime k8s upgrades, chaos testing, multi-region read replica</td><td>—</td></tr>
+</table>
+<div class="box review"><h4>For review</h4>
+<ul class="tight"><li>Provider and region for the three VPS; budget per month.</li>
+<li>Staging as a separate small cluster (cleaner, costs more) or a namespace on production at first.</li>
+<li>k3s (proposed) vs Talos from the start.</li></ul></div>
+
+<!-- ============================================================ -->
+<h2 id="code">10. Code layout and stack</h2>
+<pre><code>contracts/
+  buf.yaml  buf.gen.yaml
+  proto/hifive/v1/*.proto          <span class="c">sync, today, review, deck, memory, stats, garden, content, dictionary,</span>
+                                   <span class="c">journal, ai, share, circle, leaderboard, account, link, feedback</span>
+  vectors/                         <span class="c">JSON test vectors generated from the Dart app: FSRS, today, garden, study days</span>
+services/api/                      <span class="c">one Go module, two binaries</span>
+  cmd/api/  cmd/worker/
+  internal/learn/                  <span class="c">pure learning logic, no I/O</span>
+  internal/store/                  <span class="c">sqlc queries on pgx</span>
+  internal/rpc/                    <span class="c">Connect handlers per service</span>
+  internal/ai/  internal/push/  internal/auth/  internal/jobs/
+  migrations/                      <span class="c">goose</span>
+infra/
+  tofu/  ansible/  k8s/(apps, add-ons, kustomize overlays: staging, production)  runbooks/
+packages/api-client/               <span class="c">generated TypeScript (connect-es) for the web</span>
+lib/data/remote/gen/               <span class="c">generated Dart client for the app (connectrpc for Dart)</span></code></pre>
+<table>
+  <tr><th>Concern</th><th>Choice</th></tr>
+  <tr><td>Language</td><td>Go (latest stable), one module</td></tr>
+  <tr><td>RPC</td><td><code>connect-go</code>; <code>buf</code> for generation, lint and breaking checks; <code>connect-es</code> on the web; <code>connectrpc</code> for Dart in the app</td></tr>
+  <tr><td>Database</td><td><code>pgx</code>, <code>sqlc</code>, <code>goose</code></td></tr>
+  <tr><td>Jobs</td><td>River (Postgres-backed queue)</td></tr>
+  <tr><td>Auth</td><td>Firebase Admin SDK for Go (token verification)</td></tr>
+  <tr><td>AI</td><td>Anthropic and OpenAI Go SDKs; Workers AI over REST; one interface</td></tr>
+  <tr><td>Push</td><td>FCM through the Firebase Admin SDK</td></tr>
+  <tr><td>Observability</td><td><code>log/slog</code>, OpenTelemetry, Prometheus client, Sentry</td></tr>
+  <tr><td>Tests</td><td>Go tests; Postgres in testcontainers; vectors shared with Dart</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="migration">11. Migration from the Worker</h2>
+<ol>
+  <li><b>Build alongside.</b> The Worker keeps serving every current build while the new backend is built and runs on staging.</li>
+  <li><b>Importer.</b> A one-off Go job reads D1's <code>records</code>, <code>shares</code>, <code>circles</code> and the rest, and writes the typed tables, replaying reviews with <code>internal/learn</code>. Run repeatedly against copies until counts and a sample of computed schedules match the app's.</li>
+  <li><b>New app build.</b> The app moves to the generated Dart client and the new sync; its SQLite becomes the local store and queue. Old builds keep talking to the Worker.</li>
+  <li><b>Cut-over.</b> Freeze writes on the Worker briefly (old builds see "Thử lại"), run the final import, switch DNS for the API, and require the new build on next launch.</li>
+  <li><b>Retire.</b> Keep D1 read-only for 30 days, then remove <code>worker/</code> (phase 5 of <code>docs/web-plan.md</code>).</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="roadmap">12. Roadmap</h2>
+<table>
+  <tr><th>Step</th><th>Work</th><th>Review point</th></tr>
+  <tr><td>0</td><td>This document reviewed and agreed</td><td>Open questions answered</td></tr>
+  <tr><td>1</td><td><code>contracts/</code>: sync and today services first, then the rest; vectors from Dart</td><td>Proto review</td></tr>
+  <tr><td>2</td><td><code>services/api</code> rung 1: learn package passing vectors, Push/Pull/Watch, GetToday, review batch, on Docker Compose</td><td>Web app screens on the real API locally</td></tr>
+  <tr><td>3</td><td>Rest of the services (decks, content, dictionary, AI, community, account)</td><td>Feature parity list</td></tr>
+  <tr><td>4</td><td>Infrastructure rungs 2–3 (cluster, GitOps, CloudNativePG, observability, backups, drills)</td><td>Failover and restore drills pass</td></tr>
+  <tr><td>5</td><td>App on the new client and sync; importer; cut-over (rung 4)</td><td>TestFlight build verified on the iPhone</td></tr>
+  <tr><td>6</td><td>Retire the Worker</td><td>—</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="questions">13. Open questions</h2>
+<ol>
+  <li>Size targets: 10k DAU in year 1 and a 100k DAU ceiling? (<a href="#users">2.2</a>)</li>
+  <li>Plus subscription: when, and does v1 need a <code>plan</code> column only? (<a href="#business">1.3</a>)</li>
+  <li>Android in the first release on the new backend?</li>
+  <li>Typed tables instead of the generic records table? (<a href="#data">5</a>)</li>
+  <li>Keep Firebase Auth? (<a href="#hld">6</a>)</li>
+  <li>Daily reminders by server push, word notes on the device? (<a href="#d-push">7.5</a>)</li>
+  <li>Review retention: keep forever or archive after two years? (<a href="#storage">3.3</a>)</li>
+  <li>River and LISTEN/NOTIFY instead of Redis/NATS for v1? (<a href="#detail">7</a>)</li>
+  <li>VPS provider, region and monthly budget; staging as its own cluster or a namespace? (<a href="#infra">9</a>)</li>
+  <li>k3s first, Talos later? (<a href="#i-cluster">9.2</a>)</li>
+</ol>
+</main>
+</div>
+</body>
+</html>
