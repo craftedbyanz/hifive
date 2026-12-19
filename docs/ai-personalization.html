@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI và memory cá nhân hoá</title>
-<meta name="claude:search" content="Báo cáo thiết kế cho app học ngoại ngữ hifive: cách tích hợp AI và xây memory cá nhân hoá cho từng người học. Gồm nghiên cứu các app khác, ba lớp memory, data model, luồng ghi và đọc, quyền riêng tư, đo lường và lộ trình. Tài liệu kỹ thuật dạng design doc, nền trắng chữ đen, điểm nhấn màu chàm.">
+<meta name="claude:search" content="Báo cáo thiết kế cho app học ngoại ngữ hifive: cách tích hợp AI và xây memory cá nhân hoá cho từng người học. Gồm nghiên cứu các app khác, ba lớp memory, data model, luồng ghi và đọc, cách biến AI thành một người bạn hiểu cuộc sống người học, quyền riêng tư, đo lường và lộ trình. Tài liệu kỹ thuật dạng design doc, nền trắng chữ đen, điểm nhấn màu chàm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@ footer{color:var(--muted);font-size:14px}
 </header>
 
 <nav class="toc" aria-label="Mục lục"><div class="scroll">
-  <a href="#ket-luan">Kết luận</a><a href="#thi-truong">Các app khác</a><a href="#nguyen-tac">Nguyên tắc</a><a href="#ba-lop">Ba lớp memory</a><a href="#data">Data model</a><a href="#ghi">Luồng ghi</a><a href="#doc">Luồng đọc</a><a href="#ux">Trải nghiệm</a><a href="#rieng-tu">Riêng tư</a><a href="#do">Đo lường</a><a href="#chi-phi">Chi phí</a><a href="#lo-trinh">Lộ trình</a><a href="#mo">Câu hỏi mở</a><a href="#nguon">Nguồn</a>
+  <a href="#ket-luan">Kết luận</a><a href="#thi-truong">Các app khác</a><a href="#nguyen-tac">Nguyên tắc</a><a href="#ba-lop">Ba lớp memory</a><a href="#data">Data model</a><a href="#ghi">Luồng ghi</a><a href="#doc">Luồng đọc</a><a href="#ban">Người bạn</a><a href="#ux">Trải nghiệm</a><a href="#rieng-tu">Riêng tư</a><a href="#do">Đo lường</a><a href="#chi-phi">Chi phí</a><a href="#lo-trinh">Lộ trình</a><a href="#mo">Câu hỏi mở</a><a href="#nguon">Nguồn</a>
 </div></nav>
 
 <section id="ket-luan" class="band"><div class="in">
@@ -162,12 +162,13 @@ footer{color:var(--muted);font-size:14px}
     <div class="card key"><h4>Không cần train hay fine-tune</h4><p>Duolingo, Speak, Praktika đều dùng model chung và cá nhân hoá bằng dữ liệu người học đưa vào prompt. hifive làm giống vậy.</p></div>
     <div class="card key"><h4>Phần lớn cá nhân hoá không cần AI</h4><p>Trình độ, từ khó, lỗi hay gặp đã có trong review log, Mistake Log và <code>user_levels</code>. Gom thành learner profile bằng code là đủ.</p></div>
     <div class="card key"><h4>Memory AI nhỏ và có kiểu</h4><p>Tối đa khoảng 50 "điều" ngắn mỗi người mỗi ngôn ngữ, mỗi điều có loại, nguồn và độ tin cậy. Không lưu cả lịch sử, không cần vector DB.</p></div>
-    <div class="card key"><h4>Người học kiểm soát</h4><p>Màn hình "Hifive nhớ gì về bạn": xem, sửa, xoá, tắt. Hỏi đồng ý rõ ràng theo Luật Bảo vệ dữ liệu cá nhân 2026.</p></div>
+    <div class="card key"><h4>Bật sẵn, người học vẫn kiểm soát</h4><p>Memory bật cho mọi người, báo rõ trong onboarding. Màn hình "Hifive nhớ gì về bạn": xem, sửa, xoá, tắt bất cứ lúc nào.</p></div>
     <div class="card"><h4>Xây ở backend Go, không ở Worker</h4><p>Theo system design mới, server là nguồn dữ liệu chính (Postgres). Memory thuộc về đó; làm ở Worker bây giờ nghĩa là chuyển hai lần.</p></div>
     <div class="card"><h4>Rẻ</h4><p>Khoảng $20/tháng cho 1.000 người học tích cực với Haiku 5.5 (ước tính ở <a href="#chi-phi">Chi phí</a>), chủ yếu là job rút memory.</p></div>
   </div>
 
-  <div class="note"><b>Cần bạn quyết</b> (chi tiết ở <a href="#mo">Câu hỏi mở</a>): memory bật cho mọi người hay hỏi đồng ý trong onboarding; memory viết bằng tiếng Việt hay tiếng Anh; Free có memory không; giữ tóm tắt phiên bao lâu.</div>
+  <div class="note"><b>Đã chốt (19/12/2026):</b> memory <b>bật sẵn cho mọi người</b>; fact và tóm tắt <b>viết bằng tiếng Anh</b> cho gọn token; <b>một memory cho mọi ngôn ngữ</b> (chỉ ghi chú kỹ năng gắn với một ngôn ngữ); giữ tóm tắt phiên <b>90 ngày</b>. Mục tiêu sản phẩm: dần dần học với hifive như nói chuyện với một người bạn hiểu cuộc sống hằng ngày của mình (<a href="#ban">Từ gia sư thành người bạn</a>).</div>
+  <div class="warn"><b>Cần xác nhận pháp lý cho "bật sẵn":</b> theo các bản tóm tắt Luật Bảo vệ dữ liệu cá nhân 2026, im lặng không được tính là đồng ý. Cách giảm rủi ro: màn hình onboarding nói rõ hifive ghi nhớ gì, để làm gì, tắt ở đâu, và người học bấm "Tiếp tục" để đi qua; chính sách quyền riêng tư nói rõ điều này. Việc bấm "Tiếp tục" như vậy có đủ là đồng ý hay không cần người có chuyên môn pháp lý trả lời.</div>
 </div></section>
 
 <section id="thi-truong" class="band"><div class="in">
@@ -214,42 +215,53 @@ footer{color:var(--muted);font-size:14px}
     </div>
     <div class="layer ai">
       <h3>2. Learner facts</h3>
-      <p class="who">AI rút sau mỗi phiên; người học sửa được</p>
+      <p class="who">AI rút sau mỗi phiên; viết tiếng Anh; một bộ cho mọi ngôn ngữ</p>
       <ul>
-        <li><b>goal</b>: "Chuẩn bị phỏng vấn vào công ty nước ngoài tháng 3"</li>
-        <li><b>life</b>: "Làm kỹ sư phần mềm, hay họp với khách Nhật"</li>
-        <li><b>interest</b>: "Thích chạy bộ, đang tập cho giải 10 km"</li>
-        <li><b>preference</b>: "Muốn được sửa thẳng, không cần khen nhiều"</li>
-        <li><b>skill_note</b>: "Viết câu dài tốt nhưng hay bỏ mạo từ"</li>
+        <li><b>work</b>: "Software engineer; weekly calls with Japanese clients"</li>
+        <li><b>routine</b>: "Commutes by motorbike 8:00; studies after 21:00"</li>
+        <li><b>people</b>: "Has a 5-year-old daughter" (vai trò, không tên)</li>
+        <li><b>interest</b>: "Runs; training for a 10 km race"</li>
+        <li><b>goal</b>: "Wants to pass a job interview in English"</li>
+        <li><b>event</b>: "Job interview" · <code>due_on</code> 2027-01-15</li>
+        <li><b>preference</b>: "Prefers direct corrections, little praise"</li>
+        <li><b>skill_note</b> (gắn ngôn ngữ): "EN: long sentences fine, drops articles"</li>
       </ul>
     </div>
     <div class="layer ai">
       <h3>3. Tóm tắt phiên</h3>
-      <p class="who">Một câu ngắn sau mỗi phiên AI; giữ 90 ngày</p>
+      <p class="who">Một câu tiếng Anh sau mỗi phiên AI; giữ 90 ngày</p>
       <ul>
-        <li>"Nhật ký 18/12: kể về buổi phỏng vấn thử, sai thì quá khứ 3 lần"</li>
-        <li>"Roleplay gọi món: trôi chảy, chưa dùng được <i>Could I…</i>"</li>
+        <li>"Journal 12-18: mock interview went OK; 3 past-tense slips"</li>
+        <li>"Roleplay, ordering food: fluent; never used <i>Could I…</i>"</li>
         <li>Dùng để nối mạch: "Hôm qua bạn kể sắp phỏng vấn, kết quả sao?"</li>
       </ul>
     </div>
   </div>
+  <p><b>Trên ba lớp là một bản "About this learner"</b> khoảng 150 token tiếng Anh, viết lại mỗi tuần từ fact và tóm tắt. Bản này luôn có trong mọi lời gọi AI, giống cách ChatGPT tổng hợp memory, để AI có một hình dung liền mạch về người học thay vì một danh sách rời. Fact vẫn là nguồn gốc mà người học sửa được; bản tóm tắt chỉ được suy ra từ đó.</p>
+  <p><b>Vì sao viết tiếng Anh:</b> cùng một ý, tiếng Việt thường tốn nhiều token hơn, và một bản tiếng Anh dùng được cho mọi khoá học (tiếng Anh, tiếng Hàn…). Màn hình memory hiện fact tiếng Anh kèm nút "Dịch" dùng bộ dịch đã có trong app (<code>translateSentence</code>, dịch trên máy ở iOS 18+).</p>
   <div class="note"><b>Một thay đổi nhỏ cho Mistake Log:</b> để lớp 1 gom được "nhóm lỗi hay gặp", lỗi ngữ pháp do AI trả về (nhật ký, ghép câu, roleplay) nên kèm một <code>category</code> trong danh sách cố định khoảng 15 loại (thì, hoà hợp chủ–vị, mạo từ, giới từ, số nhiều, dạng từ, trật tự từ, chính tả, chọn từ, collocation…). Nghiên cứu GEC cho thấy liệt kê loại lỗi trong prompt có thể làm model tầm trung bắt lỗi kém đi, nên phải chạy eval xem gắn nhãn trong cùng lời gọi hay tách bước có tốt hơn.</div>
 </div></section>
 
 <section id="data" class="band"><div class="in">
   <h2>Data model: hai bảng mới trong Postgres, không cần vector DB</h2>
-  <p>Viết theo kiểu của system design (5.x). <code>learner_facts</code> và <code>session_summaries</code> là mới; learner profile là một hàm, không phải bảng.</p>
-<pre><code><span class="c">-- Lớp 2: những điều AI (hoặc chính người học) ghi nhớ</span>
-learner_facts (id uuid pk, user_id fk, language text,
-               kind text,            <span class="c">-- goal | life | interest | preference | skill_note</span>
-               text text,            <span class="c">-- ≤ 120 ký tự, ngôn ngữ giao diện của người học</span>
-               source text,          <span class="c">-- user | onboarding | journal | roleplay | speaking | deep_lesson</span>
+  <p>Viết theo kiểu của system design (5.x). <code>learner_facts</code>, <code>learner_narrative</code> và <code>session_summaries</code> là mới; learner profile là một hàm, không phải bảng.</p>
+<pre><code><span class="c">-- Lớp 2: những điều AI (hoặc chính người học) ghi nhớ; một bộ cho mọi ngôn ngữ</span>
+learner_facts (id uuid pk, user_id fk,
+               language text null,   <span class="c">-- null: về con người; 'en', 'ko'…: chỉ skill_note của khoá đó</span>
+               kind text,            <span class="c">-- work | routine | people | interest | goal | event | preference | skill_note</span>
+               text text,            <span class="c">-- tiếng Anh, ≤ 120 ký tự</span>
+               due_on date null,     <span class="c">-- event: ngày diễn ra, để hỏi lại sau đó</span>
+               source text,          <span class="c">-- user | onboarding | journal | roleplay | speaking | deep_lesson | chat</span>
                source_id text null,  <span class="c">-- bài nhật ký, buổi roleplay… sinh ra nó</span>
-               confidence real,      <span class="c">-- 0..1; người học tự ghi = 1</span>
-               pinned bool, hidden bool,
+               confidence real,      <span class="c">-- 0..1; người học tự ghi hoặc xác nhận = 1</span>
+               confirmed bool, pinned bool, hidden bool,
                created_at, updated_at, last_used_at null,
                superseded_by uuid null)  <span class="c">-- AI sửa thì tạo row mới, row cũ trỏ sang: không mất lịch sử</span>
-  index (user_id, language) where superseded_by is null and not hidden
+  index (user_id) where superseded_by is null and not hidden
+
+<span class="c">-- Bản "About this learner", viết lại mỗi tuần từ fact và tóm tắt</span>
+learner_narrative (user_id pk, text text, <span class="c">-- tiếng Anh, ~150 token</span>
+                   built_at, fact_ids uuid[])
 
 <span class="c">-- Lớp 3: một câu sau mỗi phiên AI</span>
 session_summaries (id uuid pk, user_id fk, language text, kind text, ref_id text,
@@ -258,7 +270,7 @@ session_summaries (id uuid pk, user_id fk, language text, kind text, ref_id text
 
 <span class="c">-- Lớp 1: không lưu. BuildProfile(user, language) đọc user_levels, card_state,</span>
 <span class="c">-- mistakes, settings và trả về một struct; cache ngắn trong process.</span>
-settings += memory_enabled bool   <span class="c">-- đồng ý cho AI ghi nhớ</span></code></pre>
+settings += memory_enabled bool default true   <span class="c">-- bật sẵn; người học tắt được</span></code></pre>
   <p>Ví dụ learner profile của một người (dữ liệu minh hoạ):</p>
 <pre><code>{ "level": { "overall": "B1", "vocabulary": "B1", "listening": "A2" },
   "goal": "Phỏng vấn xin việc bằng tiếng Anh",
@@ -266,7 +278,7 @@ settings += memory_enabled bool   <span class="c">-- đồng ý cho AI ghi nhớ
                      { "category": "article", "count": 5, "example": "a accident → an accident" } ],
   "hard_words": [ "although", "schedule", "deadline" ],
   "known_words": 1840, "streak_days": 12 }</code></pre>
-  <div class="note"><b>Vì sao chưa cần vector DB:</b> 50 điều ngắn của một người vừa gọn trong prompt, và lọc theo <code>kind</code> và độ mới là đủ. Chỉ khi muốn "tìm trong 300 bài nhật ký cũ đoạn liên quan" mới cần embedding; lúc đó dùng pgvector ngay trong Postgres, không thêm hệ thống mới.</div>
+  <div class="note"><b>Khi nào cần vector search:</b> 50 điều ngắn vừa gọn trong prompt, nên lúc đầu lọc theo <code>kind</code> và độ mới là đủ. Nhưng để thành "người bạn nhớ chuyện cũ", AI cần tìm lại được những gì người học kể từ nhiều tháng trước (<a href="#ban">mục 9 bên dưới</a>). Lúc đó dùng pgvector ngay trong Postgres, embed nhật ký và tóm tắt phiên; không thêm hệ thống mới.</div>
 </div></section>
 
 <section id="ghi" class="band"><div class="in">
@@ -283,9 +295,11 @@ settings += memory_enabled bool   <span class="c">-- đồng ý cho AI ghi nhớ
   <h3>Prompt rút memory (phác thảo)</h3>
 <pre><code>System: You keep a short memory about one language learner, so a tutor can personalise
 feedback. From the session below, return JSON {summary, ops[]}.
-- Remember only lasting, useful facts: goals, work and life, interests, how they like
-  feedback, and broad skill notes. Not one-off events, not single mistakes (the app
-  tracks mistakes itself).
+- Write every fact and the summary in short plain English, whatever language the
+  session is in. Kinds: work, routine, people, interest, goal, event (with due_on
+  when a date is known), preference, skill_note (tag its course language).
+- Remember lasting, useful facts and upcoming events. Not passing moods, not single
+  mistakes (the app tracks mistakes itself). People by role only, never by name.
 - Never store health, religion, politics, sexuality, money, exact places, contact
   details, or facts about other named people.
 - Prefer update over add when a fact already covers it; retire facts the session
@@ -301,24 +315,63 @@ Session: """…"""</code></pre>
   <div class="wrap"><table class="stack">
     <thead><tr><th>Tác vụ</th><th>Lấy gì</th><th>Token</th><th>Cá nhân hoá thấy được</th></tr></thead>
     <tbody>
-      <tr><td>Chấm nhật ký</td><td>Trình độ, 5 nhóm lỗi đang mở, tối đa 3 fact life/interest/preference, tóm tắt bài trước</td><td>~400</td><td>"Lần này bạn chia đúng <i>went</i>, tuần trước còn nhầm"; độ gắt theo preference</td></tr>
-      <tr><td>Gợi ý viết nhật ký</td><td>interest, life, goal, 3 tóm tắt gần nhất</td><td>~300</td><td>"Hôm qua bạn kể sắp phỏng vấn, kết quả thế nào?"</td></tr>
+      <tr><td>Chấm nhật ký</td><td>Trình độ, 5 nhóm lỗi đang mở, tối đa 3 fact work, routine, interest, preference, tóm tắt bài trước</td><td>~400</td><td>"Lần này bạn chia đúng <i>went</i>, tuần trước còn nhầm"; độ gắt theo preference</td></tr>
+      <tr><td>Gợi ý viết nhật ký</td><td>routine, interest, people, goal, event sắp tới hoặc vừa qua, 3 tóm tắt gần nhất</td><td>~300</td><td>"Hôm qua bạn kể sắp phỏng vấn, kết quả thế nào?"</td></tr>
       <tr><td>Roleplay</td><td>Trình độ, goal, preference, 5 nhóm lỗi, từ đang học</td><td>~500</td><td>Tình huống đúng nghề; AI gài từ đang học; sửa đúng lỗi hay gặp</td></tr>
       <tr><td>Nhận xét bài nói 4-3-2</td><td>Trình độ, nhóm lỗi, chỉ số lần trước</td><td>~300</td><td>So với lần trước: nhanh hơn, ít ngập ngừng hơn</td></tr>
-      <tr><td>Bài nói cá nhân (Học sâu)</td><td>life, interest, goal</td><td>~200</td><td>Bài nói xoay quanh chuyện của chính người học</td></tr>
+      <tr><td>Bài nói cá nhân (Học sâu)</td><td>work, routine, interest, goal</td><td>~200</td><td>Bài nói xoay quanh chuyện của chính người học</td></tr>
       <tr><td>Tạo bộ thẻ AI</td><td>Trình độ, goal, interest; server lọc bỏ từ đã thuộc</td><td>~150</td><td>Từ sát nghề và mục tiêu</td></tr>
       <tr><td>"Vì sao sai?"</td><td>Không cá nhân hoá</td><td>0</td><td>Giữ cache chung theo khoá lỗi (7.9): rẻ dần, đáng hơn cá nhân hoá</td></tr>
       <tr><td>Mầm gợi ý hằng ngày</td><td>Profile, bằng luật trên máy</td><td>0</td><td>Như hiện tại; chưa cần LLM</td></tr>
     </tbody>
   </table></div>
-  <p>Chọn fact ở v1 bằng luật: theo <code>kind</code> của tác vụ, ghim trước, rồi theo độ tin cậy và độ mới. Mỗi fact được đưa vào prompt thì cập nhật <code>last_used_at</code>, để job gộp biết điều nào vô dụng.</p>
+  <p>Mọi tác vụ có cá nhân hoá đều nhận bản "About this learner" (~150 token) cộng phần riêng của nó ở bảng trên. Chọn fact ở v1 bằng luật: theo <code>kind</code> của tác vụ, ghim và đã xác nhận trước, rồi theo độ tin cậy và độ mới; thêm các <code>event</code> sắp tới hoặc vừa qua. Mỗi fact được đưa vào prompt thì cập nhật <code>last_used_at</code>, để job gộp biết điều nào vô dụng.</p>
+</div></section>
+
+<section id="ban" class="band"><div class="in">
+  <h2>Từ gia sư thành người bạn: còn thiếu gì</h2>
+  <p>Ba lớp memory ở trên giúp AI <i>góp ý đúng hơn</i>. Để người học cảm thấy đang nói chuyện với một người bạn hiểu cuộc sống của mình, như ChatGPT trong một project hiểu dần mục tiêu qua nhiều lần chat, hifive cần thêm mười thứ. Chúng chia ba nhóm: AI nhớ tốt hơn, AI dùng điều đã nhớ để dạy, và AI chủ động.</p>
+
+  <h3>AI nhớ tốt hơn</h3>
+  <div class="wrap"><table class="stack">
+    <thead><tr><th>Thêm gì</th><th>Vì sao</th><th>Cần gì</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Một nhân vật duy nhất: Mầm</b></td><td>Người ta thân với một "ai đó", không thân với nhiều tính năng rời. Mầm đã là bạn học ở Home; cho Mầm là giọng của mọi phản hồi AI: chấm nhật ký, roleplay, gợi ý.</td><td>Một đoạn persona chung (giọng, cách xưng hô, giới hạn) đặt đầu mọi system prompt</td></tr>
+      <tr><td><b>2. Trò chuyện với Mầm</b></td><td>Đây là chỗ giống ChatGPT project nhất: một khung chat tự do bằng ngôn ngữ đang học, nói về ngày của mình. Mầm sửa nhẹ cuối mỗi lượt, đọc toàn bộ memory, và là nguồn memory phong phú nhất.</td><td>RPC <code>Chat</code> dùng lại khung roleplay (7.13) với scenario "free talk"; định mức theo lượt; hợp làm tính năng Plus, Free có vài lượt mỗi ngày</td></tr>
+      <tr><td><b>3. Mốc thời gian và "chuyện còn dở"</b></td><td>Bạn bè nhớ hỏi lại: "Buổi phỏng vấn hôm qua thế nào?". Fact <code>event</code> có <code>due_on</code>; sau ngày đó, Mầm hỏi lại trong lời chào, gợi ý nhật ký hoặc chat, rồi ghi kết quả.</td><td>Cột <code>due_on</code>; context builder thêm event trong ±3 ngày</td></tr>
+      <tr><td><b>4. Xác nhận nhẹ</b></td><td>AI đoán sai nghề hay hoàn cảnh thì mất tin ngay. Với fact quan trọng (work, goal, people), Mầm hỏi một lần bằng một chạm: "Bạn làm kỹ sư phần mềm phải không?"</td><td>Cột <code>confirmed</code>; một thẻ xác nhận nhỏ trên Home</td></tr>
+      <tr><td><b>5. Biết điều nào còn đúng</b></td><td>Người ta đổi việc, chuyển nhà, xong kỳ thi. Fact mới thay fact cũ (<code>superseded_by</code>), event đã qua thì thành kỷ niệm trong tóm tắt, không còn là "sắp tới".</td><td>Có sẵn trong thiết kế; job gộp hằng tuần dọn event đã qua</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>AI dùng điều đã nhớ để dạy</h3>
+  <p>Đây là chỗ memory biến thành kết quả học: từ và câu gắn với cuộc sống thật thì dễ nhớ hơn và dùng được ngay.</p>
+  <div class="wrap"><table class="stack">
+    <thead><tr><th>Thêm gì</th><th>Ví dụ</th><th>Cần gì</th></tr></thead>
+    <tbody>
+      <tr><td><b>6. Câu ví dụ theo cuộc sống của bạn</b></td><td>Thẻ <i>deadline</i> hiện thêm "I moved the deadline after the call with our Japanese client." bên cạnh câu ví dụ trong từ điển</td><td>Job đêm tạo câu cho thẻ mới của ngày hôm sau, theo lô; lưu theo (người, từ); không đụng FSRS</td></tr>
+      <tr><td><b>7. Bộ từ "cuộc sống của tôi"</b></td><td>Một bộ thẻ tự lớn dần từ nghề nghiệp, thói quen, sở thích: <i>stand-up meeting, commute, interval run</i></td><td>Dùng lại tạo bộ thẻ AI, đầu vào là profile thay vì tên chủ đề; nghĩa vẫn lấy từ từ điển</td></tr>
+      <tr><td><b>8. "Dùng ngay hôm nay"</b></td><td>Học xong <i>reschedule</i>, Mầm gợi ý: "Tối nay viết nhật ký thử dùng <i>reschedule</i> khi kể về cuộc họp nhé". Khi nhật ký dùng đúng từ đang học, đó là một lần luyện nói/viết thật, được ghi nhận và khen</td><td>Gợi ý nhật ký nhận 3 từ đang học; chấm nhật ký trả về từ mục tiêu đã dùng; cộng vào memory core như một lượt dùng chủ động</td></tr>
+      <tr><td><b>9. Nhớ chuyện cũ (tìm lại)</b></td><td>"Tháng trước bạn kể bé nhà mình mới vào lớp 1, giờ bé thích đi học chưa?" Chuyện chi tiết nằm trong nhật ký, không trong 50 fact</td><td>pgvector: embed nhật ký và tóm tắt phiên; context builder lấy 2–3 đoạn liên quan nhất cho chat và gợi ý nhật ký</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>AI chủ động, đúng lúc</h3>
+  <div class="wrap"><table class="stack">
+    <thead><tr><th>Thêm gì</th><th>Ví dụ</th><th>Cần gì</th></tr></thead>
+    <tbody>
+      <tr><td><b>10. Nhắc học theo nhịp sống</b></td><td>Nhắc ôn vào giờ người học hay rảnh (routine); trước một event: "Chiều nay bạn họp với khách Nhật, ôn 5 cụm này trong 2 phút nhé"; thư tuần của Mầm: tiến bộ gắn với chuyện của tuần đó</td><td>Push (7.5) đọc routine và event; giới hạn số lần nhắc để không phiền</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="warn"><b>Một người bạn cũng phải biết giới hạn.</b> Nhật ký và chat là nơi người ta kể chuyện buồn. Khi người học viết về khủng hoảng, tự hại hay bạo lực, Mầm không chấm ngữ pháp, không ghi vào memory, mà trả lời ân cần và đưa thông tin hỗ trợ (đường dây nóng ở Việt Nam, cần chọn và kiểm tra trước khi ra mắt). Mầm nói rõ mình là AI học cùng, không phải chuyên gia tâm lý. Cần quyết thêm chính sách cho người học dưới 18 tuổi.</div>
 </div></section>
 
 <section id="ux" class="band"><div class="in">
   <h2>Trải nghiệm: cá nhân hoá phải thấy được và không gây rợn</h2>
   <ul>
-    <li><b>Onboarding hỏi thẳng:</b> mục tiêu học (đi làm, du lịch, thi, con cái…), chủ đề quan tâm, và một lựa chọn rõ "Cho phép hifive ghi nhớ điều bạn chia sẻ để góp ý sát hơn". Đây là nguồn memory tốt nhất và rẻ nhất.</li>
-    <li><b>Màn hình "Hifive nhớ gì về bạn"</b> (Cài đặt → AI và cá nhân hoá): fact theo nhóm, mỗi fact có nguồn ("từ nhật ký 18/12"), nút sửa, ghim, xoá; nút "Thêm điều cần nhớ"; công tắc tắt memory; "Xoá tất cả".</li>
+    <li><b>Onboarding hỏi thẳng:</b> mục tiêu học (đi làm, du lịch, thi, con cái…), nghề, chủ đề quan tâm, giờ hay rảnh. Đây là nguồn memory tốt nhất và rẻ nhất. Một màn hình nói rõ: Mầm sẽ ghi nhớ những gì bạn kể để góp ý sát hơn, xem và tắt ở Cài đặt.</li>
+    <li><b>Màn hình "Hifive nhớ gì về bạn"</b> (Cài đặt → AI và cá nhân hoá): fact theo nhóm, viết tiếng Anh kèm nút "Dịch"; mỗi fact có nguồn ("từ nhật ký 18/12"), nút sửa, ghim, xoá; nút "Thêm điều cần nhớ"; công tắc tắt memory (bật sẵn); "Xoá tất cả".</li>
     <li><b>Dưới mỗi phản hồi AI có cá nhân hoá:</b> một dòng nhỏ "Dựa trên: lỗi thì quá khứ bạn hay gặp · mục tiêu phỏng vấn". Chạm vào thì mở đúng các fact đó. Học theo cách ChatGPT hiện nguồn.</li>
     <li><b>Tránh "rợn":</b> AI không tự nhắc chuyện riêng tư ngoài ngữ cảnh; không bao giờ nói "tôi nhớ bạn đã kể…" về điều người học đã xoá; fact bị xoá thì biến mất khỏi mọi prompt ngay lập tức.</li>
     <li><b>Sổ lỗi là nơi người học thấy "AI hiểu mình":</b> nhóm lỗi hay gặp, tiến bộ theo tuần, luyện lại; phần này đến từ lớp 1, chính xác tuyệt đối.</li>
@@ -329,7 +382,7 @@ Session: """…"""</code></pre>
   <h2>Quyền riêng tư và an toàn</h2>
   <div class="warn"><b>Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15) có hiệu lực từ 1/1/2026,</b> cùng Nghị định 356/2025, áp dụng cả với bên nước ngoài xử lý dữ liệu của người ở Việt Nam. Theo các bản tóm tắt của công ty luật: im lặng không phải là đồng ý, và đồng ý có thể rút lại. Luật Trí tuệ nhân tạo (134/2025/QH15) và Nghị định 142/2026 là khung riêng. Mình chỉ đọc bản tóm tắt, chưa đọc văn bản gốc; cần người có chuyên môn pháp lý xác nhận trước khi ra mắt.</div>
   <ul>
-    <li><b>Đồng ý rõ ràng:</b> memory chỉ bật sau khi người học chọn đồng ý (onboarding hoặc Cài đặt). Tắt thì ngừng ghi và ngừng đọc ngay; có lựa chọn xoá luôn.</li>
+    <li><b>Bật sẵn nhưng minh bạch</b> (đã chốt): onboarding báo rõ, chính sách quyền riêng tư ghi rõ, tắt được bất cứ lúc nào. Tắt thì ngừng ghi và ngừng đọc ngay; có lựa chọn xoá luôn. Xem cảnh báo pháp lý ở <a href="#ket-luan">Kết luận</a>.</li>
     <li><b>Không lưu nhóm nhạy cảm:</b> sức khoẻ, tôn giáo, chính trị, xu hướng tính dục, tài chính, địa chỉ cụ thể, số điện thoại, email, chuyện của người khác có tên. Chặn hai lớp: prompt, rồi bộ lọc trong code.</li>
     <li><b>Xoá tài khoản xoá hết</b> fact và tóm tắt; <code>ExportData</code> có cả hai.</li>
     <li><b>Gửi cho nhà cung cấp AI tối thiểu:</b> không uid, không email, không tên thật trừ khi người học tự viết trong bài. API của Anthropic mặc định không dùng dữ liệu API để train.</li>
@@ -362,29 +415,35 @@ Session: """…"""</code></pre>
     <div class="bar"><span>Job gộp hằng tuần</span><i style="width:3%"></i><span>&lt; $1</span></div>
   </div>
   <p>Job rút memory: ~1.500 token vào và ~200 token ra, tức khoảng $0,00025 mỗi phiên, × 2.000 phiên/ngày × 30 ngày. Context: ~400 token, tức khoảng $0,00004 mỗi lời gọi. Prompt ngắn hơn ngưỡng tối thiểu của prompt caching nên không tính giảm giá cache. Nếu chấm nhật ký phải dùng Sonnet hay Opus thì đó mới là khoản lớn, không phải memory.</p>
+  <p>Phần "người bạn" thêm vào: bản "About this learner" hằng tuần không đáng kể; câu ví dụ cá nhân (khoảng 10 thẻ mới mỗi người mỗi ngày, chạy theo lô giảm 50%) cỡ vài đô một tháng; embedding nhật ký rất rẻ. Khoản lớn thật là <b>Trò chuyện với Mầm</b>: mỗi lượt một lời gọi, nên phải có định mức theo lượt như roleplay và là lý do hợp lý để thuộc Plus.</p>
 </div></section>
 
 <section id="lo-trinh" class="band"><div class="in">
   <h2>Lộ trình: bắt đầu bằng phần không cần AI</h2>
   <div class="steps">
     <div class="step"><b class="n">Bước 0<br>bây giờ</b><div>Chạy eval chấm nhật ký, chốt model và effort cho từng tác vụ.<p>Không thêm lưu trữ nào ở Worker, vì Worker sắp được thay.</p></div></div>
-    <div class="step"><b class="n">Bước 1</b><div>Onboarding hỏi mục tiêu, chủ đề quan tâm và đồng ý memory; Mistake Log có <code>category</code>; <code>BuildProfile</code> và <code>BuildContext</code> ở backend Go.<p>Chấm nhật ký và tạo bộ thẻ đọc profile. Chưa có AI ghi memory.</p></div></div>
-    <div class="step"><b class="n">Bước 2</b><div><code>learner_facts</code>, job <code>ExtractMemory</code> sau nhật ký và roleplay, eval rút memory, màn hình "Hifive nhớ gì về bạn".<p>Ra mắt cho một nhóm nhỏ, A/B.</p></div></div>
-    <div class="step"><b class="n">Bước 3</b><div><code>session_summaries</code>, gợi ý nhật ký theo mạch, dòng "Dựa trên" dưới phản hồi, bài nói cá nhân dùng fact.</div></div>
-    <div class="step"><b class="n">Bước 4</b><div>Job gộp hằng tuần, xem lại chỉ số, quyết định mở rộng.<p>Sau này nếu cần: pgvector để tìm trong nhật ký cũ.</p></div></div>
+    <div class="step"><b class="n">Bước 1</b><div>Onboarding hỏi mục tiêu, nghề, chủ đề quan tâm, giờ rảnh và báo rõ về memory; Mistake Log có <code>category</code>; <code>BuildProfile</code> và <code>BuildContext</code> ở backend Go; persona Mầm chung cho mọi prompt.<p>Chấm nhật ký và tạo bộ thẻ đọc profile. Chưa có AI ghi memory.</p></div></div>
+    <div class="step"><b class="n">Bước 2</b><div><code>learner_facts</code> (kể cả <code>event</code>), job <code>ExtractMemory</code> sau nhật ký và roleplay, eval rút memory, màn hình "Hifive nhớ gì về bạn", thẻ xác nhận nhẹ.<p>Ra mắt cho một nhóm nhỏ, A/B.</p></div></div>
+    <div class="step"><b class="n">Bước 3</b><div><code>session_summaries</code>, <code>learner_narrative</code>, Mầm hỏi lại "chuyện còn dở", gợi ý nhật ký theo mạch và "Dùng ngay hôm nay", dòng "Dựa trên" dưới phản hồi.</div></div>
+    <div class="step"><b class="n">Bước 4</b><div><b>Trò chuyện với Mầm</b>, câu ví dụ theo cuộc sống, bộ từ "cuộc sống của tôi", nhắc học theo nhịp sống.</div></div>
+    <div class="step"><b class="n">Bước 5</b><div>pgvector để Mầm nhớ chuyện cũ trong nhật ký và chat; job gộp hằng tuần; xem lại chỉ số và quyết định mở rộng.</div></div>
   </div>
 </div></section>
 
 <section id="mo" class="band"><div class="in">
-  <h2>Câu hỏi mở</h2>
+  <h2>Đã chốt và câu hỏi mở</h2>
   <div class="wrap"><table class="stack">
-    <thead><tr><th>Câu hỏi</th><th>Đề xuất</th></tr></thead>
+    <thead><tr><th>Câu hỏi</th><th>Trạng thái</th></tr></thead>
     <tbody>
-      <tr><td>Memory bật cho mọi người, hay hỏi đồng ý?</td><td>Hỏi trong onboarding, chọn sẵn "Đồng ý" không được tính là đồng ý theo luật mới; để người học bấm chọn.</td></tr>
-      <tr><td>Fact viết bằng tiếng Việt hay tiếng Anh?</td><td>Ngôn ngữ giao diện của người học (thường là tiếng Việt), vì người học đọc và sửa chúng. Model đọc tốt cả hai.</td></tr>
-      <tr><td>Free có memory không?</td><td>Có. Chi phí rất nhỏ, và đây là thứ làm app "hiểu mình" từ ngày đầu. Plus có nhiều lượt AI hơn, không phải nhiều memory hơn.</td></tr>
-      <tr><td>Một bộ memory cho mọi ngôn ngữ, hay mỗi ngôn ngữ một bộ?</td><td>Mỗi ngôn ngữ một bộ (cột <code>language</code>), riêng <code>life</code> và <code>interest</code> có thể dùng chung về sau.</td></tr>
-      <tr><td>Giữ tóm tắt phiên bao lâu?</td><td>90 ngày; đủ để nối mạch, không thành nhật ký thứ hai.</td></tr>
+      <tr><td>Memory bật cho mọi người, hay hỏi đồng ý?</td><td><b>Đã chốt:</b> bật sẵn, báo rõ trong onboarding, tắt được. Còn chờ xác nhận pháp lý.</td></tr>
+      <tr><td>Fact viết bằng tiếng Việt hay tiếng Anh?</td><td><b>Đã chốt:</b> tiếng Anh; màn hình memory có nút "Dịch".</td></tr>
+      <tr><td>Một bộ memory cho mọi ngôn ngữ, hay mỗi ngôn ngữ một bộ?</td><td><b>Đã chốt:</b> một bộ; chỉ <code>skill_note</code> gắn với khoá học.</td></tr>
+      <tr><td>Giữ tóm tắt phiên bao lâu?</td><td><b>Đã chốt:</b> 90 ngày.</td></tr>
+      <tr><td>Free có memory không?</td><td>Đề xuất có: chi phí nhỏ, và đây là thứ làm app "hiểu mình" từ ngày đầu. Plus có nhiều lượt AI hơn, không phải nhiều memory hơn.</td></tr>
+      <tr><td>Trò chuyện với Mầm: Free hay Plus?</td><td>Đề xuất Plus, Free vài lượt mỗi ngày; cạnh roleplay là tính năng chính của Plus.</td></tr>
+      <tr><td>Embedding dùng của ai?</td><td>Chưa cần chọn đến Bước 5; ưu tiên model đa ngôn ngữ, đi qua lớp provider như các tác vụ khác.</td></tr>
+      <tr><td>Người học dưới 18 tuổi?</td><td>Cần quyết: có cho dùng memory và chat không, và cách xác định tuổi.</td></tr>
+      <tr><td>Đường dây hỗ trợ khi người học kể chuyện khủng hoảng?</td><td>Cần chọn và kiểm tra số trước khi có chat và memory.</td></tr>
       <tr><td>Model rút memory?</td><td>Haiku 5.5 <code>low</code>, chờ kết quả eval rút memory.</td></tr>
     </tbody>
   </table></div>
