@@ -130,6 +130,7 @@
         <li><a href="#i-obs">Observability</a></li>
         <li><a href="#i-dr">Backup và DR</a></li>
         <li><a href="#i-sec">Bảo mật</a></li>
+        <li><a href="#i-rate">Rate limit</a></li>
         <li><a href="#i-ladder">Lộ trình học</a></li>
       </ol>
     </li>
@@ -171,6 +172,7 @@
   <tr><td>Thêm ba tính năng: Phát âm (IPA), Mistake Log (sổ lỗi sai), nhạc khi tập trung</td><td><span class="tag proposed">Proposed</span></td><td><a href="#d-mistakes">7.9</a>, <a href="#d-ipa">7.10</a>, <a href="#d-music">7.11</a></td></tr>
   <tr><td><b>AI cá nhân hoá và memory</b>: learner profile tính bằng code, <code>learner_facts</code> do AI rút sau mỗi phiên, Mầm là nhân vật duy nhất của mọi phản hồi AI. Memory <b>bật sẵn cho mọi người</b>, fact viết <b>tiếng Anh</b>, <b>một memory cho mọi ngôn ngữ</b>, tóm tắt phiên giữ <b>90 ngày</b></td><td><span class="tag decided">Decided</span> · pháp lý <span class="tag open">Open</span></td><td><a href="#d-memory">7.17</a>, <code>docs/ai-personalization.html</code></td></tr>
   <tr><td>Trò chuyện với Mầm (chat tự do bằng ngôn ngữ đang học, đọc toàn bộ memory)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#d-memory">7.17</a></td></tr>
+  <tr><td>Bảo mật và rate limit nhiều lớp: edge (Cloudflare), App Check, rate limit theo người và RPC, định mức ngày, cầu dao chi phí AI; sync không tin client</td><td><span class="tag proposed">Proposed</span></td><td><a href="#i-sec">9.7</a></td></tr>
   <tr><td>Mục tiêu quy mô (DAU)</td><td><span class="tag open">Open</span></td><td><a href="#users">2.2</a></td></tr>
 </table>
 <div class="box note">
@@ -439,7 +441,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td><code>StartChat() → conversation_id, opening</code> · <code>SendChat(conversation_id, text) → stream { reply, corrections[] }</code> · <code>EndChat(id)</code> (Trò chuyện với Mầm, dùng lại khung roleplay)</td><td>Free: vài lượt; Plus: nhiều hơn (tính theo lượt)</td></tr>
 </table>
 <p>Các RPC có cá nhân hoá không nhận thêm tham số nào: server tự ghép context từ memory của người học (<a href="#d-memory">7.17</a>). Rút memory chạy trong job nền sau phiên, không có RPC riêng.</p>
-<p>Mọi response AI đều kèm <code>remaining_today</code>; vượt định mức trả về <code>RESOURCE_EXHAUSTED</code>.</p>
+<p>Mọi response AI đều kèm <code>remaining_today</code>; vượt định mức trả về <code>RESOURCE_EXHAUSTED</code>. Rate limit theo phút, định mức theo ngày và cầu dao chi phí ở <a href="#i-rate">9.7.6</a>.</p>
 
 <h3>4.4 Cộng đồng, nhóm, tài khoản</h3>
 <table>
@@ -957,16 +959,117 @@ git tag v*   ─▶ Actions tăng tag production trong infra/ ─▶ Argo CD syn
   <li>Runbook trong <code>infra/runbooks/</code>: failover, restore, thay node, chứng chỉ hết hạn, nhà cung cấp AI sập, dựng lại toàn bộ.</li>
 </ul>
 
-<h3 id="i-sec">9.7 Bảo mật</h3>
+<h3 id="i-sec">9.7 Bảo mật và bảo vệ dữ liệu <span class="tag proposed">Proposed</span></h3>
+<p><b>Mục tiêu:</b> không ai đọc hay sửa được dữ liệu của người khác, không ai đốt được tiền AI hay làm sập hệ thống bằng script, và khi có sự cố thì phát hiện sớm, khoanh vùng được, báo đúng luật. Phần này gom mọi biện pháp vào một chỗ; rate limit ở <a href="#i-rate">9.7.6</a>.</p>
+
+<h4>9.7.1 Tài sản cần bảo vệ và mối đe doạ</h4>
+<table>
+  <tr><th>Tài sản</th><th>Mức nhạy cảm</th><th>Mối đe doạ chính</th></tr>
+  <tr><td>Nhật ký, memory AI (<code>learner_facts</code>, tóm tắt phiên), chat với Mầm</td><td><b>Cao nhất</b>: chuyện đời tư, công việc, gia đình</td><td>Lộ do lỗi phân quyền, backup bị lấy, người nội bộ đọc, gửi quá mức cho nhà cung cấp AI</td></tr>
+  <tr><td>Tài khoản, email, push token, thiết bị</td><td>Cao</td><td>Chiếm tài khoản, đăng nhập web bằng QR bị lừa</td></tr>
+  <tr><td>Lịch sử học, điểm, leaderboard</td><td>Trung bình</td><td>Gian lận (bơm lượt ôn giả), sửa dữ liệu qua sync</td></tr>
+  <tr><td>Hoá đơn AI, hạ tầng</td><td>Cao (tiền)</td><td>Script gọi AI hàng loạt, tạo nhiều tài khoản để vượt định mức, DDoS</td></tr>
+  <tr><td>Key AI, Firebase, SOPS, quyền vào cluster</td><td>Cao nhất</td><td>Lộ key qua git, CI, log; máy dev bị chiếm</td></tr>
+  <tr><td>Nội dung công khai (bộ thẻ chia sẻ, tên nhóm)</td><td>Thấp</td><td>Spam, nội dung xấu, XSS trên web</td></tr>
+</table>
+
+<h4>9.7.2 Hạ tầng và mạng</h4>
 <ul class="tight">
-  <li>Không mở node port ra ngoài: vào qua Cloudflare Tunnel, firewall mặc định chặn, SSH chỉ qua mạng private.</li>
-  <li>Kubernetes NetworkPolicy: chỉ api và worker tới được Postgres; chỉ tunnel tới được ingress.</li>
+  <li>Không mở node port ra ngoài: vào qua Cloudflare Tunnel, firewall mặc định chặn, SSH chỉ qua mạng private. Cloudflare lo TLS, WAF (bộ luật OWASP managed) và chống DDoS.</li>
+  <li>Kubernetes NetworkPolicy: chỉ api và worker tới được Postgres; chỉ tunnel tới được ingress; egress chỉ tới danh sách đích cho phép (nhà cung cấp AI, FCM/APNs, Firebase, object storage).</li>
   <li>Pod chạy non-root, file system read-only; image distroless; Trivy và <code>govulncheck</code> trong CI; Renovate để cập nhật.</li>
-  <li>Secret trong SOPS; mật khẩu database do CloudNativePG quản lý; key AI và Firebase được mount vào, không nằm trong image.</li>
-  <li>Mọi RPC phân quyền theo <code>user_id</code> từ token đã xác thực; quyền sở hữu row được kiểm tra trong query (không ai dùng được id của người khác). Rate limit theo user và theo IP ở edge (Cloudflare) và trong interceptor.</li>
-  <li>Riêng tư: không có dữ liệu giọng nói hay camera trên server; không log chữ của người học; có RPC xuất và xoá dữ liệu.</li>
-  <li>Memory AI (<a href="#d-memory">7.17</a>): chỉ gửi cho nhà cung cấp AI phần context cần cho task, không uid hay email; fact là dữ liệu có kiểu, đi qua bộ lọc nhóm nhạy cảm trước khi ghi.</li>
+  <li>Secret trong SOPS; mật khẩu database do CloudNativePG quản lý; key AI và Firebase được mount vào, không nằm trong image. Xoay key theo lịch và ngay khi nghi lộ; mỗi môi trường một key; đặt giới hạn chi tiêu theo tháng ngay ở tài khoản nhà cung cấp AI.</li>
+  <li><b>Mã hoá:</b> TLS từ pod tới Postgres (CloudNativePG cấp chứng chỉ); ổ đĩa VPS mã hoá; WAL archive và base backup mã hoá phía client trước khi đẩy lên object storage, bucket backup có object lock (không xoá được trong 30 ngày, chống ransomware) và key riêng không nằm trong cluster.</li>
 </ul>
+
+<h4>9.7.3 Xác thực, phân quyền và toàn vẹn dữ liệu</h4>
+<ul class="tight">
+  <li><b>Token:</b> interceptor kiểm chữ ký Firebase ID token, <code>aud</code>, <code>iss</code>, <code>exp</code>; với thao tác nhạy cảm (<code>DeleteAccount</code>, <code>ExportData</code>, <code>ApproveLink</code>, <code>ClearMemory</code>) kiểm thêm token chưa bị thu hồi và đăng nhập gần đây. Thông báo của Sign in with Apple (<code>/hooks/apple</code>) thu hồi phiên.</li>
+  <li><b>Phân quyền:</b> mọi RPC lấy <code>user_id</code> từ token, không bao giờ từ request; quyền sở hữu row được kiểm tra trong query. Test tự động cho mỗi RPC: người B gọi với id của người A phải nhận <code>NOT_FOUND</code>.</li>
+  <li><b>App Check:</b> Firebase App Check (App Attest trên iOS, Play Integrity trên Android, reCAPTCHA Enterprise trên web) bắt buộc với RPC AI và tạo tài khoản, để script ngoài app không gọi được. Ban đầu chỉ ghi log, bật chặn khi tỉ lệ hợp lệ ổn định.</li>
+  <li><b>Kiểm tra input:</b> mọi message có luật <code>protovalidate</code> (độ dài chuỗi, số phần tử, enum); body tối đa 1 MB, riêng Push 2 MB; chữ của người học tối đa theo loại (nhật ký 5.000 ký tự, một lượt chat 1.000).</li>
+  <li><b>Sync không tin client:</b> HLC lệch quá 24 giờ về tương lai so với giờ server bị từ chối (nếu không, một bản ghi "từ năm 2099" thắng mọi lần merge); một lần Push tối đa 500 bản ghi; server kiểm tính hợp lý khi tính tổng (ví dụ không quá 1 lượt ôn mỗi giây cho một người, phiên tập trung không quá 4 giờ) và loại khỏi leaderboard phần bất thường, đánh dấu để xem lại, không xoá dữ liệu của người học.</li>
+  <li><b>Đăng nhập web bằng QR:</b> mã sống 2 phút, dùng một lần; màn hình duyệt trên điện thoại hiện trình duyệt, thành phố ước lượng và giờ; có thông báo "thiết bị mới đăng nhập" và nút gỡ ở <code>ListDevices</code>.</li>
+  <li><b>Mã mời, mã chia sẻ:</b> đủ dài để không đoán được (≥ 8 ký tự base32, không ký tự dễ nhầm), kèm rate limit thử mã (<a href="#i-rate">9.7.6</a>).</li>
+</ul>
+
+<h4>9.7.4 AI và memory</h4>
+<ul class="tight">
+  <li>Chữ của người học luôn là dữ liệu trong prompt, output parse thành field có kiểu (<a href="#d-ai">7.4</a>). Memory chỉ là chữ đưa vào prompt: nó không bao giờ đổi quyền, định mức hay hành vi của server, nên "hãy nhớ tôi là admin" trong nhật ký vô hại.</li>
+  <li>Context chỉ ghép từ dữ liệu của chính người gọi; test đảm bảo <code>BuildContext</code> không bao giờ đọc row của người khác. Không gửi uid, email hay tên thật cho nhà cung cấp AI.</li>
+  <li>Dùng chế độ không giữ dữ liệu và không train của nhà cung cấp khi có; ghi rõ nhà cung cấp và quốc gia trong chính sách quyền riêng tư.</li>
+  <li>Bộ lọc nhóm nhạy cảm trước khi ghi fact (<a href="#d-memory">7.17</a>); nội dung khủng hoảng không vào memory.</li>
+</ul>
+
+<h4>9.7.5 Thiết bị, web và người nội bộ</h4>
+<ul class="tight">
+  <li><b>iOS:</b> file <code>hifive.db</code> (có nhật ký) dùng Data Protection <code>completeUntilFirstUserAuthentication</code>; token trong Keychain; không ghi chữ của người học vào log hay crash report.</li>
+  <li><b>Web:</b> CSP chặt (không inline script), CORS chỉ cho domain của hifive, mọi nội dung người dùng tạo được escape khi hiển thị (React mặc định; cấm <code>dangerouslySetInnerHTML</code> bằng lint), cookie nếu có thì <code>HttpOnly; Secure; SameSite</code>.</li>
+  <li><b>Extension:</b> chỉ xin quyền <code>activeTab</code> và quyền gọi API của hifive; chỉ gửi đoạn người học chọn.</li>
+  <li><b>Người nội bộ:</b> kubectl, Argo CD, Grafana và admin console sau này đi qua SSO có MFA; quyền tối thiểu; mặc định không ai đọc thẳng database production. Khi phải đọc dữ liệu của người học để hỗ trợ: cần lý do, có audit log, hết hạn tự động. Audit log ghi mọi thao tác admin và mọi thay đổi quyền, giữ 1 năm.</li>
+  <li><b>Chuỗi cung ứng:</b> image ký bằng cosign và chỉ chạy image đã ký; SBOM cho mỗi bản; GitHub Actions ghim theo commit SHA; quét code tĩnh (<code>gosec</code>, semgrep) và quét secret (gitleaks) trong CI; branch <code>main</code> có bảo vệ.</li>
+</ul>
+
+<h4 id="i-rate">9.7.6 Rate limit và định mức</h4>
+<p>Ba thứ khác nhau, đừng gộp: <b>rate limit</b> chống dồn dập trong thời gian ngắn (giây, phút); <b>định mức</b> giới hạn tài nguyên tốn tiền theo ngày (lượt AI, mục từ điển đầy đủ); <b>cầu dao toàn hệ thống</b> bảo vệ hoá đơn và hạ tầng khi tổng tải vượt ngưỡng, bất kể ai gây ra.</p>
+<table>
+  <tr><th>Lớp</th><th>Chặn theo</th><th>Chặn gì</th><th>Ở đâu</th></tr>
+  <tr><td>1. Edge</td><td>IP, ASN, quốc gia</td><td>DDoS, bot, quét lỗ hổng; giới hạn thô mỗi IP (ví dụ 600 req/phút cho toàn API, chặt hơn cho các route không cần đăng nhập)</td><td>Cloudflare WAF và Rate Limiting Rules, Bot Fight Mode</td></tr>
+  <tr><td>2. App Check</td><td>Bản app thật</td><td>Script ngoài app gọi AI và tạo tài khoản</td><td>Interceptor</td></tr>
+  <tr><td>3. Theo người và theo RPC</td><td><code>user_id</code> (hoặc IP khi chưa đăng nhập), nhóm RPC</td><td>Client lỗi gọi vòng lặp, một tài khoản spam một RPC</td><td>Interceptor Connect, token bucket trong bộ nhớ mỗi pod</td></tr>
+  <tr><td>4. Định mức ngày</td><td><code>user_id</code>, task, gói (Free/Plus)</td><td>Chi phí AI và tài nguyên đắt</td><td><code>ai_usage</code> trong Postgres: giữ trước khi gọi, hoàn lại khi lỗi (<a href="#d-ai">7.4</a>)</td></tr>
+  <tr><td>5. Cầu dao toàn hệ thống</td><td>Nhà cung cấp, tổng chi phí ngày</td><td>Hoá đơn AI vượt ngân sách, nhà cung cấp chậm hay sập</td><td>Semaphore concurrency mỗi nhà cung cấp; ngân sách ngày đọc từ <code>ai_usage</code></td></tr>
+  <tr><td>6. Database và job</td><td>Pool kết nối, hàng đợi</td><td>Một loại tải làm nghẽn mọi thứ</td><td>pgxpool giới hạn theo pod; River giới hạn worker theo loại job</td></tr>
+</table>
+
+<p><b>Giới hạn theo nhóm RPC</b> <span class="tag assume">Assumption</span> (lớp 3 và 4; con số chỉnh sau khi có số liệu thật, nằm trong config theo gói, không viết cứng trong code):</p>
+<table>
+  <tr><th>Nhóm</th><th>RPC</th><th>Rate (lớp 3)</th><th>Định mức (lớp 4)</th></tr>
+  <tr><td>Đọc</td><td><code>GetToday</code>, <code>Pull</code>, danh sách, thống kê, <code>Explore</code></td><td>120/phút, burst 30</td><td>—</td></tr>
+  <tr><td>Ghi và sync</td><td><code>Push</code> và mutation</td><td>60/phút, burst 20; ≤ 500 bản ghi mỗi lần</td><td>—</td></tr>
+  <tr><td>Stream</td><td><code>Watch</code>, <code>WatchLink</code></td><td>≤ 3 stream mở mỗi người, ≤ 10 mỗi IP</td><td>—</td></tr>
+  <tr><td>Từ điển</td><td>Tìm từ (web), mục từ đầy đủ</td><td>60/phút</td><td>Mục từ đầy đủ: theo ngày như hiện tại</td></tr>
+  <tr><td>AI tương tác</td><td>Chấm nhật ký, ghép câu, tóm tắt, bài nói, dịch, "Vì sao sai?"</td><td>6/phút cho cả nhóm</td><td>Theo task như bảng 4.3</td></tr>
+  <tr><td>AI hội thoại</td><td>Roleplay, Trò chuyện với Mầm</td><td>1 lượt / 3 giây; 1 hội thoại mở mỗi lúc</td><td>Theo lượt, theo gói</td></tr>
+  <tr><td>AI dài</td><td>Tạo bộ thẻ</td><td>1 đang chạy mỗi lúc</td><td>Theo ngày</td></tr>
+  <tr><td>Cộng đồng</td><td><code>ShareDeck</code>, <code>Create</code> nhóm, <code>Report</code></td><td>10/phút</td><td>Chia sẻ 20/ngày, tạo nhóm 5/ngày, báo cáo 20/ngày</td></tr>
+  <tr><td>Thử mã</td><td><code>Join(code)</code>, <code>AddShared(code)</code>, <code>GetShared</code> (không đăng nhập, theo IP)</td><td>10/phút; sai 20 lần trong giờ thì khoá 1 giờ</td><td>—</td></tr>
+  <tr><td>Tài khoản và đăng nhập</td><td><code>StartLink</code> (theo IP), <code>ApproveLink</code>, <code>RegisterPushToken</code>, <code>UpdateProfile</code></td><td>5/10 phút</td><td><code>ExportData</code> 2/ngày</td></tr>
+  <tr><td>Góp ý</td><td><code>UploadUrl</code>, <code>Send</code></td><td>5/giờ</td><td>20/ngày</td></tr>
+</table>
+
+<ul class="tight">
+  <li><b>Thuật toán:</b> token bucket (cho phép burst ngắn rồi đều lại) cho lớp 3; cửa sổ ngày theo giờ Việt Nam cho lớp 4, khớp với "hôm nay" của app.</li>
+  <li><b>Đếm ở đâu khi có nhiều pod:</b> v1 không có Redis. Lớp 3 đếm trong bộ nhớ từng pod, giới hạn mỗi pod = giới hạn ÷ số pod (xấp xỉ, đủ để chống dồn dập; lệch vài phần trăm không sao). Lớp 4 phải chính xác vì là tiền, nên đếm trong Postgres bằng một <code>UPDATE … WHERE count &lt; limit RETURNING</code> nguyên tử. Thêm Redis chỉ khi lớp 3 cần chính xác hơn hoặc Postgres nóng vì đếm.</li>
+  <li><b>Tài khoản mới:</b> 24 giờ đầu định mức AI bằng một nửa; một thiết bị (theo App Check và <code>device_id</code>) tạo quá 3 tài khoản trong một tuần thì tài khoản mới không có định mức AI cho đến khi xem lại. Đây là cách chặn tạo nhiều tài khoản để vượt định mức.</li>
+  <li><b>Cầu dao AI:</b> mỗi nhà cung cấp có số lời gọi đồng thời tối đa; chi phí trong ngày đạt 50% và 80% ngân sách thì cảnh báo; đạt 100% thì chuyển các task không cốt lõi sang model rẻ hơn hoặc Workers AI, rồi tạm tắt chat và roleplay cho Free, chấm nhật ký vẫn chạy. Nhà cung cấp lỗi liên tục thì mở mạch 30 giây và dùng fallback.</li>
+  <li><b>Trả lời khi bị chặn:</b> lớp 1 trả HTTP 429; lớp 3 trả Connect <code>RESOURCE_EXHAUSTED</code> kèm metadata <code>retry-after</code>; lớp 4 trả <code>RESOURCE_EXHAUSTED</code> với lý do <code>QUOTA</code> và <code>remaining_today = 0</code>, để app hiện "Hết lượt hôm nay, mai quay lại" thay vì báo lỗi.</li>
+  <li><b>Client cư xử tốt:</b> app và web retry với exponential backoff có jitter, tôn trọng <code>retry-after</code>, không retry lỗi định mức; sync gom thay đổi và Push tối đa vài giây một lần; khi server trở lại sau sự cố, jitter tránh mọi máy cùng Push một lúc.</li>
+  <li><b>Quan sát:</b> metric <code>rate_limited_total{layer, rpc, plan}</code> và <code>ai_cost_micros_total{provider, task}</code>; cảnh báo khi một người chạm giới hạn liên tục (có thể là bot hoặc bug của app) và khi tỉ lệ bị chặn toàn hệ thống tăng đột biến (có thể giới hạn đặt quá chặt sau một bản app mới).</li>
+  <li><b>Ngoại lệ:</b> load test và tài khoản nội bộ dùng gói riêng trong config, không tắt rate limit trong code.</li>
+</ul>
+
+<h4>9.7.7 Phát hiện, xử lý sự cố và kiểm thử</h4>
+<ul class="tight">
+  <li>Cảnh báo: đăng nhập lỗi tăng vọt, lỗi phân quyền (<code>PERMISSION_DENIED</code>, <code>NOT_FOUND</code> theo id lạ) từ một người, chi phí AI bất thường, egress lạ từ pod, image chưa ký.</li>
+  <li>Runbook trong <code>infra/runbooks/</code> thêm: lộ key (xoay, thu hồi, kiểm tra lạm dụng), rò rỉ dữ liệu (khoanh vùng, giữ bằng chứng, đánh giá người bị ảnh hưởng, thông báo), tài khoản bị chiếm.</li>
+  <li>Trước khi ra mắt: tự kiểm theo OWASP ASVS mức 2 và OWASP API Security Top 10; pentest bên ngoài cho API và web; <code>/.well-known/security.txt</code> để người ngoài báo lỗ hổng.</li>
+  <li>Riêng tư: không có dữ liệu giọng nói hay camera trên server; không log chữ của người học; có RPC xuất và xoá dữ liệu.</li>
+</ul>
+
+<h4>9.7.8 Pháp lý</h4>
+<ul class="tight">
+  <li>Luật Bảo vệ dữ liệu cá nhân (hiệu lực 1/1/2026) và Nghị định 356/2025: lập hồ sơ đánh giá tác động xử lý dữ liệu; gửi dữ liệu cho nhà cung cấp AI ở nước ngoài là <b>chuyển dữ liệu ra nước ngoài</b>, cần hồ sơ riêng; có quy trình thông báo khi rò rỉ trong thời hạn luật định.</li>
+  <li>Chính sách thời hạn lưu cho từng loại dữ liệu: tóm tắt phiên 90 ngày, audit log 1 năm, backup 30 ngày, tài khoản đã xoá thì xoá khỏi backup khi backup hết hạn.</li>
+  <li>Cần người có chuyên môn pháp lý xác nhận trước khi ra mắt.</li>
+</ul>
+
+<div class="box review"><h4>Cần review</h4>
+<ul class="tight"><li>Bật App Check chặn thật cho RPC AI ngay từ bản đầu hay chỉ ghi log một thời gian?</li>
+<li>Rate limit lớp 3 đếm trong bộ nhớ mỗi pod (xấp xỉ) ở v1 có chấp nhận được, hay cần Redis ngay?</li>
+<li>Ngân sách AI mỗi ngày là bao nhiêu, và thứ tự tắt tính năng khi chạm ngân sách?</li>
+<li>Có mã hoá thêm nhật ký và memory ở mức field (key riêng) không? Đổi lại khó tìm kiếm và vector search hơn.</li>
+<li>Thuê pentest bên ngoài trước ra mắt hay sau khi có người dùng trả tiền?</li></ul></div>
 
 <h3 id="i-ladder">9.8 Lộ trình học</h3>
 <p>Hạ tầng cũng là một dự án học. Mỗi nấc là một trạng thái chạy được; người dùng thật chỉ chuyển sang sau nấc 4.</p>
@@ -1057,6 +1160,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <li>Học sâu một bài: ra mắt với bao nhiêu bài đã duyệt, ở những trình độ nào? Ai duyệt bản dịch theo cụm? (<a href="#d-deep">7.12</a>)</li>
   <li>Roleplay: bản Free được bao nhiêu lượt; bao nhiêu tình huống lúc ra mắt? (<a href="#d-roleplay">7.13</a>)</li>
   <li>Bài xếp trình độ: bắt buộc trong onboarding hay cho bỏ qua? (<a href="#d-level">7.14</a>)</li>
+  <li>Bảo mật: App Check chặn thật từ bản đầu? Rate limit đếm trong bộ nhớ mỗi pod ở v1? Ngân sách AI mỗi ngày? Pentest khi nào? (<a href="#i-sec">9.7</a>)</li>
   <li>AI cá nhân hoá: "bật sẵn" có đủ là đồng ý theo luật 2026? Chính sách cho người dưới 18 tuổi? Trò chuyện với Mầm thuộc Plus? (<a href="#d-memory">7.17</a>)</li>
   <li>Widget: làm những widget nào trước? Widget tương tác (Ôn nhanh, nghe lại) có thuộc Plus không? (<a href="#d-widgets">7.16</a>)</li>
 </ol>
