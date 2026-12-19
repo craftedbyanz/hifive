@@ -67,7 +67,7 @@
 <div class="wrap">
 <nav>
   <div class="brand">hifive</div>
-  <div class="sub">System design · bản nháp v0.5 · 17/12/2026</div>
+  <div class="sub">System design · bản nháp v0.6 · 19/12/2026</div>
   <ol>
     <li><a href="#status">0. Trạng thái và cách review</a></li>
     <li><a href="#product">1. Sản phẩm và kinh doanh</a>
@@ -1172,31 +1172,49 @@ git tag v*   ─▶ Actions tăng tag production trong infra/ ─▶ Argo CD syn
                                    <span class="c">journal, ai, share, circle, leaderboard, account, link, feedback</span>
   proto/hifive/admin/v1/*.proto    <span class="c">admin: user, support, content, ops (7.18)</span>
   vectors/                         <span class="c">JSON test vector sinh từ app Dart: FSRS, hôm nay, vườn, ngày học</span>
-services/api/                      <span class="c">một Go module, hai binary</span>
-  cmd/api/  cmd/worker/
+services/api/                      <span class="c">một Go module, hai binary; chia package theo nghiệp vụ</span>
+  cmd/api/  cmd/worker/            <span class="c">chỉ gọi internal/app, không logic</span>
+  config/                          <span class="c">base.yaml, local.yaml, staging.yaml, production.yaml (không chứa secret)</span>
+  internal/app/                    <span class="c">ghép dependency bằng samber/do; nơi duy nhất import do</span>
+  internal/platform/               <span class="c">config, db, auth, log, otel, httpx, ai, push, storage</span>
   internal/learn/                  <span class="c">logic học thuần, không I/O</span>
-  internal/store/                  <span class="c">query sqlc trên pgx</span>
-  internal/rpc/                    <span class="c">Connect handler theo từng service</span>
-  internal/admin/                  <span class="c">handler admin, kiểm vai trò, audit log</span>
-  internal/ai/  internal/push/  internal/auth/  internal/jobs/
-  migrations/                      <span class="c">goose</span>
+  internal/sync/  internal/today/  internal/deck/  internal/dictionary/  internal/activity/
+  internal/garden/  internal/ai/  internal/community/  internal/account/  internal/admin/ ...
+      <span class="c">mỗi module: handler.go (Connect) · service.go · queries/*.sql → store (sqlc) · jobs.go (River) · package.go (do)</span>
+  migrations/                      <span class="c">goose, nhúng bằng embed.FS</span>
 infra/
   tofu/  ansible/  k8s/(apps, add-ons, kustomize overlays: staging, production)  runbooks/
 apps/admin/                        <span class="c">trang quản trị nội bộ (React), hostname riêng sau Cloudflare Access</span>
 packages/api-client/               <span class="c">TypeScript sinh tự động (connect-es) cho web</span>
 lib/data/remote/gen/               <span class="c">Dart client sinh tự động cho app (connectrpc cho Dart)</span></code></pre>
+<p>Phiên bản ghi theo lần kiểm tra ngày 19/12/2026; khi cài sẽ khoá bằng <code>go.mod</code> và để Renovate mở PR khi có bản mới.</p>
 <table>
-  <tr><th>Mảng</th><th>Lựa chọn</th></tr>
-  <tr><td>Ngôn ngữ</td><td>Go (bản stable mới nhất), một module</td></tr>
-  <tr><td>RPC</td><td><code>connect-go</code>; <code>buf</code> để generate, lint và kiểm tra breaking; <code>connect-es</code> trên web; <code>connectrpc</code> cho Dart trong app</td></tr>
-  <tr><td>Database</td><td><code>pgx</code>, <code>sqlc</code>, <code>goose</code></td></tr>
-  <tr><td>Job</td><td>River (queue dựa trên Postgres)</td></tr>
-  <tr><td>Auth</td><td>Firebase Admin SDK cho Go (xác thực token)</td></tr>
-  <tr><td>AI</td><td>Go SDK của Anthropic và OpenAI; Workers AI qua REST; một interface chung</td></tr>
-  <tr><td>Push</td><td>FCM qua Firebase Admin SDK</td></tr>
-  <tr><td>Observability</td><td><code>log/slog</code>, OpenTelemetry, Prometheus client, Sentry</td></tr>
-  <tr><td>Test</td><td>Go test; Postgres trong testcontainers; vector dùng chung với Dart</td></tr>
+  <tr><th>Mảng</th><th>Lựa chọn <span class="tag decided">Decided</span></th><th>Phiên bản</th><th>Ghi chú</th></tr>
+  <tr><td>Ngôn ngữ</td><td>Go, một module</td><td>1.27.5</td><td>Green Tea GC (1.26), <code>encoding/json</code> chạy trên v2, package chuẩn <code>uuid</code> có <code>NewV7()</code></td></tr>
+  <tr><td>Framework</td><td><b>Không dùng web framework</b></td><td>—</td><td>Connect sinh routing, đọc/ghi, mã lỗi; <code>net/http</code> cho vài route thường. Gin/Echo/Fiber giải bài toán REST viết tay, đã được Connect giải</td></tr>
+  <tr><td>RPC</td><td><code>connectrpc.com/connect/v2</code>; <code>grpchealth/v2</code>, <code>grpcreflect/v2</code>; <code>buf</code></td><td>connect v2.2.0</td><td>v2 stable từ 10/2026: handler nhận message thường, transport in-process để test, chỉ <code>connect.Error</code> do mình tạo mới gửi message cho client</td></tr>
+  <tr><td>Validate</td><td><code>buf.build/go/protovalidate</code> trong interceptor tự viết</td><td>v1.x</td><td>Không dùng <code>connectrpc.com/validate</code> (còn v0.9, sẽ có breaking change)</td></tr>
+  <tr><td>Client</td><td><code>connect-es</code> (web), <code>connectrpc</code> (Dart)</td><td>2.4.1 / 2.0.1</td><td></td></tr>
+  <tr><td>CORS</td><td>Tránh: web và API cùng domain (<code>hifive.app/api</code>), dev server proxy ở local</td><td>—</td><td><code>rs/cors</code> chỉ khi thật cần (không ra bản mới từ 2024)</td></tr>
+  <tr><td>Database</td><td><code>pgx/v5</code>, <b><code>sqlc</code></b> (không ORM), <code>goose/v3</code></td><td>5.13 / 1.31.1 / 3.30</td><td>sqlc kiểm SQL với schema lúc generate, dùng hết sức Postgres (partition, COPY, ON CONFLICT, jsonb, LISTEN). Truy vấn luôn qua tham số; truy vấn động dùng <code>sqlc.narg</code> và danh sách cột cho phép; <code>gosec</code> bắt chỗ ghép chuỗi SQL</td></tr>
+  <tr><td>Job</td><td>River + <code>riverpgxv5</code></td><td>0.51.3</td><td>Bản miễn phí (MPL-2.0) đủ: <code>InsertTx</code>, periodic, unique. Còn 0.x nên khoá phiên bản</td></tr>
+  <tr><td>Config</td><td><b>koanf v2</b> (<code>parsers/yaml</code>, <code>providers/file</code>, <code>providers/env</code>) + <code>go-playground/validator/v10</code></td><td>2.4.1 / 10.30.6</td><td>Load theo thứ tự <code>base.yaml</code> → <code>&lt;env&gt;.yaml</code> → biến môi trường (secret). Bật báo lỗi key thừa (mapstructure <code>ErrorUnused</code>, kiểm bằng test) và validate lúc khởi động. Secret không nằm trong YAML</td></tr>
+  <tr><td>DI</td><td><b><code>samber/do/v2</code></b></td><td>2.1.0</td><td>Constructor là hàm Go thường, không import <code>do</code>; mỗi module có <code>Package(i)</code> trong <code>internal/app</code> (<code>depguard</code> chặn chỗ khác). Lấy đủ mọi service lúc khởi động và có test làm điều đó, để thiếu dependency lộ ngay. Dùng health check của do cho <code>/readyz</code> và <code>ShutdownOnSignals</code>; danh sách handler và worker giữ tường minh</td></tr>
+  <tr><td>HTTP client</td><td><b><code>resty.dev/v3</code></b>, gói trong <code>internal/platform/httpx</code></td><td>3.0.0-rc.4</td><td>Còn RC: khoá phiên bản, gói sau một lớp để đổi API chỉ sửa một chỗ. Transport bọc <code>otelhttp</code> qua <code>SetTransport</code>; retry chỉ cho 429/5xx và request idempotent; che token trong log. Cùng <code>*http.Client</code> truyền cho các SDK</td></tr>
+  <tr><td>Auth</td><td><code>firebase.google.com/go/v4</code></td><td>4.23</td><td>Xác thực token; FCM</td></tr>
+  <tr><td>AI</td><td><code>anthropic-sdk-go</code>, <code>openai-go</code>; Workers AI qua httpx; interface <code>ai.Provider</code></td><td>2.25 / 4.14</td><td>SDK ra bản gần như hằng ngày, có đổi tên kiểu beta: khoá phiên bản</td></tr>
+  <tr><td>File</td><td><code>aws-sdk-go-v2/service/s3</code> (R2)</td><td></td><td></td></tr>
+  <tr><td>Log, trace, metric</td><td><code>log/slog</code>, OpenTelemetry, <code>otelconnect</code>, <code>otelhttp</code>, Prometheus</td><td>otelconnect 0.12.1</td><td>Sentry để đến giai đoạn hạ tầng (<code>sentry-go</code> v1 đang beta)</td></tr>
+  <tr><td>Retry, cache</td><td><code>cenkalti/backoff/v7</code>; <code>maypok86/otter</code> v2 (tuỳ chọn, nội dung tĩnh)</td><td>7.0.3 / 2.4.0</td><td></td></tr>
+  <tr><td>Test</td><td><code>testing</code>, <code>testing/synctest</code>, <code>go-cmp</code>, <code>testcontainers-go</code>, <code>pgregory.net/rapid</code>, <code>connectinprocess</code></td><td>tc 0.45 / rapid 1.3</td><td>Postgres thật, không mock DB; vector dùng chung với Dart; property test cho FSRS</td></tr>
+  <tr><td>Lint, dev</td><td><code>golangci-lint</code> v2 (gồm <code>depguard</code>, <code>gosec</code>), <code>air</code>, Docker Compose, Makefile</td><td>2.16 / 1.68</td><td></td></tr>
 </table>
+<h3>Kiến trúc code</h3>
+<ul class="tight">
+  <li><b>Modular monolith chia theo nghiệp vụ:</b> mỗi module có handler (đổi proto, không logic) → service (nghiệp vụ, transaction, job) → store (sqlc, chỉ module đó đọc ghi bảng của nó); <code>learn/</code> là hàm thuần dùng chung. Module không import store của nhau; cần thì gọi service qua interface do bên dùng khai báo, việc phụ đẩy qua job River. CI kiểm ranh giới vì Go không tự chặn.</li>
+  <li><b>Pattern:</b> functional core / imperative shell; event log (<code>reviews</code>) + read model (<code>card_state</code>, <code>daily_totals</code>); command có idempotency key; transactional outbox bằng <code>InsertTx</code>; change feed theo seq; last-writer-wins theo HLC; interceptor chain (auth → log → trace → recover → validate → rate limit); batch write; context và deadline ở mọi I/O; graceful shutdown; lỗi có kiểu đổi sang mã Connect ở handler; clock injection.</li>
+  <li><b>Không dùng:</b> web framework, ORM, Fx/Wire, viper, Redis (v1), <code>google/uuid</code>, <code>connectrpc.com/validate</code>, <code>gopkg.in/yaml.v3</code> (archive từ 04/2025).</li>
+</ul>
 
 <!-- ============================================================ -->
 <h2 id="migration">11. Chuyển từ Worker sang</h2>
