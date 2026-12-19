@@ -117,6 +117,7 @@
         <li><a href="#d-level">Xếp trình độ</a></li>
         <li><a href="#d-context">Lưu từ kèm ngữ cảnh</a></li>
         <li><a href="#d-widgets">Widget iOS</a></li>
+        <li><a href="#d-memory">AI cá nhân hoá và memory</a></li>
       </ol>
     </li>
     <li><a href="#bottlenecks">8. Bottleneck và trade-off</a></li>
@@ -168,6 +169,8 @@
   <tr><td>Thêm: roleplay với AI (tính năng chính của gói Plus), xếp trình độ và điểm trình độ, "Vì sao sai?" trong Mistake Log, lưu từ kèm câu gốc từ bất cứ đâu, cloze khi nghe</td><td><span class="tag decided">Decided</span></td><td><a href="#d-roleplay">7.13</a>, <a href="#d-level">7.14</a>, <a href="#d-mistakes">7.9</a>, <a href="#d-context">7.15</a>, <a href="#d-deep">7.12</a></td></tr>
   <tr><td>Giai đoạn sau: luyện thi IELTS/TOEIC, lộ trình theo tuần, nhập nội dung riêng. Không làm: sửa bài chéo, chat cộng đồng, nhiệm vụ bạn bè, năng lượng/"tim"</td><td><span class="tag decided">Decided</span></td><td><a href="#later">1.3</a></td></tr>
   <tr><td>Thêm ba tính năng: Phát âm (IPA), Mistake Log (sổ lỗi sai), nhạc khi tập trung</td><td><span class="tag proposed">Proposed</span></td><td><a href="#d-mistakes">7.9</a>, <a href="#d-ipa">7.10</a>, <a href="#d-music">7.11</a></td></tr>
+  <tr><td><b>AI cá nhân hoá và memory</b>: learner profile tính bằng code, <code>learner_facts</code> do AI rút sau mỗi phiên, Mầm là nhân vật duy nhất của mọi phản hồi AI. Memory <b>bật sẵn cho mọi người</b>, fact viết <b>tiếng Anh</b>, <b>một memory cho mọi ngôn ngữ</b>, tóm tắt phiên giữ <b>90 ngày</b></td><td><span class="tag decided">Decided</span> · pháp lý <span class="tag open">Open</span></td><td><a href="#d-memory">7.17</a>, <code>docs/ai-personalization.html</code></td></tr>
+  <tr><td>Trò chuyện với Mầm (chat tự do bằng ngôn ngữ đang học, đọc toàn bộ memory)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#d-memory">7.17</a></td></tr>
   <tr><td>Mục tiêu quy mô (DAU)</td><td><span class="tag open">Open</span></td><td><a href="#users">2.2</a></td></tr>
 </table>
 <div class="box note">
@@ -209,6 +212,8 @@
   <tr><td>Nhắc nhở</td><td>Nhắc ôn hằng ngày, nhắc viết nhật ký, mười từ mỗi ngày trên màn hình khoá</td><td>Hiện tại: điện thoại tự đặt lịch. Đề xuất: push từ server (<a href="#d-push">7.5</a>); từ trên màn hình khoá vẫn ở máy</td><td>Web push sau</td></tr>
   <tr><td>Widget iOS <span class="tag decided">Mới</span></td><td>Widget đẹp ở màn hình chính, màn hình khoá, StandBy và Control Center: việc hôm nay và chuỗi ngày, từ của giờ này kèm IPA, ôn nhanh bằng một chạm, vườn, bài Học sâu đang học (nghe lại ngay trên widget), lỗi cần luyện, nút bắt đầu tập trung</td><td>Device: WidgetKit đọc ảnh chụp dữ liệu (snapshot) app để trong App Group; thao tác trên widget vào hàng đợi rồi sync. Server: silent push khi dữ liệu đổi ở thiết bị khác</td><td>Không (Android làm sau)</td></tr>
   <tr><td>Lưu từ kèm ngữ cảnh <span class="tag decided">Mới</span></td><td>Lưu từ khi đọc web hay xem phụ đề (browser extension) hoặc từ app khác (nút Chia sẻ của iOS); câu chứa từ và nguồn được giữ làm ví dụ trên thẻ</td><td>Server: từ kèm câu gốc, URL nguồn</td><td>Có (qua extension)</td></tr>
+  <tr><td>AI cá nhân hoá <span class="tag decided">Mới</span></td><td>Mầm nhớ dần nghề nghiệp, thói quen, mục tiêu, sở thích và sự kiện sắp tới qua nhật ký, roleplay, bài nói; góp ý, câu ví dụ, gợi ý nhật ký và lời nhắc dựa trên cuộc sống của người học; màn hình "Hifive nhớ gì về bạn" để xem, sửa, xoá, tắt</td><td>Server: learner profile (tính sẵn), <code>learner_facts</code>, tóm tắt phiên, bản "About this learner"</td><td>Có</td></tr>
+  <tr><td>Trò chuyện với Mầm <span class="tag proposed">Mới · Plus</span></td><td>Chat tự do về ngày của mình bằng ngôn ngữ đang học; Mầm sửa nhẹ cuối mỗi lượt, hỏi lại chuyện còn dở</td><td>Server: hội thoại ngắn hạn, AI, memory</td><td>Có</td></tr>
   <tr><td>Tài khoản</td><td>Đăng nhập, liên kết thiết bị mới bằng QR, hồ sơ, xoá tài khoản, xuất dữ liệu</td><td>Server (Firebase lo danh tính)</td><td>Có</td></tr>
 </table>
 
@@ -234,7 +239,7 @@
     <li><b>Hạ tầng</b>: cố định theo tháng (ba VPS, object storage, backup), gần như không đổi cho đến vài chục nghìn DAU.</li></ul></div>
   <div class="card"><h4>Mô hình khả dĩ (sau này)</h4>
     <ul class="tight"><li><b>Free</b>: toàn bộ memory core, vườn, luyện nghe, cộng đồng.</li>
-    <li><b>Plus</b> (subscription qua App Store và Google Play): <b>roleplay với AI</b> (tính năng chính), nhiều lượt AI hơn trong Học sâu một bài, thêm bộ thẻ AI, nhận xét bài nói, thống kê nâng cao; sau này nhập nội dung riêng.</li>
+    <li><b>Plus</b> (subscription qua App Store và Google Play): <b>roleplay với AI</b> (tính năng chính), Trò chuyện với Mầm (đề xuất), nhiều lượt AI hơn trong Học sâu một bài, thêm bộ thẻ AI, nhận xét bài nói, thống kê nâng cao; sau này nhập nội dung riêng.</li>
     <li><b>Lớp học</b>: công cụ cho giáo viên (nhiều thành viên hơn, báo cáo bài giao).</li></ul></div>
 </div>
 <p>Các chỉ số backend phải trả lời được ngay từ đầu: DAU / WAU / MAU, retention D1 / D7 / D30, số lượt ôn mỗi DAU, số phút học, phân bố chuỗi ngày, số lần gọi AI và chi phí mỗi DAU, tỉ lệ phiên không crash. Ở v1 các số này lấy từ bảng tổng theo ngày tính sẵn (<a href="#d-precompute">7.2</a>), chưa cần pipeline analytics riêng.</p>
@@ -352,6 +357,8 @@ row hoạt động khác (≈20/DAU/ngày, 150 B)     ~11 GB/năm      ~110 GB/n
 nhật ký (0,3/DAU/ngày, 1 KB)                 ~1 GB/năm       ~11 GB/năm
 mistake log (~10 lỗi mới hoặc cập nhật/DAU/ngày, 200 B; gộp lỗi trùng)
                                               ~3 GB/năm       ~30 GB/năm
+memory (≤ 50 fact × 200 B mỗi người, tóm tắt phiên 90 ngày ~150 B)
+                                              ~1 GB           ~8 GB
 mục từ điển đầy đủ                            ~2 GB (cần đo; tăng theo số ngôn ngữ)
 -------------------------------------------------------------------
 Postgres, cuối năm 1                          ~60 GB          ~640 GB
@@ -429,7 +436,9 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td><code>StartRoleplay(scenario_id | lesson_id, level) → conversation_id, opening</code> · <code>SendTurn(conversation_id, text) → stream { reply, corrections[] }</code> · <code>EndRoleplay(id) → summary, mistakes[]</code></td><td>Free: 1 buổi; Plus: nhiều hơn (tính theo lượt)</td></tr>
   <tr><td><code>CheckComprehension(lesson_id, answers[]) → corrections[], model_answers[]</code> · <code>BuildPersonalSpeech(lesson_id) → speech</code> · <code>CheckBackTranslation(lesson_id, chunk, text) → ok, better</code> (chỉ khi khác bản gốc)</td><td>10</td></tr>
   <tr><td><code>ExplainMistake(mistake_id) → explanation</code> (lưu lại, lần sau không gọi AI nữa)</td><td>20</td></tr>
+  <tr><td><code>StartChat() → conversation_id, opening</code> · <code>SendChat(conversation_id, text) → stream { reply, corrections[] }</code> · <code>EndChat(id)</code> (Trò chuyện với Mầm, dùng lại khung roleplay)</td><td>Free: vài lượt; Plus: nhiều hơn (tính theo lượt)</td></tr>
 </table>
+<p>Các RPC có cá nhân hoá không nhận thêm tham số nào: server tự ghép context từ memory của người học (<a href="#d-memory">7.17</a>). Rút memory chạy trong job nền sau phiên, không có RPC riêng.</p>
 <p>Mọi response AI đều kèm <code>remaining_today</code>; vượt định mức trả về <code>RESOURCE_EXHAUSTED</code>.</p>
 
 <h3>4.4 Cộng đồng, nhóm, tài khoản</h3>
@@ -439,6 +448,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td>CircleService</td><td><code>List</code> · <code>Create(kind, name, goal)</code> · <code>Join(code)</code> · <code>Get(id, week)</code> · <code>Update</code> · <code>Leave</code> · <code>RemoveMember</code> · <code>Assign(id, share_code, due)</code> · <code>Unassign</code> · <code>NewAssignments() → assignments[]</code></td></tr>
   <tr><td>LeaderboardService</td><td><code>Get(scope{app|circle}, metric{study|focus}, period{week|month}) → rows[], me</code> · <code>SetJoined(bool)</code></td></tr>
   <tr><td>AccountService</td><td><code>GetMe</code> · <code>UpdateProfile</code> · <code>ListDevices</code> · <code>RemoveDevice</code> · <code>ExportData → url</code> · <code>DeleteAccount</code> · <code>RegisterPushToken(device_id, token)</code></td></tr>
+  <tr><td>MemoryService</td><td><code>ListFacts() → facts[]</code> · <code>AddFact(kind, text, due_on?)</code> · <code>UpdateFact(id, text?, pinned?, hidden?, confirmed?)</code> · <code>DeleteFact(id)</code> · <code>ClearMemory()</code> · <code>SetMemoryEnabled(bool)</code> · <code>GetNarrative() → text</code></td></tr>
   <tr><td>LinkService (đăng nhập web bằng QR)</td><td><code>StartLink() → { link_id, qr_payload, expires_at }</code> · <code>WatchLink(link_id) → stream { state, custom_token? }</code> · <code>ApproveLink(link_id)</code> (từ điện thoại đã đăng nhập)</td></tr>
   <tr><td>FeedbackService</td><td><code>UploadUrl(content_type) → put_url</code> · <code>Send(kind, text, email?, attachments[], device_info?)</code></td></tr>
 </table>
@@ -532,7 +542,20 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
 <span class="k">mistake_explanations</span>(mistake_key text pk, language, explanation text, model text, at)   <span class="c">-- dùng chung cho lỗi giống nhau</span>
 <span class="k">soundscapes</span>   (id text pk, title jsonb, kind text, url text, sha256 text, duration_s int, loop bool,
                license text, source text, added_at)   <span class="c">-- license bắt buộc: không có giấy phép thì không lên</span>
-<span class="k">river_job</span>     (do River job queue quản lý)</code></pre>
+<span class="k">river_job</span>     (do River job queue quản lý)
+
+<span class="c">-- AI cá nhân hoá (7.17). Learner profile không là bảng: BuildProfile tính từ user_levels, card_state, mistakes, settings.</span>
+<span class="k">learner_facts</span> (id uuid pk, user_id fk, language text null,   <span class="c">-- null: về con người; 'en', 'ko'…: chỉ skill_note của khoá đó</span>
+               kind text,          <span class="c">-- work | routine | people | interest | goal | event | preference | skill_note</span>
+               text text,          <span class="c">-- tiếng Anh, ≤ 120 ký tự</span>
+               due_on date null, source text, source_id text null, confidence real,
+               confirmed bool, pinned bool, hidden bool, created_at, updated_at, last_used_at null,
+               superseded_by uuid null)   <span class="c">-- AI sửa thì tạo row mới, không xoá cứng</span>
+               index (user_id) where superseded_by is null and not hidden
+<span class="k">learner_narrative</span>(user_id pk, text text, built_at, fact_ids uuid[])   <span class="c">-- "About this learner", ~150 token, viết lại mỗi tuần</span>
+<span class="k">session_summaries</span>(id uuid pk, user_id fk, language, kind text, ref_id text, day date, summary text, created_at)   <span class="c">-- giữ 90 ngày</span>
+<span class="k">settings</span>      += memory_enabled bool default true
+<span class="c">-- Bước sau: journal_embeddings (user_id, ref_id, embedding vector) với pgvector, để Mầm tìm lại chuyện cũ</span></code></pre>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>Bảng riêng theo loại dữ liệu (đề xuất) hay giữ bảng <code>records</code> chung? Bảng riêng nghĩa là mỗi tính năng mới cần một migration, đổi lại có constraint, index thật và SQL đơn giản cho thống kê, leaderboard.</li>
 <li><code>word_key</code> làm danh tính trí nhớ (một từ ở nhiều bộ vẫn là một trí nhớ) được giữ từ app; xác nhận lại.</li>
@@ -710,6 +733,8 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <li><b>Định mức</b> được giữ trước khi gọi, hoàn lại khi lỗi, ghi trong <code>ai_usage</code> kèm token và chi phí, nên chi phí theo người và theo task chỉ là một câu query.</li>
   <li><b>Call tương tác</b> chạy inline trong api với timeout; <b>call dài</b> (tạo bộ thẻ) stream tiến độ. Một giới hạn concurrency chung cho mỗi nhà cung cấp để bảo vệ hoá đơn và rate limit của họ.</li>
   <li><b>Prompt injection:</b> chữ của người học luôn là dữ liệu bên trong prompt; output được parse thành field có kiểu và kiểm tra (từ của bộ thẻ được đối chiếu với từ điển, như hiện tại).</li>
+  <li><b>Persona và context:</b> mọi system prompt mở đầu bằng persona chung của Mầm, rồi chỉ dẫn cố định của task, rồi khối dữ liệu từ <code>BuildContext(task, user, language)</code> (<a href="#d-memory">7.17</a>). Phần cố định đứng trước để dùng được prompt caching khi đủ dài.</li>
+  <li><b>Chọn model bằng eval:</b> trước khi đổi model hay prompt của một task, chạy bộ eval của task đó (bắt đầu từ <code>worker/eval/</code> cho nhật ký: precision, recall, F0.5, sửa bừa trên bài không lỗi, chi phí).</li>
 </ul>
 
 <h3 id="d-push">7.5 Nhắc ôn bằng push <span class="tag proposed">Proposed</span></h3>
@@ -735,6 +760,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <li><b>Tự khắc phục:</b> làm đúng chỗ đó 3 lần ở 3 ngày khác nhau (trong luyện lỗi hay ở bất kỳ tính năng nào) thì chuyển <code>fixed</code>; sai lại thì mở lại. Người học có thể bỏ qua một lỗi (<code>DismissMistake</code>).</li>
   <li><b>Nối với memory core:</b> lỗi về từ (<code>meaning</code>, <code>spelling</code>, <code>listening</code>) cũng là một lượt ôn của từ đó, nên lịch FSRS đã tự đưa từ quay lại sớm; sổ lỗi thêm góc nhìn "sai kiểu gì". Luyện lỗi (<code>GetMistakeDrill</code>) chọn lỗi đang mở, hay gặp và gần đây nhất, trộn nhiều loại.</li>
   <li><b>"Vì sao sai?":</b> bấm vào một lỗi thì <code>ExplainMistake</code> nhờ AI giải thích ngắn bằng tiếng Việt kèm một ví dụ đúng. Lời giải thích được lưu theo khoá của lỗi (<code>mistake_explanations</code>), nên lỗi giống nhau của nhiều người chỉ gọi AI một lần: rẻ dần theo thời gian.</li>
+  <li><b>Nhóm lỗi:</b> lỗi ngữ pháp do AI trả về (nhật ký, ghép câu, roleplay, chat) kèm một <code>category</code> trong danh sách cố định khoảng 15 loại (thì, hoà hợp chủ–vị, mạo từ, giới từ, số nhiều, dạng từ, trật tự từ, chính tả, chọn từ, collocation…), để learner profile gom được "nhóm lỗi hay gặp" (<a href="#d-memory">7.17</a>). Gắn nhãn trong cùng lời gọi hay tách bước: quyết bằng eval.</li>
   <li><b>Riêng tư:</b> chỉ lưu một câu ngắn làm ngữ cảnh, không lưu cả bài nhật ký trong sổ lỗi; xoá tài khoản xoá luôn sổ lỗi.</li>
 </ul>
 
@@ -783,6 +809,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <li><b>Một lượt:</b> app nhận giọng nói trên máy thành chữ → <code>SendTurn</code> → server gửi lịch sử ngắn gọn cho AI → stream câu trả lời và <code>corrections[]</code> có kiểu → app đọc câu trả lời bằng TTS. <b>Không có âm thanh nào rời điện thoại.</b></li>
   <li><b>Cuối buổi:</b> tóm tắt (điểm mạnh, lỗi chính, cụm nên học); lỗi vào Mistake Log; cụm gợi ý thêm được vào bộ thẻ bằng một chạm.</li>
   <li><b>Chi phí:</b> mỗi lượt là một call AI, nên roleplay là tính năng tốn nhất. Giới hạn theo lượt, cắt bớt lịch sử gửi lên (tóm tắt các lượt cũ), dùng model rẻ cho hội thoại và model mạnh cho tóm tắt cuối buổi. Là tính năng chính của <b>Plus</b>; bản Free có một buổi ngắn để thử.</li>
+  <li><b>Cá nhân hoá:</b> context gồm trình độ, mục tiêu, cách người học muốn được sửa, nhóm lỗi hay gặp và từ đang học; có thể tạo tình huống từ sự kiện sắp tới của chính người học ("phỏng vấn thử cho buổi 15/1"). Cuối buổi, job rút memory chạy như sau mọi phiên AI (<a href="#d-memory">7.17</a>). Trò chuyện với Mầm dùng lại toàn bộ khung này với một scenario "free talk".</li>
   <li><b>An toàn:</b> AI giữ vai trong tình huống và trình độ; nội dung không phù hợp bị chặn bởi system prompt và lọc output.</li>
 </ul>
 
@@ -825,6 +852,29 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <li><b>Android:</b> làm sau bằng Glance, dùng cùng snapshot.</li>
   <li><b>Server:</b> không cần API mới. Chỉ thêm loại silent push "dữ liệu đổi" cho thiết bị iOS và trường <code>source = widget</code> trong mutation để thống kê.</li>
 </ul>
+
+<h3 id="d-memory">7.17 AI cá nhân hoá và memory <span class="tag decided">Decided</span></h3>
+<p><b>Mục tiêu:</b> qua nhật ký, roleplay và bài nói, hifive hiểu dần nghề nghiệp, thói quen, mục tiêu và cuộc sống của người học, để lâu dần học với hifive như nói chuyện với một người bạn hiểu ngày của mình, và kiến thức gắn với đời thật nên dễ dùng. Không train hay fine-tune model: cá nhân hoá là dữ liệu đưa vào prompt. Thiết kế đầy đủ, nghiên cứu và nguồn: <code>docs/ai-personalization.html</code>.</p>
+<table>
+  <tr><th>Lớp</th><th>Là gì</th><th>Ai ghi</th></tr>
+  <tr><td>Learner profile</td><td>Trình độ theo kỹ năng, số từ thuộc, từ khó, 5 nhóm lỗi đang mở, mục tiêu onboarding, nhịp học</td><td>Code (<code>BuildProfile</code>), không lưu riêng, không AI</td></tr>
+  <tr><td><code>learner_facts</code></td><td>≤ 50 điều ngắn bằng tiếng Anh: work, routine, people (theo vai trò, không tên), interest, goal, event (có <code>due_on</code>), preference, skill_note (gắn khoá học)</td><td>Job <code>ExtractMemory</code> sau mỗi phiên AI; người học thêm, sửa, ghim, xác nhận, xoá</td></tr>
+  <tr><td><code>session_summaries</code></td><td>Một câu tiếng Anh sau mỗi phiên AI, giữ 90 ngày, để nối mạch chuyện</td><td>Cùng job</td></tr>
+  <tr><td><code>learner_narrative</code></td><td>"About this learner" ~150 token, có trong mọi lời gọi AI</td><td>Job hằng tuần, suy ra từ fact và tóm tắt</td></tr>
+</table>
+<ul class="tight">
+  <li><b>Luồng ghi:</b> phiên AI kết thúc → nếu <code>memory_enabled</code>, xếp River job <code>ExtractMemory(user, source, ref)</code>. Job gửi chữ của phiên và fact hiện có cho model rẻ (Haiku 5.5, effort <code>low</code>, structured output), nhận một tóm tắt và các thao tác <code>add</code> / <code>update(id)</code> / <code>retire(id)</code>. Code kiểm từng thao tác: loại hợp lệ, ≤ 120 ký tự, không chạm fact người học tự ghi hay đã ghim, không thuộc nhóm nhạy cảm (lọc hai lớp), quá 50 thì bỏ fact điểm thấp nhất. Ghi trong một transaction; sửa là row mới trỏ <code>superseded_by</code>, không xoá cứng. Onboarding và "Nhớ giúp tôi" ghi thẳng với <code>confidence = 1</code>.</li>
+  <li><b>Luồng đọc:</b> <code>BuildContext(task, user, language)</code> trả về narrative cộng phần riêng của task trong ngân sách 150–500 token: chấm nhật ký lấy trình độ, nhóm lỗi, vài fact và tóm tắt bài trước; roleplay và chat lấy mục tiêu, preference, event sắp tới; tạo bộ thẻ lấy mục tiêu và sở thích. "Vì sao sai?" không cá nhân hoá để giữ cache chung. Fact được dùng thì cập nhật <code>last_used_at</code>.</li>
+  <li><b>Thành người bạn:</b> Mầm là giọng duy nhất của mọi phản hồi AI; fact <code>event</code> làm Mầm hỏi lại sau ngày diễn ra; xác nhận nhẹ bằng một chạm với fact quan trọng; câu ví dụ trên thẻ theo cuộc sống của người học (job đêm, theo lô); bộ từ "cuộc sống của tôi"; "Dùng ngay hôm nay" (gợi ý dùng từ vừa học trong nhật ký, ghi nhận khi dùng đúng); nhắc học theo giờ rảnh và trước sự kiện (<a href="#d-push">7.5</a>); sau đó pgvector để tìm lại chuyện cũ trong nhật ký.</li>
+  <li><b>Kiểm soát và riêng tư:</b> bật sẵn cho mọi người, onboarding báo rõ; màn hình "Hifive nhớ gì về bạn" (fact tiếng Anh kèm nút Dịch, nguồn của từng fact, sửa, ghim, xoá, tắt, xoá tất cả); dòng "Dựa trên…" dưới phản hồi có cá nhân hoá. Không lưu sức khoẻ, tôn giáo, chính trị, xu hướng tính dục, tài chính, địa chỉ cụ thể, liên lạc, tên người khác. Xoá tài khoản xoá hết; <code>ExportData</code> có cả memory. Khi người học kể chuyện khủng hoảng: không chấm, không ghi memory, trả lời ân cần kèm thông tin hỗ trợ.</li>
+  <li><b>Chi phí:</b> khoảng $20/tháng cho 1.000 người học tích cực với Haiku 5.5, chủ yếu là job rút memory; Trò chuyện với Mầm tính theo lượt như roleplay.</li>
+  <li><b>Đo:</b> eval rút memory (rút đúng, rút thừa, rò rỉ nhạy cảm phải bằng 0); eval chấm nhật ký có và không có context; online: 👍/👎, A/B retention D1/D7, tỉ lệ fact bị sửa hoặc xoá, chi phí AI mỗi DAU.</li>
+</ul>
+<div class="box review"><h4>Cần review</h4>
+<ul class="tight"><li>"Bật sẵn" với một màn hình thông báo trong onboarding có đủ là đồng ý theo Luật Bảo vệ dữ liệu cá nhân 2026 (im lặng không phải đồng ý)? Cần người có chuyên môn pháp lý.</li>
+<li>Người học dưới 18 tuổi: có memory và chat không, xác định tuổi thế nào?</li>
+<li>Trò chuyện với Mầm thuộc Plus, Free vài lượt mỗi ngày? Free có memory (đề xuất: có)?</li>
+<li>Đường dây hỗ trợ khi người học kể chuyện khủng hoảng: chọn và kiểm tra trước khi có chat.</li></ul></div>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>River (job nằm trong Postgres) hay một queue riêng (NATS, Redis)? Đề xuất: River, bớt một hệ thống phải vận hành, job commit cùng transaction với dữ liệu.</li>
 <li>Postgres LISTEN/NOTIFY cho Watch hay NATS? Đề xuất: LISTEN/NOTIFY cho đến khi thấy quá tải.</li></ul></div>
@@ -915,6 +965,7 @@ git tag v*   ─▶ Actions tăng tag production trong infra/ ─▶ Argo CD syn
   <li>Secret trong SOPS; mật khẩu database do CloudNativePG quản lý; key AI và Firebase được mount vào, không nằm trong image.</li>
   <li>Mọi RPC phân quyền theo <code>user_id</code> từ token đã xác thực; quyền sở hữu row được kiểm tra trong query (không ai dùng được id của người khác). Rate limit theo user và theo IP ở edge (Cloudflare) và trong interceptor.</li>
   <li>Riêng tư: không có dữ liệu giọng nói hay camera trên server; không log chữ của người học; có RPC xuất và xoá dữ liệu.</li>
+  <li>Memory AI (<a href="#d-memory">7.17</a>): chỉ gửi cho nhà cung cấp AI phần context cần cho task, không uid hay email; fact là dữ liệu có kiểu, đi qua bộ lọc nhóm nhạy cảm trước khi ghi.</li>
 </ul>
 
 <h3 id="i-ladder">9.8 Lộ trình học</h3>
@@ -984,7 +1035,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <tr><td>4</td><td>Hạ tầng nấc 2–3 (cluster, GitOps, CloudNativePG, observability, backup, diễn tập)</td><td>Qua diễn tập failover và restore</td></tr>
   <tr><td>5</td><td>App dùng client và sync mới; importer; cut-over (nấc 4)</td><td>Bản TestFlight được kiểm tra trên iPhone</td></tr>
   <tr><td>6</td><td>Gỡ Worker</td><td>—</td></tr>
-  <tr><td>7</td><td>Tính năng mới trên backend mới, theo thứ tự đề xuất: Học sâu một bài (MVP) → xếp trình độ → Mistake Log và "Vì sao sai?" → roleplay (cùng gói Plus) → IPA → lưu từ kèm ngữ cảnh và extension → nhạc tập trung → cloze và dịch ngược. Widget làm song song, có thể bắt đầu ngay trên app hiện tại vì không cần backend mới</td><td>Mỗi tính năng có plan riêng trong <code>docs/</code> trước khi làm</td></tr>
+  <tr><td>7</td><td>Tính năng mới trên backend mới, theo thứ tự đề xuất: Học sâu một bài (MVP) → xếp trình độ → Mistake Log và "Vì sao sai?" → AI cá nhân hoá bước 1–2 (learner profile, context, persona Mầm; <code>learner_facts</code> và màn hình memory, <a href="#d-memory">7.17</a>) → roleplay (cùng gói Plus) → cá nhân hoá bước 3–5 (tóm tắt phiên, hỏi lại chuyện còn dở, Trò chuyện với Mầm, câu ví dụ theo cuộc sống, pgvector) → IPA → lưu từ kèm ngữ cảnh và extension → nhạc tập trung → cloze và dịch ngược. Widget làm song song, có thể bắt đầu ngay trên app hiện tại vì không cần backend mới</td><td>Mỗi tính năng có plan riêng trong <code>docs/</code> trước khi làm</td></tr>
 </table>
 
 <!-- ============================================================ -->
@@ -1006,6 +1057,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <li>Học sâu một bài: ra mắt với bao nhiêu bài đã duyệt, ở những trình độ nào? Ai duyệt bản dịch theo cụm? (<a href="#d-deep">7.12</a>)</li>
   <li>Roleplay: bản Free được bao nhiêu lượt; bao nhiêu tình huống lúc ra mắt? (<a href="#d-roleplay">7.13</a>)</li>
   <li>Bài xếp trình độ: bắt buộc trong onboarding hay cho bỏ qua? (<a href="#d-level">7.14</a>)</li>
+  <li>AI cá nhân hoá: "bật sẵn" có đủ là đồng ý theo luật 2026? Chính sách cho người dưới 18 tuổi? Trò chuyện với Mầm thuộc Plus? (<a href="#d-memory">7.17</a>)</li>
   <li>Widget: làm những widget nào trước? Widget tương tác (Ôn nhanh, nghe lại) có thuộc Plus không? (<a href="#d-widgets">7.16</a>)</li>
 </ol>
 </main>
