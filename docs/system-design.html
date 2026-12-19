@@ -118,6 +118,7 @@
         <li><a href="#d-context">Lưu từ kèm ngữ cảnh</a></li>
         <li><a href="#d-widgets">Widget iOS</a></li>
         <li><a href="#d-memory">AI cá nhân hoá và memory</a></li>
+        <li><a href="#d-admin">Trang quản trị</a></li>
       </ol>
     </li>
     <li><a href="#bottlenecks">8. Bottleneck và trade-off</a></li>
@@ -173,6 +174,7 @@
   <tr><td><b>AI cá nhân hoá và memory</b>: learner profile tính bằng code, <code>learner_facts</code> do AI rút sau mỗi phiên, Mầm là nhân vật duy nhất của mọi phản hồi AI. Memory <b>bật sẵn cho mọi người</b>, fact viết <b>tiếng Anh</b>, <b>một memory cho mọi ngôn ngữ</b>, tóm tắt phiên giữ <b>90 ngày</b></td><td><span class="tag decided">Decided</span> · pháp lý <span class="tag open">Open</span></td><td><a href="#d-memory">7.17</a>, <code>docs/ai-personalization.html</code></td></tr>
   <tr><td>Trò chuyện với Mầm (chat tự do bằng ngôn ngữ đang học, đọc toàn bộ memory)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#d-memory">7.17</a></td></tr>
   <tr><td>Bảo mật và rate limit nhiều lớp: edge (Cloudflare), App Check, rate limit theo người và RPC, định mức ngày, cầu dao chi phí AI; sync không tin client</td><td><span class="tag proposed">Proposed</span></td><td><a href="#i-sec">9.7</a></td></tr>
+  <tr><td>Trang quản trị riêng (<code>apps/admin</code>): tổng quan, người học, góp ý, kiểm duyệt, nội dung, chi phí AI, cấu hình, audit log; nội dung riêng tư không hiện mặc định</td><td><span class="tag proposed">Proposed</span></td><td><a href="#d-admin">7.18</a></td></tr>
   <tr><td>Mục tiêu quy mô (DAU)</td><td><span class="tag open">Open</span></td><td><a href="#users">2.2</a></td></tr>
 </table>
 <div class="box note">
@@ -298,7 +300,7 @@
 </table>
 
 <h3 id="clients">2.5 Client</h3>
-<p>Mọi thứ gửi request: app Flutter (iOS, Android), web app (<code>apps/web</code>, React dưới <code>/app</code>), browser extension (sau), admin console (sau, nội bộ). Các trang công khai (landing, link bộ thẻ <code>/s/&lt;code&gt;</code>, link mời <code>/c/&lt;code&gt;</code>) là HTTP thường. Thiết kế frontend nằm ở <code>docs/web-design-kit.md</code> và <code>docs/design-system.md</code>; tài liệu này chỉ bàn những gì frontend cần từ backend.</p>
+<p>Mọi thứ gửi request: app Flutter (iOS, Android), web app (<code>apps/web</code>, React dưới <code>/app</code>), browser extension (sau), admin console (<code>apps/admin</code>, nội bộ, <a href="#d-admin">7.18</a>). Các trang công khai (landing, link bộ thẻ <code>/s/&lt;code&gt;</code>, link mời <code>/c/&lt;code&gt;</code>) là HTTP thường. Thiết kế frontend nằm ở <code>docs/web-design-kit.md</code> và <code>docs/design-system.md</code>; tài liệu này chỉ bàn những gì frontend cần từ backend.</p>
 
 <h3 id="rw">2.6 Read và write mỗi người mỗi ngày <span class="tag assume">Assumption</span></h3>
 <table>
@@ -452,6 +454,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td>AccountService</td><td><code>GetMe</code> · <code>UpdateProfile</code> · <code>ListDevices</code> · <code>RemoveDevice</code> · <code>ExportData → url</code> · <code>DeleteAccount</code> · <code>RegisterPushToken(device_id, token)</code></td></tr>
   <tr><td>MemoryService</td><td><code>ListFacts() → facts[]</code> · <code>AddFact(kind, text, due_on?)</code> · <code>UpdateFact(id, text?, pinned?, hidden?, confirmed?)</code> · <code>DeleteFact(id)</code> · <code>ClearMemory()</code> · <code>SetMemoryEnabled(bool)</code> · <code>GetNarrative() → text</code></td></tr>
   <tr><td>LinkService (đăng nhập web bằng QR)</td><td><code>StartLink() → { link_id, qr_payload, expires_at }</code> · <code>WatchLink(link_id) → stream { state, custom_token? }</code> · <code>ApproveLink(link_id)</code> (từ điện thoại đã đăng nhập)</td></tr>
+  <tr><td>Admin (nội bộ)</td><td><code>hifive.admin.v1</code>: AdminUserService, AdminSupportService, AdminContentService, AdminOpsService, chỉ qua hostname admin (<a href="#d-admin">7.18</a>)</td></tr>
   <tr><td>FeedbackService</td><td><code>UploadUrl(content_type) → put_url</code> · <code>Send(kind, text, email?, attachments[], device_info?)</code></td></tr>
 </table>
 
@@ -877,6 +880,81 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
 <li>Người học dưới 18 tuổi: có memory và chat không, xác định tuổi thế nào?</li>
 <li>Trò chuyện với Mầm thuộc Plus, Free vài lượt mỗi ngày? Free có memory (đề xuất: có)?</li>
 <li>Đường dây hỗ trợ khi người học kể chuyện khủng hoảng: chọn và kiểm tra trước khi có chat.</li></ul></div>
+<h3 id="d-admin">7.18 Trang quản trị (admin console) <span class="tag proposed">Proposed</span></h3>
+<p><b>Mục tiêu:</b> người vận hành hifive (hiện là một người, sau thêm vài người hỗ trợ và duyệt nội dung) xem được sức khoẻ sản phẩm, tìm và hỗ trợ một người học, xử lý báo cáo và góp ý, quản lý nội dung, chi phí AI và cấu hình mà không phải gõ SQL vào database production. Mọi thao tác đi qua API có phân quyền và audit log, nên an toàn hơn và để lại dấu vết.</p>
+
+<h4>Các màn hình</h4>
+<table>
+  <tr><th>Màn hình</th><th>Xem gì</th><th>Làm được gì</th></tr>
+  <tr><td><b>Tổng quan</b></td><td>DAU, WAU, MAU; đăng ký mới; retention D1, D7, D30; phút học; số người dùng từng tính năng; chi phí AI hôm nay và tháng này theo task và nhà cung cấp, so với ngân sách; trạng thái cầu dao AI; tỉ lệ lỗi và độ trễ API; số job lỗi</td><td>Chỉ xem; link sang Grafana khi cần chi tiết</td></tr>
+  <tr><td><b>Người học</b></td><td>Tìm theo email, uid, tên. Hồ sơ: tài khoản, gói, ngày tạo, lần cuối hoạt động, thiết bị và phiên bản app, lần sync cuối, ngôn ngữ đang học, trình độ, số từ, chuỗi ngày, lượt AI và định mức hôm nay, cờ cảnh báo (bot, nhiều tài khoản, leaderboard bất thường), lịch sử thao tác admin trên người này</td><td>Cấp Plus hoặc thêm lượt AI có hạn; đặt lại định mức hôm nay; tạm khoá hoặc mở khoá; đăng xuất mọi thiết bị (thu hồi token); gỡ một thiết bị; tạo bản xuất dữ liệu theo yêu cầu; xoá tài khoản theo yêu cầu (gõ lại email để xác nhận); ghi chú nội bộ</td></tr>
+  <tr><td><b>Góp ý và hỗ trợ</b></td><td>Hộp thư từ <code>FeedbackService</code>: nội dung, ảnh đính kèm, thiết bị, phiên bản app, link tới hồ sơ người gửi</td><td>Gắn trạng thái (mới, đang xử lý, xong), gắn nhãn (lỗi, ý tưởng, nội dung sai), trả lời qua email (sau)</td></tr>
+  <tr><td><b>Kiểm duyệt</b></td><td>Báo cáo bộ thẻ chia sẻ và nhóm; hàng đợi cờ tự động (rate limit liên tục, nhiều tài khoản một thiết bị, leaderboard bất thường)</td><td>Ẩn hoặc gỡ bộ thẻ công khai, xoá khỏi Khám phá, khoá chủ sở hữu, bỏ qua báo cáo; loại một người khỏi leaderboard</td></tr>
+  <tr><td><b>Nội dung</b></td><td>Bài Học sâu theo trạng thái (AI soạn → chờ duyệt → đã duyệt → đã phát hành); tình huống roleplay; đề xếp trình độ; âm IPA; nhạc tập trung kèm giấy phép; phiên bản gói từ điển và catalog</td><td>Duyệt, sửa cụm và bản dịch, phát hành phiên bản mới (<code>content_packs</code> chỉ thêm, không sửa); gỡ một nội dung sai</td></tr>
+  <tr><td><b>AI</b></td><td>Chi phí theo task, model, ngày; lượt 👎 và mẫu phản hồi mà người học đồng ý gửi kèm; kết quả eval mới nhất của từng task</td><td>Đổi model và effort của từng task (bảng cấu hình, không cần deploy lại); đặt ngân sách ngày; bật, tắt cầu dao thủ công</td></tr>
+  <tr><td><b>Cấu hình</b></td><td>Feature flag, định mức và rate limit theo gói (<a href="#i-rate">9.7.6</a>), phiên bản app tối thiểu, thông báo trong app</td><td>Bật tính năng cho một nhóm hoặc một tỉ lệ người học; tắt khẩn cấp một tính năng; bắt cập nhật app; đặt banner thông báo có hạn</td></tr>
+  <tr><td><b>Thông báo</b></td><td>Lịch sử chiến dịch push</td><td>Gửi push thử tới thiết bị của mình; gửi chiến dịch tới một nhóm (theo ngôn ngữ, trình độ, lâu không học) với giới hạn tần suất; cần xác nhận lần hai khi gửi cho hơn 1.000 người</td></tr>
+  <tr><td><b>Hệ thống</b></td><td>Job River (đang chạy, lỗi, chờ), độ trễ sync, link tới Grafana, Argo CD</td><td>Chạy lại hoặc huỷ một job lỗi</td></tr>
+  <tr><td><b>Audit log</b></td><td>Mọi thao tác admin: ai, lúc nào, làm gì, với ai, lý do, trước và sau</td><td>Chỉ xem, lọc theo người, thao tác, đối tượng</td></tr>
+</table>
+
+<h4>Quyền và dữ liệu riêng tư</h4>
+<table>
+  <tr><th>Vai trò</th><th>Được làm</th></tr>
+  <tr><td><code>owner</code></td><td>Mọi thứ, kể cả thêm admin, đổi cấu hình AI, ngân sách, xoá tài khoản</td></tr>
+  <tr><td><code>support</code></td><td>Xem hồ sơ người học (không có nội dung riêng tư), góp ý, cấp lượt AI, đăng xuất thiết bị</td></tr>
+  <tr><td><code>moderator</code></td><td>Báo cáo, kiểm duyệt bộ thẻ và nhóm</td></tr>
+  <tr><td><code>content</code></td><td>Nội dung bài học và phát hành</td></tr>
+  <tr><td><code>viewer</code></td><td>Chỉ xem Tổng quan và chi phí</td></tr>
+</table>
+<ul class="tight">
+  <li><b>Nội dung riêng tư không hiện mặc định:</b> nhật ký, memory AI, chat với Mầm, bài nói không có trong hồ sơ người học, kể cả với <code>owner</code>. Hồ sơ chỉ hiện số lượng (ví dụ "42 bài nhật ký, 18 fact"). Khi thật sự cần xem để hỗ trợ (người học tự gửi yêu cầu), dùng "mở xem có lý do": chọn lý do và mã yêu cầu hỗ trợ, quyền chỉ mở cho một người, hết hạn sau 30 phút, ghi audit log. Cách này khớp với <a href="#i-sec">9.7.5</a> và luật bảo vệ dữ liệu.</li>
+  <li><b>Thao tác nguy hiểm</b> (xoá tài khoản, gửi push hàng loạt, đổi model AI, tắt tính năng) cần nhập lý do và xác nhận lần hai; xoá tài khoản vẫn đi qua đúng luồng <code>DeleteAccount</code> của người học, không xoá tay.</li>
+  <li><b>Cấp quyền có hạn:</b> Plus hay lượt AI tặng thêm luôn có ngày hết hạn và người cấp, để không ai "quên" một tài khoản miễn phí vĩnh viễn.</li>
+</ul>
+
+<h4>Kiến trúc</h4>
+<ul class="tight">
+  <li><b>Frontend:</b> app riêng <code>apps/admin</code> trong pnpm workspace (React, TanStack Query, dùng chung <code>packages/tokens</code>), không nằm trong <code>apps/web</code> để code admin không bao giờ được gửi tới trình duyệt của người học. Chạy ở một hostname riêng (ví dụ <code>admin.</code>), không index.</li>
+  <li><b>Hai lớp đăng nhập:</b> Cloudflare Access trước hostname (SSO Google có MFA, chỉ email trong danh sách), rồi backend kiểm cả JWT của Access lẫn Firebase ID token và tra vai trò trong <code>admin_users</code>. Lộ một lớp vẫn chưa vào được.</li>
+  <li><b>Backend:</b> package proto riêng <code>hifive.admin.v1</code>, chạy trong cùng binary api nhưng trên listener và route riêng chỉ đi qua tunnel của hostname admin; interceptor kiểm vai trò cho từng RPC. Mọi RPC ghi audit log trong cùng transaction với thay đổi.</li>
+  <li><b>Số liệu:</b> Tổng quan đọc từ bảng tổng hợp theo ngày (job đêm tính DAU, retention, chi phí) và từ <code>ai_usage</code>, không quét bảng lớn khi mở trang. Số liệu hạ tầng ở Grafana, không làm lại.</li>
+  <li><b>Job:</b> nhúng River UI (có sẵn của River) sau cùng lớp đăng nhập, thay vì tự làm màn hình job.</li>
+</ul>
+
+<h4>API</h4>
+<table>
+  <tr><th>Service</th><th>RPC</th></tr>
+  <tr><td>AdminUserService</td><td><code>Search(query)</code> · <code>Get(user_id)</code> · <code>Grant(user_id, kind, value, expires_at, reason)</code> · <code>ResetQuota(user_id, task)</code> · <code>Suspend(user_id, reason)</code> · <code>Unsuspend</code> · <code>RevokeSessions(user_id)</code> · <code>RemoveDevice</code> · <code>RequestExport</code> · <code>Delete(user_id, reason)</code> · <code>AddNote</code> · <code>OpenPrivate(user_id, reason, ticket) → expires_at</code></td></tr>
+  <tr><td>AdminSupportService</td><td><code>ListFeedback(status, cursor)</code> · <code>UpdateFeedback(id, status, labels)</code> · <code>ListReports</code> · <code>Resolve(report_id, action)</code> · <code>ListFlags</code></td></tr>
+  <tr><td>AdminContentService</td><td><code>ListDrafts(kind)</code> · <code>UpdateDraft</code> · <code>Approve</code> · <code>Publish(kind, language) → version</code> · <code>Unpublish(id, reason)</code></td></tr>
+  <tr><td>AdminOpsService</td><td><code>GetDashboard(range)</code> · <code>GetAiCosts(range, group_by)</code> · <code>GetConfig</code> · <code>SetConfig(key, value, reason)</code> · <code>SetFlag(key, rule)</code> · <code>SendPush(segment, message, dry_run)</code> · <code>ListAudit(filter, cursor)</code> · <code>ListAdmins</code> · <code>SetAdmin(email, role)</code></td></tr>
+</table>
+
+<h4>Data model</h4>
+<pre><code><span class="k">admin_users</span>   (email text pk, role text, added_by text, created_at, disabled_at null)
+<span class="k">admin_audit</span>   (id uuid pk, admin text, action text, target_kind text, target_id text, reason text,
+               before jsonb null, after jsonb null, ip inet, at)   <span class="c">-- chỉ thêm, không sửa, không xoá; giữ 1 năm</span>
+<span class="k">users</span>         += status text default 'active'   <span class="c">-- active | suspended</span>
+<span class="k">grants</span>        (id uuid pk, user_id fk, kind text, value jsonb, expires_at, by text, reason text, created_at)   <span class="c">-- plus | ai_quota</span>
+<span class="k">user_flags</span>    (id uuid pk, user_id fk, kind text, detail jsonb, status text, created_at, resolved_by null)
+<span class="k">admin_notes</span>   (id uuid pk, user_id fk, by text, text text, created_at)
+<span class="k">private_access</span>(id uuid pk, admin text, user_id fk, reason text, ticket text, expires_at, created_at)
+<span class="k">config</span>        (key text pk, value jsonb, updated_by text, updated_at)   <span class="c">-- định mức, rate limit, model AI theo task, ngân sách, min app version</span>
+<span class="k">feature_flags</span> (key text pk, rule jsonb, updated_by text, updated_at)   <span class="c">-- bật theo tỉ lệ, theo nhóm, theo user</span>
+<span class="k">announcements</span> (id uuid pk, text jsonb, starts_at, ends_at, audience jsonb)
+<span class="k">daily_metrics</span> (day date, metric text, dims jsonb, value numeric, pk(day, metric, dims))   <span class="c">-- job đêm tính</span>
+<span class="k">feedback</span>      += status text, labels text[]</code></pre>
+
+<ul class="tight">
+  <li><b>Trong lúc còn Worker:</b> chưa làm console. Dùng Cloudflare dashboard, <code>wrangler d1 execute</code> có kiểm soát, và Firebase console. Console chỉ xây trên backend mới.</li>
+  <li><b>Bản đầu (cùng bước 3 của <a href="#roadmap">lộ trình</a>):</b> đăng nhập hai lớp, Tổng quan, Người học (tìm, xem, cấp lượt, khoá, đăng xuất), Góp ý, Báo cáo, chi phí AI, audit log. Nội dung, cấu hình, push hàng loạt làm sau, khi cần.</li>
+</ul>
+<div class="box review"><h4>Cần review</h4>
+<ul class="tight"><li>"Mở xem có lý do" cho nội dung riêng tư: có cần cả sự đồng ý trong app của người học (một nút "Cho phép hỗ trợ xem") thay vì chỉ mã yêu cầu hỗ trợ?</li>
+<li>Admin console là app riêng <code>apps/admin</code> (đề xuất) hay một route ẩn trong <code>apps/web</code>?</li>
+<li>Cloudflare Access (miễn phí đến 50 người) hay tự làm đăng nhập admin bằng Firebase với custom claim?</li>
+<li>Bản đầu cần những màn hình nào, và ai khác ngoài bạn sẽ có quyền?</li></ul></div>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>River (job nằm trong Postgres) hay một queue riêng (NATS, Redis)? Đề xuất: River, bớt một hệ thống phải vận hành, job commit cùng transaction với dữ liệu.</li>
 <li>Postgres LISTEN/NOTIFY cho Watch hay NATS? Đề xuất: LISTEN/NOTIFY cho đến khi thấy quá tải.</li></ul></div>
@@ -1006,7 +1084,7 @@ git tag v*   ─▶ Actions tăng tag production trong infra/ ─▶ Argo CD syn
   <li><b>iOS:</b> file <code>hifive.db</code> (có nhật ký) dùng Data Protection <code>completeUntilFirstUserAuthentication</code>; token trong Keychain; không ghi chữ của người học vào log hay crash report.</li>
   <li><b>Web:</b> CSP chặt (không inline script), CORS chỉ cho domain của hifive, mọi nội dung người dùng tạo được escape khi hiển thị (React mặc định; cấm <code>dangerouslySetInnerHTML</code> bằng lint), cookie nếu có thì <code>HttpOnly; Secure; SameSite</code>.</li>
   <li><b>Extension:</b> chỉ xin quyền <code>activeTab</code> và quyền gọi API của hifive; chỉ gửi đoạn người học chọn.</li>
-  <li><b>Người nội bộ:</b> kubectl, Argo CD, Grafana và admin console sau này đi qua SSO có MFA; quyền tối thiểu; mặc định không ai đọc thẳng database production. Khi phải đọc dữ liệu của người học để hỗ trợ: cần lý do, có audit log, hết hạn tự động. Audit log ghi mọi thao tác admin và mọi thay đổi quyền, giữ 1 năm.</li>
+  <li><b>Người nội bộ:</b> kubectl, Argo CD, Grafana và admin console (<a href="#d-admin">7.18</a>) đi qua SSO có MFA; quyền tối thiểu; mặc định không ai đọc thẳng database production. Khi phải đọc dữ liệu của người học để hỗ trợ: cần lý do, có audit log, hết hạn tự động. Audit log ghi mọi thao tác admin và mọi thay đổi quyền, giữ 1 năm.</li>
   <li><b>Chuỗi cung ứng:</b> image ký bằng cosign và chỉ chạy image đã ký; SBOM cho mỗi bản; GitHub Actions ghim theo commit SHA; quét code tĩnh (<code>gosec</code>, semgrep) và quét secret (gitleaks) trong CI; branch <code>main</code> có bảo vệ.</li>
 </ul>
 
@@ -1092,16 +1170,19 @@ git tag v*   ─▶ Actions tăng tag production trong infra/ ─▶ Argo CD syn
   buf.yaml  buf.gen.yaml
   proto/hifive/v1/*.proto          <span class="c">sync, today, review, deck, memory, stats, garden, content, dictionary,</span>
                                    <span class="c">journal, ai, share, circle, leaderboard, account, link, feedback</span>
+  proto/hifive/admin/v1/*.proto    <span class="c">admin: user, support, content, ops (7.18)</span>
   vectors/                         <span class="c">JSON test vector sinh từ app Dart: FSRS, hôm nay, vườn, ngày học</span>
 services/api/                      <span class="c">một Go module, hai binary</span>
   cmd/api/  cmd/worker/
   internal/learn/                  <span class="c">logic học thuần, không I/O</span>
   internal/store/                  <span class="c">query sqlc trên pgx</span>
   internal/rpc/                    <span class="c">Connect handler theo từng service</span>
+  internal/admin/                  <span class="c">handler admin, kiểm vai trò, audit log</span>
   internal/ai/  internal/push/  internal/auth/  internal/jobs/
   migrations/                      <span class="c">goose</span>
 infra/
   tofu/  ansible/  k8s/(apps, add-ons, kustomize overlays: staging, production)  runbooks/
+apps/admin/                        <span class="c">trang quản trị nội bộ (React), hostname riêng sau Cloudflare Access</span>
 packages/api-client/               <span class="c">TypeScript sinh tự động (connect-es) cho web</span>
 lib/data/remote/gen/               <span class="c">Dart client sinh tự động cho app (connectrpc cho Dart)</span></code></pre>
 <table>
@@ -1160,6 +1241,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <li>Học sâu một bài: ra mắt với bao nhiêu bài đã duyệt, ở những trình độ nào? Ai duyệt bản dịch theo cụm? (<a href="#d-deep">7.12</a>)</li>
   <li>Roleplay: bản Free được bao nhiêu lượt; bao nhiêu tình huống lúc ra mắt? (<a href="#d-roleplay">7.13</a>)</li>
   <li>Bài xếp trình độ: bắt buộc trong onboarding hay cho bỏ qua? (<a href="#d-level">7.14</a>)</li>
+  <li>Trang quản trị: app riêng hay route trong web? Cloudflare Access hay Firebase custom claim? Xem nội dung riêng tư khi hỗ trợ cần người học đồng ý trong app? (<a href="#d-admin">7.18</a>)</li>
   <li>Bảo mật: App Check chặn thật từ bản đầu? Rate limit đếm trong bộ nhớ mỗi pod ở v1? Ngân sách AI mỗi ngày? Pentest khi nào? (<a href="#i-sec">9.7</a>)</li>
   <li>AI cá nhân hoá: "bật sẵn" có đủ là đồng ý theo luật 2026? Chính sách cho người dưới 18 tuổi? Trò chuyện với Mầm thuộc Plus? (<a href="#d-memory">7.17</a>)</li>
   <li>Widget: làm những widget nào trước? Widget tương tác (Ôn nhanh, nghe lại) có thuộc Plus không? (<a href="#d-widgets">7.16</a>)</li>
