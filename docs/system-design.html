@@ -881,7 +881,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
 <li>Trò chuyện với Mầm thuộc Plus, Free vài lượt mỗi ngày? Free có memory (đề xuất: có)?</li>
 <li>Đường dây hỗ trợ khi người học kể chuyện khủng hoảng: chọn và kiểm tra trước khi có chat.</li></ul></div>
 <h3 id="d-admin">7.18 Trang quản trị (admin console) <span class="tag proposed">Proposed</span></h3>
-<p><b>Mục tiêu:</b> người vận hành hifive (hiện là một người, sau thêm vài người hỗ trợ và duyệt nội dung) xem được sức khoẻ sản phẩm, tìm và hỗ trợ một người học, xử lý báo cáo và góp ý, quản lý nội dung, chi phí AI và cấu hình mà không phải gõ SQL vào database production. Mọi thao tác đi qua API có phân quyền và audit log, nên an toàn hơn và để lại dấu vết.</p>
+<p><b>Mục tiêu:</b> người vận hành hifive (hiện là một người, sau thêm vài người hỗ trợ và duyệt nội dung) có một bức tranh về kinh doanh và vận hành để ra quyết định chiến lược, xem được sức khoẻ hệ thống, tìm và hỗ trợ một người học, xử lý báo cáo và góp ý, quản lý nội dung, chi phí AI và cấu hình mà không phải gõ SQL vào database production. Mọi thao tác đi qua API có phân quyền và audit log, nên an toàn hơn và để lại dấu vết.</p>
 
 <h4>Các màn hình</h4>
 <table>
@@ -897,6 +897,27 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td><b>Hệ thống</b></td><td>Job River (đang chạy, lỗi, chờ), độ trễ sync, link tới Grafana, Argo CD</td><td>Chạy lại hoặc huỷ một job lỗi</td></tr>
   <tr><td><b>Audit log</b></td><td>Mọi thao tác admin: ai, lúc nào, làm gì, với ai, lý do, trước và sau</td><td>Chỉ xem, lọc theo người, thao tác, đối tượng</td></tr>
 </table>
+
+<h4>Kinh doanh và chiến lược</h4>
+<p>Màn hình Tổng quan trả lời câu hỏi "hệ thống hôm nay có ổn không". Nhóm màn hình này trả lời câu hỏi "hifive có đang lớn, giữ được người học, giúp họ học tốt hơn và có lãi không", để bạn quyết nên đầu tư vào đâu tiếp theo. Mọi con số là tổng hợp; nhóm dưới 10 người bị ẩn để không lần ra được một người cụ thể.</p>
+<table>
+  <tr><th>Màn hình</th><th>Chỉ số</th><th>Giúp quyết gì</th></tr>
+  <tr><td><b>North Star</b></td><td>Đề xuất: <b>số người học tuần có ít nhất 3 ngày hoàn thành kế hoạch Hôm nay</b>; kèm xu hướng 12 tuần và mục tiêu quý</td><td>Một con số cả đội cùng đẩy, đo đúng giá trị (học đều), không phải lượt mở app</td></tr>
+  <tr><td><b>Tăng trưởng</b></td><td>Lượt tải và đăng ký theo ngày, nguồn (App Store tìm kiếm, link chia sẻ bộ thẻ, lời mời nhóm, web), quốc gia, nền tảng; phễu kích hoạt: tải → đăng ký → xong onboarding → ôn thẻ đầu tiên → học 3 ngày trong tuần đầu</td><td>Kênh nào mang người học thật; bước nào trong onboarding làm rơi người</td></tr>
+  <tr><td><b>Giữ chân</b></td><td>Bảng cohort theo tuần đăng ký (retention tuần 1 → 12); D1, D7, D30; tỉ lệ rời bỏ; người quay lại sau 30 ngày vắng; phân bố chuỗi ngày</td><td>Sản phẩm có giữ được người không, bản app nào làm retention tốt hay xấu đi</td></tr>
+  <tr><td><b>Tương tác và tính năng</b></td><td>Tỉ lệ người học tuần dùng từng tính năng (ôn thẻ, Học sâu, Nghe – Chép, nhật ký, roleplay, chat với Mầm, vườn); phút học mỗi ngày; retention của người dùng và không dùng từng tính năng</td><td>Tính năng nào đáng đầu tư, tính năng nào nên bỏ hay làm lại</td></tr>
+  <tr><td><b>Kết quả học</b></td><td>Từ đã thuộc sau 30, 90 ngày; tỉ lệ nhớ khi ôn (FSRS); điểm trình độ tăng sau 3 tháng; lỗi đã khắc phục trong Mistake Log</td><td>Bằng chứng hifive giúp người ta giỏi lên: dùng cho marketing và để biết phương pháp nào hiệu quả</td></tr>
+  <tr><td><b>Doanh thu</b> (khi có Plus)</td><td>MRR, ARR, số người trả tiền, Free → Plus, dùng thử → trả tiền, ARPU, MRR mất do huỷ, hoàn tiền; doanh thu theo gói tháng/năm, quốc gia</td><td>Giá và gói có hợp không; paywall đặt ở đâu</td></tr>
+  <tr><td><b>Unit economics</b></td><td>Chi phí mỗi người học tích cực (AI + hạ tầng + lưu trữ), riêng Free và Plus; biên lợi nhuận gộp theo gói; chi phí AI mỗi người trả tiền; LTV, CAC theo kênh, thời gian hoàn vốn</td><td>Free có đang đốt quá nhiều tiền AI không; định mức Free nên là bao nhiêu; có nên chạy quảng cáo</td></tr>
+  <tr><td><b>Nội dung</b></td><td>Bài Học sâu được bắt đầu và hoàn thành, chặng bị bỏ nhiều nhất; bộ thẻ chủ đề và bộ chia sẻ phổ biến; từ tra nhiều mà từ điển thiếu; trình độ và chủ đề đang thiếu bài</td><td>Làm nội dung gì tiếp theo</td></tr>
+  <tr><td><b>Mục tiêu và báo cáo tuần</b></td><td>Mục tiêu quý (OKR) so với thực tế; báo cáo tự động mỗi thứ Hai: con số chính, thay đổi so với tuần trước, điều bất thường, chi phí</td><td>Nhìn một trang mỗi tuần là đủ biết hướng đi</td></tr>
+</table>
+<ul class="tight">
+  <li><b>Nguồn dữ liệu, đều tự giữ:</b> dữ liệu học đã có trên server; một bảng <code>events</code> gọn cho những gì không phải dữ liệu học (bước onboarding, xem paywall, nguồn cài đặt, mở tính năng), không chứa chữ người học hay thông tin cá nhân. <b>Không dùng SDK analytics bên thứ ba</b> (Mixpanel, Amplitude, Firebase Analytics): dữ liệu ở lại hệ thống của mình, ít phải khai báo quyền riêng tư hơn, đúng hướng không phụ thuộc.</li>
+  <li><b>Doanh thu:</b> App Store Server Notifications v2 gửi thẳng về backend (bảng <code>subscriptions</code>, có kiểm chữ ký của Apple); job hằng ngày lấy lượt tải và doanh thu từ App Store Connect API; Google Play sau. Chi phí marketing nhập tay theo kênh và tháng.</li>
+  <li><b>Tính toán:</b> job đêm ghi vào <code>daily_metrics</code> và bảng cohort, nên trang mở tức thì. Mọi chỉ số có định nghĩa viết rõ trong code và hiện khi rê chuột ("Người học tích cực = có ít nhất một lượt ôn hoặc 5 phút học trong ngày"), để con số không đổi nghĩa theo thời gian. Xuất CSV cho mọi bảng.</li>
+  <li><b>Thử nghiệm:</b> feature flag theo tỉ lệ (màn hình Cấu hình) gắn với chỉ số: mỗi A/B test có nhóm, chỉ số chính, thời gian chạy và kết quả với khoảng tin cậy, để quyết bằng số liệu.</li>
+</ul>
 
 <h4>Quyền và dữ liệu riêng tư</h4>
 <table>
@@ -932,7 +953,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td>AdminUserService</td><td><code>Search(query)</code> · <code>Get(user_id)</code> · <code>Grant(user_id, kind, value, expires_at, reason)</code> · <code>ResetQuota(user_id, task)</code> · <code>Suspend(user_id, reason)</code> · <code>Unsuspend</code> · <code>RevokeSessions(user_id)</code> · <code>RemoveDevice</code> · <code>RequestExport</code> · <code>Delete(user_id, reason)</code> · <code>AddNote</code> · <code>OpenPrivate(user_id, reason, ticket) → expires_at</code></td></tr>
   <tr><td>AdminSupportService</td><td><code>ListFeedback(status, cursor)</code> · <code>UpdateFeedback(id, status, labels)</code> · <code>ListReports</code> · <code>Resolve(report_id, action)</code> · <code>ListFlags</code></td></tr>
   <tr><td>AdminContentService</td><td><code>ListDrafts(kind)</code> · <code>UpdateDraft</code> · <code>Approve</code> · <code>Publish(kind, language) → version</code> · <code>Unpublish(id, reason)</code></td></tr>
-  <tr><td>AdminOpsService</td><td><code>GetDashboard(range)</code> · <code>GetAiCosts(range, group_by)</code> · <code>GetConfig</code> · <code>SetConfig(key, value, reason)</code> · <code>SetFlag(key, rule)</code> · <code>SendPush(segment, message, dry_run)</code> · <code>ListAudit(filter, cursor)</code> · <code>ListAdmins</code> · <code>SetAdmin(email, role)</code></td></tr>
+  <tr><td>AdminOpsService</td><td><code>GetDashboard(range)</code> · <code>GetAiCosts(range, group_by)</code> · <code>GetMetric(metric, range, dims, compare)</code> · <code>GetCohorts(kind, range)</code> · <code>GetFunnel(id, range)</code> · <code>GetExperiment(id)</code> · <code>SetGoal(metric, quarter, target)</code> · <code>ExportCsv(query)</code> · <code>GetConfig</code> · <code>SetConfig(key, value, reason)</code> · <code>SetFlag(key, rule)</code> · <code>SendPush(segment, message, dry_run)</code> · <code>ListAudit(filter, cursor)</code> · <code>ListAdmins</code> · <code>SetAdmin(email, role)</code></td></tr>
 </table>
 
 <h4>Data model</h4>
@@ -952,17 +973,27 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
 <span class="k">feature_flags</span> (key text pk, rule jsonb, updated_by text, updated_at)   <span class="c">-- bật theo tỉ lệ, theo nhóm, theo user</span>
 <span class="k">announcements</span> (id uuid pk, text jsonb, starts_at, ends_at, audience jsonb)
 <span class="k">daily_metrics</span> (day date, metric text, dims jsonb, value numeric, pk(day, metric, dims))   <span class="c">-- job đêm tính</span>
-<span class="k">feedback</span>      += status text, labels text[]</code></pre>
+<span class="k">feedback</span>      += status text, labels text[]
+<span class="k">events</span>        (id uuid, user_id null, device_id, name text, props jsonb, at, pk(at, id))   <span class="c">-- partition theo tháng; không chữ người học, không PII; giữ 13 tháng</span>
+<span class="k">subscriptions</span> (id text pk, user_id fk, store text, product text, status text, started_at, renews_at, cancelled_at null,
+               price_micros bigint, currency text, raw jsonb)   <span class="c">-- từ App Store Server Notifications v2</span>
+<span class="k">store_daily</span>   (day date, store text, country text, downloads int, proceeds_micros bigint, pk(day, store, country))
+<span class="k">marketing_spend</span>(month date, channel text, amount_micros bigint, note text, pk(month, channel))
+<span class="k">cohorts</span>       (cohort_week date, week int, segment jsonb, users int, active int, pk(cohort_week, week, segment))
+<span class="k">goals</span>         (metric text, quarter text, target numeric, pk(metric, quarter))
+<span class="k">experiments</span>   (id text pk, flag text, metric text, starts_at, ends_at, result jsonb null)</code></pre>
 
 <ul class="tight">
   <li><b>Trong lúc còn Worker:</b> chưa làm console. Dùng Cloudflare dashboard, <code>wrangler d1 execute</code> có kiểm soát, và Firebase console. Console chỉ xây trên backend mới.</li>
-  <li><b>Bản đầu (cùng bước 3 của <a href="#roadmap">lộ trình</a>):</b> đăng nhập hai lớp, Tổng quan, Người học (tìm, xem, cấp lượt, khoá, đăng xuất), Góp ý, Báo cáo, chi phí AI, audit log. Nội dung, cấu hình, push hàng loạt làm sau, khi cần.</li>
+  <li><b>Bản đầu (cùng bước 3 của <a href="#roadmap">lộ trình</a>):</b> đăng nhập hai lớp, Tổng quan, North Star, Tăng trưởng, Giữ chân, Người học (tìm, xem, cấp lượt, khoá, đăng xuất), Góp ý, Báo cáo, chi phí AI, audit log. Bảng <code>events</code> phải có từ ngày đầu backend mới chạy, vì số liệu không ghi thì không lấy lại được. Doanh thu và unit economics khi có Plus. Nội dung, cấu hình, push hàng loạt làm sau, khi cần.</li>
 </ul>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>"Mở xem có lý do" cho nội dung riêng tư: có cần cả sự đồng ý trong app của người học (một nút "Cho phép hỗ trợ xem") thay vì chỉ mã yêu cầu hỗ trợ?</li>
 <li>Admin console là app riêng <code>apps/admin</code> (đề xuất) hay một route ẩn trong <code>apps/web</code>?</li>
 <li>VPN: WireGuard thuần (cấu hình bằng tay, ít thành phần) hay Headscale (có giao diện quản lý key)? Đề xuất: WireGuard thuần khi chỉ có một hai người.</li>
-<li>Bản đầu cần những màn hình nào, và ai khác ngoài bạn sẽ có quyền?</li></ul></div>
+<li>Bản đầu cần những màn hình nào, và ai khác ngoài bạn sẽ có quyền?</li>
+<li>North Star là "người học tuần có ≥ 3 ngày hoàn thành kế hoạch Hôm nay" hay một chỉ số khác? Mục tiêu quý đầu là bao nhiêu?</li>
+<li>Định nghĩa "người học tích cực" (một lượt ôn, hay 5 phút học)?</li></ul></div>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>River (job nằm trong Postgres) hay một queue riêng (NATS, Redis)? Đề xuất: River, bớt một hệ thống phải vận hành, job commit cùng transaction với dữ liệu.</li>
 <li>Postgres LISTEN/NOTIFY cho Watch hay NATS? Đề xuất: LISTEN/NOTIFY cho đến khi thấy quá tải.</li></ul></div>
