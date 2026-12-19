@@ -1,0 +1,300 @@
+[
+  {
+    "id": "a2-grandmother",
+    "level": "A2",
+    "text": "Last weekend I go to my grandmother house in Nam Dinh. She cook many delicious food for me. I very happy because I don't see her for a long time.",
+    "errors": [
+      { "wrong": "I go to", "fix": ["I went to", "went"] },
+      { "wrong": "grandmother house", "fix": "grandmother's house" },
+      { "wrong": "She cook", "fix": ["She cooked", "cooked"] },
+      { "wrong": "many delicious food", "fix": ["a lot of delicious food", "lots of delicious food", "much delicious food", "many delicious dishes", "delicious food"] },
+      { "wrong": "I very happy", "fix": ["I was very happy", "was very happy"] },
+      { "wrong": "I don't see her", "fix": ["I hadn't seen her", "I had not seen her", "I haven't seen her", "hadn't seen", "had not seen"] }
+    ]
+  },
+  {
+    "id": "a2-job",
+    "level": "A2",
+    "text": "My name is Lan. I am work as a accountant in a small company. Every morning I wake up at 6 o'clock and go to work by motorbike. My boss is very kind with me.",
+    "errors": [
+      { "wrong": "I am work", "fix": ["I work", "I am working"] },
+      { "wrong": "a accountant", "fix": "an accountant" },
+      { "wrong": "kind with me", "fix": "kind to me" }
+    ]
+  },
+  {
+    "id": "a2-pho",
+    "level": "A2",
+    "text": "Yesterday I eated pho with my friends. The pho was very delicious but the restaurant is very crowd. We waited about twenty minutes.",
+    "errors": [
+      { "wrong": "eated", "fix": "ate" },
+      { "wrong": "is very crowd", "fix": ["was very crowded", "very crowded"] }
+    ]
+  },
+  {
+    "id": "a2-spelling",
+    "level": "A2",
+    "text": "I am realy tired today because I worked untill ten pm. Tomorow I will sleep more.",
+    "errors": [
+      { "wrong": "realy", "fix": "really" },
+      { "wrong": "untill", "fix": "until" },
+      { "wrong": "Tomorow", "fix": "Tomorrow" }
+    ]
+  },
+  {
+    "id": "a2-room",
+    "level": "A2",
+    "text": "In my room have a bed, a desk and a big window. I like my room because it is very bright.",
+    "errors": [{ "wrong": "In my room have", "fix": ["there is", "there are", "I have", "has"] }]
+  },
+  {
+    "id": "a2-morning-park",
+    "level": "A2",
+    "text": "I was born in 2001. On the weekend I usually go to the park at the morning. I like to play badminton with my brother.",
+    "errors": [{ "wrong": "at the morning", "fix": "in the morning" }]
+  },
+  {
+    "id": "b1-documents",
+    "level": "B1",
+    "text": "I am learning English because I want to have a better job in the future. In my company, many document are written in English, so I must to read them every day. Sometimes I don't understand and I have to use Google Translate. I hope after one year I can read without dictionary.",
+    "errors": [
+      { "wrong": "many document are", "fix": ["many documents are", "documents"] },
+      { "wrong": "must to read", "fix": ["must read", "have to read"] },
+      { "wrong": "without dictionary", "fix": ["without a dictionary", "without dictionaries"] }
+    ]
+  },
+  {
+    "id": "b1-rain",
+    "level": "B1",
+    "text": "Today it rained very heavy, so the streets in my neighborhood was flooded. I had to push my motorbike through the water to go home. When I arrived, my clothes was completely wet.",
+    "errors": [
+      { "wrong": "very heavy", "fix": ["very heavily", "heavily"] },
+      { "wrong": "neighborhood was", "fix": ["were", "neighborhood were"] },
+      { "wrong": "clothes was", "fix": ["clothes were", "were"] }
+    ]
+  },
+  {
+    "id": "b1-movie",
+    "level": "B1",
+    "text": "Last night I watched a movie with my girlfriend. The movie was about a man who lost his memory after a accident. It was so interesting that we didn't want to go home. I think everyone should to watch it.",
+    "errors": [
+      { "wrong": "a accident", "fix": ["an accident"] },
+      { "wrong": "should to watch", "fix": "should watch" }
+    ]
+  },
+  {
+    "id": "b1-gym",
+    "level": "B1",
+    "text": "I have started going to the gym since two weeks. At first I felt very tired, but now I feel more healthy. My trainer says me that I need to eat more protein.",
+    "errors": [
+      { "wrong": "since two weeks", "fix": ["for two weeks", "two weeks ago"] },
+      { "wrong": "says me", "fix": ["tells me", "says"] },
+      { "wrong": "more healthy", "fix": "healthier", "optional": true }
+    ]
+  },
+  {
+    "id": "b1-tet",
+    "level": "B1",
+    "text": "Tet holiday is the most important holiday in Vietnam. Every family clean their house and cook traditional foods like banh chung. Children receives lucky money from adults. I love Tet because I can meet all my relatives.",
+    "errors": [
+      { "wrong": "Every family clean", "fix": ["Every family cleans", "cleans", "All families clean"] },
+      { "wrong": "Children receives", "fix": ["Children receive", "receive"] },
+      { "wrong": "cook traditional", "fix": ["cooks traditional", "cooks"], "optional": true },
+      { "wrong": "Tet holiday is", "fix": "The Tet holiday is", "optional": true }
+    ]
+  },
+  {
+    "id": "b1-phone",
+    "level": "B1",
+    "text": "I bought new phone last week. It has a big screen and the camera is very good. I use it to take photo of my cat every day. My cat is the most cutest cat in the world.",
+    "errors": [
+      { "wrong": "bought new phone", "fix": ["bought a new phone", "a new phone"] },
+      { "wrong": "take photo of", "fix": ["take photos of", "take a photo of", "take pictures of", "photos"] },
+      { "wrong": "most cutest", "fix": ["cutest", "the cutest"] }
+    ]
+  },
+  {
+    "id": "b1-bus-stop",
+    "level": "B1",
+    "text": "When I was walking to the bus stop, I was seeing an old man fall down. I helped him to stand up and asked if he is okay. He said thank you and smiled.",
+    "errors": [
+      { "wrong": "I was seeing", "fix": ["I saw", "saw"] },
+      { "wrong": "if he is okay", "fix": ["if he was okay", "if he was OK", "was okay", "was"] },
+      { "wrong": "helped him to stand", "fix": "helped him stand", "optional": true }
+    ]
+  },
+  {
+    "id": "b1-hotpot",
+    "level": "B1",
+    "text": "Yesterday my friend and I went to the cinema. The film was very funny, we laughed a lot. After that we went to eat hot pot. I feel very full.",
+    "errors": [
+      { "wrong": "I feel very full", "fix": ["I felt very full", "felt"] },
+      { "wrong": "very funny, we", "fix": ["very funny, and we", "very funny and we", "very funny. We", "very funny; we"], "optional": true },
+      { "wrong": "went to eat hot pot", "fix": ["went for hot pot", "went to eat hotpot", "had hot pot"], "optional": true }
+    ]
+  },
+  {
+    "id": "b1-music",
+    "level": "B1",
+    "text": "I enjoy to listen to music when I am studying. It helps me concentrate. But my mother thinks it is impossible to focus with music.",
+    "errors": [
+      { "wrong": "enjoy to listen", "fix": ["enjoy listening", "listening"] },
+      { "wrong": "with music", "fix": ["while listening to music", "with music on"], "optional": true }
+    ]
+  },
+  {
+    "id": "b1-best-friend",
+    "level": "B1",
+    "text": "My best friend live in Da Nang. She work in a hotel near the beach. Every summer I visit her and we goes swimming together.",
+    "errors": [
+      { "wrong": "friend live", "fix": ["friend lives", "lives"] },
+      { "wrong": "She work", "fix": ["She works", "works"] },
+      { "wrong": "we goes", "fix": ["we go", "go"] }
+    ]
+  },
+  {
+    "id": "b2-remote",
+    "level": "B2",
+    "text": "Working from home has many advantages, but it also have some disadvantages. On the one hand, I save a lot of time because I don't need to commute. On the other hand, I sometimes feel lonely and it is difficult to separate between work and personal life.",
+    "errors": [
+      { "wrong": "it also have", "fix": ["it also has", "has"] },
+      { "wrong": "separate between work", "fix": ["separate work", "distinguish between work", "draw a line between work"] }
+    ]
+  },
+  {
+    "id": "b2-presentation",
+    "level": "B2",
+    "text": "This morning I had to give a presentation in front of my whole department. I was so nervous that my hands was shaking. However, my manager said it was the best presentation he had ever seen in this year.",
+    "errors": [
+      { "wrong": "hands was shaking", "fix": ["hands were shaking", "were"] },
+      { "wrong": "seen in this year", "fix": ["seen this year", "seen all year"] }
+    ]
+  },
+  {
+    "id": "b2-dalat",
+    "level": "B2",
+    "text": "I have just came back from a trip to Da Lat. The weather there was cool and fresh, which made me feel relaxing. We visited many beautiful places and took a lot of photos. If I have more time, I would stay there longer.",
+    "errors": [
+      { "wrong": "have just came", "fix": ["have just come", "just come", "just got back", "I just came back"] },
+      { "wrong": "feel relaxing", "fix": ["feel relaxed", "relaxed"] },
+      { "wrong": "If I have more time", "fix": ["If I had more time", "If I had had more time", "had more time", "If I'd had more time"] }
+    ]
+  },
+  {
+    "id": "b2-cooking",
+    "level": "B2",
+    "text": "Recently I am interested in cooking. I watch cooking videos on YouTube and try to make the dishes by myself. Last Sunday I made a chocolate cake, but it was burned because I forgot turning off the oven.",
+    "errors": [
+      { "wrong": "Recently I am interested", "fix": ["I have become interested", "I have been interested", "I've become interested", "I've been interested", "I've gotten interested", "I have got interested", "I've got interested", "I got interested", "I became interested"] },
+      { "wrong": "forgot turning off", "fix": ["forgot to turn off", "to turn off"] },
+      { "wrong": "it was burned", "fix": ["it got burnt", "it got burned", "it burned", "it was burnt"], "optional": true }
+    ]
+  },
+  {
+    "id": "b2-traffic",
+    "level": "B2",
+    "text": "The traffic in Ho Chi Minh City is getting worse and worse. Every day I spend almost two hours on the road. I think the government should invest more money on public transport, for example the metro.",
+    "errors": [
+      { "wrong": "money on public", "fix": ["money in public", "in public transport", "in"] },
+      { "wrong": "for example the metro", "fix": ["such as the metro", "for example, the metro", "like the metro"], "optional": true }
+    ]
+  },
+  {
+    "id": "b2-advice",
+    "level": "B2",
+    "text": "My manager gave me many advices about how to deal with difficult customers. She told me to listen carefully and never lose my temper. I think these advices are very useful.",
+    "errors": [
+      { "wrong": "many advices", "fix": ["a lot of advice", "lots of advice", "a lot of advice", "much advice", "some advice", "advice", "many pieces of advice", "a lot of tips", "many tips"] },
+      { "wrong": "these advices are", "fix": ["this advice is", "these tips are", "these pieces of advice are", "her advice is"] }
+    ]
+  },
+  {
+    "id": "b2-conditional",
+    "level": "B2",
+    "text": "If I would have known about the traffic jam, I would have left home earlier. Because of this, I was late for the meeting and my boss was not happy.",
+    "errors": [
+      { "wrong": "If I would have known", "fix": ["If I had known", "Had I known", "had known"] },
+      { "wrong": "Because of this", "fix": ["Because of the traffic", "Because of the jam", "As a result", "Because I didn't know"], "optional": true }
+    ]
+  },
+  {
+    "id": "b2-colder",
+    "level": "B2",
+    "text": "Hanoi is more cold than Ho Chi Minh City in winter. I prefer the weather in the south because I don't like wearing many layers of clothes.",
+    "errors": [{ "wrong": "more cold than", "fix": ["colder than", "colder"] }]
+  },
+  {
+    "id": "b2-korean",
+    "level": "B2",
+    "text": "Last year I start learning Korean because I love K-dramas. It is harder than I expected, especially the grammar, but I am not give up.",
+    "errors": [
+      { "wrong": "I start learning", "fix": ["I started learning", "started"] },
+      { "wrong": "I am not give up", "fix": ["I am not giving up", "I'm not giving up", "I haven't given up", "I have not given up", "I won't give up", "I will not give up", "I don't give up", "I'm not going to give up", "I am not going to give up", "not giving up"] }
+    ]
+  },
+  {
+    "id": "c1-social-media",
+    "level": "C1",
+    "text": "Although social media allows us to stay connected, but it can also make people feel isolated. Many young people compare their lives with the perfect images they see online, which lead to anxiety and low self-esteem.",
+    "errors": [
+      { "wrong": "connected, but it", "fix": ["connected, it", "connected it"] },
+      { "wrong": "which lead to", "fix": ["which leads to", "which can lead to", "leading to", "leads"] },
+      { "wrong": "compare their lives with", "fix": ["compare their lives to", "compare their lives against"], "optional": true }
+    ]
+  },
+  {
+    "id": "c1-career",
+    "level": "C1",
+    "text": "After five years working as a software engineer, I am considering to switch to product management. The reason is that I enjoy talking with users and understanding their needs more than writing code. Nevertheless, I am afraid of losing my technical skills.",
+    "errors": [
+      { "wrong": "considering to switch", "fix": ["considering switching", "switching"] },
+      { "wrong": "five years working", "fix": ["five years of working", "five years spent working"], "optional": true },
+      { "wrong": "Nevertheless", "fix": ["However", "That said"], "optional": true }
+    ]
+  },
+  {
+    "id": "c1-policy",
+    "level": "C1",
+    "text": "The new policy was announced last month, but it has not been implementing yet. Many employees are confused about what is expected for them.",
+    "errors": [
+      { "wrong": "has not been implementing", "fix": ["has not been implemented", "hasn't been implemented", "implemented"] },
+      { "wrong": "expected for them", "fix": ["expected of them", "of them"] }
+    ]
+  },
+  {
+    "id": "clean-a2-family",
+    "level": "A2",
+    "text": "There are four people in my family: my father, my mother, my younger sister and me. My father is a teacher and my mother is a nurse. My sister is ten years old. We live in a small house in Hanoi.",
+    "errors": []
+  },
+  {
+    "id": "clean-a2-breakfast",
+    "level": "A2",
+    "text": "This morning I got up late. I didn't have time for breakfast, so I bought a banh mi on the way to work. It was cheap and tasty.",
+    "errors": []
+  },
+  {
+    "id": "clean-b1-birthday",
+    "level": "B1",
+    "text": "Yesterday was my birthday. My colleagues surprised me with a cake and some flowers. In the evening, my family took me to a seafood restaurant near the river. It was one of the happiest days of this year.",
+    "errors": []
+  },
+  {
+    "id": "clean-b2-reading",
+    "level": "B2",
+    "text": "I have been trying to read more books in English this year. At first it was hard because I had to look up many words, but now I can read a short novel in about two weeks. My next goal is to read without stopping to translate every sentence.",
+    "errors": []
+  },
+  {
+    "id": "clean-c1-habits",
+    "level": "C1",
+    "text": "The book I'm reading at the moment explores how habits are formed. According to the author, the key is not motivation but environment: if you make good behaviours easy and bad ones difficult, you will change without relying on willpower. I found this idea really convincing.",
+    "errors": []
+  },
+  {
+    "id": "clean-c1-confidence",
+    "level": "C1",
+    "text": "Looking back on this year, I realise how much my confidence has grown. Six months ago I would never have volunteered to lead a meeting in English, yet last week I did exactly that, and nobody seemed to notice my mistakes.",
+    "errors": []
+  }
+]
