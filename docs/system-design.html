@@ -454,7 +454,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
   <tr><td>AccountService</td><td><code>GetMe</code> · <code>UpdateProfile</code> · <code>ListDevices</code> · <code>RemoveDevice</code> · <code>ExportData → url</code> · <code>DeleteAccount</code> · <code>RegisterPushToken(device_id, token)</code></td></tr>
   <tr><td>MemoryService</td><td><code>ListFacts() → facts[]</code> · <code>AddFact(kind, text, due_on?)</code> · <code>UpdateFact(id, text?, pinned?, hidden?, confirmed?)</code> · <code>DeleteFact(id)</code> · <code>ClearMemory()</code> · <code>SetMemoryEnabled(bool)</code> · <code>GetNarrative() → text</code></td></tr>
   <tr><td>LinkService (đăng nhập web bằng QR)</td><td><code>StartLink() → { link_id, qr_payload, expires_at }</code> · <code>WatchLink(link_id) → stream { state, custom_token? }</code> · <code>ApproveLink(link_id)</code> (từ điện thoại đã đăng nhập)</td></tr>
-  <tr><td>Admin (nội bộ)</td><td><code>hifive.admin.v1</code>: AdminUserService, AdminSupportService, AdminContentService, AdminOpsService, chỉ qua hostname admin (<a href="#d-admin">7.18</a>)</td></tr>
+  <tr><td>Admin (nội bộ)</td><td><code>hifive.admin.v1</code>: AdminUserService, AdminSupportService, AdminContentService, AdminOpsService, listener riêng, chỉ qua VPN (<a href="#d-admin">7.18</a>)</td></tr>
   <tr><td>FeedbackService</td><td><code>UploadUrl(content_type) → put_url</code> · <code>Send(kind, text, email?, attachments[], device_info?)</code></td></tr>
 </table>
 
@@ -915,11 +915,15 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
 
 <h4>Kiến trúc</h4>
 <ul class="tight">
-  <li><b>Frontend:</b> app riêng <code>apps/admin</code> trong pnpm workspace (React, TanStack Query, dùng chung <code>packages/tokens</code>), không nằm trong <code>apps/web</code> để code admin không bao giờ được gửi tới trình duyệt của người học. Chạy ở một hostname riêng (ví dụ <code>admin.</code>), không index.</li>
-  <li><b>Hai lớp đăng nhập:</b> Cloudflare Access trước hostname (SSO Google có MFA, chỉ email trong danh sách), rồi backend kiểm cả JWT của Access lẫn Firebase ID token và tra vai trò trong <code>admin_users</code>. Lộ một lớp vẫn chưa vào được.</li>
-  <li><b>Backend:</b> package proto riêng <code>hifive.admin.v1</code>, chạy trong cùng binary api nhưng trên listener và route riêng chỉ đi qua tunnel của hostname admin; interceptor kiểm vai trò cho từng RPC. Mọi RPC ghi audit log trong cùng transaction với thay đổi.</li>
+  <li><b>Frontend:</b> app riêng <code>apps/admin</code> trong pnpm workspace (React, TanStack Query, dùng chung <code>packages/tokens</code>), không nằm trong <code>apps/web</code> để code admin không bao giờ được gửi tới trình duyệt của người học. Build thành file tĩnh và được chính backend phục vụ trên listener admin, không qua CDN; không index.</li>
+  <li><b>Không phụ thuộc Cloudflare hay nhà cung cấp danh tính nào</b> <span class="tag decided">Decided</span>: trang quản trị không đi qua Cloudflare (Tunnel, Access, CDN) và không dùng Firebase. Khi Cloudflare hay Firebase gặp sự cố, bạn vẫn vào được trang quản trị để xem và xử lý. Hai lớp bảo vệ đều tự vận hành:</li>
+  <li><b>Lớp 1, mạng riêng:</b> listener admin không có đường nào từ Internet công khai. Chỉ vào được qua VPN WireGuard tự dựng (một pod hoặc một node trong cluster, mỗi máy admin một key, có thể dùng Headscale nếu muốn giao diện quản lý); Kubernetes NetworkPolicy chỉ cho dải IP của VPN tới service admin. Không có VPN thì không thấy cả trang đăng nhập.</li>
+  <li><b>Lớp 2, đăng nhập riêng của hifive:</b> tài khoản admin tách hẳn tài khoản người học. Đăng nhập bằng <b>passkey</b> (WebAuthn, thư viện <code>go-webauthn</code>; Face ID hay Touch ID trên máy của bạn); dự phòng là TOTP kèm 10 mã khôi phục dùng một lần. Không có đăng nhập chỉ bằng mật khẩu. Phiên lưu ở server (<code>admin_sessions</code>), cookie <code>HttpOnly; Secure; SameSite=Strict</code>, hết hạn sau 30 phút không thao tác và tối đa 12 giờ; thao tác nguy hiểm đòi chạm passkey lại (step-up). Đăng nhập sai 5 lần thì khoá 15 phút và cảnh báo.</li>
+  <li><b>Tạo admin đầu tiên:</b> lệnh trong cluster <code>api admin bootstrap --email …</code> in ra một link đăng ký dùng một lần, sống 15 phút, để bạn đăng ký passkey. Admin sau được <code>owner</code> mời bằng link tương tự. Mất hết passkey và mã khôi phục thì chạy lại lệnh bootstrap (cần quyền vào cluster).</li>
+  <li><b>TLS:</b> chứng chỉ do CA nội bộ của cluster cấp (cert-manager), cài CA đó lên máy admin; không cần tên miền công khai.</li>
+  <li><b>Backend:</b> package proto riêng <code>hifive.admin.v1</code>, chạy trong cùng binary api nhưng trên listener riêng (port riêng, service Kubernetes riêng, không gắn vào ingress công khai); interceptor kiểm phiên và vai trò cho từng RPC. Mọi RPC ghi audit log trong cùng transaction với thay đổi.</li>
   <li><b>Số liệu:</b> Tổng quan đọc từ bảng tổng hợp theo ngày (job đêm tính DAU, retention, chi phí) và từ <code>ai_usage</code>, không quét bảng lớn khi mở trang. Số liệu hạ tầng ở Grafana, không làm lại.</li>
-  <li><b>Job:</b> nhúng River UI (có sẵn của River) sau cùng lớp đăng nhập, thay vì tự làm màn hình job.</li>
+  <li><b>Job:</b> nhúng River UI (có sẵn của River, chạy trong cluster) sau cùng hai lớp trên, thay vì tự làm màn hình job. Grafana và Argo CD cũng chỉ mở qua VPN.</li>
 </ul>
 
 <h4>API</h4>
@@ -932,7 +936,11 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
 </table>
 
 <h4>Data model</h4>
-<pre><code><span class="k">admin_users</span>   (email text pk, role text, added_by text, created_at, disabled_at null)
+<pre><code><span class="k">admin_users</span>   (id uuid pk, email text unique, role text, added_by text, created_at, disabled_at null)
+<span class="k">admin_credentials</span>(id bytea pk, admin_id fk, kind text, public_key bytea, sign_count bigint, name text, created_at, last_used_at)   <span class="c">-- passkey | totp</span>
+<span class="k">admin_recovery_codes</span>(admin_id fk, code_hash text, used_at null)
+<span class="k">admin_sessions</span>(id_hash text pk, admin_id fk, created_at, last_seen_at, expires_at, ip inet, user_agent text, stepped_up_at null)
+<span class="k">admin_invites</span> (token_hash text pk, email text, role text, expires_at, used_at null, by text)
 <span class="k">admin_audit</span>   (id uuid pk, admin text, action text, target_kind text, target_id text, reason text,
                before jsonb null, after jsonb null, ip inet, at)   <span class="c">-- chỉ thêm, không sửa, không xoá; giữ 1 năm</span>
 <span class="k">users</span>         += status text default 'active'   <span class="c">-- active | suspended</span>
@@ -953,7 +961,7 @@ egress nhạc   ≈ chỉ lần tải đầu mỗi track trên mỗi máy (~5 MB
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>"Mở xem có lý do" cho nội dung riêng tư: có cần cả sự đồng ý trong app của người học (một nút "Cho phép hỗ trợ xem") thay vì chỉ mã yêu cầu hỗ trợ?</li>
 <li>Admin console là app riêng <code>apps/admin</code> (đề xuất) hay một route ẩn trong <code>apps/web</code>?</li>
-<li>Cloudflare Access (miễn phí đến 50 người) hay tự làm đăng nhập admin bằng Firebase với custom claim?</li>
+<li>VPN: WireGuard thuần (cấu hình bằng tay, ít thành phần) hay Headscale (có giao diện quản lý key)? Đề xuất: WireGuard thuần khi chỉ có một hai người.</li>
 <li>Bản đầu cần những màn hình nào, và ai khác ngoài bạn sẽ có quyền?</li></ul></div>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>River (job nằm trong Postgres) hay một queue riêng (NATS, Redis)? Đề xuất: River, bớt một hệ thống phải vận hành, job commit cùng transaction với dữ liệu.</li>
@@ -1084,7 +1092,7 @@ git tag v*   ─▶ Actions tăng tag production trong infra/ ─▶ Argo CD syn
   <li><b>iOS:</b> file <code>hifive.db</code> (có nhật ký) dùng Data Protection <code>completeUntilFirstUserAuthentication</code>; token trong Keychain; không ghi chữ của người học vào log hay crash report.</li>
   <li><b>Web:</b> CSP chặt (không inline script), CORS chỉ cho domain của hifive, mọi nội dung người dùng tạo được escape khi hiển thị (React mặc định; cấm <code>dangerouslySetInnerHTML</code> bằng lint), cookie nếu có thì <code>HttpOnly; Secure; SameSite</code>.</li>
   <li><b>Extension:</b> chỉ xin quyền <code>activeTab</code> và quyền gọi API của hifive; chỉ gửi đoạn người học chọn.</li>
-  <li><b>Người nội bộ:</b> kubectl, Argo CD, Grafana và admin console (<a href="#d-admin">7.18</a>) đi qua SSO có MFA; quyền tối thiểu; mặc định không ai đọc thẳng database production. Khi phải đọc dữ liệu của người học để hỗ trợ: cần lý do, có audit log, hết hạn tự động. Audit log ghi mọi thao tác admin và mọi thay đổi quyền, giữ 1 năm.</li>
+  <li><b>Người nội bộ:</b> kubectl, Argo CD, Grafana và admin console (<a href="#d-admin">7.18</a>) chỉ mở qua VPN WireGuard và đăng nhập có MFA (admin console dùng passkey); quyền tối thiểu; mặc định không ai đọc thẳng database production. Khi phải đọc dữ liệu của người học để hỗ trợ: cần lý do, có audit log, hết hạn tự động. Audit log ghi mọi thao tác admin và mọi thay đổi quyền, giữ 1 năm.</li>
   <li><b>Chuỗi cung ứng:</b> image ký bằng cosign và chỉ chạy image đã ký; SBOM cho mỗi bản; GitHub Actions ghim theo commit SHA; quét code tĩnh (<code>gosec</code>, semgrep) và quét secret (gitleaks) trong CI; branch <code>main</code> có bảo vệ.</li>
 </ul>
 
@@ -1184,7 +1192,7 @@ services/api/                      <span class="c">một Go module, hai binary; 
   migrations/                      <span class="c">goose, nhúng bằng embed.FS</span>
 infra/
   tofu/  ansible/  k8s/(apps, add-ons, kustomize overlays: staging, production)  runbooks/
-apps/admin/                        <span class="c">trang quản trị nội bộ (React), hostname riêng sau Cloudflare Access</span>
+apps/admin/                        <span class="c">trang quản trị nội bộ (React), backend phục vụ, chỉ qua VPN</span>
 packages/api-client/               <span class="c">TypeScript sinh tự động (connect-es) cho web</span>
 lib/data/remote/gen/               <span class="c">Dart client sinh tự động cho app (connectrpc cho Dart)</span></code></pre>
 <p>Phiên bản ghi theo lần kiểm tra ngày 19/12/2026; khi cài sẽ khoá bằng <code>go.mod</code> và để Renovate mở PR khi có bản mới.</p>
@@ -1259,7 +1267,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
   <li>Học sâu một bài: ra mắt với bao nhiêu bài đã duyệt, ở những trình độ nào? Ai duyệt bản dịch theo cụm? (<a href="#d-deep">7.12</a>)</li>
   <li>Roleplay: bản Free được bao nhiêu lượt; bao nhiêu tình huống lúc ra mắt? (<a href="#d-roleplay">7.13</a>)</li>
   <li>Bài xếp trình độ: bắt buộc trong onboarding hay cho bỏ qua? (<a href="#d-level">7.14</a>)</li>
-  <li>Trang quản trị: app riêng hay route trong web? Cloudflare Access hay Firebase custom claim? Xem nội dung riêng tư khi hỗ trợ cần người học đồng ý trong app? (<a href="#d-admin">7.18</a>)</li>
+  <li>Trang quản trị: app riêng hay route trong web? WireGuard hay Headscale? Xem nội dung riêng tư khi hỗ trợ cần người học đồng ý trong app? (<a href="#d-admin">7.18</a>)</li>
   <li>Bảo mật: App Check chặn thật từ bản đầu? Rate limit đếm trong bộ nhớ mỗi pod ở v1? Ngân sách AI mỗi ngày? Pentest khi nào? (<a href="#i-sec">9.7</a>)</li>
   <li>AI cá nhân hoá: "bật sẵn" có đủ là đồng ý theo luật 2026? Chính sách cho người dưới 18 tuổi? Trò chuyện với Mầm thuộc Plus? (<a href="#d-memory">7.17</a>)</li>
   <li>Widget: làm những widget nào trước? Widget tương tác (Ôn nhanh, nghe lại) có thuộc Plus không? (<a href="#d-widgets">7.16</a>)</li>
