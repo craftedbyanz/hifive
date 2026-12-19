@@ -162,7 +162,7 @@
   <tr><td>v1 chỉ dùng Postgres (chưa cần Redis, NoSQL)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a>, <a href="#bottlenecks">8</a></td></tr>
   <tr><td>Bảng riêng theo từng loại dữ liệu thay cho bảng <code>records</code> chung</td><td><span class="tag proposed">Proposed</span></td><td><a href="#data">5</a></td></tr>
   <tr><td>Giữ Firebase Authentication (Apple, Google)</td><td><span class="tag proposed">Proposed</span></td><td><a href="#hld">6</a></td></tr>
-  <tr><td>Hệ sinh thái giai đoạn này chỉ gồm <b>mobile (iOS, Android), web và browser extension</b>. Apple Watch, Siri/Shortcuts, podcast riêng và CarPlay, trang từ điển công khai, Zalo/Telegram, bảng điều khiển giáo viên, app Mac, Anki import/export và email tóm tắt tuần để sau</td><td><span class="tag decided">Decided</span></td><td><a href="#later">1.3</a></td></tr>
+  <tr><td>Hệ sinh thái giai đoạn này chỉ gồm <b>mobile, web và browser extension</b>; mobile làm <b>iOS trước</b>, Android build sau từ cùng code Flutter. Apple Watch, Siri/Shortcuts, podcast riêng và CarPlay, trang từ điển công khai, Zalo/Telegram, bảng điều khiển giáo viên, app Mac, Anki import/export và email tóm tắt tuần để sau</td><td><span class="tag decided">Decided</span></td><td><a href="#later">1.3</a></td></tr>
   <tr><td>Bộ widget iOS: màn hình chính, màn hình khoá, StandBy, Control Center; widget tương tác (ôn từ, nghe lại) ngay ngoài app</td><td><span class="tag decided">Decided</span> · danh sách <span class="tag proposed">Proposed</span></td><td><a href="#d-widgets">7.16</a></td></tr>
   <tr><td><b>Học sâu một bài</b> là tính năng trung tâm cho kỹ năng nói, đặt nổi bật ở Home; nội dung (cụm, bản dịch, câu hỏi) do AI soạn và người duyệt</td><td><span class="tag decided">Decided</span></td><td><a href="#d-deep">7.12</a></td></tr>
   <tr><td>Thêm: roleplay với AI (tính năng chính của gói Plus), xếp trình độ và điểm trình độ, "Vì sao sai?" trong Mistake Log, lưu từ kèm câu gốc từ bất cứ đâu, cloze khi nghe</td><td><span class="tag decided">Decided</span></td><td><a href="#d-roleplay">7.13</a>, <a href="#d-level">7.14</a>, <a href="#d-mistakes">7.9</a>, <a href="#d-context">7.15</a>, <a href="#d-deep">7.12</a></td></tr>
@@ -181,7 +181,7 @@
 <p><b>hifive: học từ vựng và cụm từ mỗi ngày, nhẹ nhàng như chăm một khu vườn.</b> Mỗi từ người học gặp ở bất cứ đâu trong hifive đều được theo dõi cho đến khi họ dùng được nó. Đứng sau mọi tính năng là một memory core (lặp lại ngắt quãng với FSRS, active recall); khu vườn và chế độ tập trung kéo người học quay lại mỗi ngày, kể cả hôm không học.</p>
 <ul class="tight">
   <li><b>Người học:</b> người Việt học tiếng Anh trước, rồi tiếng Hàn (đã có từ điển, flashcard, nhật ký; bài học làm sau). Giao diện tiếng Việt, Anh, Trung giản thể, Hàn.</li>
-  <li><b>Nền tảng:</b> iPhone (đang TestFlight), Android tiếp theo, web app dưới <code>/app</code>, browser extension sau.</li>
+  <li><b>Nền tảng:</b> iPhone trước (đang TestFlight); Android <span class="tag decided">Decided</span> làm sau, build từ cùng code Flutter, chỉ cần viết thêm phần native (thông báo, nhận giọng nói, widget, chặn app), web app dưới <code>/app</code>, browser extension sau.</li>
   <li><b>Bắt buộc có tài khoản</b> (đăng nhập Apple hoặc Google); dữ liệu theo người học sang mọi thiết bị.</li>
 </ul>
 
@@ -240,7 +240,7 @@
 <p>Các chỉ số backend phải trả lời được ngay từ đầu: DAU / WAU / MAU, retention D1 / D7 / D30, số lượt ôn mỗi DAU, số phút học, phân bố chuỗi ngày, số lần gọi AI và chi phí mỗi DAU, tỉ lệ phiên không crash. Ở v1 các số này lấy từ bảng tổng theo ngày tính sẵn (<a href="#d-precompute">7.2</a>), chưa cần pipeline analytics riêng.</p>
 <div class="box review"><h4>Cần review</h4>
 <ul class="tight"><li>Có đi theo hướng Plus không, và khi nào? Điều này quyết định schema v1 có cần entitlement không (đề xuất: chỉ thêm cột <code>plan</code> nullable ở <code>users</code>).</li>
-<li>Bản đầu tiên chạy backend mới có cần Android không?</li></ul></div>
+<li><s>Bản đầu tiên chạy backend mới có cần Android không?</s> Đã chốt: không, iOS trước.</li></ul></div>
 
 <!-- ============================================================ -->
 <h2 id="requirements">2. Làm rõ yêu cầu</h2>
@@ -992,7 +992,7 @@ lib/data/remote/gen/               <span class="c">Dart client sinh tự động
 <ol>
   <li>Quy mô: 10k DAU năm 1 và trần 100k DAU? (<a href="#users">2.2</a>)</li>
   <li>Gói Plus: khi nào, và v1 chỉ cần cột <code>plan</code>? (<a href="#business">1.3</a>)</li>
-  <li>Bản đầu chạy backend mới có Android không?</li>
+  <li><s>Bản đầu chạy backend mới có Android không?</s> Đã chốt: iOS trước, Android sau.</li>
   <li>Bảng riêng theo loại dữ liệu thay cho bảng records chung? (<a href="#data">5</a>)</li>
   <li>Giữ Firebase Auth? (<a href="#hld">6</a>)</li>
   <li>Nhắc ôn hằng ngày bằng push từ server, từ trên màn hình khoá giữ ở máy? (<a href="#d-push">7.5</a>)</li>
